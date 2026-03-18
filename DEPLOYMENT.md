@@ -1,0 +1,522 @@
+# 部署文档 (Deployment Guide)
+
+> 星语H5项目部署指南
+> 版本：v2.0.1
+> 更新时间：2026-03-19
+
+---
+
+## 📋 目录
+
+- [本地开发](#本地开发)
+- [生产部署](#生产部署)
+  - [方案1：Vercel（推荐）](#方案1vercel推荐)
+  - [方案2：Netlify](#方案2netlify)
+  - [方案3：Railway（后端）](#方案3railway后端)
+  - [方案4：传统服务器](#方案4传统服务器)
+- [域名配置](#域名配置)
+- [环境变量](#环境变量)
+- [故障排查](#故障排查)
+
+---
+
+## 🚀 本地开发
+
+### 环境要求
+
+- Python 3.7+（用于本地服务器）
+- 任意现代浏览器
+
+### 快速启动
+
+```bash
+# 1. 克隆项目
+git clone https://github.com/yourusername/xingyu-h5.git
+cd xingyu-h5
+
+# 2. 启动本地服务器
+npm start
+
+# 或者
+cd h5 && python3 -m http.server 8888 --bind 0.0.0.0
+```
+
+### 访问地址
+
+```
+http://localhost:8888
+```
+
+### 开发工具
+
+- **VSCode**: 推荐用于代码编辑
+- **Chrome DevTools**: 用于调试
+- **Lighthouse**: 用于性能测试
+
+---
+
+## 🌐 生产部署
+
+### 方案1：Vercel（推荐）
+
+**优势**：
+- ✅ 完全免费
+- ✅ 自动HTTPS
+- ✅ 全球CDN
+- ✅ 自动部署
+- ✅ 零配置
+
+#### 步骤1：准备项目
+
+```bash
+# 确保项目在Git仓库中
+cd ~/AI中心/05-项目空间/xingyu-h5
+git status
+```
+
+#### 步骤2：创建vercel.json配置
+
+在项目根目录创建 `vercel.json`：
+
+```json
+{
+  "version": 2,
+  "public": true,
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/h5/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-XSS-Protection",
+          "value": "1; mode=block"
+        }
+      ]
+    },
+    {
+      "source": "/h5/(.*)\\.(js|css|png|jpg|jpeg|gif|ico|svg)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ]
+}
+```
+
+#### 步骤3：部署到Vercel
+
+```bash
+# 1. 安装Vercel CLI
+npm i -g vercel
+
+# 2. 登录Vercel
+vercel login
+
+# 3. 部署
+cd ~/AI中心/05-项目空间/xingyu-h5
+vercel
+
+# 4. 生产部署
+vercel --prod
+```
+
+#### 步骤4：配置域名
+
+```bash
+# 添加自定义域名
+vercel domains add xingyu.app
+```
+
+---
+
+### 方案2：Netlify
+
+**优势**：
+- ✅ 免费额度慷慨
+- ✅ 表单处理
+- ✅ Functions支持
+- ✅ 自动HTTPS
+
+#### 步骤1：创建netlify.toml配置
+
+```toml
+[build]
+  publish = "h5"
+  command = "echo 'No build needed'"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    X-XSS-Protection = "1; mode=block"
+
+[[headers]]
+  for = "/h5/*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/h5/*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+```
+
+#### 步骤2：部署
+
+```bash
+# 1. 安装Netlify CLI
+npm i -g netlify-cli
+
+# 2. 登录
+netlify login
+
+# 3. 初始化
+netlify init
+
+# 4. 部署
+netlify deploy --prod
+```
+
+---
+
+### 方案3：Railway（后端）
+
+**适用场景**：部署Python后端API
+
+#### 步骤1：准备Railway
+
+```bash
+# 1. 访问 https://railway.app
+# 2. 连接GitHub仓库
+# 3. 选择 xingyu-h5 项目
+```
+
+#### 步骤2：配置服务
+
+```bash
+# 在Railway控制台：
+# 1. New Project → Deploy from GitHub repo
+# 2. 选择后端目录：backend/
+# 3. 设置根目录：backend
+# 4. 启动命令：python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT
+```
+
+#### 步骤3：环境变量
+
+在Railway中设置：
+
+```
+DATABASE_URL=postgresql://...
+SECRET_KEY=your-secret-key
+DEBUG=False
+```
+
+---
+
+### 方案4：传统服务器
+
+**适用场景**：自己的云服务器（阿里云、腾讯云等）
+
+#### 步骤1：准备服务器
+
+```bash
+# SSH连接到服务器
+ssh user@your-server.com
+
+# 安装Nginx
+sudo apt update
+sudo apt install nginx
+
+# 安装Python（如需后端）
+sudo apt install python3 python3-pip
+```
+
+#### 步骤2：配置Nginx
+
+```bash
+# 创建配置文件
+sudo nano /etc/nginx/sites-available/xingyu
+```
+
+```nginx
+server {
+    listen 80;
+    server_name xingyu.app www.xingyu.app;
+
+    root /var/www/xingyu-h5/h5;
+    index index.html;
+
+    # Gzip压缩
+    gzip on;
+    gzip_types text/plain text/css application/json application/javascript text/xml application/xml application/xml+rss text/javascript;
+    gzip_min_length 1000;
+
+    # 缓存静态资源
+    location ~* \.(js|css|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf|eot)$ {
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+    }
+
+    # SPA路由
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    # 安全头
+    add_header X-Frame-Options "DENY";
+    add_header X-Content-Type-Options "nosniff";
+    add_header X-XSS-Protection "1; mode=block";
+}
+```
+
+```bash
+# 启用配置
+sudo ln -s /etc/nginx/sites-available/xingyu /etc/nginx/sites-enabled/
+sudo nginx -t
+sudo systemctl reload nginx
+```
+
+#### 步骤3：上传代码
+
+```bash
+# 在本地
+rsync -avz ~/AI中心/05-项目空间/xingyu-h5/h5/ user@your-server.com:/var/www/xingyu-h5/h5/
+```
+
+#### 步骤4：配置SSL（Let's Encrypt）
+
+```bash
+# 安装Certbot
+sudo apt install certbot python3-certbot-nginx
+
+# 获取证书
+sudo certbot --nginx -d xingyu.app -d www.xingyu.app
+
+# 自动续期
+sudo certbot renew --dry-run
+```
+
+---
+
+## 🌍 域名配置
+
+### DNS设置
+
+#### Vercel/Netlify
+
+```
+类型: CNAME
+名称: @
+值: cname.vercel-dns.com (或你的Netlify域名)
+```
+
+#### 传统服务器
+
+```
+类型: A
+名称: @
+值: 你的服务器IP地址
+
+类型: CNAME
+名称: www
+值: @
+```
+
+---
+
+## 🔐 环境变量
+
+### 前端环境变量
+
+创建 `.env.local`（开发环境）：
+
+```bash
+# API地址
+NEXT_PUBLIC_API_URL=http://localhost:8000
+
+# 分析
+NEXT_PUBLIC_GA_ID=your-ga-id
+```
+
+### 后端环境变量
+
+创建 `backend/.env`（生产环境）：
+
+```bash
+# 数据库
+DATABASE_URL=postgresql://user:password@host:port/dbname
+
+# 密钥
+SECRET_KEY=your-secret-key-here
+
+# 环境
+DEBUG=False
+ENVIRONMENT=production
+
+# 第三方服务
+OPENAI_API_KEY=your-openai-key
+```
+
+---
+
+## 🔍 故障排查
+
+### 常见问题
+
+#### 1. 页面404
+
+**原因**：路由配置错误
+
+**解决**：
+- Vercel/Netlify：检查 `vercel.json` 或 `netlify.toml`
+- Nginx：检查 `try_files` 配置
+
+#### 2. 静态资源加载失败
+
+**原因**：路径错误
+
+**解决**：
+```bash
+# 检查文件路径
+ls -la h5/css/
+ls -la h5/js/
+```
+
+#### 3. CORS错误
+
+**原因**：跨域请求被阻止
+
+**解决**：
+```python
+# 后端添加CORS支持
+from fastapi.middleware.cors import CORSMiddleware
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+```
+
+#### 4. 性能问题
+
+**诊断**：
+```bash
+# 使用Lighthouse测试
+# Chrome DevTools → Lighthouse → Generate report
+```
+
+**优化**：
+- 启用Gzip压缩
+- 使用CDN
+- 图片懒加载（已实现）
+- 代码分割
+
+---
+
+## 📊 监控和日志
+
+### Vercel Analytics
+
+```bash
+# 在Vercel控制台启用Analytics
+# 查看访问量、性能指标
+```
+
+### Google Analytics
+
+```html
+<!-- 在 h5/index.html 中添加 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-XXXXXXXXX-X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'UA-XXXXXXXXX-X');
+</script>
+```
+
+---
+
+## 🔄 CI/CD
+
+### GitHub Actions（可选）
+
+创建 `.github/workflows/deploy.yml`：
+
+```yaml
+name: Deploy to Vercel
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+      - name: Deploy to Vercel
+        run: vercel --prod --token=${{ secrets.VERCEL_TOKEN }}
+```
+
+---
+
+## ✅ 部署检查清单
+
+### 部署前
+
+- [ ] 代码已提交到Git
+- [ ] 测试所有功能正常
+- [ ] 运行Lighthouse测试（目标：>90分）
+- [ ] 检查控制台无错误
+- [ ] 优化图片资源
+
+### 部署后
+
+- [ ] 检查网站可访问
+- [ ] 测试所有页面链接
+- [ ] 测试所有测算工具
+- [ ] 检查移动端显示
+- [ ] 验证SSL证书
+- [ ] 配置域名DNS
+- [ ] 设置监控和告警
+
+---
+
+## 📞 支持
+
+如有问题，请联系：
+
+- **Email**: rourou@xingyu.app
+- **GitHub Issues**: [提交问题](https://github.com/yourusername/xingyu-h5/issues)
+
+---
+
+**最后更新**: 2026-03-19
+**维护者**: 肉肉
