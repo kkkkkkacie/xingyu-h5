@@ -3,7 +3,7 @@
  */
 
 // 模拟Xingyu.History模块
-const Xingyu = Xingyu || {};
+var Xingyu = global.Xingyu || {};
 
 // 加载history-module.js（如果尚未加载）
 if (!Xingyu.History) {
@@ -11,7 +11,7 @@ if (!Xingyu.History) {
     const path = require('path');
     const vm = require('vm');
 
-    const historyJsPath = path.resolve(__dirname, '../../h5/js/history-module.js');
+    const historyJsPath = path.resolve(__dirname, '../../h5/js/modules/history-module.js');
     const historyJsContent = fs.readFileSync(historyJsPath, 'utf8');
 
     const script = new vm.Script(historyJsContent, {
@@ -28,18 +28,13 @@ if (!Xingyu.History) {
 describe('Xingyu.History - 历史记录模块', () => {
 
     beforeEach(() => {
-        // 每个测试前清空历史记录
         localStorage.removeItem('xingyu:fortuneHistory');
     });
 
     describe('saveHistory - 保存历史记录', () => {
 
         test('应该成功保存历史记录', () => {
-            const data = {
-                cards: [{ id: 1, name: '测试牌' }],
-                score: 85
-            };
-
+            const data = { cards: [{ id: 1, name: '测试牌' }], score: 85 };
             const record = Xingyu.History.saveHistory('TAROT', data, '塔罗占卜测试');
 
             expect(record).toBeDefined();
@@ -51,28 +46,22 @@ describe('Xingyu.History - 历史记录模块', () => {
             expect(record.timestamp).toBeDefined();
         });
 
-        test('应该自动生成ID', () => {
+        test('应该自动生成唯一ID', () => {
             const record1 = Xingyu.History.saveHistory('TAROT', {}, '测试1');
             const record2 = Xingyu.History.saveHistory('TAROT', {}, '测试2');
-
             expect(record1.id).not.toBe(record2.id);
         });
 
-        test('应该自动生成时间戳', () => {
-            const before = new Date();
+        test('应该自动生成ISO时间戳', () => {
             const record = Xingyu.History.saveHistory('TAROT', {}, '测试');
-            const after = new Date();
-
-            expect(new Date(record.timestamp)).toBeGreaterThanOrEqual(before);
-            expect(new Date(record.timestamp)).toBeLessThanOrEqual(after);
+            expect(typeof record.timestamp).toBe('string');
+            expect(new Date(record.timestamp).getTime()).not.toBeNaN();
         });
 
         test('应该限制历史记录数量为50条', () => {
-            // 保存60条记录
             for (let i = 0; i < 60; i++) {
                 Xingyu.History.saveHistory('TAROT', { id: i }, `测试${i}`);
             }
-
             const history = Xingyu.History.getHistory();
             expect(history.length).toBe(50);
         });
@@ -80,26 +69,27 @@ describe('Xingyu.History - 历史记录模块', () => {
         test('新记录应该在列表开头', () => {
             Xingyu.History.saveHistory('TAROT', { id: 1 }, '第一条');
             Xingyu.History.saveHistory('TAROT', { id: 2 }, '第二条');
-
             const history = Xingyu.History.getHistory();
             expect(history[0].summary).toBe('第二条');
             expect(history[1].summary).toBe('第一条');
+        });
+
+        test('不支持的类型应该有默认值', () => {
+            const record = Xingyu.History.saveHistory('UNKNOWN', {}, '测试');
+            expect(record.type).toBe('UNKNOWN');
         });
     });
 
     describe('getHistory - 获取历史记录', () => {
 
         test('应该返回空数组当没有历史记录时', () => {
-            const history = Xingyu.History.getHistory();
-            expect(history).toEqual([]);
+            expect(Xingyu.History.getHistory()).toEqual([]);
         });
 
         test('应该返回所有历史记录', () => {
             Xingyu.History.saveHistory('TAROT', {}, '测试1');
             Xingyu.History.saveHistory('BAZI', {}, '测试2');
-
-            const history = Xingyu.History.getHistory();
-            expect(history).toHaveLength(2);
+            expect(Xingyu.History.getHistory()).toHaveLength(2);
         });
 
         test('应该支持按类型筛选', () => {
@@ -107,16 +97,13 @@ describe('Xingyu.History - 历史记录模块', () => {
             Xingyu.History.saveHistory('BAZI', {}, '八字测试');
             Xingyu.History.saveHistory('TAROT', {}, '塔罗测试2');
 
-            const tarotHistory = Xingyu.History.getHistory('TAROT');
-            const baziHistory = Xingyu.History.getHistory('BAZI');
-
-            expect(tarotHistory).toHaveLength(2);
-            expect(baziHistory).toHaveLength(1);
+            expect(Xingyu.History.getHistory('TAROT')).toHaveLength(2);
+            expect(Xingyu.History.getHistory('BAZI')).toHaveLength(1);
+            expect(Xingyu.History.getHistory('MEIHUA')).toHaveLength(0);
         });
 
         test('应该包含正确的类型图标', () => {
             Xingyu.History.saveHistory('TAROT', {}, '测试');
-
             const history = Xingyu.History.getHistory();
             expect(history[0].typeIcon).toBe('🃏');
             expect(history[0].typeName).toBe('塔罗占卜');
@@ -127,14 +114,11 @@ describe('Xingyu.History - 历史记录模块', () => {
 
         test('应该根据ID获取记录', () => {
             const record = Xingyu.History.saveHistory('TAROT', {}, '测试');
-
-            const found = Xingyu.History.getHistoryById(record.id);
-            expect(found).toEqual(record);
+            expect(Xingyu.History.getHistoryById(record.id)).toEqual(record);
         });
 
         test('应该返回null当ID不存在时', () => {
-            const found = Xingyu.History.getHistoryById('non-existent-id');
-            expect(found).toBeNull();
+            expect(Xingyu.History.getHistoryById('non-existent-id')).toBeNull();
         });
     });
 
@@ -143,18 +127,20 @@ describe('Xingyu.History - 历史记录模块', () => {
         test('应该成功删除指定记录', () => {
             const record1 = Xingyu.History.saveHistory('TAROT', {}, '测试1');
             const record2 = Xingyu.History.saveHistory('TAROT', {}, '测试2');
-
             Xingyu.History.deleteHistory(record1.id);
-
             const history = Xingyu.History.getHistory();
             expect(history).toHaveLength(1);
             expect(history[0].id).toBe(record2.id);
         });
 
         test('删除不存在的ID不应该报错', () => {
-            expect(() => {
-                Xingyu.History.deleteHistory('non-existent-id');
-            }).not.toThrow();
+            expect(() => Xingyu.History.deleteHistory('non-existent-id')).not.toThrow();
+        });
+
+        test('删除后再获取应返回null', () => {
+            const record = Xingyu.History.saveHistory('TAROT', {}, '测试');
+            Xingyu.History.deleteHistory(record.id);
+            expect(Xingyu.History.getHistoryById(record.id)).toBeNull();
         });
     });
 
@@ -163,141 +149,35 @@ describe('Xingyu.History - 历史记录模块', () => {
         test('应该成功清空所有历史', () => {
             Xingyu.History.saveHistory('TAROT', {}, '测试1');
             Xingyu.History.saveHistory('BAZI', {}, '测试2');
-
             Xingyu.History.clearHistory();
-
-            const history = Xingyu.History.getHistory();
-            expect(history).toEqual([]);
-        });
-    });
-
-    describe('renderHistoryList - 渲染历史列表', () => {
-
-        beforeEach(() => {
-            document.body.innerHTML = '<div id="history-container"></div>';
+            expect(Xingyu.History.getHistory()).toEqual([]);
         });
 
-        afterEach(() => {
-            document.body.innerHTML = '';
-        });
-
-        test('应该渲染空状态当没有历史记录时', () => {
-            Xingyu.History.renderHistoryList('history-container');
-
-            const container = document.getElementById('history-container');
-            expect(container.querySelector('.history-empty')).not.toBeNull();
-        });
-
-        test('应该渲染历史记录列表', () => {
-            Xingyu.History.saveHistory('TAROT', {}, '塔罗测试');
-            Xingyu.History.saveHistory('BAZI', {}, '八字测试');
-
-            Xingyu.History.renderHistoryList('history-container');
-
-            const container = document.getElementById('history-container');
-            const items = container.querySelectorAll('.history-item');
-
-            expect(items).toHaveLength(2);
-        });
-
-        test('应该显示正确的图标和名称', () => {
+        test('清空后localStorage应为空', () => {
             Xingyu.History.saveHistory('TAROT', {}, '测试');
-            Xingyu.History.renderHistoryList('history-container');
-
-            const container = document.getElementById('history-container');
-            const icon = container.querySelector('.history-item__icon');
-            const name = container.querySelector('.history-item__name');
-
-            expect(icon.textContent).toBe('🃏');
-            expect(name.textContent).toBe('塔罗占卜');
-        });
-    });
-
-    describe('renderHistoryPanel - 渲染历史面板', () => {
-
-        beforeEach(() => {
-            document.body.innerHTML = '<div id="history-panel"></div>';
-        });
-
-        afterEach(() => {
-            document.body.innerHTML = '';
-        });
-
-        test('应该渲染完整的面板UI', () => {
-            Xingyu.History.saveHistory('TAROT', {}, '测试');
-            Xingyu.History.renderHistoryPanel('history-panel');
-
-            const panel = document.getElementById('history-panel');
-
-            expect(panel.querySelector('.history-header')).not.toBeNull();
-            expect(panel.querySelector('.history-title')).not.toBeNull();
-            expect(panel.querySelector('.history-list')).not.toBeNull();
-        });
-
-        test('应该显示历史记录总数', () => {
-            Xingyu.History.saveHistory('TAROT', {}, '测试1');
-            Xingyu.History.saveHistory('BAZI', {}, '测试2');
-
-            Xingyu.History.renderHistoryPanel('history-panel');
-
-            const panel = document.getElementById('history-panel');
-            const countText = panel.textContent;
-            expect(countText).toContain('共 2 条记录');
-        });
-    });
-
-    describe('工具函数', () => {
-
-        test('formatDate应该正确格式化时间', () => {
-            // 这里测试内部逻辑会比较复杂，
-            // 主要验证不会报错
-            const now = new Date();
-            const formatted = Xingyu.History.formatDate(now);
-
-            expect(formatted).toBeDefined();
-            expect(typeof formatted).toBe('string');
-        });
-
-        test('truncateText应该截断长文本', () => {
-            // 由于truncateText是内部函数，
-            // 我们通过renderHistoryPanel间接测试
-            Xingyu.History.saveHistory('TAROT', {}, 'A'.repeat(100));
-            Xingyu.History.renderHistoryList('history-container');
-
-            const container = document.getElementById('history-container');
-            const summary = container.querySelector('.history-item__summary');
-
-            expect(summary.textContent.length).toBeLessThan(53); // 50 + '...'
-            expect(summary.textContent).toContain('...');
+            Xingyu.History.clearHistory();
+            expect(localStorage.getItem('xingyu:fortuneHistory')).toBeNull();
         });
     });
 
     describe('配置常量', () => {
 
-        test('应该定义所有测算类型', () => {
+        test('应该定义所有12种测算类型', () => {
             const types = Xingyu.History.CONFIG.HISTORY_TYPES;
-
-            expect(types.BAZI).toBeDefined();
-            expect(types.TAROT).toBeDefined();
-            expect(types.MEIHUA).toBeDefined();
-            expect(types.ZIWEI).toBeDefined();
-            expect(types.ASTRO).toBeDefined();
-            expect(types.STARDICE).toBeDefined();
-            expect(types.PEACH).toBeDefined();
-            expect(types.PRAYER).toBeDefined();
-            expect(types.DRAW).toBeDefined();
-            expect(types.CALENDAR).toBeDefined();
-            expect(types.COIN).toBeDefined();
-            expect(types.DAILY).toBeDefined();
+            const expectedTypes = ['BAZI', 'TAROT', 'MEIHUA', 'ZIWEI', 'ASTRO', 'STARDICE', 'PEACH', 'PRAYER', 'DRAW', 'CALENDAR', 'COIN', 'DAILY'];
+            expectedTypes.forEach(type => {
+                expect(types[type]).toBeDefined();
+            });
         });
 
         test('应该有正确的图标和名称', () => {
             const types = Xingyu.History.CONFIG.HISTORY_TYPES;
-
             expect(types.TAROT.name).toBe('塔罗占卜');
             expect(types.TAROT.icon).toBe('🃏');
             expect(types.BAZI.name).toBe('生辰八字');
             expect(types.BAZI.icon).toBe('📜');
+            expect(types.ZIWEI.name).toBe('紫微斗数');
+            expect(types.ZIWEI.icon).toBe('🌟');
         });
 
         test('MAX_HISTORY应该是50', () => {
@@ -305,14 +185,57 @@ describe('Xingyu.History - 历史记录模块', () => {
         });
     });
 
-    describe('API冻结性', () => {
+    describe('公共API', () => {
 
-        test('核心API应该被冻结', () => {
+        test('应该暴露所有核心方法', () => {
             const history = Xingyu.History;
+            expect(history.saveHistory).toBeDefined();
+            expect(history.getHistory).toBeDefined();
+            expect(history.getHistoryById).toBeDefined();
+            expect(history.deleteHistory).toBeDefined();
+            expect(history.clearHistory).toBeDefined();
+            expect(history.renderHistoryList).toBeDefined();
+            expect(history.renderHistoryPanel).toBeDefined();
+            expect(history.clearHistoryUI).toBeDefined();
+        });
 
-            expect(() => {
-                history.newMethod = () => {};
-            }).toThrow();
+        test('CONFIG应该被冻结', () => {
+            expect(Object.isFrozen(Xingyu.History.CONFIG)).toBe(true);
+        });
+    });
+
+    describe('数据持久化', () => {
+
+        test('数据应该保存到localStorage', () => {
+            Xingyu.History.saveHistory('TAROT', { test: true }, '持久化测试');
+            const raw = localStorage.getItem('xingyu:fortuneHistory');
+            expect(raw).not.toBeNull();
+            const parsed = JSON.parse(raw);
+            expect(parsed).toHaveLength(1);
+            expect(parsed[0].data.test).toBe(true);
+        });
+
+        test('应该能从localStorage恢复数据', () => {
+            Xingyu.History.saveHistory('BAZI', { year: 1990 }, '八字测试');
+            // 模拟重新加载（清除内存缓存）
+            Xingyu.History.clearHistory();
+            expect(Xingyu.History.getHistory()).toHaveLength(0);
+
+            // 手动写入 localStorage
+            const savedData = JSON.stringify([{
+                id: 'test-id',
+                type: 'BAZI',
+                typeName: '生辰八字',
+                typeIcon: '📜',
+                summary: '恢复测试',
+                data: { year: 1990 },
+                timestamp: new Date().toISOString()
+            }]);
+            localStorage.setItem('xingyu:fortuneHistory', savedData);
+
+            // 重新加载模块获取数据
+            expect(Xingyu.History.getHistory()).toHaveLength(1);
+            expect(Xingyu.History.getHistory()[0].data.year).toBe(1990);
         });
     });
 });

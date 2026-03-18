@@ -243,22 +243,22 @@
 
     <!-- 脚本 -->
     <!-- 调试控制（最先加载，生产环境自动禁用console） -->
-    <script src="js/debug.js"></script>
+    <script src="js/utils/debug.js"></script>
     <!-- 错误处理和资源管理（必须最先加载） -->
-    <script src="js/error-handler.js"></script>
-    <script src="js/resource-manager.js"></script>
-    <script src="js/shared-metadata.js"></script>
-    <script src="js/ui-helpers.js"></script>
-    <script src="js/common.js"></script>
-    <script src="js/lunar-converter.js"></script>
-    <script src="js/fortune-logic.js"></script>
-    <script src="js/security.js"></script>
+    <script src="js/core/error-handler.js"></script>
+    <script src="js/core/resource-manager.js"></script>
+    <script src="js/utils/shared-metadata.js"></script>
+    <script src="js/utils/ui-helpers.js"></script>
+    <script src="js/utils/common.js"></script>
+    <script src="js/data/lunar-converter.js"></script>
+    <script src="js/modules/fortune-logic.js"></script>
+    <script src="js/utils/security.js"></script>
     <!-- 安全工具模块（XSS防护、输入验证） -->
-    <script src="js/ux-enhancements.js"></script>
+    <script src="js/utils/ux-enhancements.js"></script>
     <!-- 性能优化模块（图片懒加载、输入防抖、虚拟列表） -->
-    <script src="js/performance.js"></script>
+    <script src="js/utils/performance.js"></script>
     <!-- 历史记录模块 -->
-    <script src="js/history-module.js"></script>
+    <script src="js/modules/history-module.js"></script>
     <script>
         // 页面加载时恢复用户信息
         document.addEventListener('DOMContentLoaded', function() {

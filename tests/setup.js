@@ -66,7 +66,7 @@ const fs = require('fs');
 const path = require('path');
 
 // 读取core.js内容（从项目根目录计算）
-const coreJsPath = path.resolve(__dirname, '../h5/js/core.js');
+const coreJsPath = path.resolve(__dirname, '../h5/js/core/core.js');
 const coreJsContent = fs.readFileSync(coreJsPath, 'utf8');
 
 // 在全局上下文中执行core.js
