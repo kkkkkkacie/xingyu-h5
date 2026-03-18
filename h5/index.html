@@ -34,6 +34,11 @@
     <!-- 性能优化：预加载关键JS -->
     <link rel="preload" href="js/shared-metadata.js" as="script">
     <link rel="preload" href="js/common.js" as="script">
+
+    <!-- 安全库：DOMPurify用于XSS防护 -->
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.6/dist/purify.min.js"
+            integrity="sha256-u8yW26cPGUf/7IVdNeI7qTK6a5GhKUs8B/zHL9XKpME="
+            crossorigin="anonymous"></script>
 </head>
 <body>
     <!-- 头部 -->
@@ -248,6 +253,8 @@
     <script src="js/lunar-converter.js"></script>
     <script src="js/fortune-logic.js"></script>
     <script src="js/security.js"></script>
+    <!-- 安全工具模块（XSS防护、输入验证） -->
+    <script src="js/security-util.js"></script>
     <script src="js/ux-enhancements.js"></script>
     <!-- 性能优化模块（图片懒加载、输入防抖、虚拟列表） -->
     <script src="js/performance.js"></script>

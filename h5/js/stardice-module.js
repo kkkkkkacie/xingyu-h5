@@ -264,7 +264,13 @@ function displayStardiceResult(result) {
     const resultContainer = document.getElementById('stardice-result');
     if (!resultContainer) return;
 
-    resultContainer.innerHTML = getStardiceResultHTML(result);
+    const resultHTML = getStardiceResultHTML(result);
+    // 使用安全方法设置HTML
+    if (window.Xingyu && window.Xingyu.SecurityUtil) {
+        window.Xingyu.SecurityUtil.setInnerHTML(resultContainer, resultHTML);
+    } else {
+        resultContainer.innerHTML = resultHTML;
+    }
     resultContainer.style.display = 'block';
 
     // 平滑滚动到结果

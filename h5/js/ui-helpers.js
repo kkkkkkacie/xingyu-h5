@@ -44,10 +44,17 @@ function showToast(message, type = 'message--info', duration = 3000) {
         'info': 'ℹ️'
     };
 
-    toast.innerHTML = `
+    const toastHTML = `
         <span class="toast-icon">${icons[type] || icons['message--info']}</span>
         <span class="toast-message">${escapeHtml(message)}</span>
     `;
+
+    // 使用安全方法设置HTML
+    if (window.Xingyu && window.Xingyu.SecurityUtil) {
+        window.Xingyu.SecurityUtil.setInnerHTML(toast, toastHTML);
+    } else {
+        toast.innerHTML = toastHTML;
+    }
 
     // 添加到页面
     document.body.appendChild(toast);
@@ -95,11 +102,21 @@ function showLoading(message = '加载中...', container = null) {
     `;
 
     if (container) {
-        container.innerHTML = loadingHtml;
+        // 使用安全方法设置HTML
+        if (window.Xingyu && window.Xingyu.SecurityUtil) {
+            window.Xingyu.SecurityUtil.setInnerHTML(container, loadingHtml);
+        } else {
+            container.innerHTML = loadingHtml;
+        }
         UIState.loadingElement = container.querySelector('.xingyu-loading-overlay');
     } else {
         const loadingDiv = document.createElement('div');
-        loadingDiv.innerHTML = loadingHtml;
+        // 使用安全方法设置HTML
+        if (window.Xingyu && window.Xingyu.SecurityUtil) {
+            window.Xingyu.SecurityUtil.setInnerHTML(loadingDiv, loadingHtml);
+        } else {
+            loadingDiv.innerHTML = loadingHtml;
+        }
         document.body.appendChild(loadingDiv.firstElementChild);
         UIState.loadingElement = document.body.querySelector('.xingyu-loading-overlay');
     }

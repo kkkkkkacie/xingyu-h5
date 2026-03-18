@@ -15,15 +15,15 @@
 const ANALYTICS_CONFIG = {
     // Google Analytics 4 配置
     ga4: {
-        enabled: false,  // 设置为 true 启用
-        measurementId: 'G-XXXXXXXXXX',  // 替换为你的 GA4 Measurement ID
-        debug: false  // 开发环境设为 true
+        enabled: !!(window.Xingyu && window.Xingyu.Config && window.Xingyu.Config.analytics && window.Xingyu.Config.analytics.gaId),
+        measurementId: (window.Xingyu && window.Xingyu.Config && window.Xingyu.Config.analytics && window.Xingyu.Config.analytics.gaId) || null,
+        debug: false
     },
 
     // 百度统计配置
     baidu: {
-        enabled: false,  // 设置为 true 启用
-        siteId: 'XXXXXXXX',  // 替换为你的百度统计站点ID
+        enabled: !!(window.Xingyu && window.Xingyu.Config && window.Xingyu.Config.analytics && window.Xingyu.Config.analytics.baiduId),
+        siteId: (window.Xingyu && window.Xingyu.Config && window.Xingyu.Config.analytics && window.Xingyu.Config.analytics.baiduId) || null,
         debug: false
     },
 
@@ -112,8 +112,8 @@ function loadGA4() {
     if (!ANALYTICS_CONFIG.ga4.enabled) return;
 
     const measurementId = ANALYTICS_CONFIG.ga4.measurementId;
-    if (!measurementId || measurementId === 'G-XXXXXXXXXX') {
-        console.warn('GA4 Measurement ID not configured');
+    if (!measurementId) {
+        if (window.DEBUG) console.warn('GA4 Measurement ID not configured');
         return;
     }
 
@@ -178,8 +178,8 @@ function loadBaidu() {
     if (!ANALYTICS_CONFIG.baidu.enabled) return;
 
     const siteId = ANALYTICS_CONFIG.baidu.siteId;
-    if (!siteId || siteId === 'XXXXXXXX') {
-        console.warn('Baidu Analytics site ID not configured');
+    if (!siteId) {
+        if (window.DEBUG) console.warn('Baidu Analytics site ID not configured');
         return;
     }
 

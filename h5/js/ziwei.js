@@ -162,7 +162,10 @@ function renderBasicInfo(astrolabe, formData) {
 // 渲染12宫位
 function renderPalaces(astrolabe) {
     const container = document.getElementById('astrolabe-container');
-    container.innerHTML = '';
+    // 清空容器（安全操作）
+    while (container.firstChild) {
+        container.removeChild(container.firstChild);
+    }
 
     astrolabe.palaces.forEach((palace, index) => {
         const card = createPalaceCard(palace, index);
@@ -213,7 +216,7 @@ function createPalaceCard(palace, index) {
         decorationHtml += '</div>';
     }
 
-    card.innerHTML = `
+    const cardHTML = `
         <div class="palace-header">
             <span class="palace-name">${palaceName}</span>
             <span class="palace-position">${palace.type}</span>
@@ -223,13 +226,23 @@ function createPalaceCard(palace, index) {
         ${decorationHtml}
     `;
 
+    // 使用安全方法设置HTML
+    if (window.Xingyu && window.Xingyu.SecurityUtil) {
+        window.Xingyu.SecurityUtil.setInnerHTML(card, cardHTML);
+    } else {
+        card.innerHTML = cardHTML;
+    }
+
     return card;
 }
 
 // 渲染运势分析
 function renderFortuneAnalysis(astrolabe) {
     const container = document.getElementById('fortune-analysis');
-    container.innerHTML = '';
+    // 清空容器（安全操作）
+    while (container.firstChild) {
+        container.removeChild(container.firstChild);
+    }
 
     const fortunes = [
         {
@@ -278,7 +291,7 @@ function createFortuneItem(fortune, palace) {
     // 解读
     const desc = getPalaceInterpretation(palace);
 
-    div.innerHTML = `
+    const divHTML = `
         <div class="fortune-icon">${fortune.icon}</div>
         <div class="fortune-content">
             <div class="fortune-label">${fortune.label}</div>
@@ -286,6 +299,13 @@ function createFortuneItem(fortune, palace) {
             <div class="fortune-desc">${desc}</div>
         </div>
     `;
+
+    // 使用安全方法设置HTML
+    if (window.Xingyu && window.Xingyu.SecurityUtil) {
+        window.Xingyu.SecurityUtil.setInnerHTML(div, divHTML);
+    } else {
+        div.innerHTML = divHTML;
+    }
 
     return div;
 }
@@ -420,12 +440,18 @@ function showPalaceDetail(palace) {
 function showLoadingAstrolabe() {
     const container = document.getElementById('result-container');
     container.style.display = 'block';
-    container.innerHTML = `
+    const loadingHTML = `
         <div class="loading-astrolabe">
             <div class="loading-spinner"></div>
             <p style="margin-top: 1rem;">正在排盘中...</p>
         </div>
     `;
+    // 使用安全方法设置HTML
+    if (window.Xingyu && window.Xingyu.SecurityUtil) {
+        window.Xingyu.SecurityUtil.setInnerHTML(container, loadingHTML);
+    } else {
+        container.innerHTML = loadingHTML;
+    }
 }
 
 // ============================================
