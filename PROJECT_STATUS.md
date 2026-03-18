@@ -24,7 +24,7 @@ xingyu-h5/
 ## 快速启动
 
 ```bash
-cd /Users/test/测试项目/xingyu-h5
+cd /Users/test/AI中心/05-项目空间/xingyu-h5
 npm start
 ```
 

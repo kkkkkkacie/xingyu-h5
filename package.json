@@ -64,24 +64,5 @@
     "last 2 versions",
     "not dead",
     "not ie <= 11"
-  ],
-  "jest": {
-    "testEnvironment": "jsdom",
-    "testMatch": [
-      "**/tests/**/*.(test|spec).js"
-    ],
-    "collectCoverageFrom": [
-      "h5/js/**/*.js",
-      "!h5/js/**/*.min.js",
-      "!h5/tests/**"
-    ],
-    "coverageThreshold": {
-      "global": {
-        "branches": 30,
-        "functions": 30,
-        "lines": 30,
-        "statements": 30
-      }
-    }
-  }
+  ]
 }

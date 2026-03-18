@@ -5,7 +5,7 @@
 
 set -e
 
-PROJECT_DIR="/Users/test/测试项目/xingyu-app"
+PROJECT_DIR="/Users/test/AI中心/05-项目空间/xingyu-h5"
 H5_DIR="$PROJECT_DIR/h5"
 
 # 颜色输出
