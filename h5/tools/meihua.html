@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>梅花易数 - 星语</title>
+    <meta name="description" content="梅花易数占卜，传统易经预测方法">
+    <meta name="keywords" content="梅花易数,易经占卜,卦象,六十四卦">
+
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/meihua.css">
+    <link rel="stylesheet" href="../css/mobile.css">
+</head>
+<body>
+    <nav class="tool-nav">
+        <a href="/">← 返回首页</a>
+        <span>梅花易数</span>
+    </nav>
+
+    <main class="tool-main">
+        <div class="tool-header">
+            <div class="tool-card__icon-large">🌸</div>
+            <h1 class="tool-title">梅花易数</h1>
+            <p class="tool-intro">传统易经占卜，洞察天机</p>
+        </div>
+
+        <div class="tool-input">
+            <h2 class="input-title">起卦方式</h2>
+            <div class="divination-methods">
+                <button class="method-btn active" data-method="time">
+                    <span class="method-icon">⏰</span>
+                    <span class="method-name">时间起卦</span>
+                    <span class="method-desc">按当前时间起卦</span>
+                </button>
+                <button class="method-btn" data-method="number">
+                    <span class="method-icon">🔢</span>
+                    <span class="method-name">数字起卦</span>
+                    <span class="method-desc">输入三个数字起卦</span>
+                </button>
+            </div>
+
+            <div id="number-input" class="number-input-section" style="display: none;">
+                <div class="input-row">
+                    <div class="input-group">
+                        <label>上卦数</label>
+                        <input type="number" id="upper-num" class="input" min="1" max="999" placeholder="1-999">
+                    </div>
+                    <div class="input-group">
+                        <label>下卦数</label>
+                        <input type="number" id="lower-num" class="input" min="1" max="999" placeholder="1-999">
+                    </div>
+                </div>
+                <div class="input-row">
+                    <div class="input-group">
+                        <label>动爻数</label>
+                        <input type="number" id="moving-num" class="input" min="1" max="999" placeholder="1-999">
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="startDivination()" class="btn button--primary button--large">开始占卜</button>
+        </div>
+
+        <div id="result-container" class="tool-result" style="display: none;">
+            <!-- 吉凶判断横幅 -->
+            <div class="luck-banner" id="luck-banner">
+                <div class="luck-icon" id="luck-icon">✅</div>
+                <div class="luck-text">
+                    <div class="luck-label">卦象给出的答案</div>
+                    <div class="luck-result" id="luck-result">大吉 - 非常有利</div>
+                </div>
+            </div>
+
+            <!-- 卦意解读 -->
+            <div class="gua-interpretation">
+                <h3>💡 卦意解读</h3>
+                <p id="gua-advice">刚健中正，自强不息</p>
+            </div>
+
+            <!-- 卦象信息 -->
+            <div class="gua-result">
+                <div class="gua-symbol" id="gua-symbol">䷀</div>
+                <h2 class="gua-name" id="gua-name">乾为天</h2>
+                <div class="gua-message--info">
+                    <div class="message--info-item">
+                        <span class="message--info-label">上卦</span>
+                        <span class="message--info-value" id="upper-gua">乾</span>
+                    </div>
+                    <div class="message--info-item">
+                        <span class="message--info-label">下卦</span>
+                        <span class="message--info-value" id="lower-gua">乾</span>
+                    </div>
+                    <div class="message--info-item">
+                        <span class="message--info-label">动爻</span>
+                        <span class="message--info-value" id="moving-line">初爻</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gua-text">
+                <h3>📜 卦辞</h3>
+                <p id="gua-ci">元，亨，利，贞。</p>
+            </div>
+
+            <div class="gua-text">
+                <h3>📖 象辞</h3>
+                <p id="gua-xiang">天行健，君子以自强不息。</p>
+            </div>
+
+            <div class="wuxing-analysis">
+                <h3>☯️ 五行分析</h3>
+                <div class="wuxing-grid">
+                    <div class="wuxing-item">
+                        <span class="wuxing-label">上卦五行</span>
+                        <span class="wuxing-value" id="upper-wuxing">金</span>
+                    </div>
+                    <div class="wuxing-item">
+                        <span class="wuxing-label">下卦五行</span>
+                        <span class="wuxing-value" id="lower-wuxing">金</span>
+                    </div>
+                    <div class="wuxing-item">
+                        <span class="wuxing-label">五行关系</span>
+                        <span class="wuxing-value" id="wuxing-relation">金与金（比和，平）</span>
+                    </div>
+                    <div class="wuxing-item">
+                        <span class="wuxing-label">吉凶</span>
+                        <span class="wuxing-value luck" id="luck-level">平（和合）</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-actions">
+                <button onclick="shareResult()" class="btn button--primary">📤 分享结果</button>
+                <button onclick="resetTool()" class="btn button--secondary">🔄 重新占卜</button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>© 2026 星语 - 专业命理测算平台</p>
+            <p class="disclaimer">⚠️ 本工具基于传统梅花易数方法，卦象解释仅供参考，请勿迷信</p>
+        </div>
+    </footer>
+
+    <script src="../js/error-handler.js"></script>
+    <script src="../js/resource-manager.js"></script>
+    <script src="../js/core.js"></script>
+    <script src="../js/ui-helpers.js"></script>
+    <script src="../js/common.js"></script>
+    <script src="../js/meihua-module.js"></script>
+
+<!-- html2canvas for poster generation -->
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<!-- Share module -->
+<script src="../js/share-module.js"></script>
+<!-- Share integration -->
+<script src="../js/share-integration.js"></script>
+    <script src="../js/meihua.js"></script>
+</body>
+</html>

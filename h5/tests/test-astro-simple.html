@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>星盘测试</title>
+</head>
+<body>
+    <h1>星盘功能测试</h1>
+    <button onclick="testChart()">测试星盘生成</button>
+    <div id="result"></div>
+
+    <script src="js/astro-chart-data.js"></script>
+    <script src="js/astro-chart-calc.js"></script>
+    <script>
+        function testChart() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = '正在测试...';
+
+            try {
+                const birthData = {
+                    year: 1990,
+                    month: 6,
+                    day: 15,
+                    hour: 14,
+                    minute: 30,
+                    latitude: 39.9,
+                    longitude: 116.4
+                };
+
+                console.log('1. birthData:', birthData);
+                console.log('2. window.generateNatalChart:', typeof window.generateNatalChart);
+
+                const chart = window.generateNatalChart(birthData);
+                console.log('3. chart:', chart);
+
+                resultDiv.innerHTML = `
+                    <h2>✅ 成功！</h2>
+                    <p>上升: ${chart.ascendant.sign}</p>
+                    <p>太阳: ${chart.planets.sun.sign}</p>
+                    <p>月亮: ${chart.planets.moon.sign}</p>
+                `;
+
+                console.log('4. 显示成功');
+            } catch (message--error) {
+                resultDiv.innerHTML = `<p style="color:red;">错误: ${message--error.message}</p>`;
+                console.message--error('详细错误:', message--error);
+            }
+        }
+    </script>
+</body>
+</html>

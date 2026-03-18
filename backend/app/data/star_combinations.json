@@ -1,0 +1,104 @@
+{
+  "combinations": [
+    {
+      "stars": ["紫微", "天机"],
+      "name": "紫微天机同宫",
+      "description": "紫微帝星坐命，遇天机益智慧。化帝坐权，主贵显，有谋略，掌权柄。得文曲天机同，主才高八斗，文章盖世。",
+      "positive": "领导力与智慧并重，适合管理、策划、教育工作",
+      "negative": "容易思虑过多，有时优柔寡断",
+      "suitable_career": ["企业高管", "策划顾问", "教育工作者", "公务员"],
+      "luck_color": "紫色",
+      "luck_number": 9
+    },
+    {
+      "stars": ["紫微", "天府"],
+      "name": "紫府同宫",
+      "description": "紫微天府同宫，帝座逢库，主贵显又富，名扬四海，双禄朝垣，主巨富大贵。",
+      "positive": "既贵又富，领导力强，财运亨通，适合经商管理",
+      "negative": "容易骄傲，需防盛极而衰",
+      "suitable_career": ["企业主", "政府官员", "金融行业", "房地产"],
+      "luck_color": "金色",
+      "luck_number": 8
+    },
+    {
+      "stars": ["太阳", "太阴"],
+      "name": "日月同宫",
+      "description": "日月同宫，主富贵，男命吉，女命更吉。日月并明，东西对照，主人品高贵，事业有成。",
+      "positive": "阴阳调和，事业财富双收，人缘极佳",
+      "negative": "容易操劳，需注意身体",
+      "suitable_career": ["公关", "艺术", "商业", "媒体"],
+      "luck_color": "银色",
+      "luck_number": 6
+    },
+    {
+      "stars": ["七杀", "贪狼"],
+      "name": "杀贪同宫",
+      "description": "七杀遇贪狼，桃花旺盛，创业命格。主人野心勃勃，敢想敢干，人际关系广。",
+      "positive": "创业能力强，人脉广，行动力强",
+      "negative": "桃花多，需防烂桃花，注意感情纠纷",
+      "suitable_career": ["创业", "销售", "娱乐行业", "媒体"],
+      "luck_color": "红色",
+      "luck_number": 3
+    },
+    {
+      "stars": ["天同", "太阴"],
+      "name": "同阴吉格",
+      "description": "天同太阴同宫，主人聪明伶俐，有福气，性格温和，人际关系和谐。",
+      "positive": "聪明温和，人缘好，有贵人相助",
+      "negative": "依赖心较强，缺乏进取心",
+      "suitable_career": ["服务行业", "文化艺术", "公关"],
+      "luck_color": "白色",
+      "luck_number": 2
+    },
+    {
+      "stars": ["天梁", "天机"],
+      "name": "梁机加会",
+      "description": "天梁天机同宫，主有智慧，善于策划，有长辈缘，得贵人助。",
+      "positive": "智慧高，策划能力强，有长辈贵人",
+      "negative": "容易操心，爱管闲事",
+      "suitable_career": ["顾问", "策划", "教育", "咨询"],
+      "luck_color": "蓝色",
+      "luck_number": 4
+    },
+    {
+      "stars": ["武曲", "贪狼"],
+      "name": "武贪格",
+      "description": "武曲贪狼同宫，主财帛宫大发，创业命格。主人行动力强，善于理财。",
+      "positive": "财运佳，行动力强，适合创业经商",
+      "negative": "容易冲动，需防投机风险",
+      "suitable_career": ["金融", "贸易", "创业", "销售"],
+      "luck_color": "黄色",
+      "luck_number": 7
+    },
+    {
+      "stars": ["廉贞", "天府"],
+      "name": "廉府同宫",
+      "description": "廉贞天府同宫，主有权柄，财运亨通，性格稳重可靠。",
+      "positive": "有管理才能，财运稳定，为人可靠",
+      "negative": "过于保守，缺乏创新精神",
+      "suitable_career": ["政府机关", "银行", "企业管理"],
+      "luck_color": "绿色",
+      "luck_number": 5
+    },
+    {
+      "stars": ["天相", "天府"],
+      "name": "相府朝垣",
+      "description": "天相天府同宫，主有辅佐之才，为人公正，得人信赖，适合做管理。",
+      "positive": "公正无私，有管理才能，受人尊重",
+      "negative": "缺乏主见，过于依赖他人",
+      "suitable_career": ["行政管理", "法律服务", "人力资源"],
+      "luck_color": "棕色",
+      "luck_number": 6
+    },
+    {
+      "stars": ["破军", "巨门"],
+      "name": "破巨同宫",
+      "description": "破军巨门同宫，主口才好，善于表达，但容易得罪人。",
+      "positive": "口才极佳，表达能力",
+      "negative": "说话太直，容易得罪人",
+      "suitable_career": ["律师", "销售", "演讲", "媒体"],
+      "luck_color": "黑色",
+      "luck_number": 1
+    }
+  ]
+}

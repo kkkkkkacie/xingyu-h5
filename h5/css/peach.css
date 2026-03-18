@@ -1,0 +1,483 @@
+/**
+ * 桃花运势专属样式
+ */
+
+/* 状态选择区域 */
+.status-selection {
+    padding: var(--spacing-lg);
+}
+
+.section-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+    color: var(--text-primary);
+}
+
+.status-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-md);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.status-btn {
+    background: var(--glass-bg);
+    border: 2px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-lg);
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.status-btn:hover {
+    transform: translateY(-4px);
+    border-color: #FF6B9D;
+    box-shadow: 0 8px 20px rgba(255, 107, 157, 0.3);
+}
+
+.status-btn.active {
+    border-color: #FF6B9D;
+    background: rgba(255, 107, 157, 0.1);
+}
+
+.status-icon {
+    font-size: 2.5rem;
+    margin-bottom: var(--spacing-xs);
+}
+
+.status-name {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.status-desc {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+/* 用户输入区域 */
+.user-input-section {
+    padding: var(--spacing-lg);
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.input-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-xl);
+}
+
+.input-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+    color: var(--text-primary);
+}
+
+.input-group {
+    margin-bottom: var(--spacing-lg);
+}
+
+.input-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: var(--spacing-sm);
+    color: var(--text-primary);
+}
+
+.input {
+    width: 100%;
+    padding: var(--spacing-md);
+    border: 2px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    font-size: 1rem;
+    transition: border-color var(--transition-fast);
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.input:focus {
+    outline: none;
+    border-color: #FF6B9D;
+}
+
+.gender-buttons {
+    display: flex;
+    gap: var(--spacing-md);
+}
+
+.gender-btn {
+    flex: 1;
+    padding: var(--spacing-md);
+    background: var(--glass-bg);
+    border: 2px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.gender-btn:hover {
+    border-color: #FF6B9D;
+}
+
+.gender-btn.active {
+    background: #FF6B9D;
+    color: white;
+    border-color: #FF6B9D;
+}
+
+.button--large {
+    width: 100%;
+    padding: var(--spacing-md);
+    font-size: 1.1rem;
+    background: linear-gradient(135deg, #FF6B9D, #FF4081);
+}
+
+/* 加载动画区域 */
+.loading-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 400px;
+    padding: var(--spacing-xl);
+}
+
+.peach-animation {
+    position: relative;
+    width: 200px;
+    height: 200px;
+}
+
+.peach-blossom {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80px;
+    height: 80px;
+    font-size: 4rem;
+    animation: blossomSpin 3s linear infinite;
+}
+
+@keyframes blossomSpin {
+    0% {
+        transform: translate(-50%, -50%) rotate(0deg) scale(1);
+    }
+    50% {
+        transform: translate(-50%, -50%) rotate(180deg) scale(1.2);
+    }
+    100% {
+        transform: translate(-50%, -50%) rotate(360deg) scale(1);
+    }
+}
+
+.petal {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: radial-gradient(circle, #FFC0CB 0%, #FF69B4 100%);
+    border-radius: 50% 0 50% 50%;
+    opacity: 0;
+}
+
+.petal-1 {
+    top: 20%;
+    left: 50%;
+    animation: petalFall 2s ease-in infinite;
+}
+
+.petal-2 {
+    top: 40%;
+    right: 10%;
+    animation: petalFall 2s ease-in 0.4s infinite;
+}
+
+.petal-3 {
+    top: 60%;
+    left: 10%;
+    animation: petalFall 2s ease-in 0.8s infinite;
+}
+
+.petal-4 {
+    bottom: 20%;
+    right: 30%;
+    animation: petalFall 2s ease-in 1.2s infinite;
+}
+
+.petal-5 {
+    bottom: 30%;
+    left: 30%;
+    animation: petalFall 2s ease-in 1.6s infinite;
+}
+
+@keyframes petalFall {
+    0% {
+        opacity: 0;
+        transform: translateY(0) rotate(0deg);
+    }
+    20% {
+        opacity: 1;
+    }
+    80% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(150px) rotate(360deg);
+    }
+}
+
+.loading-text {
+    position: absolute;
+    bottom: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1rem;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    animation: textPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes textPulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+/* 运势结果区域 */
+.fortune-result-section {
+    padding: var(--spacing-lg);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.result-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-xl);
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.result-header {
+    text-align: center;
+    padding-bottom: var(--spacing-lg);
+    border-bottom: 1px solid var(--glass-border);
+    margin-bottom: var(--spacing-lg);
+}
+
+.result-level-icon {
+    font-size: 3rem;
+    margin-bottom: var(--spacing-sm);
+}
+
+.result-level-name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: var(--spacing-sm);
+    color: #FF1493;
+}
+
+.result-score {
+    font-size: 2.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #FF6B9D, #FF4081);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* 桃花诗句 */
+.poem-box {
+    background: linear-gradient(135deg, rgba(255, 107, 157, 0.1), rgba(255, 64, 129, 0.1));
+    border: 2px solid rgba(255, 107, 157, 0.3);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+}
+
+.poem-box h3 {
+    font-size: 1.2rem;
+    margin-bottom: var(--spacing-md);
+    color: #FF6B9D;
+}
+
+.poem-text {
+    font-size: 1.1rem;
+    line-height: 2;
+    color: var(--text-secondary);
+    text-align: center;
+    font-style: italic;
+}
+
+/* 运势详情 */
+.fortune-details {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+}
+
+.detail-item {
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-md);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.detail-icon {
+    font-size: 1.5rem;
+}
+
+.detail-content {
+    flex: 1;
+}
+
+.detail-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-bottom: 0.25rem;
+}
+
+.detail-value {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.detail-item.direction {
+    border-color: #2196F3;
+    background: rgba(33, 150, 243, 0.05);
+}
+
+.detail-item.color {
+    border-color: #FF69B4;
+    background: rgba(255, 105, 180, 0.05);
+}
+
+.detail-item.zodiac {
+    border-color: #FFD700;
+    background: rgba(255, 215, 0, 0.05);
+}
+
+.detail-item.chinese-zodiac {
+    border-color: #FF5722;
+    background: rgba(255, 87, 34, 0.05);
+}
+
+/* 运势建议 */
+.advice-box {
+    background: linear-gradient(135deg, rgba(76, 175, 80, 0.1), rgba(139, 195, 74, 0.1));
+    border: 2px solid rgba(76, 175, 80, 0.3);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+}
+
+.advice-box h3 {
+    font-size: 1.2rem;
+    margin-bottom: var(--spacing-md);
+    color: #4CAF50;
+}
+
+.advice-text {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--text-secondary);
+}
+
+/* 操作按钮 */
+.result-actions {
+    display: flex;
+    gap: var(--spacing-md);
+}
+
+.result-actions .button {
+    flex: 1;
+}
+
+/* 桃花小贴士 */
+.tips-section {
+    padding: var(--spacing-lg);
+    max-width: 600px;
+    margin: var(--spacing-xl) auto 0;
+}
+
+.tips-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-lg);
+}
+
+.tips-card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: var(--spacing-md);
+    color: var(--text-primary);
+}
+
+.tips-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.tips-list li {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    padding: var(--spacing-sm) 0;
+    padding-left: 1.5rem;
+    position: relative;
+}
+
+.tips-list li::before {
+    content: '🌸';
+    position: absolute;
+    left: 0;
+}
+
+/* 响应式 */
+@media (max-width: 480px) {
+    .status-buttons {
+        grid-template-columns: 1fr;
+    }
+
+    .fortune-details {
+        grid-template-columns: 1fr;
+    }
+
+    .result-level-icon {
+        font-size: 2.5rem;
+    }
+
+    .result-score {
+        font-size: 2rem;
+    }
+}

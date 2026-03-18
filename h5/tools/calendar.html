@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>黄历查询 - 星语</title>
+    <meta name="description" content="黄历查询、宜忌事项、吉凶方位">
+    <meta name="keywords" content="黄历,宜忌,择吉日,老黄历">
+
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/calendar.css">
+    <link rel="stylesheet" href="../css/mobile.css">
+</head>
+<body>
+    <nav class="tool-nav">
+        <a href="/">← 返回首页</a>
+        <span>黄历查询</span>
+    </nav>
+
+    <main class="tool-main">
+        <div class="tool-header">
+            <div class="tool-card__icon-large">📅</div>
+            <h1 class="tool-title">黄历查询</h1>
+            <p class="tool-intro">查宜忌、择吉日，顺时应势</p>
+        </div>
+
+        <div class="tool-input">
+            <h2 class="input-title">选择日期</h2>
+            <div class="input-row">
+                <div class="input-group">
+                    <label>查询日期</label>
+                    <input type="date" id="query-date" class="input">
+                </div>
+            </div>
+            <button onclick="doQueryCalendar()" class="btn button--primary button--large">🔮 查询黄历</button>
+            <button onclick="setToday()" class="btn button--secondary" style="margin-top: 0.5rem;">📅 查看今日</button>
+        </div>
+
+        <div id="result-container" class="calendar-result" style="display: none;">
+            <!-- 日期信息 -->
+            <section class="result-section">
+                <div class="date-header">
+                    <div class="date-large" id="result-date">3月15日</div>
+                    <div class="date-message--info">
+                        <span id="result-year">甲辰年</span>
+                        <span id="result-weekday">星期五</span>
+                        <span id="result-festival"></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 宜忌 -->
+            <section class="result-section">
+                <div class="yiji-container">
+                    <div class="yiji-box yi-box">
+                        <h3>✅ 宜</h3>
+                        <div class="yiji-list" id="yi-list">
+                            <span class="yiji-item">嫁娶</span>
+                            <span class="yiji-item">祭祀</span>
+                            <span class="yiji-item">祈福</span>
+                        </div>
+                    </div>
+                    <div class="yiji-box ji-box">
+                        <h3>❌ 忌</h3>
+                        <div class="yiji-list" id="ji-list">
+                            <span class="yiji-item">开市</span>
+                            <span class="yiji-item">动土</span>
+                            <span class="yiji-item">安葬</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 冲煞 -->
+            <section class="result-section">
+                <div class="message--info-grid">
+                    <div class="message--info-item">
+                        <span class="message--info-label">冲煞</span>
+                        <span class="message--info-value" id="chong-sha">冲马 煞南</span>
+                    </div>
+                    <div class="message--info-item">
+                        <span class="message--info-label">五行</span>
+                        <span class="message--info-value" id="wuxing">金木水火土</span>
+                    </div>
+                    <div class="message--info-item">
+                        <span class="message--info-label">二十八星宿</span>
+                        <span class="message--info-value" id="star-message--info">角吉</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 方位 -->
+            <section class="result-section">
+                <div class="direction-box">
+                    <h3>💰 财神方位</h3>
+                    <div class="direction-display" id="wealth-direction">
+                        <div class="direction-icon">🧭</div>
+                        <div class="direction-text">正北</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 每日建议 -->
+            <section class="result-section">
+                <div class="advice-box">
+                    <h3>💡 今日建议</h3>
+                    <p id="daily-advice">今日吉，宜积极行动，把握机会。</p>
+                </div>
+            </section>
+
+            <!-- 操作按钮 -->
+            <div class="result-actions">
+                <button onclick="shareResult()" class="btn button--primary">📤 分享</button>
+                <button onclick="resetTool()" class="btn button--secondary">🔄 重新查询</button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>© 2026 星语 - 专业命理测算平台</p>
+            <p class="disclaimer">⚠️ 本工具基于传统黄历算法，仅供参考</p>
+        </div>
+    </footer>
+
+    <script src="../js/error-handler.js"></script>
+    <script src="../js/resource-manager.js"></script>
+    <script src="../js/core.js"></script>
+    <script src="../js/ui-helpers.js"></script>
+    <script src="../js/common.js"></script>
+    <script src="../js/calendar-data.js"></script>
+    <script>
+        let currentResult = null;
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            const today = formatDate(new Date());
+            document.getElementById('query-date').max = today;
+        });
+
+        // 设置为今天
+        function setToday() {
+            const today = formatDate(new Date());
+            document.getElementById('query-date').value = today;
+            doQueryCalendar();
+        }
+
+        // 查询黄历（包装函数，避免与 calendar-data.js 中的函数冲突）
+        function doQueryCalendar() {
+            try {
+                const dateInput = document.getElementById('query-date').value;
+                if (!dateInput) {
+                    showToast('请选择查询日期', 'message--warning');
+                    return;
+                }
+
+                const date = new Date(dateInput);
+                console.log('开始查询黄历，日期:', date);
+
+                currentResult = queryCalendar(date);
+                console.log('查询结果:', currentResult);
+
+                if (!currentResult) {
+                    showToast('查询失败，请重试', 'message--error');
+                    return;
+                }
+
+                renderResult(currentResult);
+            } catch (error) {
+                console.error('查询黄历时出错:', error);
+                showToast('查询失败：' + error.message, 'message--error');
+            }
+        }
+
+        // 渲染结果
+        function renderResult(result) {
+            try {
+                // 日期信息
+                document.getElementById('result-date').textContent = result.date?.dateString || '';
+                document.getElementById('result-year').textContent = result.ganzhi?.year || '';
+                document.getElementById('result-weekday').textContent = result.date?.weekday || '';
+
+                const festival = document.getElementById('result-festival');
+                if (result.lunar?.festival) {
+                    festival.textContent = '🎉 ' + result.lunar.festival;
+                    festival.style.display = 'inline';
+                } else {
+                    festival.style.display = 'none';
+                }
+
+                // 宜忌
+                const yiList = document.getElementById('yi-list');
+                if (result.yiji?.yi) {
+                    yiList.innerHTML = result.yiji.yi.map(item => `<span class="yiji-item">${item}</span>`).join('');
+                }
+
+                const jiList = document.getElementById('ji-list');
+                if (result.yiji?.ji) {
+                    jiList.innerHTML = result.yiji.ji.map(item => `<span class="yiji-item">${item}</span>`).join('');
+                }
+
+                // 冲煞
+                document.getElementById('chong-sha').textContent =
+                    `${result.chongsha?.chong || ''} ${result.chongsha?.sha || ''}`;
+
+                // 二十八星宿
+                const starFortune = result.star?.fortune === '吉' ? '吉' : result.star?.fortune === '凶' ? '凶' : '平';
+                document.getElementById('star-message--info').textContent =
+                    `${result.star?.name || ''}${starFortune}`;
+
+                // 财神方位
+                document.getElementById('wealth-direction').innerHTML = `
+                    <div class="direction-icon">🧭</div>
+                    <div class="direction-text">${result.wealth?.direction || '未知'}</div>
+                `;
+
+                // 每日建议
+                document.getElementById('daily-advice').textContent = result.advice || '';
+
+                // 显示结果
+                document.getElementById('result-container').style.display = 'block';
+                document.getElementById('result-container').scrollIntoView({ behavior: 'smooth' });
+            } catch (error) {
+                console.error('渲染结果时出错:', error);
+                showToast('显示结果时出错，请重试', 'message--error');
+            }
+        }
+
+        // 分享结果
+        function shareResult() {
+            if (!currentResult) return;
+
+            const text = `【黄历查询】\n${currentResult.date.dateString} ${currentResult.ganzhi.year}\n\n✅ 宜：${currentResult.yiji.yi.join('、')}\n❌ 忌：${currentResult.yiji.ji.join('、')}\n${currentResult.chongsha.chong} ${currentResult.chongsha.sha}\n💡 ${currentResult.advice}`;
+
+            shareToClipboard(text);
+        }
+
+        // 重置工具
+        function resetTool() {
+            document.getElementById('result-container').style.display = 'none';
+            document.querySelector('.tool-input').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

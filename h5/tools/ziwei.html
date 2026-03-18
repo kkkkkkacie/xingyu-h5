@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>紫微斗数排盘 - 星语</title>
+    <meta name="description" content="专业紫微斗数排盘工具，输入生辰八字，立即生成12宫位命盘，详细解读事业、财运、爱情运势">
+    <meta name="keywords" content="紫微斗数,命盘,12宫位,免费测算,在线排盘,紫微斗数排盘">
+
+    <!-- Open Graph 分享优化 -->
+    <meta property="og:title" content="紫微斗数排盘 - 星语">
+    <meta property="og:description" content="专业紫微斗数排盘工具，输入生辰八字，立即生成12宫位命盘">
+    <meta property="og:image" content="/assets/images/share/ziwei.png">
+    <meta property="og:url" content="https://xingyu.app/tools/ziwei.html">
+    <meta property="og:type" content="website">
+
+    <!-- 样式 -->
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/ziwei.css">
+    <link rel="stylesheet" href="../css/mobile.css">
+</head>
+<body>
+    <!-- 工具导航 -->
+    <nav class="tool-nav">
+        <a href="/">← 返回首页</a>
+        <span>紫微斗数排盘</span>
+    </nav>
+
+    <!-- 工具主体 -->
+    <main class="tool-main">
+        <!-- 工具标题 -->
+        <div class="tool-header">
+            <div class="tool-card__icon-large">🔮</div>
+            <h1 class="tool-title">紫微斗数排盘</h1>
+            <p class="tool-intro">输入您的生辰信息，获取专业紫微斗数命盘，12宫位详细解读</p>
+        </div>
+
+        <!-- 工具输入 -->
+        <div class="tool-input">
+            <h2 class="input-title">请输入您的生辰信息</h2>
+            <form id="ziwei-form" class="input-form">
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="name">姓名</label>
+                        <input type="text" id="name" placeholder="请输入姓名" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="gender">性别</label>
+                        <select id="gender" required>
+                            <option value="女">女</option>
+                            <option value="男">男</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="birth-date">出生日期</label>
+                        <input type="date" id="birth-date" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="birth-hour">出生时辰</label>
+                        <select id="birth-hour" required>
+                            <option value="0">子时 (23:00-01:00)</option>
+                            <option value="1">丑时 (01:00-03:00)</option>
+                            <option value="2">寅时 (03:00-05:00)</option>
+                            <option value="3">卯时 (05:00-07:00)</option>
+                            <option value="4">辰时 (07:00-09:00)</option>
+                            <option value="5">巳时 (09:00-11:00)</option>
+                            <option value="6">午时 (11:00-13:00)</option>
+                            <option value="7">未时 (13:00-15:00)</option>
+                            <option value="8">申时 (15:00-17:00)</option>
+                            <option value="9">酉时 (17:00-19:00)</option>
+                            <option value="10">戌时 (19:00-21:00)</option>
+                            <option value="11">亥时 (21:00-23:00)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn button--primary button--large">开始排盘</button>
+            </form>
+        </div>
+
+        <!-- 结果展示 -->
+        <div id="result-container" class="tool-result" style="display: none;">
+            <h2 class="chart-result__title">🔮 命盘结果</h2>
+
+            <!-- 基本信息 -->
+            <div class="result-section">
+                <h3>基本信息</h3>
+                <div class="message--info-cards">
+                    <div class="message--info-card">
+                        <span class="message--info-label">姓名</span>
+                        <span class="message--info-value" id="result-name">-</span>
+                    </div>
+                    <div class="message--info-card">
+                        <span class="message--info-label">性别</span>
+                        <span class="message--info-value" id="result-gender">-</span>
+                    </div>
+                    <div class="message--info-card">
+                        <span class="message--info-label">农历生日</span>
+                        <span class="message--info-value" id="result-lunar">-</span>
+                    </div>
+                    <div class="message--info-card">
+                        <span class="message--info-label">命宫主星</span>
+                        <span class="message--info-value" id="result-major-star">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 12宫位命盘 -->
+            <div class="result-section">
+                <h3>12宫位命盘</h3>
+                <div id="astrolabe-container" class="astrolabe-container">
+                    <!-- 动态生成12宫位 -->
+                </div>
+            </div>
+
+            <!-- 运势分析 -->
+            <div class="result-section">
+                <h3>运势分析</h3>
+                <div id="fortune-analysis" class="fortune-analysis">
+                    <!-- 动态生成运势分析 -->
+                </div>
+            </div>
+
+            <!-- 操作按钮 -->
+            <div class="result-actions">
+                <button onclick="shareResult()" class="btn button--primary">📤 分享结果</button>
+                <button onclick="saveResult()" class="btn button--secondary">💾 保存命盘</button>
+                <button onclick="resetTool()" class="btn button--secondary">🔄 重新测算</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- 相关推荐 -->
+    <section class="related-tools">
+        <div class="tool-main">
+            <h3>相关工具</h3>
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <div class="tool-card__icon">📜</div>
+                    <h3 class="tool-card__name">八字推命</h3>
+                    <p class="tool-card__desc">生辰八字，五行分析</p>
+                    <a href="/tools/bazi.html" class="btn button--secondary">立即推算</a>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-card__icon">🃏</div>
+                    <h3 class="tool-card__name">塔罗占卜</h3>
+                    <p class="tool-card__desc">22张大阿尔卡纳，5种牌阵</p>
+                    <a href="/tools/tarot.html" class="btn button--secondary">立即占卜</a>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-card__icon">♈</div>
+                    <h3 class="tool-card__name">星座运势</h3>
+                    <p class="tool-card__desc">12星座，今日/本周/本月</p>
+                    <a href="/fortune/zodiac.html" class="btn button--secondary">查看运势</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 底部 -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p class="copyright">© 2026 星语 - 专业命理测算平台</p>
+            <div class="footer-links">
+                <a href="/about">关于</a>
+                <span>|</span>
+                <a href="/privacy">隐私</a>
+                <span>|</span>
+                <a href="/terms">服务条款</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 引入iztro库 (CDN) -->
+    <script src="https://cdn.jsdelivr.net/npm/iztro@latest/dist/iztro.min.js"></script>
+
+    <!-- 脚本 -->
+    <script src="../js/shared-metadata.js"></script>
+    <script src="../js/ziwei-data.js"></script>
+    <script src="../js/ui-helpers.js"></script>
+    <script src="../js/common.js"></script>
+    <script src="../js/ziwei.js"></script>
+</body>
+</html>
