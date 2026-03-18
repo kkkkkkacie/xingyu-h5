@@ -1,7 +1,7 @@
 {
   "name": "xingyu-h5",
   "version": "2.0.1",
-  "description": "星语H5 - 专业命理测算工具平台，12个命理工具，纯H5实现",
+  "description": "星语H5 - 专业命理测算工具平台",
   "main": "h5/index.html",
   "homepage": "https://xingyu.app",
   "repository": {
@@ -14,10 +14,14 @@
   "scripts": {
     "start": "cd h5 && python3 -m http.server 8888 --bind 0.0.0.0",
     "serve": "cd h5 && python3 -m http.server 8888 --bind 0.0.0.0",
-    "test": "echo \"运行测试...\" && node tests/run-tests.js",
-    "lint": "echo \"代码检查...\" && eslint h5/js/**/*.js",
-    "format": "echo \"代码格式化...\" && prettier --write h5/**/*.{js,css,html}",
-    "build": "echo \"构建生产版本...\" && node scripts/build.js",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "lint": "eslint h5/js/**/*.js",
+    "lint:fix": "eslint h5/js/**/*.js --fix",
+    "format": "prettier --write h5/**/*.{js,css,html}",
+    "format:check": "prettier --check h5/**/*.{js,css,html}",
+    "build": "node scripts/build.js",
     "deploy": "vercel --prod"
   },
   "keywords": [
@@ -40,7 +44,11 @@
   },
   "license": "MIT",
   "devDependencies": {
+    "@babel/core": "^7.24.0",
+    "@babel/preset-env": "^7.24.0",
     "eslint": "^8.57.0",
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0",
     "prettier": "^3.2.5"
   },
   "dependencies": {
@@ -55,5 +63,24 @@
     "last 2 versions",
     "not dead",
     "not ie <= 11"
-  ]
+  ],
+  "jest": {
+    "testEnvironment": "jsdom",
+    "testMatch": [
+      "**/tests/**/*.(test|spec).js"
+    ],
+    "collectCoverageFrom": [
+      "h5/js/**/*.js",
+      "!h5/js/**/*.min.js",
+      "!h5/tests/**"
+    ],
+    "coverageThreshold": {
+      "global": {
+        "branches": 30,
+        "functions": 30,
+        "lines": 30,
+        "statements": 30
+      }
+    }
+  }
 }

@@ -1,51 +1,206 @@
 # 星语H5 - 命理测算平台
 
-> 纯H5实现 | 轻量快速 | 12个命理工具
+> 纯H5实现 | 轻量快速 | 12个命理工具 | 开源免费
 
-## 快速开始
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![GitHub release](https://img.shields.io/github/v/release/yourusername/xingyu-h5)](https://github.com/yourusername/xingyu-h5/releases)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](http://makeapullrequest.com)
+
+---
+
+## ✨ 特性
+
+- 🎯 **12个命理工具** - 八字、塔罗、紫微斗数等
+- ⚡ **纯H5实现** - 无需构建，直接运行
+- 📱 **移动优先** - 响应式设计，完美适配手机
+- 🚀 **性能优化** - 首屏加载<2秒，懒加载、虚拟列表
+- 💾 **历史记录** - LocalStorage存储，无需后端
+- 📤 **一键分享** - 生成精美海报，分享到社交媒体
+
+---
+
+## 🚀 快速开始
+
+### 在线访问
+
+[https://xingyu.app](https://xingyu.app)（待部署）
+
+### 本地运行
 
 ```bash
-cd /Users/test/测试项目/xingyu-h5
+# 克隆项目
+git clone https://github.com/yourusername/xingyu-h5.git
+cd xingyu-h5
+
+# 安装依赖（可选）
+npm install
+
+# 启动开发服务器
 npm start
+
+# 访问 http://localhost:8888
 ```
 
-访问: **http://localhost:8888**
+---
 
-## 目录结构
+## 📦 安装
+
+### 通过Git
+
+```bash
+git clone https://github.com/yourusername/xingyu-h5.git
+cd xingyu-h5
+```
+
+### 下载发布版本
+
+访问 [Releases](https://github.com/yourusername/xingyu-h5/releases) 下载最新版本。
+
+---
+
+## 🛠️ 命理工具
+
+| 工具 | 功能 | 状态 |
+|------|------|------|
+| 📜 生辰八字 | 四柱推命、大运、五行分析 | ✅ |
+| 🃏 塔罗占卜 | 22张大阿尔卡纳、5种牌阵 | ✅ |
+| 🌸 梅花易数 | 64卦完整解读、变卦分析 | ✅ |
+| 🌟 紫微斗数 | 十二宫位、星曜分析 | ✅ |
+| 🌌 西洋星盘 | 本命盘、行运盘、相位分析 | ✅ |
+| 🎋 抽签占卜 | 100支观音灵签 | ✅ |
+| 🌸 桃花运势 | 姻缘、感情、婚姻桃花 | ✅ |
+| 🙏 祈福功能 | 月老、财神、健康灵签 | ✅ |
+| 📅 黄历查询 | 每日宜忌、冲煞、财神方位 | ✅ |
+| 🪙 抛硬币 | 帮助决策，多次抛掷 | ✅ |
+| 🎲 星骰占卜 | 1728种命运组合 | ✅ |
+| ✨ 每日运势 | 星座、生肖统一查询 | ✅ |
+
+---
+
+## 📁 项目结构
 
 ```
 xingyu-h5/
-├── h5/                    # H5前端 (主要产品)
+├── h5/                    # H5前端
 │   ├── index.html        # 首页
 │   ├── css/              # 样式文件
-│   ├── js/               # JS模块 (37个)
-│   ├── fortune/          # 命理核心模块
+│   ├── js/               # JS模块 (39个)
+│   │   ├── core.js              # 核心数据
+│   │   ├── common.js            # 通用工具
+│   │   ├── performance.js       # 性能优化 ⭐
+│   │   ├── history-module.js    # 历史记录 ⭐
+│   │   └── [tool]-module.js     # 工具模块
 │   ├── tools/            # 12个工具页面
+│   ├── fortune/          # 运势模块
 │   └── tests/            # 测试文件
-│
 ├── backend/              # Python后端 (可选)
+├── tests/                # 单元测试
 ├── docs/                 # 文档
-├── scripts/              # 脚本
-├── config/               # 配置
-└── package.json          # 项目配置
+├── .github/             # GitHub配置
+│   └── workflows/       # CI/CD流程 ⭐
+├── CHANGELOG.md          # 更新日志 ⭐
+├── DEPLOYMENT.md         # 部署文档 ⭐
+├── ARCHITECTURE.md       # 架构文档 ⭐
+├── CONTRIBUTING.md       # 贡献指南 ⭐
+├── package.json          # 项目配置
+└── README.md             # 项目说明
 ```
 
-## 命理工具
+---
 
-| 工具 | 功能 |
-|------|------|
-| 生辰八字 | 四柱推命、大运、五行 |
-| 塔罗占卜 | 22张牌、5种牌阵 |
-| 梅花易数 | 64卦、变卦、卦辞 |
-| 紫微斗数 | 十二宫位、星曜 |
-| 西洋星盘 | 行星、相位、宫位 |
-| 灵签 | 100支签、抽签 |
-| 桃花运势 | 桃花分析 |
-| 祈福 | 祈福功能 |
-| 抽签 | 求签抽签 |
-| 黄历 | 宜忌查询 |
-| 抛硬币 | 随机抛掷 |
-| 星骰 | 占星骰子 |
+## 🧪 测试
+
+```bash
+# 运行测试
+npm test
+
+# 生成覆盖率报告
+npm run test:coverage
+
+# 监听模式
+npm run test:watch
+```
+
+**测试覆盖率**：
+- 分支：30%
+- 函数：30%
+- 行数：30%
+- 语句：30%
 
 ---
-**版本**: v2.0.0 | **更新**: 2026-03-18
+
+## 🔧 开发
+
+### 可用脚本
+
+```bash
+npm start          # 启动开发服务器
+npm test           # 运行测试
+npm run lint       # 代码检查
+npm run format     # 代码格式化
+```
+
+### 技术栈
+
+- **前端**：HTML5 + CSS3 + Vanilla JavaScript (ES6+)
+- **后端**：Python FastAPI（可选）
+- **测试**：Jest + jsdom
+- **部署**：Vercel / Netlify
+
+---
+
+## 📚 文档
+
+- [更新日志](CHANGELOG.md)
+- [部署文档](DEPLOYMENT.md)
+- [架构文档](ARCHITECTURE.md)
+- [贡献指南](CONTRIBUTING.md)
+
+---
+
+## 🤝 贡献
+
+欢迎贡献代码！请查看 [贡献指南](CONTRIBUTING.md)。
+
+### 贡献方式
+
+1. Fork项目
+2. 创建特性分支 (`git checkout -b feature/AmazingFeature`)
+3. 提交更改 (`git commit -m 'feat: Add some AmazingFeature'`)
+4. 推送到分支 (`git push origin feature/AmazingFeature`)
+5. 创建Pull Request
+
+---
+
+## 📝 许可证
+
+本项目采用 [MIT许可证](LICENSE)。
+
+---
+
+## 👨‍💻 作者
+
+- **作者**：肉肉
+- **邮箱**：rourou@xingyu.app
+- **网站**：[https://xingyu.app](https://xingyu.app)
+
+---
+
+## 🙏 致谢
+
+感谢所有为这个项目做出贡献的人！
+
+---
+
+## 📮 联系方式
+
+- **邮箱**：rourou@xingyu.app
+- **Issues**：[GitHub Issues](https://github.com/yourusername/xingyu-h5/issues)
+
+---
+
+**Star ⭐ 如果这个项目对你有帮助，请给个Star支持一下！**
+
+---
+
+**版本**：v2.0.1 | **更新**：2026-03-19
