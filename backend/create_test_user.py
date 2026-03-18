@@ -1,6 +1,6 @@
 """创建测试用户脚本"""
 import sys
-sys.path.insert(0, '/Users/test/测试项目/xingyu-app/backend')
+sys.path.insert(0, '/Users/test/AI中心/05-项目空间/xingyu-h5/backend')
 
 from sqlalchemy.orm import Session
 from app.core.database import engine, SessionLocal

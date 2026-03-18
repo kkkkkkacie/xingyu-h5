@@ -13,7 +13,7 @@ YELLOW='\033[1;33m'
 NC='\033[0m' # No Color
 
 # 项目根目录
-PROJECT_DIR="/Users/test/测试项目/xingyu-app/h5"
+PROJECT_DIR="/Users/test/AI中心/05-项目空间/xingyu-h5/h5"
 DIST_DIR="$PROJECT_DIR/dist"
 
 # 清理并创建输出目录

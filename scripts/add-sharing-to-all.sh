@@ -1,7 +1,7 @@
 #!/bin/bash
 # 批量为测算页面添加分享功能
 
-cd /Users/test/测试项目/xingyu-app/h5/tools
+cd /Users/test/AI中心/05-项目空间/xingyu-h5/h5/tools
 
 # 要处理的页面列表
 pages=("astro-chart.html" "tarot.html" "meihua.html" "stardice.html" "ziwei.html")
