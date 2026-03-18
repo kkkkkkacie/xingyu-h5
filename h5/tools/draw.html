@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>抽签占卜 - 星语</title>
+    <meta name="description" content="观音灵签100签，虔诚占卜，指点迷津">
+    <meta name="keywords" content="抽签,观音灵签,求签,占卜">
+
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/draw.css">
+    <link rel="stylesheet" href="../css/mobile.css">
+</head>
+<body>
+    <nav class="tool-nav">
+        <a href="/">← 返回首页</a>
+        <span>抽签占卜</span>
+    </nav>
+
+    <main class="tool-main">
+        <div class="tool-header">
+            <div class="tool-card__icon-large">🎲</div>
+            <h1 class="tool-title">观音灵签</h1>
+            <p class="tool-intro">虔诚求签，指点迷津</p>
+        </div>
+
+        <div class="tool-input">
+            <h2 class="input-title">所求之事</h2>
+            <div class="input-row">
+                <div class="input-group">
+                    <label>请问何事</label>
+                    <select id="question-type" class="input">
+                        <option value="fortune">财运</option>
+                        <option value="career">事业</option>
+                        <option value="love">感情</option>
+                        <option value="health">健康</option>
+                        <option value="study">学业</option>
+                        <option value="family">家庭</option>
+                        <option value="travel">出行</option>
+                        <option value="other">其他</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- 签筒动画 -->
+            <div class="lot-container" id="lot-container">
+                <div class="lot-pot">
+                    <div class="lot-cover">
+                        <div class="lot-cover-text">观音灵签</div>
+                    </div>
+                    <div class="lot-sticks">
+                        <div class="lot-stick"></div>
+                        <div class="lot-stick"></div>
+                        <div class="lot-stick"></div>
+                        <div class="lot-stick"></div>
+                        <div class="lot-stick"></div>
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="drawLottery()" class="btn button--primary button--large" id="draw-btn">
+                🎲 摇签求签
+            </button>
+        </div>
+
+        <div id="result-container" class="draw-result" style="display: none;">
+            <!-- 签号和结果 -->
+            <section class="result-section">
+                <div class="lot-header">
+                    <div class="lot-number" id="lot-number">第1签</div>
+                    <div class="lot-result" id="lot-result">上上签</div>
+                </div>
+            </section>
+
+            <!-- 签文 -->
+            <section class="result-section">
+                <div class="lot-poem-box">
+                    <h3>📜 签文</h3>
+                    <p class="lot-poem" id="lot-poem">
+                        宇宙洋洋到处游，鲜花满地不知愁，运气逢时皆大吉，所作所为皆如意。
+                    </p>
+                </div>
+            </section>
+
+            <!-- 解签 -->
+            <section class="result-section">
+                <div class="interpretation-box">
+                    <h3>💡 解签</h3>
+                    <p class="interpretation" id="lot-interpretation">
+                        谋事大吉，贵人相助，婚姻美满，求职如意。
+                    </p>
+                </div>
+            </section>
+
+            <!-- 吉凶判断 -->
+            <section class="result-section">
+                <div class="verdict-banner" id="verdict-banner">
+                    <div class="verdict-icon" id="verdict-icon">✅</div>
+                    <div class="verdict-text">
+                        <div class="verdict-label">签文指示</div>
+                        <div class="verdict-result" id="verdict-result">大吉大利 - 放心去做</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 操作按钮 -->
+            <div class="result-actions">
+                <button onclick="shareResult()" class="btn button--primary">📤 分享签文</button>
+                <button onclick="drawLottery()" class="btn button--secondary">🎲 再抽一签</button>
+                <button onclick="resetTool()" class="btn button--secondary">🔄 返回</button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>© 2026 星语 - 专业命理测算平台</p>
+            <p class="disclaimer">⚠️ 本工具仅供娱乐参考，签文不可全信</p>
+        </div>
+    </footer>
+
+    <script src="../js/shared-metadata.js"></script>
+    <script src="../js/ui-helpers.js"></script>
+    <script src="../js/common.js"></script>
+    <script src="../js/draw-data.js"></script>
+    <script>
+        let currentResult = null;
+        let isDrawing = false;
+
+        // 摇签
+        function drawLottery() {
+            if (isDrawing) return;
+
+            const questionType = document.getElementById('question-type').value;
+            const questionTypes = {
+                'fortune': '财运',
+                'career': '事业',
+                'love': '感情',
+                'health': '健康',
+                'study': '学业',
+                'family': '家庭',
+                'travel': '出行',
+                'other': '其他'
+            };
+
+            const question = questionTypes[questionType] || '所求';
+
+            // 开始动画
+            isDrawing = true;
+            const drawBtn = document.getElementById('draw-btn');
+            const lotContainer = document.getElementById('lot-container');
+
+            drawBtn.disabled = true;
+            drawBtn.textContent = '🎲 摇签中...';
+
+            // 添加摇晃动画
+            lotContainer.classList.add('shaking');
+
+            // 模拟摇签时间
+            setTimeout(() => {
+                lotContainer.classList.remove('shaking');
+                const lotResult = shakeLot();
+                const interpretation = interpretLot(question, lotResult);
+
+                currentResult = {
+                    ...lotResult,
+                    interpretation,
+                    question
+                };
+
+                renderResult(currentResult);
+
+                drawBtn.disabled = false;
+                drawBtn.textContent = '🎲 摇签求签';
+                isDrawing = false;
+            }, 2000);
+        }
+
+        // 渲染结果
+        function renderResult(result) {
+            // 签号和结果
+            document.getElementById('lot-number').textContent = `第${result.number}签`;
+            document.getElementById('lot-result').textContent = result.result;
+
+            // 签文
+            document.getElementById('lot-poem').textContent = result.poem;
+
+            // 解签
+            document.getElementById('lot-interpretation').textContent = result.interpretation.meaning;
+
+            // 吉凶判断
+            const verdictBanner = document.getElementById('verdict-banner');
+            const verdictIcon = document.getElementById('verdict-icon');
+            const verdictResult = document.getElementById('verdict-result');
+
+            if (result.result === '上上签') {
+                verdictIcon.textContent = '✅';
+                verdictResult.textContent = '大吉大利 - 放心去做';
+                verdictBanner.style.background = 'rgba(76, 175, 80, 0.15)';
+                verdictBanner.style.borderColor = '#4CAF50';
+            } else if (result.result === '上签') {
+                verdictIcon.textContent = '👍';
+                verdictResult.textContent = '吉兆有望 - 仍需努力';
+                verdictBanner.style.background = 'rgba(139, 188, 74, 0.15)';
+                verdictBanner.style.borderColor = '#8BC34A';
+            } else if (result.result === '中平签') {
+                verdictIcon.textContent = '⚖️';
+                verdictResult.textContent = '平平而已 - 谨慎行事';
+                verdictBanner.style.background = 'rgba(255, 193, 7, 0.15)';
+                verdictBanner.style.borderColor = '#FFC107';
+            } else {
+                verdictIcon.textContent = '⚠️';
+                verdictResult.textContent = '多有阻碍 - 三思后行';
+                verdictBanner.style.background = 'rgba(244, 67, 54, 0.15)';
+                verdictBanner.style.borderColor = '#F44336';
+            }
+
+            // 显示结果
+            document.getElementById('result-container').style.display = 'block';
+            document.getElementById('result-container').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 分享结果
+        function shareResult() {
+            if (!currentResult) return;
+
+            const text = `【观音灵签】\n第${currentResult.number}签 ${currentResult.result}\n\n${currentResult.poem}\n\n解签：${currentResult.interpretation.meaning}`;
+
+            shareToClipboard(text);
+        }
+
+        // 重置工具
+        function resetTool() {
+            document.getElementById('result-container').style.display = 'none';
+            document.querySelector('.tool-input').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

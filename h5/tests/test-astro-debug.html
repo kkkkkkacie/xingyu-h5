@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>星盘测试</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .debug { background: #f0f0f0; padding: 10px; margin: 10px 0; border-radius: 4px; }
+        .message--success { background: #d4edda; padding: 10px; margin: 10px 0; border-radius: 4px; }
+        .message--error { background: #f8d7da; padding: 10px; margin: 10px 0; border-radius: 4px; }
+        button { padding: 10px 20px; font-size: 16px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>🌟 星盘功能测试</h1>
+
+    <div class="debug">正在检查依赖...</div>
+
+    <div id="test-results"></div>
+
+    <button onclick="runTest()" style="margin-top: 20px;">🧪 运行测试</button>
+
+    <script>
+        const results = [];
+
+        function log(msg, type = 'message--info') {
+            results.push({ msg, type, time: new Date().toLocaleTimeString() });
+            updateResults();
+        }
+
+        function updateResults() {
+            const container = document.getElementById('test-results');
+            container.innerHTML = results.map(r =>
+                `<div class="${r.type}">[${r.time}] ${r.msg}</div>`
+            ).join('');
+        }
+
+        async function runTest() {
+            results = [];
+            log('开始测试...', 'message--info');
+
+            // 测试1: 检查 astro-chart-data.js
+            try {
+                log('测试1: 检查 ASTRO_SIGNS...', 'message--info');
+                if (typeof window.ASTRO_SIGNS === 'undefined') {
+                    log('❌ ASTRO_SIGNS 未定义', 'message--error');
+                } else {
+                    log('✅ ASTRO_SIGNS 已定义，包含 ' + Object.keys(window.ASTRO_SIGNS).length + ' 个星座', 'message--success');
+                }
+            } catch (e) {
+                log('❌ 测试1失败: ' + e.message, 'message--error');
+            }
+
+            // 测试2: 检查 astro-chart-calc.js
+            try {
+                log('测试2: 检查 generateNatalChart...', 'message--info');
+                if (typeof window.generateNatalChart === 'undefined') {
+                    log('❌ generateNatalChart 未定义', 'message--error');
+                } else {
+                    log('✅ generateNatalChart 已定义', 'message--success');
+                }
+            } catch (e) {
+                log('❌ 测试2失败: ' + e.message, 'message--error');
+            }
+
+            // 测试3: 实际生成星盘
+            try {
+                log('测试3: 实际生成星盘...', 'message--info');
+
+                const birthData = {
+                    year: 1990,
+                    month: 6,
+                    day: 15,
+                    hour: 14,
+                    minute: 30,
+                    latitude: 39.9,
+                    longitude: 116.4
+                };
+
+                log('调用 generateNatalChart...', 'message--info');
+                const chart = window.generateNatalChart(birthData);
+
+                if (!chart) {
+                    log('❌ 返回值为 null', 'message--error');
+                } else {
+                    log('✅ 星盘生成成功！', 'message--success');
+                    log(`  上升: ${chart.ascendant.sign}`, 'message--info');
+                    log(`  太阳: ${chart.planets.sun.sign}`, 'message--info');
+                    log(`  月亮: ${chart.planets.moon.sign}`, 'message--info');
+                }
+            } catch (e) {
+                log('❌ 测试3失败: ' + e.message, 'message--error');
+                console.message--error('详细错误:', e);
+            }
+
+            log('测试完成！', 'message--info');
+        }
+
+        // 页面加载时自动检查
+        window.addEventListener('load', () => {
+            log('页面加载完成', 'message--info');
+
+            // 延迟1秒后自动运行测试
+            setTimeout(() => {
+                runTest();
+            }, 1000);
+        });
+    </script>
+
+    <!-- 加载必要的脚本 -->
+    <script src="js/astro-chart-data.js"></script>
+    <script src="js/astro-chart-calc.js"></script>
+    <script src="js/astro-chart-module.js"></script>
+</body>
+</html>

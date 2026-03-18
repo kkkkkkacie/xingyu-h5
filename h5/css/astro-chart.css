@@ -1,0 +1,762 @@
+/**
+ * 星语App - 星盘样式（深色玻璃态主题）
+ * 版本: 3.0.0
+ * 与网站整体风格保持一致
+ */
+
+/* ========== 星盘类型选择器 ========== */
+
+.chart-type-selector {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+.chart-type-btn {
+    flex: 1;
+    min-width: 200px;
+    padding: 2rem 1.5rem;
+    background: var(--glass-bg);
+    border: 2px solid var(--glass-border);
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.chart-type-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+}
+
+.chart-type-btn:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary-color);
+    box-shadow: var(--glass-shadow);
+    background: var(--bg-card-hover);
+}
+
+.chart-type-btn:hover::before {
+    transform: scaleX(1);
+}
+
+.chart-type-btn.active {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.3) 0%, rgba(236, 72, 153, 0.3) 100%);
+    border-color: var(--primary-color);
+    box-shadow: 0 8px 30px rgba(139, 92, 246, 0.4);
+    transform: translateY(-2px);
+}
+
+.chart-type-btn.active .type-icon,
+.chart-type-btn.active .type-name,
+.chart-type-btn.active .type-desc {
+    color: var(--primary-light);
+}
+
+.type-icon {
+    font-size: 2.5rem;
+    transition: transform 0.3s ease;
+}
+
+.chart-type-btn:hover .type-icon {
+    transform: scale(1.1);
+}
+
+.type-name {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: 0.5px;
+}
+
+.type-desc {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+/* ========== 出生信息输入 ========== */
+
+.birth-input-section {
+    background: var(--glass-bg);
+    padding: 2rem;
+    border-radius: 20px;
+    margin-bottom: 2rem;
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.birth-input-section label {
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.birth-input-section h2.input-title {
+    color: var(--text-primary);
+}
+
+.input-row {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.input-row .input-group {
+    flex: 1;
+}
+
+/* ========== 星盘结果 ========== */
+
+.chart-result {
+    background: var(--glass-bg);
+    padding: 2.5rem;
+    border-radius: 24px;
+    margin-bottom: 2rem;
+    animation: slideUp 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid var(--glass-border);
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: var(--glass-shadow);
+}
+
+.chart-result::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 200px;
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(236, 72, 153, 0.1) 50%, rgba(245, 158, 11, 0.1) 100%);
+    border-radius: 24px 24px 0 0;
+    pointer-events: none;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.chart-result__title {
+    font-size: 2rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 50%, var(--accent-color) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-align: center;
+    margin-bottom: 0.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+.chart-result__subtitle {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    text-align: center;
+    margin-bottom: 2.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+/* ========== 三巨头展示 ========== */
+
+.big-three-container {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+}
+
+.big-three-card {
+    background: var(--glass-bg);
+    padding: 2rem;
+    border-radius: 20px;
+    border: 2px solid var(--glass-border);
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    flex: 1;
+    min-width: 220px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.big-three-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 100%;
+    opacity: 0.1;
+    transition: opacity 0.3s ease;
+}
+
+.big-three-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary-color);
+    box-shadow: var(--glass-shadow);
+}
+
+.big-three-card:nth-child(1) {
+    border-color: rgba(255, 107, 107, 0.3);
+}
+
+.big-three-card:nth-child(1)::before {
+    background: linear-gradient(135deg, rgba(255, 107, 107, 0.2) 0%, rgba(238, 90, 111, 0.2) 100%);
+}
+
+.big-three-card:nth-child(1):hover::before {
+    opacity: 0.2;
+}
+
+.big-three-card:nth-child(2) {
+    border-color: rgba(78, 205, 196, 0.3);
+}
+
+.big-three-card:nth-child(2)::before {
+    background: linear-gradient(135deg, rgba(78, 205, 196, 0.2) 0%, rgba(68, 160, 141, 0.2) 100%);
+}
+
+.big-three-card:nth-child(2):hover::before {
+    opacity: 0.2;
+}
+
+.big-three-card:nth-child(3) {
+    border-color: rgba(255, 230, 109, 0.3);
+}
+
+.big-three-card:nth-child(3)::before {
+    background: linear-gradient(135deg, rgba(255, 230, 109, 0.2) 0%, rgba(246, 211, 101, 0.2) 100%);
+}
+
+.big-three-card:nth-child(3):hover::before {
+    opacity: 0.2;
+}
+
+.big-three-icon {
+    font-size: 3rem;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+    position: relative;
+    z-index: 1;
+}
+
+.big-three-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    position: relative;
+    z-index: 1;
+}
+
+.big-three-label {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.big-three-value {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: 0.5px;
+}
+
+.big-three-house {
+    font-size: 0.9rem;
+    color: var(--primary-light);
+    font-weight: 600;
+    padding: 0.3rem 0.8rem;
+    background: rgba(139, 92, 246, 0.2);
+    border-radius: 20px;
+    display: inline-block;
+    border: 1px solid rgba(139, 92, 246, 0.3);
+}
+
+/* ========== 星盘分区 ========== */
+
+.chart-section {
+    margin-bottom: 2.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+.chart-section h3 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.chart-section h3::before {
+    content: '';
+    width: 4px;
+    height: 24px;
+    background: linear-gradient(180deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    border-radius: 2px;
+}
+
+/* ========== 行星位置列表 ========== */
+
+.planets-list {
+    background: var(--glass-bg);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.planet-item {
+    display: flex;
+    align-items: center;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--glass-border);
+    gap: 1rem;
+    transition: all 0.2s ease;
+}
+
+.planet-item:last-child {
+    border-bottom: none;
+}
+
+.planet-item:hover {
+    background: rgba(139, 92, 246, 0.1);
+    padding-left: 1.75rem;
+}
+
+.planet-symbol {
+    font-size: 1.8rem;
+    width: 45px;
+    text-align: center;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.planet-name {
+    font-weight: 700;
+    color: var(--text-primary);
+    min-width: 90px;
+    font-size: 1rem;
+}
+
+.planet-sign {
+    flex: 1;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.planet-house {
+    font-size: 0.9rem;
+    padding: 0.4rem 1rem;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    border-radius: 20px;
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(139, 92, 246, 0.3);
+}
+
+/* ========== 相位列表 ========== */
+
+.aspects-list {
+    background: var(--glass-bg);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.aspect-item {
+    display: flex;
+    align-items: center;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--glass-border);
+    gap: 0.75rem;
+    transition: all 0.2s ease;
+}
+
+.aspect-item:last-child {
+    border-bottom: none;
+}
+
+.aspect-item:hover {
+    background: rgba(139, 92, 246, 0.1);
+    padding-left: 1.75rem;
+}
+
+.aspect-planet {
+    font-weight: 700;
+    color: var(--text-primary);
+    font-size: 1rem;
+}
+
+.aspect-type {
+    padding: 0.5rem 1rem;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    border-radius: 20px;
+    font-size: 0.9rem;
+    color: white;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(139, 92, 246, 0.3);
+}
+
+/* ========== 行运相位 ========== */
+
+.transit-aspects-list {
+    background: var(--glass-bg);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.transit-aspect-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--glass-border);
+    gap: 0.75rem;
+    transition: all 0.2s ease;
+}
+
+.transit-aspect-item:last-child {
+    border-bottom: none;
+}
+
+.transit-aspect-item:hover {
+    background: rgba(245, 158, 11, 0.1);
+}
+
+.transit-planet {
+    font-weight: 700;
+    color: var(--primary-light);
+    font-size: 1rem;
+}
+
+.transit-aspect {
+    padding: 0.5rem 1rem;
+    background: linear-gradient(135deg, var(--accent-color) 0%, #f97316 100%);
+    border-radius: 20px;
+    font-size: 0.9rem;
+    color: white;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(245, 158, 11, 0.4);
+}
+
+.natal-planet {
+    font-weight: 700;
+    color: var(--text-secondary);
+    font-size: 1rem;
+}
+
+.aspect-meaning {
+    width: 100%;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-top: 0.75rem;
+    padding: 1rem;
+    background: rgba(139, 92, 246, 0.1);
+    border-radius: 12px;
+    border-left: 3px solid var(--primary-color);
+    line-height: 1.6;
+}
+
+/* ========== 操作按钮 ========== */
+
+.chart-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2.5rem;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+}
+
+.chart-actions .button {
+    flex: 1;
+    min-width: 160px;
+    padding: 1rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.chart-actions .button--primary {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    border: none;
+    color: white;
+    box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+}
+
+.chart-actions .button--primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4);
+}
+
+.chart-actions .button--secondary {
+    background: var(--glass-bg);
+    border: 2px solid var(--primary-color);
+    color: var(--primary-light);
+}
+
+.chart-actions .button--secondary:hover {
+    background: rgba(139, 92, 246, 0.2);
+    color: var(--text-primary);
+    transform: translateY(-2px);
+}
+
+/* ========== 星盘说明 ========== */
+
+.astro-info {
+    background: var(--glass-bg);
+    padding: 2rem;
+    border-radius: 20px;
+    margin-bottom: 2rem;
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.astro-info h3 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 1.25rem;
+}
+
+.message--info-content {
+    line-height: 1.8;
+    color: var(--text-secondary);
+}
+
+.message--info-content h4 {
+    font-size: 1.05rem;
+    color: var(--text-primary);
+    margin: 1.25rem 0 0.75rem 0;
+    font-weight: 600;
+}
+
+.message--info-content ul {
+    margin: 0.75rem 0 1.25rem 1.75rem;
+    padding: 0;
+}
+
+.message--info-content li {
+    margin-bottom: 0.6rem;
+}
+
+.message--info-content li::marker {
+    color: var(--primary-color);
+}
+
+/* ========== 移动端适配 ========== */
+
+@media (max-width: 480px) {
+    .chart-result {
+        padding: 1.5rem;
+        border-radius: 16px;
+    }
+
+    .chart-result__title {
+        font-size: 1.5rem;
+    }
+
+    .chart-type-selector {
+        flex-direction: column;
+    }
+
+    .chart-type-btn {
+        width: 100%;
+        min-width: auto;
+        padding: 1.5rem;
+    }
+
+    .big-three-container {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .big-three-card {
+        width: 100%;
+        padding: 1.5rem;
+    }
+
+    .big-three-icon {
+        font-size: 2.5rem;
+    }
+
+    .planet-item {
+        flex-wrap: wrap;
+        padding: 1rem;
+    }
+
+    .planet-item:hover {
+        padding-left: 1rem;
+    }
+
+    .planet-item > * {
+        flex: 1 1 auto;
+    }
+
+    .aspect-item {
+        flex-wrap: wrap;
+        font-size: 0.9rem;
+        padding: 1rem;
+    }
+
+    .aspect-item:hover {
+        padding-left: 1rem;
+    }
+
+    .chart-actions {
+        flex-direction: column;
+    }
+
+    .chart-actions .button {
+        width: 100%;
+    }
+
+    .astro-info {
+        padding: 1.5rem;
+        border-radius: 16px;
+    }
+}
+
+/* ========== 加载和空状态 ========== */
+
+.chart-result:empty::before {
+    content: '🌟';
+    display: block;
+    text-align: center;
+    font-size: 3rem;
+    padding: 2rem;
+    opacity: 0.3;
+}
+
+/* ========== 错误状态 ========== */
+
+.chart-error {
+    background: linear-gradient(135deg, rgba(255, 107, 107, 0.1) 0%, rgba(255, 245, 245, 0.1) 100%);
+    border: 2px solid rgba(255, 107, 107, 0.3);
+    border-radius: 16px;
+    padding: 2rem;
+    text-align: center;
+    color: #ff6b6b;
+}
+
+.chart-error * {
+    color: #ff6b6b;
+}
+
+.chart-error::before {
+    content: '⚠️';
+    display: block;
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+/* ========== 特殊装饰效果 ========== */
+
+.chart-result__subtitle {
+    position: relative;
+    padding-bottom: 1rem;
+}
+
+.chart-result__subtitle::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent 0%, var(--primary-color) 50%, transparent 100%);
+    border-radius: 2px;
+}
+
+/* ========== 行星元素色系装饰 ========== */
+
+.planet-item:nth-child(1) { border-left: 3px solid #FF6B6B; }
+.planet-item:nth-child(2) { border-left: 3px solid #4ECDC4; }
+.planet-item:nth-child(3) { border-left: 3px solid #FFE66D; }
+.planet-item:nth-child(4) { border-left: 3px solid #95E1D3; }
+.planet-item:nth-child(5) { border-left: 3px solid #F38181; }
+.planet-item:nth-child(6) { border-left: 3px solid #AA96DA; }
+.planet-item:nth-child(7) { border-left: 3px solid #FCBAD3; }
+.planet-item:nth-child(8) { border-left: 3px solid #A8D8EA; }
+.planet-item:nth-child(9) { border-left: 3px solid #81C7D4; }
+.planet-item:nth-child(10) { border-left: 3px solid #C8B6FF; }
+
+/* ========== 平滑滚动效果 ========== */
+
+.chart-result {
+    scroll-margin-top: 2rem;
+}
+
+/* ========== 动画画 ========== */
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.8;
+    }
+}
+
+.big-three-card:hover .big-three-icon {
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* ========== 响应式字体 ========== */
+
+@media (max-width: 380px) {
+    .chart-result__title {
+        font-size: 1.3rem;
+    }
+
+    .chart-result__subtitle {
+        font-size: 0.9rem;
+    }
+
+    .chart-section h3 {
+        font-size: 1.1rem;
+    }
+}

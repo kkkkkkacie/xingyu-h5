@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>星骰占卜 - 星语</title>
+    <meta name="description" content="星骰占卜 - 基于占星学的骰子占卜工具，1728种命运组合">
+    <meta name="keywords" content="星骰,占星骰子,占卜,运势">
+
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/stardice.css">
+    <link rel="stylesheet" href="../css/mobile.css">
+</head>
+<body>
+    <nav class="tool-nav">
+        <a href="/">← 返回首页</a>
+        <span>星骰占卜</span>
+    </nav>
+
+    <main class="tool-main">
+        <div class="tool-header">
+            <div class="tool-card__icon-large">🎲</div>
+            <h1 class="tool-title">星骰占卜</h1>
+            <p class="tool-intro">投掷三枚占星骰子，解读命运指引</p>
+        </div>
+
+        <!-- 问题输入 -->
+        <div class="question-input">
+            <h2 class="input-title">🔮 你的问题</h2>
+            <textarea id="stardice-question" placeholder="在心里默念你想要占卜的问题，或者在这里输入...（可选）" rows="3"></textarea>
+            <p class="input-hint">💡 提示：星骰最适合探索"如何"、"为什么"类问题，而非简单的"是/否"问题</p>
+        </div>
+
+        <!-- 投掷按钮 -->
+        <button id="roll-stardice-btn" class="start-btn">
+            <span class="btn-icon">🎲</span>
+            <span class="btn-text">投掷星骰</span>
+        </button>
+
+        <!-- 占卜结果 -->
+        <div id="stardice-result" class="tool-result" style="display: none;">
+            <!-- 动态生成结果 -->
+        </div>
+
+        <!-- 星骰说明 -->
+        <div class="stardice-message--info">
+            <h3>📖 什么是星骰？</h3>
+            <div class="message--info-content">
+                <p><strong>星骰</strong>（Astro Dice）是一种基于占星学的占卜工具，由三枚12面骰子组成：</p>
+                <ul>
+                    <li><strong>行星骰</strong>：代表问题的核心能量（太阳☉、月亮☽、水星☿等12颗行星）</li>
+                    <li><strong>星座骰</strong>：代表表现形式（白羊♈、金牛♉等12星座）</li>
+                    <li><strong>宫位骰</strong>：代表生活领域（命宫、财帛宫等12宫位）</li>
+                </ul>
+                <p>每次投掷生成<strong>12×12×12=1,728种</strong>组合中的一种，为你提供命运指引。</p>
+            </div>
+        </div>
+
+        <!-- 历史记录 -->
+        <div class="history-section" id="history-section" style="display: none;">
+            <h3>📋 历史记录</h3>
+            <div id="stardice-history-list" class="history-list">
+                <!-- 动态生成历史记录 -->
+            </div>
+            <button onclick="clearStardiceHistory()" class="btn button--secondary button--small">清空历史</button>
+        </div>
+    </main>
+
+    <section class="related-tools">
+        <div class="tool-main">
+            <h3>相关工具</h3>
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <div class="tool-card__icon">🃏</div>
+                    <h3 class="tool-card__name">塔罗占卜</h3>
+                    <a href="/tools/tarot.html" class="btn button--secondary">立即占卜</a>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-card__icon">🌸</div>
+                    <h3 class="tool-card__name">梅花易数</h3>
+                    <a href="/tools/meihua.html" class="btn button--secondary">立即占卜</a>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-card__icon">📜</div>
+                    <h3 class="tool-card__name">生辰八字</h3>
+                    <a href="/tools/bazi.html" class="btn button--secondary">开始排盘</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>© 2026 星语 - 专业命理测算平台</p>
+        </div>
+    </footer>
+
+    <script src="../js/error-handler.js"></script>
+    <script src="../js/resource-manager.js"></script>
+    <script src="../js/core.js"></script>
+    <script src="../js/ui-helpers.js"></script>
+    <script src="../js/security.js"></script>
+    <script src="../js/ux-enhancements.js"></script>
+    <script src="../js/common.js"></script>
+    <script src="../js/stardice-data.js"></script>
+    <script src="../js/stardice-module.js"></script>
+
+<!-- html2canvas for poster generation -->
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<!-- Share module -->
+<script src="../js/share-module.js"></script>
+<!-- Share integration -->
+<script src="../js/share-integration.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            initStardicePage();
+        });
+    </script>
+</body>
+</html>

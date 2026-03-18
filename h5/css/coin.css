@@ -1,0 +1,478 @@
+/**
+ * 抛硬币专属样式
+ */
+
+/* 硬币类型选择区域 */
+.coin-types-section {
+    padding: var(--spacing-lg);
+}
+
+.section-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+    color: var(--text-primary);
+}
+
+.coin-types-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-md);
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.coin-type-btn {
+    background: var(--glass-bg);
+    border: 2px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-md);
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.coin-type-btn:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary-color);
+}
+
+.coin-type-btn.active {
+    border-color: var(--primary-color);
+    background: rgba(139, 92, 246, 0.1);
+}
+
+.coin-preview {
+    font-size: 2.5rem;
+    margin-bottom: var(--spacing-xs);
+}
+
+.coin-preview.gold {
+    filter: drop-shadow(0 2px 4px rgba(255, 215, 0, 0.4));
+}
+
+.coin-preview.pink {
+    filter: drop-shadow(0 2px 4px rgba(255, 107, 157, 0.4));
+}
+
+.coin-preview.bronze {
+    filter: drop-shadow(0 2px 4px rgba(205, 127, 50, 0.4));
+}
+
+.coin-type-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.coin-type-desc {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+/* 输入区域 */
+.coin-input-section {
+    padding: var(--spacing-lg);
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.input-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-xl);
+}
+
+.input-group {
+    margin-bottom: var(--spacing-lg);
+}
+
+.input-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: var(--spacing-sm);
+    color: var(--text-primary);
+}
+
+.input {
+    width: 100%;
+    padding: var(--spacing-md);
+    border: 2px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    font-size: 1rem;
+    transition: border-color var(--transition-fast);
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.count-selector {
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+.count-btn {
+    flex: 1;
+    padding: var(--spacing-sm);
+    background: var(--glass-bg);
+    border: 2px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    font-size: 0.9rem;
+}
+
+.count-btn:hover {
+    border-color: var(--primary-color);
+}
+
+.count-btn.active {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.button--large {
+    width: 100%;
+    padding: var(--spacing-md);
+    font-size: 1.1rem;
+}
+
+/* 硬币动画区域 */
+.coin-animation-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 350px;
+    padding: var(--spacing-xl);
+}
+
+.coin-container {
+    perspective: 1000px;
+    margin-bottom: var(--spacing-xl);
+}
+
+.coin {
+    width: 150px;
+    height: 150px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.coin-side {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.coin-front {
+    background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+    border: 6px solid #DAA520;
+}
+
+.coin-back {
+    background: linear-gradient(135deg, #C0C0C0 0%, #A8A8A8 100%);
+    border: 6px solid #9B9B9B;
+    transform: rotateY(180deg);
+}
+
+.coin-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
+.coin-text {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #5D4037;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+.flip-status {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* 结果区域 */
+.coin-result-section {
+    padding: var(--spacing-lg);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.result-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-xl);
+}
+
+.chart-result__title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+    color: var(--text-primary);
+}
+
+/* 单次结果 */
+.single-result {
+    text-align: center;
+}
+
+.final-coin {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto var(--spacing-lg);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    transition: all var(--transition-normal);
+}
+
+.final-coin.heads {
+    background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+    border: 6px solid #DAA520;
+}
+
+.final-coin.tails {
+    background: linear-gradient(135deg, #C0C0C0 0%, #A8A8A8 100%);
+    border: 6px solid #9B9B9B;
+}
+
+.final-coin-content {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #5D4037;
+}
+
+.result-suggestion {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    padding: var(--spacing-lg);
+    background: rgba(139, 92, 246, 0.1);
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--spacing-lg);
+}
+
+/* 多次结果 */
+.multiple-result {
+    margin-bottom: var(--spacing-lg);
+}
+
+.results-summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+}
+
+.summary-item {
+    background: rgba(255, 255, 255, 0.5);
+    border: 2px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-lg);
+    text-align: center;
+}
+
+.summary-item.heads {
+    border-color: #FFD700;
+    background: rgba(255, 215, 0, 0.1);
+}
+
+.summary-item.tails {
+    border-color: #C0C0C0;
+    background: rgba(192, 192, 192, 0.1);
+}
+
+.summary-icon {
+    font-size: 2rem;
+    margin-bottom: var(--spacing-sm);
+}
+
+.summary-label {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-xs);
+}
+
+.summary-count {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-xs);
+}
+
+.summary-percent {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.results-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+    gap: var(--spacing-sm);
+}
+
+.result-item {
+    background: var(--glass-bg);
+    border: 2px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-sm);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+}
+
+.result-item.heads {
+    border-color: #FFD700;
+    background: rgba(255, 215, 0, 0.1);
+}
+
+.result-item.tails {
+    border-color: #C0C0C0;
+    background: rgba(192, 192, 192, 0.1);
+}
+
+.result-index {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.result-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* 操作按钮 */
+.result-actions {
+    display: flex;
+    gap: var(--spacing-md);
+}
+
+.result-actions .button {
+    flex: 1;
+}
+
+/* 历史记录区域 */
+.coin-history-section {
+    padding: var(--spacing-lg);
+    max-width: 600px;
+    margin: var(--spacing-xl) auto 0;
+}
+
+.history-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-lg);
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-md);
+}
+
+.history-header h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.button--small {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    font-size: 0.85rem;
+}
+
+.history-list {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.empty-history {
+    text-align: center;
+    color: var(--text-muted);
+    padding: var(--spacing-lg);
+}
+
+.history-item {
+    padding: var(--spacing-sm);
+    border-bottom: 1px solid var(--glass-border);
+    display: flex;
+    gap: var(--spacing-md);
+}
+
+.history-item:last-child {
+    border-bottom: none;
+}
+
+.history-time {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    min-width: 60px;
+}
+
+.history-detail {
+    flex: 1;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.history-result {
+    margin-left: var(--spacing-sm);
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+/* 响应式 */
+@media (max-width: 480px) {
+    .coin-types-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .coin {
+        width: 120px;
+        height: 120px;
+    }
+
+    .final-coin {
+        width: 100px;
+        height: 100px;
+    }
+
+    .results-summary {
+        grid-template-columns: 1fr;
+    }
+}

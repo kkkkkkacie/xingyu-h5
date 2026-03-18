@@ -1,0 +1,630 @@
+/**
+ * 生辰八字样式
+ */
+
+.bazi-section {
+    margin-bottom: var(--spacing-xl);
+    padding-bottom: var(--spacing-xl);
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.bazi-section:last-child {
+    border-bottom: none;
+}
+
+/* 命格卡片 */
+.mingge-card {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-xl);
+    text-align: center;
+    color: white;
+}
+
+.mingge-header {
+    margin-bottom: var(--spacing-md);
+}
+
+.mingge-title {
+    font-size: 1rem;
+    opacity: 0.9;
+    margin-bottom: var(--spacing-xs);
+}
+
+.mingge-name {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: var(--spacing-sm);
+}
+
+.mingge-desc {
+    font-size: 1rem;
+    line-height: 1.6;
+    opacity: 0.95;
+}
+
+.mingge-details {
+    margin-top: var(--spacing-md);
+    padding-top: var(--spacing-md);
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    font-size: 0.9rem;
+}
+
+.mingge-details p {
+    margin: var(--spacing-xs) 0;
+}
+
+.mingge-details strong {
+    opacity: 0.9;
+}
+
+.mingge-details .strong {
+    color: #C62828;
+    font-weight: 600;
+}
+
+.mingge-details .weak {
+    color: #2E7D32;
+    font-weight: 600;
+}
+
+.mingge-pattern-desc {
+    opacity: 0.85;
+    font-size: 0.85rem;
+    font-style: italic;
+}
+
+/* 四柱八字 */
+.sizhu-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing-md);
+}
+
+.sizhu-pillar {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-lg);
+    text-align: center;
+}
+
+.pillar-title {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-sm);
+}
+
+.pillar-ganzhi {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-xs);
+    margin: var(--spacing-md) 0;
+}
+
+.pillar-ganzhi span {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.gan.木 { color: #4CAF50; }
+.gan.火 { color: #F44336; }
+.gan.土 { color: #FF9800; }
+.gan.金 { color: #FFC107; }
+.gan.水 { color: #2196F3; }
+
+.zhi.木 { color: #4CAF50; }
+.zhi.火 { color: #F44336; }
+.zhi.土 { color: #FF9800; }
+.zhi.金 { color: #FFC107; }
+.zhi.水 { color: #2196F3; }
+
+.pillar-element {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.pillar-canggan {
+    margin-top: var(--spacing-sm);
+    font-size: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    flex-wrap: wrap;
+}
+
+.pillar-changsheng {
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    text-align: center;
+    padding: 2px 6px;
+    background: var(--bg-card);
+    border-radius: var(--radius-sm);
+    margin-top: var(--spacing-xs);
+}
+
+.canggan-label {
+    color: var(--text-secondary);
+}
+
+.canggan-gan {
+    padding: 2px 6px;
+    border-radius: var(--radius-sm);
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+/* 地支关系 */
+.chonghe-container {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-lg);
+}
+
+.chonghe-summary p {
+    margin: var(--spacing-sm) 0;
+    line-height: 1.8;
+}
+
+.chonghe-advice {
+    color: var(--primary-light);
+    font-weight: 500;
+    padding: var(--spacing-sm);
+    background: var(--bg-card);
+    border-radius: var(--radius-md);
+    margin-top: var(--spacing-md) !important;
+}
+
+.chonghe-section {
+    margin-bottom: var(--spacing-lg);
+}
+
+.chonghe-section:last-child {
+    margin-bottom: 0;
+}
+
+.chonghe-section h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: var(--spacing-sm);
+    color: var(--text-primary);
+}
+
+.chonghe-content p {
+    font-size: 0.85rem;
+    line-height: 1.8;
+    margin: var(--spacing-xs) 0;
+    padding: var(--spacing-xs) var(--spacing-sm);
+    background: var(--bg-card);
+    border-radius: var(--radius-sm);
+}
+
+/* 五行分析 */
+.wuxing-container {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-lg);
+}
+
+.wuxing-bars {
+    margin-bottom: var(--spacing-lg);
+}
+
+.wuxing-bar-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-sm);
+}
+
+.wuxing-label {
+    width: 2rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.wuxing-bar-track {
+    flex: 1;
+    height: 24px;
+    background: var(--bg-card);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+}
+
+.wuxing-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    border-radius: var(--radius-sm);
+    transition: width 0.5s ease-out;
+}
+
+.wuxing-count {
+    width: 2.5rem;
+    text-align: right;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.wuxing-summary {
+    text-align: center;
+    padding: var(--spacing-md);
+    background: var(--bg-card);
+    border-radius: var(--radius-md);
+}
+
+.wuxing-summary p {
+    margin: var(--spacing-xs) 0;
+}
+
+.wuxing-advice {
+    color: var(--primary-light);
+    font-weight: 500;
+}
+
+/* 十神 */
+.shishen-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-lg);
+}
+
+.shishen-item {
+    flex: 1;
+    min-width: calc(50% - var(--spacing-xs));
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md);
+}
+
+.shishen-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: var(--spacing-xs);
+    text-align: center;
+}
+
+.shishen-bar {
+    height: 8px;
+    background: var(--bg-card);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    margin-bottom: var(--spacing-xs);
+}
+
+.shishen-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    border-radius: var(--radius-sm);
+    transition: width 0.5s ease-out;
+}
+
+.shishen-count {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+.shishen-summary {
+    text-align: center;
+    padding: var(--spacing-md);
+    background: var(--bg-card);
+    border-radius: var(--radius-md);
+}
+
+.shishen-summary p {
+    margin: var(--spacing-xs) 0;
+}
+
+/* 大运 */
+.dayun-scroll {
+    display: flex;
+    overflow-x: auto;
+    gap: var(--spacing-md);
+    padding: var(--spacing-sm) 0;
+}
+
+.dayun-item {
+    flex: 0 0 auto;
+    min-width: 80px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md);
+    text-align: center;
+    position: relative;
+}
+
+.dayun-item.current {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border-color: transparent;
+}
+
+.dayun-age {
+    font-size: 0.8rem;
+    margin-bottom: var(--spacing-xs);
+    opacity: 0.8;
+}
+
+.dayun-ganzhi {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin: var(--spacing-xs) 0;
+}
+
+.dayun-element {
+    font-size: 0.8rem;
+    opacity: 0.8;
+}
+
+.dayun-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: var(--accent-color);
+    color: white;
+    font-size: 0.6rem;
+    padding: 2px 6px;
+    border-radius: 10px;
+}
+
+/* 神煞 */
+.shensha-grid {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-lg);
+}
+
+.shensha-group {
+    margin-bottom: var(--spacing-lg);
+}
+
+.shensha-group:last-child {
+    margin-bottom: 0;
+}
+
+.shensha-group-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: var(--spacing-sm);
+}
+
+.shensha-group.good .shensha-group-title {
+    color: #4CAF50;
+}
+
+.shensha-group.bad .shensha-group-title {
+    color: #F44336;
+}
+
+.shensha-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-xs);
+}
+
+.shensha-tag {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.shensha-tag.good {
+    background: #E8F5E9;
+    color: #2E7D32;
+}
+
+.shensha-tag.bad {
+    background: #FFEBEE;
+    color: #C62828;
+}
+
+.no-shensha {
+    text-align: center;
+    color: var(--text-secondary);
+    padding: var(--spacing-lg);
+}
+
+.shensha-explanation {
+    margin-top: var(--spacing-lg);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-lg);
+}
+
+.shensha-explanation h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: var(--spacing-md);
+}
+
+.shensha-explanation-content p {
+    font-size: 0.85rem;
+    line-height: 1.8;
+    margin: var(--spacing-xs) 0;
+    padding: var(--spacing-xs);
+    border-bottom: 1px dashed var(--glass-border);
+}
+
+.shensha-explanation-content p:last-child {
+    border-bottom: none;
+}
+
+.shensha-explanation-content strong {
+    color: var(--primary-light);
+}
+
+/* 用神忌神 */
+.yongji-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+}
+
+.yongji-box {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-lg);
+    text-align: center;
+}
+
+.yongji-box h3 {
+    font-size: 1.1rem;
+    margin-bottom: var(--spacing-sm);
+}
+
+.yongji-box p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-md);
+}
+
+.yongji-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-xs);
+    justify-content: center;
+}
+
+.yongji-tag {
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.yongshen-tag {
+    background: #E8F5E9;
+    color: #2E7D32;
+}
+
+.jishen-tag {
+    background: #FFEBEE;
+    color: #C62828;
+}
+
+.yongji-advice {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-lg);
+}
+
+.yongji-advice p {
+    margin: 0;
+    line-height: 1.8;
+}
+
+/* 流年运势 */
+.liunian-scroll {
+    display: flex;
+    overflow-x: auto;
+    gap: var(--spacing-md);
+    padding: var(--spacing-sm) 0;
+}
+
+.liunian-item {
+    flex: 0 0 auto;
+    min-width: 140px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md);
+    text-align: center;
+    position: relative;
+}
+
+.liunian-item.current {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border-color: transparent;
+}
+
+.liunian-year {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: var(--spacing-xs);
+    opacity: 0.8;
+}
+
+.liunian-ganzhi {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin: var(--spacing-xs) 0;
+}
+
+.liunian-level {
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin: var(--spacing-xs) 0;
+    padding: 2px 8px;
+    border-radius: var(--radius-sm);
+    display: inline-block;
+}
+
+.liunian-level.good {
+    background: #E8F5E9;
+    color: #2E7D32;
+}
+
+.liunian-level.bad {
+    background: #FFEBEE;
+    color: #C62828;
+}
+
+.liunian-score {
+    font-size: 0.8rem;
+    opacity: 0.8;
+    margin: var(--spacing-xs) 0;
+}
+
+.liunian-details {
+    font-size: 0.75rem;
+    opacity: 0.7;
+    line-height: 1.4;
+    margin-top: var(--spacing-sm);
+}
+
+.liunian-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: var(--accent-color);
+    color: white;
+    font-size: 0.6rem;
+    padding: 2px 6px;
+    border-radius: 10px;
+}
+
+/* 响应式 */
+@media (max-width: 480px) {
+    .sizhu-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--spacing-sm);
+    }
+
+    .sizhu-pillar {
+        padding: var(--spacing-md);
+    }
+
+    .pillar-ganzhi span {
+        font-size: 1.5rem;
+    }
+
+    .shishen-item {
+        min-width: calc(50% - var(--spacing-xs));
+    }
+
+    .mingge-name {
+        font-size: 1.5rem;
+    }
+}

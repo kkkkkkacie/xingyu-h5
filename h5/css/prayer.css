@@ -1,0 +1,428 @@
+/**
+ * 求签祈福专属样式
+ */
+
+/* 祈福类型选择区域 */
+.prayer-types-section {
+    padding: var(--spacing-lg);
+}
+
+.section-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+    color: var(--text-primary);
+}
+
+.prayer-types-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: var(--spacing-md);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.prayer-type-btn {
+    background: var(--glass-bg);
+    border: 2px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-lg);
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.prayer-type-btn:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary-color);
+    box-shadow: 0 8px 20px rgba(139, 92, 246, 0.3);
+}
+
+.prayer-type-btn:active {
+    transform: translateY(-2px);
+}
+
+.type-icon {
+    font-size: 3rem;
+    margin-bottom: var(--spacing-xs);
+}
+
+.type-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.type-desc {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+/* 祈福输入区域 */
+.prayer-input-section {
+    padding: var(--spacing-lg);
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.input-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-xl);
+}
+
+.input-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: var(--spacing-sm);
+    color: var(--text-primary);
+}
+
+.input-desc {
+    text-align: center;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-lg);
+}
+
+.input-group {
+    margin-bottom: var(--spacing-lg);
+}
+
+.input-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: var(--spacing-sm);
+    color: var(--text-primary);
+}
+
+.textarea {
+    width: 100%;
+    padding: var(--spacing-md);
+    border: 2px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    font-size: 1rem;
+    font-family: inherit;
+    resize: vertical;
+    transition: border-color var(--transition-fast);
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.button--large {
+    width: 100%;
+    padding: var(--spacing-md);
+    font-size: 1.1rem;
+}
+
+.button--secondary {
+    margin-top: var(--spacing-md);
+    background: transparent;
+    border: 2px solid var(--glass-border);
+}
+
+/* 祈福动画区域 */
+.prayer-animation-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 400px;
+    padding: var(--spacing-xl);
+}
+
+.prayer-animation {
+    position: relative;
+    width: 280px;
+    height: 320px;
+}
+
+.prayer-flame {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 120px;
+    background: linear-gradient(180deg, #FF6B35 0%, #FF8C42 30%, #FFD93D 70%, transparent 100%);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    opacity: 0;
+    transition: opacity var(--transition-normal);
+}
+
+.prayer-animation.praying .prayer-flame {
+    opacity: 1;
+    animation: flameFlicker 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes flameFlicker {
+    0% {
+        transform: translateX(-50%) scaleY(1) scaleX(1);
+        filter: brightness(1);
+    }
+    100% {
+        transform: translateX(-50%) scaleY(1.1) scaleX(0.95);
+        filter: brightness(1.2);
+    }
+}
+
+.prayer-smoke {
+    position: absolute;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 200px;
+    opacity: 0;
+}
+
+.prayer-animation.praying .prayer-smoke {
+    opacity: 1;
+    animation: smokeRise 2s ease-out infinite;
+}
+
+.prayer-smoke::before,
+.prayer-smoke::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: smokeParticle 2s ease-out infinite;
+}
+
+.prayer-smoke::after {
+    animation-delay: 1s;
+}
+
+@keyframes smokeRise {
+    0% {
+        transform: translateX(-50%) translateY(0) scale(1);
+        opacity: 0.6;
+    }
+    100% {
+        transform: translateX(-50%) translateY(-100px) scale(2);
+        opacity: 0;
+    }
+}
+
+@keyframes smokeParticle {
+    0%, 100% {
+        transform: translateX(0) translateY(0) scale(1);
+    }
+    50% {
+        transform: translateX(20px) translateY(-30px) scale(1.5);
+    }
+}
+
+.prayer-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    width: 100%;
+}
+
+.prayer-mantra {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    opacity: 0;
+    transition: opacity var(--transition-normal);
+}
+
+.prayer-mantra.active {
+    opacity: 1;
+    animation: mantraAppear 0.8s ease-out;
+}
+
+@keyframes mantraAppear {
+    0% {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* 祈福结果区域 */
+.prayer-result-section {
+    padding: var(--spacing-lg);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.result-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-xl);
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.result-header {
+    text-align: center;
+    padding-bottom: var(--spacing-lg);
+    border-bottom: 1px solid var(--glass-border);
+    margin-bottom: var(--spacing-lg);
+}
+
+.result-icon {
+    font-size: 4rem;
+    margin-bottom: var(--spacing-sm);
+}
+
+.result-type {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* 签号 */
+.lot-number-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-lg);
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(236, 72, 153, 0.1));
+    border-radius: var(--radius-xl);
+    margin-bottom: var(--spacing-lg);
+}
+
+.lot-number-label {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+}
+
+.lot-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* 签文 */
+.lot-poem-box {
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+}
+
+.lot-poem-box h3 {
+    font-size: 1.2rem;
+    margin-bottom: var(--spacing-md);
+    color: var(--text-primary);
+}
+
+.lot-poem {
+    font-size: 1.1rem;
+    line-height: 2;
+    color: var(--text-secondary);
+    text-align: center;
+    font-style: italic;
+}
+
+/* 解签 */
+.lot-interpretation-box {
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+}
+
+.lot-interpretation-box h3 {
+    font-size: 1.2rem;
+    margin-bottom: var(--spacing-md);
+    color: var(--text-primary);
+}
+
+.lot-interpretation {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--text-secondary);
+}
+
+/* 建议 */
+.lot-advice-box {
+    background: linear-gradient(135deg, rgba(76, 175, 80, 0.1), rgba(139, 195, 74, 0.1));
+    border: 2px solid rgba(76, 175, 80, 0.3);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+}
+
+.lot-advice-box h3 {
+    font-size: 1.2rem;
+    margin-bottom: var(--spacing-md);
+    color: #4CAF50;
+}
+
+.lot-advice {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--text-secondary);
+}
+
+/* 操作按钮 */
+.result-actions {
+    display: flex;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-lg);
+}
+
+.result-actions .button {
+    flex: 1;
+}
+
+/* 响应式 */
+@media (max-width: 480px) {
+    .prayer-types-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .result-icon {
+        font-size: 3rem;
+    }
+
+    .lot-number {
+        font-size: 2rem;
+    }
+
+    .result-actions {
+        flex-direction: column;
+    }
+}

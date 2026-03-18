@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>八字测试</title>
+</head>
+<body>
+    <h1>八字功能测试</h1>
+    <button onclick="testBazi()">测试八字计算</button>
+    <pre id="output"></pre>
+
+    <script src="/js/bazi-logic.js"></script>
+    <script>
+        function testBazi() {
+            const output = document.getElementById('output');
+            output.textContent = '正在测试...';
+
+            try {
+                // 测试数据
+                const birthDate = new Date('1990-01-01');
+                const birthHour = 6;
+                const gender = '男';
+
+                output.textContent += '\n输入: ' + JSON.stringify({ birthDate, birthHour, gender }, null, 2);
+
+                // 调用analyzeBazi函数
+                const result = analyzeBazi(birthDate, birthHour, gender);
+
+                output.textContent += '\n\n结果字段: ' + Object.keys(result).join(', ');
+
+                // 检查关键字段
+                const requiredFields = ['sizhu', 'wuxing', 'wuxingResult', 'shishen', 'dayun', 'shensha', 'mingge', 'yongji', 'liunian', 'changsheng'];
+                const missingFields = requiredFields.filter(field => !result[field]);
+
+                if (missingFields.length > 0) {
+                    output.textContent += '\n\n❌ 缺少字段: ' + missingFields.join(', ');
+                } else {
+                    output.textContent += '\n\n✅ 所有必需字段都存在！';
+                }
+
+                // 输出部分结果
+                output.textContent += '\n\n命格: ' + result.mingge.name;
+                output.textContent += '\n日主强弱: ' + result.mingge.strength + ' (' + result.mingge.strengthScore + '分)';
+                output.textContent += '\n八字: ' + result.sizhu.map(s => s.gan.text + s.zhi.text).join(' ');
+
+            } catch (message--error) {
+                output.textContent += '\n\n❌ 错误: ' + message--error.message;
+                output.textContent += '\n\n堆栈:\n' + message--error.stack;
+            }
+        }
+    </script>
+</body>
+</html>

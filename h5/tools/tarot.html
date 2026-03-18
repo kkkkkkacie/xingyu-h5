@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>塔罗占卜 - 星语</title>
+    <meta name="description" content="22张大阿尔卡纳塔罗牌占卜，5种牌阵选择">
+    <meta name="keywords" content="塔罗占卜,塔罗牌,大阿尔卡纳,占卜">
+
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/tarot.css">
+    <link rel="stylesheet" href="../css/mobile.css">
+</head>
+<body>
+    <nav class="tool-nav">
+        <a href="/">← 返回首页</a>
+        <span>塔罗占卜</span>
+    </nav>
+
+    <main class="tool-main">
+        <div class="tool-header">
+            <div class="tool-card__icon-large">🃏</div>
+            <h1 class="tool-title">塔罗占卜</h1>
+            <p class="tool-intro">78张塔罗牌（大阿尔卡纳22张 + 小阿尔卡纳56张），为你揭示命运的奥秘</p>
+        </div>
+
+        <!-- 牌阵选择 -->
+        <div class="tool-input">
+            <h2 class="input-title">选择牌阵</h2>
+            <div class="spread-selector" id="spread-selector">
+                <button class="spread-btn active" data-spread="comprehensive">
+                    <span class="spread-icon">🌟</span>
+                    <span class="spread-name">综合牌阵</span>
+                    <span class="spread-desc">全面分析问题，看清发展脉络（3张牌）</span>
+                </button>
+                <button class="spread-btn" data-spread="love">
+                    <span class="spread-icon">💕</span>
+                    <span class="spread-name">爱情牌阵</span>
+                    <span class="spread-desc">感情状态分析（3张牌）</span>
+                </button>
+                <button class="spread-btn" data-spread="daily">
+                    <span class="spread-icon">✨</span>
+                    <span class="spread-name">每日一牌</span>
+                    <span class="spread-desc">获取今日能量指引（1张牌）</span>
+                </button>
+                <button class="spread-btn" data-spread="horseshoe">
+                    <span class="spread-icon">🐎</span>
+                    <span class="spread-name">马蹄铁牌阵</span>
+                    <span class="spread-desc">具体问题深度分析（5张牌）</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 问题输入 -->
+        <div class="question-input">
+            <h2 class="input-title">你的问题</h2>
+            <textarea id="question" placeholder="在心里默念你想要占卜的问题，或者在这里输入...（可选）"></textarea>
+        </div>
+
+        <!-- 开始占卜按钮 -->
+        <button onclick="startReading()" id="start-btn" class="start-btn">✨ 开始占卜</button>
+
+        <!-- 占卜结果 -->
+        <div id="result-container" class="tool-result" style="display: none;">
+            <!-- 结果头部 -->
+            <div class="result-header">
+                <div class="result-icon">🎴</div>
+                <h2 id="chart-result__title">占卜结果</h2>
+            </div>
+
+            <!-- 抽中的牌 -->
+            <div id="cards-container" class="cards-container">
+                <!-- 动态生成 -->
+            </div>
+
+            <!-- 综合解读 -->
+            <div class="interpretation" id="interpretation">
+                <!-- 动态生成 -->
+            </div>
+
+            <!-- 操作按钮 -->
+            <div class="result-actions">
+                <button onclick="shareResult()" class="btn button--primary">📤 分享结果</button>
+                <button onclick="resetTool()" class="btn button--secondary">🔄 重新占卜</button>
+            </div>
+        </div>
+    </main>
+
+    <section class="related-tools">
+        <div class="tool-main">
+            <h3>相关工具</h3>
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <div class="tool-card__icon">🔮</div>
+                    <h3 class="tool-card__name">紫微斗数</h3>
+                    <a href="/tools/ziwei.html" class="btn button--secondary">测算</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>© 2026 星语 - 专业命理测算平台</p>
+        </div>
+    </footer>
+
+    <script src="../js/error-handler.js"></script>
+    <script src="../js/resource-manager.js"></script>
+    <script src="../js/core.js"></script>
+    <script src="../js/ui-helpers.js"></script>
+    <script src="../js/tarot-minor-arcana.js"></script>
+    <script src="../js/common.js"></script>
+    <script src="../js/tarot-module.js"></script>
+
+<!-- html2canvas for poster generation -->
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<!-- Share module -->
+<script src="../js/share-module.js"></script>
+<!-- Share integration -->
+<script src="../js/share-integration.js"></script>
+    <script src="../js/tarot.js"></script>
+</body>
+</html>

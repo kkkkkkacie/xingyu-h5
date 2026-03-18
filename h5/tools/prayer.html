@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>求签祈福 - 星语</title>
+    <meta name="description" content="月老灵签、财神灵签、健康灵签、学业灵签、幸福灵签，在线求签祈福">
+
+    <!-- 样式 -->
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/prayer.css">
+    <link rel="stylesheet" href="../css/mobile.css">
+</head>
+<body>
+    <!-- 头部导航 -->
+    <header class="tool-header">
+        <a href="/" class="back-btn">← 返回</a>
+        <h1 class="tool-title">🙏 求签祈福</h1>
+    </header>
+
+    <!-- 主内容 -->
+    <main class="tool-main">
+        <!-- 祈福类型选择 -->
+        <section class="prayer-types-section">
+            <h2 class="section-title">选择祈福类型</h2>
+            <div class="prayer-types-grid">
+                <button class="prayer-type-btn" data-type="yuelao" style="--type-color: #FF6B9D;">
+                    <div class="type-icon">💑</div>
+                    <div class="type-name">月老灵签</div>
+                    <div class="type-desc">姻缘求签</div>
+                </button>
+                <button class="prayer-type-btn" data-type="caishen" style="--type-color: #FFD700;">
+                    <div class="type-icon">💰</div>
+                    <div class="type-name">财神灵签</div>
+                    <div class="type-desc">财运求签</div>
+                </button>
+                <button class="prayer-type-btn" data-type="health" style="--type-color: #4CAF50;">
+                    <div class="type-icon">🏥</div>
+                    <div class="type-name">健康灵签</div>
+                    <div class="type-desc">健康求签</div>
+                </button>
+                <button class="prayer-type-btn" data-type="xueye" style="--type-color: #2196F3;">
+                    <div class="type-icon">📚</div>
+                    <div class="type-name">学业灵签</div>
+                    <div class="type-desc">学业求签</div>
+                </button>
+                <button class="prayer-type-btn" data-type="guanyin" style="--type-color: #9C27B0;">
+                    <div class="type-icon">🙏</div>
+                    <div class="type-name">幸福灵签</div>
+                    <div class="type-desc">家庭平安</div>
+                </button>
+            </div>
+        </section>
+
+        <!-- 祈福问题输入 -->
+        <section class="prayer-input-section" style="display: none;">
+            <div class="input-card">
+                <h3 class="input-title" id="prayer-type-title">月老灵签</h3>
+                <p class="input-desc">诚心祈福，心诚则灵</p>
+
+                <div class="input-group">
+                    <label for="prayer-question">祈福心愿（可选）</label>
+                    <textarea id="prayer-question" class="textarea" rows="3"
+                        placeholder="写下您的祈福心愿，例如：祈求姻缘美满、早日找到良缘..."></textarea>
+                </div>
+
+                <button id="start-prayer-btn" class="btn button--primary button--large">
+                    🙏 开始祈福
+                </button>
+
+                <button id="change-type-btn" class="btn button--secondary">
+                    ← 更换祈福类型
+                </button>
+            </div>
+        </section>
+
+        <!-- 祈福动画 -->
+        <section class="prayer-animation-section" style="display: none;">
+            <div class="prayer-animation">
+                <div class="prayer-flame"></div>
+                <div class="prayer-smoke"></div>
+                <div class="prayer-text">
+                    <div class="prayer-mantra">诚心祈祷</div>
+                    <div class="prayer-mantra">心诚则灵</div>
+                    <div class="prayer-mantra">祈福祈福</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 祈福结果 -->
+        <section class="prayer-result-section" style="display: none;">
+            <div class="result-card">
+                <!-- 结果头部 -->
+                <div class="result-header">
+                    <div class="result-icon" id="result-icon">💑</div>
+                    <div class="result-type" id="result-type">月老灵签</div>
+                </div>
+
+                <!-- 签号 -->
+                <div class="lot-number-box">
+                    <div class="lot-number-label">第</div>
+                    <div class="lot-number" id="lot-number">一</div>
+                    <div class="lot-number-label">签</div>
+                </div>
+
+                <!-- 签文 -->
+                <div class="lot-poem-box">
+                    <h3>📜 签文</h3>
+                    <p class="lot-poem" id="lot-poem"></p>
+                </div>
+
+                <!-- 解签 -->
+                <div class="lot-interpretation-box">
+                    <h3>💭 解签</h3>
+                    <p class="lot-interpretation" id="lot-interpretation"></p>
+                </div>
+
+                <!-- 建议 -->
+                <div class="lot-advice-box">
+                    <h3>💡 祈福建议</h3>
+                    <p class="lot-advice" id="lot-advice"></p>
+                </div>
+
+                <!-- 操作按钮 -->
+                <div class="result-actions">
+                    <button id="share-result-btn" class="btn button--secondary">
+                        📤 分享结果
+                    </button>
+                    <button id="retry-btn" class="btn button--primary">
+                        🔄 再次祈福
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 脚本 -->
+    <script src="../js/shared-metadata.js"></script>
+    <script src="../js/ui-helpers.js"></script>
+    <script src="../js/common.js"></script>
+    <script src="../js/prayer-data.js"></script>
+    <script>
+        // 当前祈福类型
+        let currentPrayerType = null;
+
+        // 页面初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            initPrayerPage();
+        });
+
+        // 初始化祈福页面
+        function initPrayerPage() {
+            // 绑定祈福类型按钮
+            document.querySelectorAll('.prayer-type-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const type = this.dataset.type;
+                    selectPrayerType(type);
+                });
+            });
+
+            // 绑定开始祈福按钮
+            document.getElementById('start-prayer-btn').addEventListener('click', startPrayer);
+
+            // 绑定更换类型按钮
+            document.getElementById('change-type-btn').addEventListener('click', backToTypeSelection);
+
+            // 绑定分享按钮
+            document.getElementById('share-result-btn').addEventListener('click', shareResult);
+
+            // 绑定再次祈福按钮
+            document.getElementById('retry-btn').addEventListener('click', resetPrayer);
+        }
+
+        // 选择祈福类型
+        function selectPrayerType(type) {
+            currentPrayerType = type;
+            const typeInfo = PRAYER_TYPES[type];
+
+            // 更新标题
+            document.getElementById('prayer-type-title').textContent = typeInfo.name;
+
+            // 切换显示区域
+            document.querySelector('.prayer-types-section').style.display = 'none';
+            document.querySelector('.prayer-input-section').style.display = 'block';
+
+            // 更新输入框提示
+            const textarea = document.getElementById('prayer-question');
+            const placeholders = {
+                yuelao: '祈求姻缘美满、早日找到良缘、感情顺利...',
+                caishen: '祈求财运亨通、事业兴旺、生意兴隆...',
+                health: '祈求身体健康、无病无灾、平安顺遂...',
+                xueye: '祈求学业进步、考试成功、金榜题名...',
+                guanyin: '祈求家庭平安、万事顺遂、福泽绵长...'
+            };
+            textarea.placeholder = placeholders[type] || '写下您的祈福心愿...';
+
+            // 添加动画
+            document.querySelector('.prayer-input-section').style.animation = 'fadeIn 0.3s ease-out';
+        }
+
+        // 开始祈福
+        function startPrayer() {
+            const question = document.getElementById('prayer-question').value.trim();
+
+            // 切换到动画区域
+            document.querySelector('.prayer-input-section').style.display = 'none';
+            document.querySelector('.prayer-animation-section').style.display = 'block';
+
+            // 播放祈福动画
+            playPrayerAnimation(question);
+        }
+
+        // 播放祈福动画
+        function playPrayerAnimation(question) {
+            const animationSection = document.querySelector('.prayer-animation-section');
+            animationSection.classList.add('praying');
+
+            // 显示祈福咒语
+            const mantras = document.querySelectorAll('.prayer-mantra');
+            let index = 0;
+            const mantraInterval = setInterval(() => {
+                mantras.forEach(m => m.classList.remove('active'));
+                mantras[index].classList.add('active');
+                index = (index + 1) % mantras.length;
+            }, 800);
+
+            // 3秒后显示结果
+            setTimeout(() => {
+                clearInterval(mantraInterval);
+                animationSection.classList.remove('praying');
+                showPrayerResult(question);
+            }, 3000);
+        }
+
+        // 显示祈福结果
+        function showPrayerResult(question) {
+            // 抽签
+            const lotResult = drawPrayer(currentPrayerType);
+            const interpretation = interpretPrayer(currentPrayerType, lotResult, question);
+            const typeInfo = PRAYER_TYPES[currentPrayerType];
+
+            // 更新结果页面
+            document.getElementById('result-icon').textContent = typeInfo.icon;
+            document.getElementById('result-type').textContent = typeInfo.name;
+            document.getElementById('lot-number').textContent = chineseNumber(lotResult.number);
+            document.getElementById('lot-poem').textContent = lotResult.poem;
+            document.getElementById('lot-interpretation').textContent = interpretation.interpretation;
+            document.getElementById('lot-advice').textContent = interpretation.advice;
+
+            // 切换到结果区域
+            document.querySelector('.prayer-animation-section').style.display = 'none';
+            document.querySelector('.prayer-result-section').style.display = 'block';
+
+            // 添加动画
+            document.querySelector('.prayer-result-section').style.animation = 'fadeIn 0.5s ease-out';
+
+            // 保存记录
+            savePrayerRecord(currentPrayerType, lotResult, question);
+        }
+
+        // 保存祈福记录
+        function savePrayerRecord(type, lotResult, question) {
+            const records = getData('xingyu:prayerRecords', []);
+            records.unshift({
+                type: type,
+                lotNumber: lotResult.number,
+                lotResult: lotResult.result,
+                question: question,
+                timestamp: new Date().toISOString()
+            });
+
+            // 只保留最近50条记录
+            if (records.length > 50) {
+                records.pop();
+            }
+
+            saveData('xingyu:prayerRecords', records);
+        }
+
+        // 分享结果
+        function shareResult() {
+            const typeInfo = PRAYER_TYPES[currentPrayerType];
+            const lotNumber = document.getElementById('lot-number').textContent;
+            const lotPoem = document.getElementById('lot-poem').textContent;
+            const lotInterpretation = document.getElementById('lot-interpretation').textContent;
+
+            const shareText = `🙏 ${typeInfo.name}\n第${lotNumber}签\n\n${lotPoem}\n\n${lotInterpretation}\n\n来自星语 - 专业命理测算平台`;
+
+            if (navigator.share) {
+                navigator.share({
+                    title: typeInfo.name,
+                    text: shareText
+                }).catch(() => {
+                    shareToClipboard(shareText);
+                });
+            } else {
+                shareToClipboard(shareText);
+            }
+        }
+
+        // 重置祈福
+        function resetPrayer() {
+            // 清空问题输入
+            document.getElementById('prayer-question').value = '';
+
+            // 返回输入区域
+            document.querySelector('.prayer-result-section').style.display = 'none';
+            document.querySelector('.prayer-input-section').style.display = 'block';
+        }
+
+        // 返回类型选择
+        function backToTypeSelection() {
+            currentPrayerType = null;
+            document.getElementById('prayer-question').value = '';
+
+            document.querySelector('.prayer-input-section').style.display = 'none';
+            document.querySelector('.prayer-types-section').style.display = 'block';
+        }
+
+        // 转换为中文数字
+        function chineseNumber(num) {
+            const chinese = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+            if (num <= 10) return chinese[num];
+            if (num < 20) return '十' + chinese[num % 10];
+            return chinese[Math.floor(num / 10)] + '十' + (num % 10 ? chinese[num % 10] : '');
+        }
+
+        // 页面加载动画
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(20px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

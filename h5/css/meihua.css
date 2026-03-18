@@ -1,0 +1,267 @@
+/* 梅花易数样式 */
+
+/* 吉凶判断横幅 */
+.luck-banner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-lg);
+    padding: var(--spacing-xl);
+    border: 2px solid;
+    border-radius: var(--radius-xl);
+    margin-bottom: var(--spacing-lg);
+    text-align: center;
+    background: rgba(107, 114, 128, 0.15);
+    border-color: #6B7280;
+}
+
+.luck-icon {
+    font-size: 3rem;
+}
+
+.luck-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+}
+
+.luck-label {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.luck-result {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #6B7280;
+}
+
+/* 卦意解读 */
+.gua-interpretation {
+    background: var(--bg-card);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+}
+
+.gua-interpretation h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: var(--spacing-md);
+    color: var(--text-primary);
+}
+
+.gua-interpretation p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--text-secondary);
+}
+
+/* 起卦方式选择 */
+.divination-methods {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+}
+
+.method-btn {
+    background: var(--glass-bg);
+    border: 2px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-lg);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.method-btn:hover {
+    border-color: var(--primary-color);
+    background: var(--bg-card);
+}
+
+.method-btn.active {
+    border-color: var(--primary-color);
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+}
+
+.method-icon {
+    font-size: 2.5rem;
+}
+
+.method-name {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.method-desc {
+    font-size: 0.85rem;
+    opacity: 0.8;
+}
+
+/* 数字输入区域 */
+.number-input-section {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+}
+
+/* 卦象结果 */
+.gua-result {
+    text-align: center;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(168, 85, 247, 0.1));
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-xl);
+    margin-bottom: var(--spacing-lg);
+}
+
+.gua-symbol {
+    font-size: 6rem;
+    line-height: 1;
+    margin-bottom: var(--spacing-md);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.gua-name {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-lg);
+}
+
+.gua-info {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-lg);
+    flex-wrap: wrap;
+}
+
+.message--info-item {
+    background: var(--bg-card);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-sm) var(--spacing-md);
+}
+
+.message--info-label {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-right: var(--spacing-xs);
+}
+
+.message--info-value {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* 卦辞和象辞 */
+.gua-text {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+}
+
+.gua-text h3 {
+    font-size: 1.2rem;
+    margin-bottom: var(--spacing-md);
+    color: var(--text-primary);
+}
+
+.gua-text p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--text-secondary);
+    font-style: italic;
+}
+
+/* 五行分析 */
+.wuxing-analysis {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+}
+
+.wuxing-analysis h3 {
+    font-size: 1.2rem;
+    margin-bottom: var(--spacing-md);
+    color: var(--text-primary);
+}
+
+.wuxing-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-md);
+}
+
+.wuxing-item {
+    background: var(--bg-card);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md);
+    text-align: center;
+}
+
+.wuxing-label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-xs);
+}
+
+.wuxing-value {
+    display: block;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.wuxing-value.luck {
+    color: var(--primary-light);
+}
+
+/* 响应式设计 */
+@media (max-width: 480px) {
+    .luck-banner {
+        flex-direction: column;
+        gap: var(--spacing-md);
+    }
+
+    .luck-result {
+        font-size: 1.2rem;
+    }
+
+    .divination-methods {
+        grid-template-columns: 1fr;
+    }
+
+    .gua-symbol {
+        font-size: 4rem;
+    }
+
+    .gua-name {
+        font-size: 1.5rem;
+    }
+
+    .wuxing-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gua-info {
+        flex-direction: column;
+        gap: var(--spacing-sm);
+    }
+
+    .gua-text p {
+        font-size: 1rem;
+    }
+}
