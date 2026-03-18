@@ -77,7 +77,13 @@ function startReading() {
     // 显示加载动画
     const resultContainer = document.getElementById('result-container');
     resultContainer.style.display = 'block';
-    resultContainer.innerHTML = '<div class="loading-cards"><div class="loading-spinner"></div><p style="margin-top: 1rem;">正在洗牌...</p></div>';
+    const loadingHTML = '<div class="loading-cards"><div class="loading-spinner"></div><p style="margin-top: 1rem;">正在洗牌...</p></div>';
+    // 使用安全方法设置HTML
+    if (window.Xingyu && window.Xingyu.SecurityUtil) {
+        window.Xingyu.SecurityUtil.setInnerHTML(resultContainer, loadingHTML);
+    } else {
+        resultContainer.innerHTML = loadingHTML;
+    }
 
     // 模拟延迟
     setTimeout(() => {
@@ -434,7 +440,7 @@ function renderReading(reading) {
         </div>
     `;
 
-    resultContainer.innerHTML = `
+    const resultHTML = `
         <div class="result-header">
             <div class="result-icon">🎴</div>
             ${titleHtml}
@@ -449,6 +455,13 @@ function renderReading(reading) {
             <button onclick="resetTool()" class="btn button--secondary">🔄 重新占卜</button>
         </div>
     `;
+
+    // 使用安全方法设置HTML
+    if (window.Xingyu && window.Xingyu.SecurityUtil) {
+        window.Xingyu.SecurityUtil.setInnerHTML(resultContainer, resultHTML);
+    } else {
+        resultContainer.innerHTML = resultHTML;
+    }
 
     // 滚动到结果
     resultContainer.scrollIntoView({ behavior: 'smooth' });

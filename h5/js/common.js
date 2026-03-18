@@ -125,13 +125,20 @@ function toggle(element) {
 }
 
 /**
- * 设置元素内容
+ * 设置元素内容（安全版本，防止XSS攻击）
  * @param {string|HTMLElement} element - 元素选择器或元素对象
  * @param {string} content - HTML内容
  */
 function setHTML(element, content) {
     const el = typeof element === 'string' ? document.querySelector(element) : element;
-    if (el) el.innerHTML = content;
+    if (!el) return;
+
+    // 使用安全方法设置HTML
+    if (window.Xingyu && window.Xingyu.SecurityUtil) {
+        window.Xingyu.SecurityUtil.setInnerHTML(el, content);
+    } else {
+        el.innerHTML = content;
+    }
 }
 
 /**

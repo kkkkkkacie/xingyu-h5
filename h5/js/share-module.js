@@ -69,10 +69,16 @@
 
             const loading = document.createElement('div');
             loading.className = 'share-loading';
-            loading.innerHTML = `
+            const loadingHTML = `
                 <div class="share-loading__spinner"></div>
                 <div class="share-loading__text">${message || '生成中...'}</div>
             `;
+            // 使用安全方法设置HTML
+            if (window.Xingyu && window.Xingyu.SecurityUtil) {
+                window.Xingyu.SecurityUtil.setInnerHTML(loading, loadingHTML);
+            } else {
+                loading.innerHTML = loadingHTML;
+            }
             document.body.appendChild(loading);
         }
     }
@@ -169,7 +175,7 @@
         // 生成海报内容
         const content = generatePosterContent(type, result, options);
 
-        container.innerHTML = `
+        const posterHTML = `
             <div class="share-poster__header">
                 <div class="share-poster__brand">${SHARE_CONFIG.brand.name}</div>
                 <div class="share-poster__slogan">${SHARE_CONFIG.brand.slogan}</div>
@@ -275,6 +281,13 @@
                 }
             </style>
         `;
+
+        // 使用安全方法设置HTML
+        if (window.Xingyu && window.Xingyu.SecurityUtil) {
+            window.Xingyu.SecurityUtil.setInnerHTML(container, posterHTML);
+        } else {
+            container.innerHTML = posterHTML;
+        }
 
         return container;
     }
@@ -531,7 +544,7 @@
         // 创建分享面板
         const panel = document.createElement('div');
         panel.className = 'share-panel';
-        panel.innerHTML = `
+        const panelHTML = `
             <div class="share-panel__overlay"></div>
             <div class="share-panel__content">
                 <div class="share-panel__header">
@@ -560,6 +573,13 @@
                 </div>
             </div>
         `;
+
+        // 使用安全方法设置HTML
+        if (window.Xingyu && window.Xingyu.SecurityUtil) {
+            window.Xingyu.SecurityUtil.setInnerHTML(panel, panelHTML);
+        } else {
+            panel.innerHTML = panelHTML;
+        }
 
         // 添加样式
         const style = document.createElement('style');
@@ -753,7 +773,7 @@
         // 创建预览面板
         const preview = document.createElement('div');
         preview.className = 'poster-preview';
-        preview.innerHTML = `
+        const previewHTML = `
             <div class="poster-preview__overlay"></div>
             <div class="poster-preview__content">
                 <div class="poster-preview__header">
@@ -769,6 +789,13 @@
                 </div>
             </div>
         `;
+
+        // 使用安全方法设置HTML
+        if (window.Xingyu && window.Xingyu.SecurityUtil) {
+            window.Xingyu.SecurityUtil.setInnerHTML(preview, previewHTML);
+        } else {
+            preview.innerHTML = previewHTML;
+        }
 
         // 添加样式
         const style = document.createElement('style');

@@ -24,8 +24,12 @@ function showLoading(message = '加载中...', type = 'spinner') {
         </div>
     `;
 
-    // 添加到页面
-    document.body.insertAdjacentHTML('beforeend', loadingHTML);
+    // 添加到页面（使用安全方法）
+    if (window.Xingyu && window.Xingyu.SecurityUtil) {
+        window.Xingyu.SecurityUtil.insertAdjacentHTML(document.body, 'beforeend', loadingHTML);
+    } else {
+        document.body.insertAdjacentHTML('beforeend', loadingHTML);
+    }
 
     // 防止页面滚动
     document.body.style.overflow = 'hidden';
@@ -139,8 +143,12 @@ function showToast(message, type = 'message--info', duration = 3000) {
         document.body.appendChild(toastContainer);
     }
 
-    // 添加toast
-    toastContainer.insertAdjacentHTML('beforeend', toastHTML);
+    // 添加toast（使用安全方法）
+    if (window.Xingyu && window.Xingyu.SecurityUtil) {
+        window.Xingyu.SecurityUtil.insertAdjacentHTML(toastContainer, 'beforeend', toastHTML);
+    } else {
+        toastContainer.insertAdjacentHTML('beforeend', toastHTML);
+    }
 
     // 添加动画（使用资源管理器）
     if (window.resourceManager) {
@@ -227,7 +235,12 @@ function showSkeleton(containerId, template = 'card', count = 3) {
     if (!container) return;
 
     const skeletonHTML = generateSkeletonHTML(template, count);
-    container.innerHTML = skeletonHTML;
+    // 使用安全方法设置HTML
+    if (window.Xingyu && window.Xingyu.SecurityUtil) {
+        window.Xingyu.SecurityUtil.setInnerHTML(container, skeletonHTML);
+    } else {
+        container.innerHTML = skeletonHTML;
+    }
     container.classList.add('skeleton-loading');
 }
 
@@ -296,7 +309,12 @@ function hideSkeleton(containerId, content) {
     container.classList.remove('skeleton-loading');
 
     if (content !== undefined) {
-        container.innerHTML = content;
+        // 使用安全方法设置HTML
+        if (window.Xingyu && window.Xingyu.SecurityUtil) {
+            window.Xingyu.SecurityUtil.setInnerHTML(container, content);
+        } else {
+            container.innerHTML = content;
+        }
     }
 }
 
@@ -356,7 +374,12 @@ function confirmDialog(message, title = '确认') {
             </div>
         `;
 
-        document.body.insertAdjacentHTML('beforeend', dialogHTML);
+        // 使用安全方法添加对话框
+        if (window.Xingyu && window.Xingyu.SecurityUtil) {
+            window.Xingyu.SecurityUtil.insertAdjacentHTML(document.body, 'beforeend', dialogHTML);
+        } else {
+            document.body.insertAdjacentHTML('beforeend', dialogHTML);
+        }
         document.body.style.overflow = 'hidden';
 
         // 存储resolve函数
