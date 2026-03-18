@@ -1,20 +1,59 @@
 {
   "name": "xingyu-h5",
-  "version": "2.0.0",
-  "description": "星语H5 - 专业命理测算工具平台",
+  "version": "2.0.1",
+  "description": "星语H5 - 专业命理测算工具平台，12个命理工具，纯H5实现",
   "main": "h5/index.html",
+  "homepage": "https://xingyu.app",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/xingyu-h5.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/xingyu-h5/issues"
+  },
   "scripts": {
     "start": "cd h5 && python3 -m http.server 8888 --bind 0.0.0.0",
-    "serve": "cd h5 && python3 -m http.server 8888 --bind 0.0.0.0"
+    "serve": "cd h5 && python3 -m http.server 8888 --bind 0.0.0.0",
+    "test": "echo \"运行测试...\" && node tests/run-tests.js",
+    "lint": "echo \"代码检查...\" && eslint h5/js/**/*.js",
+    "format": "echo \"代码格式化...\" && prettier --write h5/**/*.{js,css,html}",
+    "build": "echo \"构建生产版本...\" && node scripts/build.js",
+    "deploy": "vercel --prod"
   },
   "keywords": [
     "占星",
     "八字",
     "塔罗",
     "紫微斗数",
+    "梅花易数",
     "命理",
-    "H5"
+    "测算",
+    "H5",
+    "astrology",
+    "tarot",
+    "fortune-telling"
   ],
-  "author": "Claude Code",
-  "license": "MIT"
+  "author": {
+    "name": "肉肉",
+    "email": "rourou@xingyu.app",
+    "url": "https://xingyu.app"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "eslint": "^8.57.0",
+    "prettier": "^3.2.5"
+  },
+  "dependencies": {
+    "html2canvas": "^1.4.1"
+  },
+  "engines": {
+    "node": ">=14.0.0",
+    "python": ">=3.7.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead",
+    "not ie <= 11"
+  ]
 }
