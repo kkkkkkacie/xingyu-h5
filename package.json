@@ -51,10 +51,7 @@
     "jest-environment-jsdom": "^29.7.0",
     "prettier": "^3.2.5"
   },
-  "dependencies": {
-    "dompurify": "^3.0.6",
-    "html2canvas": "^1.4.1"
-  },
+
   "engines": {
     "node": ">=14.0.0",
     "python": ">=3.7.0"
