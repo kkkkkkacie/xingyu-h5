@@ -151,10 +151,32 @@ npm run format     # 代码格式化
 
 ## 📚 文档
 
-- [更新日志](CHANGELOG.md)
-- [部署文档](DEPLOYMENT.md)
-- [架构文档](ARCHITECTURE.md)
-- [贡献指南](CONTRIBUTING.md)
+### 核心文档
+
+| 文档 | 说明 |
+|------|------|
+| [开发指南](docs/DEVELOPMENT.md) | 开发入门、项目结构、代码规范 |
+| [API参考](docs/API.md) | 完整的API文档 |
+| [测试指南](docs/TESTING.md) | 单元测试、集成测试、E2E测试 |
+| [性能指南](docs/PERFORMANCE.md) | 性能优化最佳实践 |
+
+### 项目文档
+
+| 文档 | 说明 |
+|------|------|
+| [更新日志](CHANGELOG.md) | 版本更新记录 |
+| [部署文档](DEPLOYMENT.md) | 部署指南和配置 |
+| [架构文档](ARCHITECTURE.md) | 项目架构和技术栈 |
+| [贡献指南](CONTRIBUTING.md) | 贡献流程和规范 |
+| [文档中心](docs/README.md) | 完整文档索引 |
+
+### 快速链接
+
+- 📖 [完整文档](docs/README.md)
+- 🚀 [快速开始](docs/DEVELOPMENT.md#快速开始)
+- 💡 [API参考](docs/API.md)
+- 🧪 [测试指南](docs/TESTING.md)
+- ⚡ [性能优化](docs/PERFORMANCE.md)
 
 ---
 
