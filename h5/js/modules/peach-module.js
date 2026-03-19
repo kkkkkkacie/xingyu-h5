@@ -1,0 +1,177 @@
+/**
+ * 桃花运势模块 (Xingyu.Peach)
+ * 桃花运势 UI 交互模块
+ */
+var Xingyu = Xingyu || {};
+
+Xingyu.Peach = (function() {
+    'use strict';
+
+    // ============================================
+    // 私有状态
+    // ============================================
+
+    let currentGender = '女';
+    let peachFortune = null;
+
+    // ============================================
+    // 私有方法
+    // ============================================
+
+    // 初始化桃花运势页面
+    function initPeachPage() {
+        // 性别选择
+        document.querySelectorAll('.gender-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.gender-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                currentGender = this.dataset.gender;
+            });
+        });
+
+        // 查看运势按钮
+        document.getElementById('check-fortune-btn').addEventListener('click', checkFortune);
+
+        // 重新测算按钮
+        document.getElementById('retry-btn').addEventListener('click', resetFortune);
+
+        // 分享按钮
+        document.getElementById('share-result-btn').addEventListener('click', shareResult);
+    }
+
+    // 加载用户信息
+    function loadUserInfo() {
+        const userInfo = getData('xingyu:userInfo');
+        if (userInfo) {
+            if (userInfo.birthDate) {
+                document.getElementById('birth-date').value = userInfo.birthDate;
+            }
+            if (userInfo.gender) {
+                currentGender = userInfo.gender;
+                document.querySelectorAll('.gender-btn').forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.gender === userInfo.gender);
+                });
+            }
+        }
+    }
+
+    // 查看桃花运势
+    function checkFortune() {
+        const birthDate = document.getElementById('birth-date').value;
+
+        if (!birthDate) {
+            showToast('请选择您的生日', 'message--warning');
+            return;
+        }
+
+        // 显示加载动画
+        document.querySelector('.user-input-section').style.display = 'none';
+        document.querySelector('.loading-section').style.display = 'block';
+
+        // 计算桃花运势
+        setTimeout(() => {
+            peachFortune = calcPeachFortune(new Date(birthDate), currentGender);
+            showFortuneResult();
+        }, 1500);
+    }
+
+    // 显示运势结果
+    function showFortuneResult() {
+        // 隐藏加载动画，显示结果
+        document.querySelector('.loading-section').style.display = 'none';
+        document.querySelector('.fortune-result-section').style.display = 'block';
+
+        // 更新结果
+        document.getElementById('result-level-icon').textContent = peachFortune.level.icon;
+        document.getElementById('result-level-name').textContent = peachFortune.level.name;
+        document.getElementById('result-level-name').style.color = peachFortune.level.color;
+        document.getElementById('result-score').textContent = peachFortune.score + '分';
+        document.getElementById('poem-text').textContent = peachFortune.poem;
+        document.getElementById('detail-direction').textContent = peachFortune.direction.name;
+        document.getElementById('detail-color').textContent = `${peachFortune.color.name}（${peachFortune.color.meaning}）`;
+        document.getElementById('detail-zodiac').textContent = peachFortune.zodiac;
+        document.getElementById('detail-chinese-zodiac').textContent = peachFortune.chineseZodiac;
+        document.getElementById('advice-text').textContent = peachFortune.advice;
+
+        // 保存记录
+        saveFortuneRecord();
+    }
+
+    // 保存运势记录
+    function saveFortuneRecord() {
+        const records = getData('xingyu:peachFortuneRecords', []);
+        records.unshift({
+            gender: currentGender,
+            score: peachFortune.score,
+            level: peachFortune.level.name,
+            timestamp: new Date().toISOString()
+        });
+
+        // 只保留最近20条记录
+        if (records.length > 20) {
+            records.pop();
+        }
+
+        saveData('xingyu:peachFortuneRecords', records);
+    }
+
+    // 分享结果
+    function shareResult() {
+        const shareText = `🌸 桃花运势测算\n\n` +
+            `评分：${peachFortune.score}分\n` +
+            `${peachFortune.level.icon} ${peachFortune.level.name}\n\n` +
+            `🧭 桃花方位：${peachFortune.direction.name}\n` +
+            `🎨 桃花颜色：${peachFortune.color.name}\n\n` +
+            `📜 ${peachFortune.poem}\n\n` +
+            `💡 ${peachFortune.advice}\n\n` +
+            `来自星语 - 专业命理测算平台`;
+
+        if (navigator.share) {
+            navigator.share({
+                title: '桃花运势',
+                text: shareText
+            }).catch(() => {
+                shareToClipboard(shareText);
+            });
+        } else {
+            shareToClipboard(shareText);
+        }
+    }
+
+    // 重置运势测算
+    function resetFortune() {
+        peachFortune = null;
+        document.querySelector('.fortune-result-section').style.display = 'none';
+        document.querySelector('.user-input-section').style.display = 'block';
+    }
+
+    // ============================================
+    // 页面初始化
+    // ============================================
+
+    document.addEventListener('DOMContentLoaded', function() {
+        initPeachPage();
+        loadUserInfo();
+    });
+
+    // ============================================
+    // 暴露公共 API
+    // ============================================
+
+    return {
+        initPeachPage,
+        loadUserInfo,
+        checkFortune,
+        showFortuneResult,
+        saveFortuneRecord,
+        shareResult,
+        resetFortune
+    };
+})();
+
+// 兼容 HTML 中内联引用
+window.checkFortune = Xingyu.Peach.checkFortune;
+window.shareResult = Xingyu.Peach.shareResult;
+window.resetFortune = Xingyu.Peach.resetFortune;
+
+console.log('✅ Xingyu.Peach 模块已加载');
