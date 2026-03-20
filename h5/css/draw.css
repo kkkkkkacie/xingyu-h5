@@ -15,20 +15,20 @@
     position: relative;
     width: 200px;
     height: 280px;
-    background: linear-gradient(180deg, #8B4513 0%, #654321 100%);
+    background: linear-gradient(180deg, #8b4513 0%, #654321 100%);
     border-radius: var(--radius-xl) var(--radius-xl) var(--radius-sm) var(--radius-sm);
     box-shadow: 0 8px 20px rgba(139, 69, 19, 0.4);
     display: flex;
     flex-direction: column;
     align-items: center;
     padding: var(--spacing-md);
-    border: 4px solid #D2691E;
+    border: 4px solid #d2691e;
 }
 
 .lot-cover {
     width: 100%;
     height: 60px;
-    background: linear-gradient(135deg, #D4AF37, #FFD700);
+    background: linear-gradient(135deg, #d4af37, #ffd700);
     border-radius: var(--radius-md);
     display: flex;
     align-items: center;
@@ -40,7 +40,7 @@
 .lot-cover-text {
     font-size: 1.2rem;
     font-weight: 700;
-    color: #5D4037;
+    color: #5d4037;
 }
 
 .lot-sticks {
@@ -55,7 +55,7 @@
 .lot-stick {
     width: 12px;
     height: 180px;
-    background: linear-gradient(180deg, #D4AF37 0%, #B8860B 100%);
+    background: linear-gradient(180deg, #d4af37 0%, #b8860b 100%);
     border-radius: var(--radius-sm);
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
     transform-origin: bottom center;
@@ -88,34 +88,66 @@
 }
 
 @keyframes shake {
-    0%, 100% { transform: rotate(0deg); }
-    25% { transform: rotate(-5deg); }
-    75% { transform: rotate(5deg); }
+    0%,
+    100% {
+        transform: rotate(0deg);
+    }
+    25% {
+        transform: rotate(-5deg);
+    }
+    75% {
+        transform: rotate(5deg);
+    }
 }
 
 @keyframes stickRise1 {
-    0%, 100% { transform: translateY(0) rotate(0deg); }
-    50% { transform: translateY(-20px) rotate(10deg); }
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-20px) rotate(10deg);
+    }
 }
 
 @keyframes stickRise2 {
-    0%, 100% { transform: translateY(0) rotate(0deg); }
-    50% { transform: translateY(-30px) rotate(-8deg); }
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-30px) rotate(-8deg);
+    }
 }
 
 @keyframes stickRise3 {
-    0%, 100% { transform: translateY(0) rotate(0deg); }
-    50% { transform: translateY(-25px) rotate(12deg); }
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-25px) rotate(12deg);
+    }
 }
 
 @keyframes stickRise4 {
-    0%, 100% { transform: translateY(0) rotate(0deg); }
-    50% { transform: translateY(-35px) rotate(-7deg); }
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-35px) rotate(-7deg);
+    }
 }
 
 @keyframes stickRise5 {
-    0%, 100% { transform: translateY(0) rotate(0deg); }
-    50% { transform: translateY(-28px) rotate(9deg); }
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-28px) rotate(9deg);
+    }
 }
 
 /* 结果样式 */
@@ -147,27 +179,27 @@
 }
 
 .lot-result[data-fortune="上上签"] {
-    background: linear-gradient(135deg, #4CAF50, #8BC34A);
+    background: linear-gradient(135deg, #4caf50, #8bc34a);
     color: white;
 }
 
 .lot-result[data-fortune="上签"] {
-    background: linear-gradient(135deg, #8BC34A, #CDDC39);
+    background: linear-gradient(135deg, #8bc34a, #cddc39);
     color: white;
 }
 
 .lot-result[data-fortune="中平签"] {
-    background: linear-gradient(135deg, #FFC107, #FF9800);
+    background: linear-gradient(135deg, #ffc107, #ff9800);
     color: white;
 }
 
 .lot-result[data-fortune="下签"] {
-    background: linear-gradient(135deg, #FF5722, #F44336);
+    background: linear-gradient(135deg, #ff5722, #f44336);
     color: white;
 }
 
 .lot-result[data-fortune="下下签"] {
-    background: linear-gradient(135deg, #F44336, #C62828);
+    background: linear-gradient(135deg, #f44336, #c62828);
     color: white;
 }
 
@@ -225,8 +257,8 @@
     border-radius: var(--radius-xl);
     margin-bottom: var(--spacing-lg);
     text-align: center;
-    background: rgba(76, 175, 80, 0.15);
-    border: 2px solid #4CAF50;
+    background: rgba(52, 211, 153, 0.15);
+    border: 2px solid var(--success-color);
     transition: all var(--transition-normal);
 }
 
@@ -242,7 +274,175 @@
 .verdict-result {
     font-size: 1.5rem;
     font-weight: 700;
-    color: #4CAF50;
+    color: var(--success-color);
+}
+
+/* ============================================
+   增强解读样式 v2.0
+   ============================================ */
+
+/* 解签内容增强 */
+.interpretation .main-interpretation {
+    font-size: 1.1rem;
+    color: var(--text-primary);
+    font-weight: 600;
+    margin-bottom: var(--spacing-sm);
+    line-height: 1.6;
+}
+
+.interpretation .specific-meaning {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    padding-left: var(--spacing-md);
+    border-left: 3px solid var(--primary-color);
+}
+
+/* 行动指南 */
+.actions-box {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+}
+
+.actions-box h3 {
+    font-size: 1.2rem;
+    margin-bottom: var(--spacing-md);
+    color: var(--text-primary);
+}
+
+.actions-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.actions-list li {
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--glass-bg);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--spacing-sm);
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    position: relative;
+    padding-left: 2.5rem;
+    transition: all var(--transition-fast);
+}
+
+.actions-list li:hover {
+    background: var(--bg-card-hover);
+    transform: translateX(5px);
+}
+
+.actions-list li::before {
+    content: "✓";
+    position: absolute;
+    left: var(--spacing-md);
+    color: var(--success-color, #4caf50);
+    font-weight: bold;
+}
+
+/* 幸运指南 */
+.lucky-box {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(236, 72, 153, 0.1));
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+}
+
+.lucky-box h3 {
+    font-size: 1.2rem;
+    margin-bottom: var(--spacing-md);
+    color: var(--text-primary);
+    text-align: center;
+}
+
+.lucky-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-md);
+}
+
+.lucky-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: var(--spacing-md);
+    background: var(--glass-bg);
+    border-radius: var(--radius-lg);
+}
+
+.lucky-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: var(--spacing-xs);
+}
+
+.lucky-value {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+/* 警示框 */
+.warning-box {
+    background: rgba(251, 191, 36, 0.1);
+    border: 1px solid rgba(251, 191, 36, 0.3);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+    border-left: 4px solid var(--accent-color, #fbbf24);
+}
+
+.warning-text {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin: 0;
+    font-style: italic;
+}
+
+/* 签文类型样式 */
+.lot-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.lot-result {
+    font-size: 1.8rem;
+    font-weight: 700;
+    padding: var(--spacing-sm) var(--spacing-lg);
+    border-radius: var(--radius-lg);
+    display: inline-block;
+}
+
+.lot-result.supreme-good {
+    background: linear-gradient(135deg, #ffd700, #ffa500);
+    color: #5d4037;
+    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+}
+
+.lot-result.good {
+    background: linear-gradient(135deg, #4caf50, #8bc34a);
+    color: white;
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+}
+
+.lot-result.neutral {
+    background: linear-gradient(135deg, #ffc107, #ff9800);
+    color: white;
+    box-shadow: 0 4px 15px rgba(255, 193, 7, 0.3);
+}
+
+.lot-result.poor {
+    background: linear-gradient(135deg, #ff9800, #f44336);
+    color: white;
+    box-shadow: 0 4px 15px rgba(244, 67, 54, 0.3);
 }
 
 /* 响应式 */
@@ -264,5 +464,18 @@
     .lot-result {
         font-size: 1.4rem;
         padding: var(--spacing-sm) var(--spacing-md);
+    }
+
+    .lucky-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .verdict-banner {
+        flex-direction: column;
+        gap: var(--spacing-md);
+    }
+
+    .verdict-icon {
+        font-size: 2.5rem;
     }
 }

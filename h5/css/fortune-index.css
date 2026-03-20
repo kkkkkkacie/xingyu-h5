@@ -179,7 +179,7 @@
     font-size: 2rem;
     font-weight: 700;
     margin: var(--spacing-md) 0;
-    background: linear-gradient(135deg, var(--accent-color), #D97706);
+    background: linear-gradient(135deg, var(--accent-color), #d97706);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -384,11 +384,11 @@
 }
 
 .yiji-yi {
-    border-color: #4CAF50;
+    border-color: var(--success-color);
 }
 
 .yiji-ji {
-    border-color: #F44336;
+    border-color: var(--error-color);
 }
 
 .yiji-box h4 {
@@ -412,13 +412,13 @@
 }
 
 .yi-tag {
-    background: rgba(76, 175, 80, 0.15);
-    color: #4CAF50;
+    background: rgba(52, 211, 153, 0.15);
+    color: var(--success-color);
 }
 
 .ji-tag {
-    background: rgba(244, 67, 54, 0.15);
-    color: #F44336;
+    background: rgba(248, 113, 113, 0.15);
+    color: var(--error-color);
 }
 
 .chongsha-info {
@@ -458,23 +458,23 @@
 }
 
 .hour-daji {
-    border-color: #4CAF50;
-    background: linear-gradient(135deg, rgba(76, 175, 80, 0.1), rgba(76, 175, 80, 0.05));
+    border-color: var(--success-color);
+    background: linear-gradient(135deg, rgba(52, 211, 153, 0.1), rgba(52, 211, 153, 0.05));
 }
 
 .hour-ji {
-    border-color: #8BC34A;
-    background: linear-gradient(135deg, rgba(139, 188, 74, 0.1), rgba(139, 188, 74, 0.05));
+    border-color: #8bc34a;
+    background: linear-gradient(135deg, rgba(139, 195, 74, 0.1), rgba(139, 195, 74, 0.05));
 }
 
 .hour-ping {
-    border-color: #FFC107;
-    background: linear-gradient(135deg, rgba(255, 193, 7, 0.1), rgba(255, 193, 7, 0.05));
+    border-color: var(--warning-color);
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.1), rgba(251, 191, 36, 0.05));
 }
 
 .hour-xiong {
-    border-color: #F44336;
-    background: linear-gradient(135deg, rgba(244, 67, 54, 0.1), rgba(244, 67, 54, 0.05));
+    border-color: var(--error-color);
+    background: linear-gradient(135deg, rgba(248, 113, 113, 0.1), rgba(248, 113, 113, 0.05));
 }
 
 .hour-name {
@@ -496,10 +496,18 @@
     margin-bottom: var(--spacing-xs);
 }
 
-.hour-daji .hour-level { color: #4CAF50; }
-.hour-ji .hour-level { color: #8BC34A; }
-.hour-ping .hour-level { color: #FFC107; }
-.hour-xiong .hour-level { color: #F44336; }
+.hour-daji .hour-level {
+    color: var(--success-color);
+}
+.hour-ji .hour-level {
+    color: #8bc34a;
+}
+.hour-ping .hour-level {
+    color: var(--warning-color);
+}
+.hour-xiong .hour-level {
+    color: var(--error-color);
+}
 
 .hour-score {
     font-size: 0.85rem;
@@ -635,5 +643,67 @@
 
     .advice-card {
         padding: var(--spacing-md);
+    }
+}
+
+/* ============================================
+   精简版运势样式
+   ============================================ */
+
+/* 精简版分类运势容器 */
+.category-fortunes-simple {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md);
+}
+
+/* 精简版运势项 */
+.fortune-item-simple {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: var(--spacing-md);
+    gap: var(--spacing-xs);
+}
+
+.fortune-item-simple .fortune-icon {
+    font-size: 1.8rem;
+    margin-right: 0;
+}
+
+.fortune-item-simple .fortune-name {
+    font-size: 0.9rem;
+    justify-content: center;
+}
+
+.fortune-item-simple .fortune-level {
+    font-size: 0.85rem;
+    padding: 2px 8px;
+    border-radius: var(--radius-sm);
+    background: var(--glass-bg);
+}
+
+/* 移动端精简版 */
+@media (max-width: 480px) {
+    .category-fortunes-simple {
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--spacing-xs);
+    }
+
+    .fortune-item-simple {
+        padding: var(--spacing-sm);
+    }
+
+    .fortune-item-simple .fortune-icon {
+        font-size: 1.5rem;
+    }
+
+    .fortune-item-simple .fortune-name {
+        font-size: 0.8rem;
+    }
+
+    .fortune-item-simple .fortune-level {
+        font-size: 0.75rem;
     }
 }

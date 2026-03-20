@@ -4,7 +4,7 @@
  */
 var Xingyu = Xingyu || {};
 
-Xingyu.Fortune = (function() {
+Xingyu.Fortune = (function () {
     'use strict';
 
     // ============================================
@@ -91,13 +91,13 @@ Xingyu.Fortune = (function() {
         if ([1, 11, 21].includes(dayOfMonth)) baseScore += 5;
 
         const categories = {
-            love: { score: Core.normalizeScore(baseScore + Core.randomRange(-8, 12)), icon: '💕', name: '爱情' },
-            career: { score: Core.normalizeScore(baseScore + Core.randomRange(-5, 10)), icon: '💼', name: '事业' },
-            wealth: { score: Core.normalizeScore(baseScore + Core.randomRange(-12, 8)), icon: '💰', name: '财运' },
-            health: { score: Core.normalizeScore(baseScore + Core.randomRange(-5, 10)), icon: '❤️', name: '健康' },
-            study: { score: Core.normalizeScore(baseScore + Core.randomRange(-8, 12)), icon: '📚', name: '学业' },
-            social: { score: Core.normalizeScore(baseScore + Core.randomRange(-10, 10)), icon: '👥', name: '人际' },
-            peach: { score: Core.normalizeScore(baseScore + Core.randomRange(-10, 15)), icon: '🌸', name: '桃花' }
+            love: { score: Core.normalizeScore(baseScore), icon: '💕', name: '爱情' },
+            career: { score: Core.normalizeScore(baseScore), icon: '💼', name: '事业' },
+            wealth: { score: Core.normalizeScore(baseScore), icon: '💰', name: '财运' },
+            health: { score: Core.normalizeScore(baseScore), icon: '❤️', name: '健康' },
+            study: { score: Core.normalizeScore(baseScore), icon: '📚', name: '学业' },
+            social: { score: Core.normalizeScore(baseScore), icon: '👥', name: '人际' },
+            peach: { score: Core.normalizeScore(baseScore), icon: '🌸', name: '桃花' }
         };
 
         const overallScore = Math.round(Object.values(categories).reduce((sum, cat) => sum + cat.score, 0) / 7);
@@ -448,31 +448,31 @@ Xingyu.Fortune = (function() {
             love: {
                 name: '爱情',
                 icon: '💕',
-                score: Core.normalizeScore(baseScore + Core.randomRange(-10, 15)),
+                score: Core.normalizeScore(baseScore),
                 description: getZodiacAdvice('love', baseScore)
             },
             career: {
                 name: '事业',
                 icon: '💼',
-                score: Core.normalizeScore(baseScore + Core.randomRange(-5, 10)),
+                score: Core.normalizeScore(baseScore),
                 description: getZodiacAdvice('career', baseScore)
             },
             wealth: {
                 name: '财运',
                 icon: '💰',
-                score: Core.normalizeScore(baseScore + Core.randomRange(-15, 10)),
+                score: Core.normalizeScore(baseScore),
                 description: getZodiacAdvice('wealth', baseScore)
             },
             health: {
                 name: '健康',
                 icon: '❤️',
-                score: Core.normalizeScore(baseScore + Core.randomRange(-5, 10)),
+                score: Core.normalizeScore(baseScore),
                 description: getZodiacAdvice('health', baseScore)
             },
             study: {
                 name: '学业',
                 icon: '📚',
-                score: Core.normalizeScore(baseScore + Core.randomRange(-10, 15)),
+                score: Core.normalizeScore(baseScore),
                 description: getZodiacAdvice('study', baseScore)
             }
         };
@@ -522,31 +522,31 @@ Xingyu.Fortune = (function() {
             love: {
                 name: '爱情',
                 icon: '💕',
-                score: Core.normalizeScore(baseScore + Core.randomRange(-10, 15)),
+                score: Core.normalizeScore(baseScore),
                 description: getChineseZodiacAdvice('love', baseScore)
             },
             career: {
                 name: '事业',
                 icon: '💼',
-                score: Core.normalizeScore(baseScore + Core.randomRange(-5, 10)),
+                score: Core.normalizeScore(baseScore),
                 description: getChineseZodiacAdvice('career', baseScore)
             },
             wealth: {
                 name: '财运',
                 icon: '💰',
-                score: Core.normalizeScore(baseScore + Core.randomRange(-15, 10)),
+                score: Core.normalizeScore(baseScore),
                 description: getChineseZodiacAdvice('wealth', baseScore)
             },
             health: {
                 name: '健康',
                 icon: '❤️',
-                score: Core.normalizeScore(baseScore + Core.randomRange(-5, 10)),
+                score: Core.normalizeScore(baseScore),
                 description: getChineseZodiacAdvice('health', baseScore)
             },
             study: {
                 name: '学业',
                 icon: '📚',
-                score: Core.normalizeScore(baseScore + Core.randomRange(-10, 15)),
+                score: Core.normalizeScore(baseScore),
                 description: getChineseZodiacAdvice('study', baseScore)
             }
         };

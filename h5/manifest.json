@@ -1,0 +1,109 @@
+{
+  "name": "星语 - 专业命理测算工具平台",
+  "short_name": "星语",
+  "description": "紫微斗数、塔罗占卜、梅花易数等12+专业命理工具，免费在线测算",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a1a",
+  "theme_color": "#6366f1",
+  "orientation": "portrait",
+  "scope": "/",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "categories": ["lifestyle", "entertainment", "utilities"],
+  "icons": [
+    {
+      "src": "/assets/images/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/images/icons/icon-72.png",
+      "sizes": "72x72",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/images/icons/icon-96.png",
+      "sizes": "96x96",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/images/icons/icon-128.png",
+      "sizes": "128x128",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/images/icons/icon-144.png",
+      "sizes": "144x144",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/images/icons/icon-152.png",
+      "sizes": "152x152",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/images/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/images/icons/icon-384.png",
+      "sizes": "384x384",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/images/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/assets/images/screenshots/home.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "label": "星语首页"
+    },
+    {
+      "src": "/assets/images/screenshots/tarot.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "label": "塔罗占卜"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "今日运势",
+      "short_name": "运势",
+      "description": "查看今日运势",
+      "url": "/#daily",
+      "icons": [{ "src": "/assets/images/icons/fortune-96.png", "sizes": "96x96" }]
+    },
+    {
+      "name": "塔罗占卜",
+      "short_name": "塔罗",
+      "description": "开始塔罗占卜",
+      "url": "/tools/tarot.html",
+      "icons": [{ "src": "/assets/images/icons/tarot-96.png", "sizes": "96x96" }]
+    },
+    {
+      "name": "生辰八字",
+      "short_name": "八字",
+      "description": "计算生辰八字",
+      "url": "/tools/bazi.html",
+      "icons": [{ "src": "/assets/images/icons/bazi-96.png", "sizes": "96x96" }]
+    }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false
+}

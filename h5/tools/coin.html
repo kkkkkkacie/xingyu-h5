@@ -1,151 +1,164 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>抛硬币 - 星语</title>
-    <meta name="description" content="在线抛硬币，帮助您做出决定，支持单次和多次抛掷">
+    <head>
+        <meta charset="UTF-8" />
 
-    <!-- 样式 -->
-    <link rel="stylesheet" href="../css/variables.css">
-    <link rel="stylesheet" href="../css/common.css">
-    <link rel="stylesheet" href="../css/coin.css">
-    <link rel="stylesheet" href="../css/mobile.css">
-</head>
-<body>
-    <!-- 头部导航 -->
-    <header class="tool-header">
-        <a href="/" class="back-btn">← 返回</a>
-        <h1 class="tool-title">🪙 抛硬币</h1>
-    </header>
+        <!-- 安全策略：CSP -->
+        <meta
+            http-equiv="Content-Security-Policy"
+            content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https:; frame-src 'none'; object-src 'none'"
+        />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+        <title>抛硬币 - 星语</title>
+        <meta name="description" content="在线抛硬币，帮助您做出决定，支持单次和多次抛掷" />
 
-    <!-- 主内容 -->
-    <main class="tool-main">
-        <!-- 硬币类型选择 -->
-        <section class="coin-types-section">
-            <h2 class="section-title">选择硬币类型</h2>
-            <div class="coin-types-grid">
-                <button class="coin-type-btn active" data-type="normal">
-                    <div class="coin-preview gold">🪙</div>
-                    <div class="coin-type-name">普通硬币</div>
-                    <div class="coin-type-desc">正面-yes/反面-no</div>
-                </button>
-                <button class="coin-type-btn" data-type="lucky">
-                    <div class="coin-preview pink">🎀</div>
-                    <div class="coin-type-name">幸运硬币</div>
-                    <div class="coin-type-desc">幸运/吉祥</div>
-                </button>
-            </div>
-        </section>
+        <!-- 样式 -->
+        <link rel="stylesheet" href="../css/variables.css" />
+        <link rel="stylesheet" href="../css/common.css" />
+        <link rel="stylesheet" href="../css/coin.css" />
+        <link rel="stylesheet" href="../css/theme-selector.css" />
+        <link rel="stylesheet" href="../css/mobile.css" />
+    </head>
+    <body>
+        <nav class="tool-nav">
+            <button class="theme-nav-btn" onclick="Xingyu.Theme.toggleSelector()" title="切换主题">🎨</button>
+            <a href="/">← 返回首页</a>
+            <span>抛硬币</span>
+        </nav>
 
-        <!-- 问题输入 -->
-        <section class="coin-input-section">
-            <div class="input-card">
-                <div class="input-group">
-                    <label for="coin-question">您的问题（可选）</label>
-                    <input type="text" id="coin-question" class="input"
-                        placeholder="例如：今天要不要去见他？今晚吃什么？">
-                </div>
-
-                <div class="input-group">
-                    <label for="coin-count">抛硬币次数</label>
-                    <div class="count-selector">
-                        <button class="count-btn" data-count="1">1次</button>
-                        <button class="count-btn" data-count="3">3次</button>
-                        <button class="count-btn active" data-count="5">5次</button>
-                        <button class="count-btn" data-count="10">10次</button>
-                    </div>
-                </div>
-
-                <button id="flip-coin-btn" class="btn button--primary button--large">
-                    🪙 开始抛硬币
-                </button>
-            </div>
-        </section>
-
-        <!-- 硬币动画区域 -->
-        <section class="coin-animation-section" style="display: none;">
-            <div class="coin-container">
-                <div class="coin" id="coin">
-                    <div class="coin-side coin-front">
-                        <div class="coin-content">
-                            <div class="coin-text" id="coin-front-text">正面</div>
-                        </div>
-                    </div>
-                    <div class="coin-side coin-back">
-                        <div class="coin-content">
-                            <div class="coin-text" id="coin-back-text">反面</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="flip-status" id="flip-status">抛硬币中...</div>
-        </section>
-
-        <!-- 结果显示区域 -->
-        <section class="coin-result-section" style="display: none;">
-            <div class="result-card">
-                <h2 class="chart-result__title">抛硬币结果</h2>
-
-                <!-- 单次结果 -->
-                <div id="single-result" class="single-result" style="display: none;">
-                    <div class="final-coin" id="final-coin">
-                        <div class="final-coin-content" id="final-coin-content">正面</div>
-                    </div>
-                    <div class="result-suggestion" id="result-suggestion"></div>
-                </div>
-
-                <!-- 多次结果 -->
-                <div id="multiple-result" class="multiple-result" style="display: none;">
-                    <div class="results-summary">
-                        <div class="summary-item heads">
-                            <div class="summary-icon">🪙</div>
-                            <div class="summary-label" id="summary-heads-label">正面</div>
-                            <div class="summary-count" id="summary-heads-count">0</div>
-                            <div class="summary-percent" id="summary-heads-percent">0%</div>
-                        </div>
-                        <div class="summary-item tails">
-                            <div class="summary-icon">🔄</div>
-                            <div class="summary-label" id="summary-tails-label">反面</div>
-                            <div class="summary-count" id="summary-tails-count">0</div>
-                            <div class="summary-percent" id="summary-tails-percent">0%</div>
-                        </div>
-                    </div>
-
-                    <div class="results-list" id="results-list"></div>
-                </div>
-
-                <!-- 操作按钮 -->
-                <div class="result-actions">
-                    <button id="share-result-btn" class="btn button--secondary">
-                        📤 分享结果
+        <!-- 主内容 -->
+        <main class="tool-main">
+            <!-- 硬币类型选择 -->
+            <section class="coin-types-section">
+                <h2 class="section-title">选择硬币类型</h2>
+                <div class="coin-types-grid">
+                    <button class="coin-type-btn active" data-type="normal">
+                        <div class="coin-preview gold">🪙</div>
+                        <div class="coin-type-name">普通硬币</div>
+                        <div class="coin-type-desc">正面-yes/反面-no</div>
                     </button>
-                    <button id="retry-btn" class="btn button--primary">
-                        🔄 再抛一次
+                    <button class="coin-type-btn" data-type="lucky">
+                        <div class="coin-preview pink">🎀</div>
+                        <div class="coin-type-name">幸运硬币</div>
+                        <div class="coin-type-desc">幸运/吉祥</div>
                     </button>
                 </div>
-            </div>
-        </section>
+            </section>
 
-        <!-- 历史记录 -->
-        <section class="coin-history-section">
-            <div class="history-card">
-                <div class="history-header">
-                    <h3>📊 历史记录</h3>
-                    <button id="clear-history-btn" class="btn button--small button--secondary">清空</button>
-                </div>
-                <div id="history-list" class="history-list">
-                    <p class="empty-history">暂无历史记录</p>
-                </div>
-            </div>
-        </section>
-    </main>
+            <!-- 问题输入 -->
+            <section class="coin-input-section">
+                <div class="input-card">
+                    <div class="input-group">
+                        <label for="coin-question">您的问题（可选）</label>
+                        <input type="text" id="coin-question" class="input" placeholder="例如：今天要不要去见他？今晚吃什么？" />
+                    </div>
 
-    <!-- 脚本 -->
-    <script src="../js/utils/shared-metadata.js"></script>
-    <script src="../js/utils/ui-helpers.js"></script>
-    <script src="../js/utils/common.js"></script>
-    <script src="../js/data/coin-data.js"></script>
-    <script src="../js/modules/coin-module.js"></script>
-</body>
+                    <div class="input-group">
+                        <label for="coin-count">抛硬币次数</label>
+                        <div class="count-selector">
+                            <button class="count-btn" data-count="1">1次</button>
+                            <button class="count-btn" data-count="3">3次</button>
+                            <button class="count-btn active" data-count="5">5次</button>
+                            <button class="count-btn" data-count="10">10次</button>
+                        </div>
+                    </div>
+
+                    <button id="flip-coin-btn" class="btn button--primary button--large">🪙 开始抛硬币</button>
+                </div>
+            </section>
+
+            <!-- 硬币动画区域 -->
+            <section class="coin-animation-section" style="display: none">
+                <div class="coin-container">
+                    <div class="coin" id="coin">
+                        <div class="coin-side coin-front">
+                            <div class="coin-content">
+                                <div class="coin-text" id="coin-front-text">正面</div>
+                            </div>
+                        </div>
+                        <div class="coin-side coin-back">
+                            <div class="coin-content">
+                                <div class="coin-text" id="coin-back-text">反面</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-status" id="flip-status">抛硬币中...</div>
+            </section>
+
+            <!-- 结果显示区域 -->
+            <section class="coin-result-section" style="display: none">
+                <div class="result-card">
+                    <h2 class="chart-result__title">抛硬币结果</h2>
+
+                    <!-- 单次结果 - 增强版 -->
+                    <div id="single-result" class="single-result" style="display: none">
+                        <div class="final-coin" id="final-coin">
+                            <div class="final-coin-content" id="final-coin-content">正面</div>
+                        </div>
+                        <div class="result-suggestion" id="result-suggestion">
+                            <!-- 动态生成详细解读 -->
+                        </div>
+                    </div>
+
+                    <!-- 多次结果 -->
+                    <div id="multiple-result" class="multiple-result" style="display: none">
+                        <div class="results-summary">
+                            <div class="summary-item heads">
+                                <div class="summary-icon">🪙</div>
+                                <div class="summary-label" id="summary-heads-label">正面</div>
+                                <div class="summary-count" id="summary-heads-count">0</div>
+                                <div class="summary-percent" id="summary-heads-percent">0%</div>
+                            </div>
+                            <div class="summary-item tails">
+                                <div class="summary-icon">🔄</div>
+                                <div class="summary-label" id="summary-tails-label">反面</div>
+                                <div class="summary-count" id="summary-tails-count">0</div>
+                                <div class="summary-percent" id="summary-tails-percent">0%</div>
+                            </div>
+                        </div>
+
+                        <div class="results-list" id="results-list"></div>
+                    </div>
+
+                    <!-- 操作按钮 -->
+                    <div class="result-actions">
+                        <button id="share-result-btn" class="btn button--secondary">📤 分享结果</button>
+                        <button id="retry-btn" class="btn button--primary">🔄 再抛一次</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 历史记录 -->
+            <section class="coin-history-section">
+                <div class="history-card">
+                    <div class="history-header">
+                        <h3>📊 历史记录</h3>
+                        <button id="clear-history-btn" class="btn button--small button--secondary">清空</button>
+                    </div>
+                    <div id="history-list" class="history-list">
+                        <p class="empty-history">暂无历史记录</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <p>© 2026 星语 - 专业命理测算平台</p>
+                <p class="disclaimer">⚠️ 本工具仅供娱乐参考</p>
+            </div>
+        </footer>
+
+        <!-- 脚本 -->
+        <!-- Theme module - load first for consistent theming -->
+        <script src="../js/modules/theme-module.js"></script>
+        <script src="../js/utils/shared-metadata.js"></script>
+        <script src="../js/utils/ui-components.js"></script>
+        <script src="../js/utils/ui-helpers.js"></script>
+        <script src="../js/utils/common.js"></script>
+        <script src="../js/data/coin-data.js"></script>
+        <script src="../js/modules/coin-module.js"></script>
+        <script src="../js/modules/history-module.js"></script>
+    </body>
 </html>

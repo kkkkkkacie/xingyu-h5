@@ -4,7 +4,7 @@
  * 提供统一的错误捕获、处理和上报机制
  */
 
-(function(window) {
+(function (window) {
     'use strict';
 
     // ========== 错误级别定义 ==========
@@ -266,7 +266,7 @@
 
         // 包装函数，自动捕获错误
         wrap(fn, context = 'Unknown') {
-            return function(...args) {
+            return function (...args) {
                 try {
                     return fn.apply(this, args);
                 } catch (error) {
@@ -282,7 +282,7 @@
 
         // 包装异步函数
         wrapAsync(fn, context = 'Unknown') {
-            return async function(...args) {
+            return async function (...args) {
                 try {
                     return await fn.apply(this, args);
                 } catch (error) {

@@ -4,7 +4,7 @@
  */
 var Xingyu = Xingyu || {};
 
-Xingyu.Meihua = (function() {
+Xingyu.Meihua = (function () {
     'use strict';
 
     // ============================================
@@ -96,7 +96,7 @@ Xingyu.Meihua = (function() {
     // ============================================
 
     function seededRandom(seed) {
-        return function() {
+        return function () {
             seed = (seed * 9301 + 49297) % 233280;
             return seed / 233280;
         };
@@ -155,13 +155,13 @@ Xingyu.Meihua = (function() {
                 luck: '凶（受克制）',
                 verdict: '❌ 暂不建议 - 等待时机'
             };
-        } else {
-            return {
-                text: `${wuxing1}与${wuxing2}`,
-                luck: '平（一般）',
-                verdict: '⚖️ 保持观望 - 多做准备'
-            };
         }
+        return {
+            text: `${wuxing1}与${wuxing2}`,
+            luck: '平（一般）',
+            verdict: '⚖️ 保持观望 - 多做准备'
+        };
+
     }
 
     function generateSimpleAdvice(relation, guaInfo) {
@@ -177,9 +177,9 @@ Xingyu.Meihua = (function() {
             return `运势一般，需要谨慎。${guaInfo.nature} 建议多做准备，三思而后行，不要冲动做决定。把握好分寸很重要。`;
         } else if (verdict.includes('❌')) {
             return `当前运势不佳。${guaInfo.nature} 这不是行动的好时机，建议暂时按兵不动，多观察、多反思，等待更好的机会。`;
-        } else {
-            return `${guaInfo.nature} 保持平常心，顺势而为，好自为之。`;
         }
+        return `${guaInfo.nature} 保持平常心，顺势而为，好自为之。`;
+
     }
 
     // ============================================
@@ -235,6 +235,19 @@ Xingyu.Meihua = (function() {
         const relation = getWuxingRelation(upperWuxing, lowerWuxing);
         const simpleAdvice = generateSimpleAdvice(relation, guaInfo);
 
+        // 计算变卦
+        const biangua = calculateBiangua(result.upperGua, result.lowerGua, result.movingLine);
+        const bianguaInfo = getGuaInfo(biangua.upperGua, biangua.lowerGua);
+
+        // 获取动爻详解
+        const movingLineDetail = getMovingLineDetail(result.upperGua, result.lowerGua, result.movingLine);
+
+        // 生成详细解读
+        const detailedInterpretation = generateDetailedInterpretation(result, guaInfo, bianguaInfo, relation, movingLineDetail);
+
+        // 生成综合批语（核心新增功能）
+        const comprehensiveVerdict = generateComprehensiveVerdict(guaInfo, bianguaInfo, relation, movingLineDetail, result);
+
         return {
             ...guaInfo,
             upperGua: result.upperGua,
@@ -246,10 +259,352 @@ Xingyu.Meihua = (function() {
             wuxingRelation: relation.text,
             luck: relation.luck,
             verdict: relation.verdict,
+            comprehensiveVerdict: comprehensiveVerdict,
             nature: simpleAdvice,
+            biangua: biangua,
+            bianguaInfo: bianguaInfo,
+            movingLineDetail: movingLineDetail,
+            detailedInterpretation: detailedInterpretation,
             seed: result.seed,
             method: result.method
         };
+    }
+
+    // 生成综合批语（白话版，有明确指向性）
+    function generateComprehensiveVerdict(guaInfo, bianguaInfo, relation, movingLineDetail, result) {
+        // 提取吉凶等级
+        let luckLevel = '中平';
+        let luckIcon = '⚖️';
+        let luckColor = '#607D8B';
+
+        if (relation.verdict.includes('✅')) {
+            luckLevel = '大吉';
+            luckIcon = '✅';
+            luckColor = '#4CAF50';
+        } else if (relation.verdict.includes('👍')) {
+            luckLevel = '吉';
+            luckIcon = '👍';
+            luckColor = '#8BC34A';
+        } else if (relation.verdict.includes('⚠️')) {
+            luckLevel = '小凶';
+            luckIcon = '⚠️';
+            luckColor = '#FFC107';
+        } else if (relation.verdict.includes('❌')) {
+            luckLevel = '凶';
+            luckIcon = '❌';
+            luckColor = '#F44336';
+        }
+
+        // 生成批语主体（白话版）
+        let verdict = '';
+
+        // 第一部分：简洁的总体判断
+        verdict += `${luckIcon} ${luckLevel} - ${guaInfo.name}\n\n`;
+
+        // 第二部分：核心结论（直接告诉用户能不能做）
+        verdict += '【结论】\n';
+        verdict += `${generateSimpleConclusion(relation, guaInfo)}\n\n`;
+
+        // 第三部分：具体行动建议（明确的指向性）
+        verdict += '【建议】\n';
+        verdict += `${generateActionAdvice(relation, movingLineDetail, result)}`;
+
+        return {
+            level: luckLevel,
+            icon: luckIcon,
+            color: luckColor,
+            text: verdict
+        };
+    }
+
+    // 生成简洁结论（白话，直接告诉能不能做）
+    function generateSimpleConclusion(relation, guaInfo) {
+        if (relation.verdict.includes('✅')) {
+            return `可以做！现在时机很好，放手去干，成功率很高。${guaInfo.name}卦象显示一切顺利，大胆行动吧。`;
+        } else if (relation.verdict.includes('👍')) {
+            return `可以尝试。虽然不是最好时机，但只要你愿意努力，会有好结果。${guaInfo.name}卦提示要保持积极心态。`;
+        } else if (relation.verdict.includes('⚖️')) {
+            return `保持现状，不要急。现在不是大动作的时候，稳住就好。${guaInfo.name}卦建议你慢慢来，别急着改变。`;
+        } else if (relation.verdict.includes('⚠️')) {
+            return `要小心，先别急着行动。${guaInfo.name}卦提示现在风险比较大，建议多做准备，三思而后行。`;
+        }
+        return `暂时不要做，等等再说。${guaInfo.name}卦显示现在时机不好，建议先观望，等更好的机会。`;
+
+    }
+
+    // 生成行动建议（明确的指向性）
+    function generateActionAdvice(relation, movingLineDetail, result) {
+        let advice = '';
+
+        if (relation.verdict.includes('✅')) {
+            advice = `✓ 立即行动，不要犹豫
+✓ 有什么想法就大胆去做
+✓ 这是难得的好时机
+✓ 主动争取，机会会来找你`;
+        } else if (relation.verdict.includes('👍')) {
+            advice = `✓ 可以开始行动，但要做好准备
+✓ 需要付出努力才能成功
+✓ 保持积极心态很重要
+✓ 遇到困难别轻易放弃`;
+        } else if (relation.verdict.includes('⚖️')) {
+            advice = `✓ 维持现状，不要大改动
+✓ 按原计划稳步进行
+✓ 不急不躁，时间会给你答案
+✓ 多观察，少冲动`;
+        } else if (relation.verdict.includes('⚠️')) {
+            advice = `✓ 先做充分准备再说
+✓ 避免冒险和大额投入
+✓ 三思而后行，别冲动
+✓ 多听取别人的意见`;
+        } else {
+            advice = `✓ 暂时按兵不动
+✓ 先观察形势，别急着决定
+✓ 利用这段时间学习、积累
+✓ 等待更好的机会出现`;
+        }
+
+        // 根据动爻位置补充建议
+        const lineAdvice = {
+            0: '\n\n💡 补充：事情刚开始，要打好基础，别急于求成。',
+            1: '\n\n💡 补充：保持耐心，一步步来，稳中求进。',
+            2: '\n\n💡 补充：快到一个阶段了，注意总结和调整。',
+            3: '\n\n💡 补充：会有新的变化，保持开放心态。',
+            4: '\n\n💡 补充：关键时刻，把握机会争取突破。',
+            5: '\n\n💡 补充：快有结果了，保持谦逊，知道收手。'
+        };
+
+        advice += lineAdvice[result.movingLine] || '';
+
+        return advice;
+    }
+
+    // 计算变卦（根据动爻变化）
+    function calculateBiangua(upperGua, lowerGua, movingLine) {
+        // 将八卦转换为二进制表示（从下到上）
+        const guaBinary = {
+            '乾': [1, 1, 1], // ☰
+            '兑': [1, 1, 0], // ☱
+            '离': [1, 0, 1], // ☲
+            '震': [1, 0, 0], // ☳
+            '巽': [0, 1, 1], // ☴
+            '坎': [0, 1, 0], // ☵
+            '艮': [0, 0, 1], // ☶
+            '坤': [0, 0, 0]  // ☷
+        };
+
+        const binaryToGua = {
+            '111': '乾', '110': '兑', '101': '离', '100': '震',
+            '011': '巽', '010': '坎', '001': '艮', '000': '坤'
+        };
+
+        // 获取上下卦的二进制
+        const lower = [...guaBinary[lowerGua]];
+        const upper = [...guaBinary[upperGua]];
+
+        // 根据动爻位置变换
+        if (movingLine < 3) {
+            // 动爻在下卦（0=初爻，1=二爻，2=三爻）
+            lower[movingLine] = lower[movingLine] === 1 ? 0 : 1;
+        } else {
+            // 动爻在上卦（3=四爻，4=五爻，5=上爻）
+            upper[movingLine - 3] = upper[movingLine - 3] === 1 ? 0 : 1;
+        }
+
+        const newLower = binaryToGua[lower.join('')];
+        const newUpper = binaryToGua[upper.join('')];
+
+        return {
+            upperGua: newUpper,
+            lowerGua: newLower,
+            name: `${newUpper}${newLower}卦`
+        };
+    }
+
+    // 获取动爻详解
+    function getMovingLineDetail(upperGua, lowerGua, movingLine) {
+        // 六爻详解数据库
+        const lineDetails = {
+            0: { // 初爻
+                general: '初爻为根基，代表事情的开端和基础。',
+                meaning: '动在初爻，说明事情刚刚起步，根基尚未稳固。此时应当脚踏实地，打好基础，切勿急于求成。',
+                advice: '建议：从小事做起，稳扎稳打，循序渐进。'
+            },
+            1: { // 二爻
+                general: '二爻为中位，代表事情的发展过程。',
+                meaning: '动在二爻，说明事情正在发展期，需要保持耐心和恒心。中正之道，不偏不倚。',
+                advice: '建议：把握机会，稳步前进，避免冒进。'
+            },
+            2: { // 三爻
+                general: '三爻为下卦之终，代表阶段性成果。',
+                meaning: '动在三爻，说明事情即将告一段落，但也面临转折。此时需要审时度势，做出正确判断。',
+                advice: '建议：总结经验，适时调整，为下一阶段做准备。'
+            },
+            3: { // 四爻
+                general: '四爻为上卦之始，代表新的开始。',
+                meaning: '动在四爻，说明事情即将进入新的阶段。上卦主外，预示着外在环境的变化。',
+                advice: '建议：保持开放心态，积极适应变化，把握新机遇。'
+            },
+            4: { // 五爻
+                general: '五爻为君位，代表核心与权威。',
+                meaning: '动在五爻，说明事情发展到了关键时期。此爻为君位，往往预示着重要的决策或贵人相助。',
+                advice: '建议：把握主动权，积极争取，有望获得突破性进展。'
+            },
+            5: { // 上爻
+                general: '上爻为卦终，代表事情的结局。',
+                meaning: '动在上爻，说明事情即将尘埃落定。但也可能预示物极必反，需要警惕过度。',
+                advice: '建议：保持谦逊，知足常乐，适时收手。'
+            }
+        };
+
+        const detail = lineDetails[movingLine] || lineDetails[0];
+
+        // 根据卦象添加具体含义
+        const guaMeaning = getGuaSpecificLineMeaning(upperGua, lowerGua, movingLine);
+
+        return {
+            ...detail,
+            specific: guaMeaning
+        };
+    }
+
+    // 获取卦象特定的爻辞含义
+    function getGuaSpecificLineMeaning(upperGua, lowerGua, line) {
+        // 简化的爻辞解读
+        const meanings = {
+            '乾': ['潜龙勿用', '见龙在田', '君子终日乾乾', '或跃在渊', '飞龙在天', '亢龙有悔'],
+            '坤': ['履霜坚冰至', '直方大', '含章可贞', '括囊无咎', '黄裳元吉', '龙战于野'],
+            '震': ['震来虩虩', '震来厉', '震苏苏', '震遂泥', '震往来厉', '震索索'],
+            '巽': ['进退利武人之贞', '巽在床下', '频巽吝', '悔亡田获三品', '贞吉悔亡', '巽在床下'],
+            '坎': ['习坎入坎', '坎有险求小得', '来之坎坎', '樽酒簋贰', '坎不盈', '系用徽纆'],
+            '离': ['履错然', '黄离元吉', '日昃之离', '突如其来如', '出涕沱若', '王用出征'],
+            '艮': ['艮其趾', '艮其腓', '艮其限', '艮其身', '艮其辅', '敦艮吉'],
+            '兑': ['和兑吉', '孚兑吉', '来兑凶', '商兑未宁', '孚于剥', '引兑']
+        };
+
+        // 根据动爻位置决定参考上卦还是下卦
+        const gua = line < 3 ? lowerGua : upperGua;
+        const guaLines = meanings[gua] || meanings['乾'];
+
+        return {
+            yaoCi: guaLines[line],
+            explanation: explainYaoCi(guaLines[line], gua)
+        };
+    }
+
+    // 解释爻辞
+    function explainYaoCi(yaoCi, gua) {
+        const explanations = {
+            '潜龙勿用': '龙潜伏在深渊，时机未到。现在不是行动的时候，应当韬光养晦，积蓄力量。',
+            '见龙在田': '龙出现在田野，机会初现。可以开始尝试，但还需谨慎。',
+            '君子终日乾乾': '整天勤勉努力，反复道也。保持积极进取的态度，终会有收获。',
+            '或跃在渊': '龙跃于深渊，进退两难。需要审时度势，把握进退之机。',
+            '飞龙在天': '龙飞在天，大展宏图。这是最好的时机，可以放手去做。',
+            '亢龙有悔': '龙飞过高，物极必反。过度强求会有后悔，应当适可而止。',
+            '履霜坚冰至': '踏着霜雪，坚冰将至。小事是大事的预兆，要防微杜渐。',
+            '直方大': '正直方正，自然广大。保持中正之道，自然会亨通。',
+            '含章可贞': '蕴含美质，可以守正。内在的修养会带来外在的好运。',
+            '龙战于野': '龙在野外交战，两败俱伤。冲突会造成损失，应当和解。'
+        };
+
+        return explanations[yaoCi] || `${yaoCi}。此爻提示您顺应时势，把握分寸。`;
+    }
+
+    // 生成详细解读
+    function generateDetailedInterpretation(result, guaInfo, bianguaInfo, relation, movingLineDetail) {
+        const interpretation = {
+            summary: '',
+            current: '',
+            change: '',
+            future: '',
+            advice: ''
+        };
+
+        // 总体概述
+        interpretation.summary = `
+【卦象总述】
+本卦为${guaInfo.name}（${guaInfo.symbol}），${guaInfo.xiang}
+
+卦辞曰：「${guaInfo.ci}」
+
+体用关系：${relation.text}，${relation.luck}
+${movingLineDetail.specific ? `\n动爻：${result.movingLineName} - 「${movingLineDetail.specific.yaoCi}」
+${movingLineDetail.specific.explanation}` : ''}`;
+
+        // 当前状态
+        interpretation.current = `
+【当前状态】
+${movingLineDetail.general}
+${movingLineDetail.meaning}
+
+${movingLineDetail.advice}`;
+
+        // 变化趋势
+        interpretation.change = `
+【变化趋势】
+本卦${guaInfo.name}变${bianguaInfo.name}
+
+变卦含义：${bianguaInfo.xiang}
+
+此变化预示着：从「${guaInfo.name}」到「${bianguaInfo.name}」，说明事情的发展方向正在发生转变。`;
+
+        // 未来展望
+        interpretation.future = `
+【未来展望】
+根据卦象分析：
+${relation.verdict}
+
+${movingLineDetail.advice}
+
+变卦${bianguaInfo.name}提示：${bianguaInfo.nature}`;
+
+        // 具体建议
+        interpretation.advice = generatePracticalAdvice(result, guaInfo, bianguaInfo, relation, movingLineDetail);
+
+        return interpretation;
+    }
+
+    // 生成具体实用建议
+    function generatePracticalAdvice(result, guaInfo, bianguaInfo, relation, movingLineDetail) {
+        const lineAdvice = movingLineDetail ? movingLineDetail.advice : '顺应时势，把握机遇';
+
+        let advice = `
+【具体建议】
+
+⏰ 时机判断：`;
+        if (relation.verdict.includes('✅')) {
+            advice += `
+   当前时机极佳，适合采取行动。不必犹豫，果断出击。`;
+        } else if (relation.verdict.includes('👍')) {
+            advice += `
+   时机较为有利，可以尝试推进。但需做好充分准备。`;
+        } else if (relation.verdict.includes('⚖️')) {
+            advice += `
+   时机尚可，不宜急躁。建议多观察，稳步推进。`;
+        } else if (relation.verdict.includes('⚠️')) {
+            advice += `
+   时机不够成熟，建议谨慎行事。多做准备工作，不要冒险。`;
+        } else {
+            advice += `
+   当前时机不佳，建议暂时观望。等待更好的机会出现。`;
+        }
+
+        advice += `
+
+🎯 行动方向：
+   ${guaInfo.xiang}
+
+💡 关键提示：
+   1. 本卦主旨：${guaInfo.name}
+   2. 核心要义：${guaInfo.nature}
+   3. 变化趋势：向${bianguaInfo.name}发展
+   4. ${lineAdvice}
+
+📋 分阶段建议：
+   • 近期（1-3天）：${relation.verdict.includes('✅') || relation.verdict.includes('👍') ? '积极行动，把握机会' : '多做准备，静待时机'}
+   • 中期（1-2周）：${relation.verdict.includes('⚠️') || relation.verdict.includes('❌') ? '审慎评估，调整策略' : '稳步推进，巩固成果'}
+   • 远期（1个月+）：根据变卦${bianguaInfo.name}的趋势，${bianguaInfo.nature}`;
+
+        return advice;
     }
 
     // ============================================

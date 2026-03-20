@@ -1,432 +1,438 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>功能测试 - 星语</title>
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
-            background: #f5f5f5;
-        }
-        .test-section {
-            background: white;
-            padding: 20px;
-            margin: 20px 0;
-            border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        }
-        .test-title {
-            font-size: 18px;
-            font-weight: bold;
-            margin-bottom: 15px;
-            color: #333;
-        }
-        .test-item {
-            padding: 10px;
-            margin: 5px 0;
-            border-left: 4px solid #ddd;
-            background: #f9f9f9;
-        }
-        .test-item.pass {
-            border-left-color: #4CAF50;
-            background: #f1f8f4;
-        }
-        .test-item.fail {
-            border-left-color: #F44336;
-            background: #fef1f1;
-        }
-        .test-name {
-            font-weight: bold;
-        }
-        .test-result {
-            margin-left: 10px;
-            color: #666;
-        }
-        button {
-            background: #667eea;
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 16px;
-            margin: 5px;
-        }
-        button:hover {
-            background: #5568d3;
-        }
-        #output {
-            background: #1e1e1e;
-            color: #00ff00;
-            padding: 15px;
-            border-radius: 5px;
-            font-family: monospace;
-            font-size: 14px;
-            max-height: 400px;
-            overflow-y: auto;
-            margin-top: 20px;
-        }
-        .log-entry {
-            margin: 2px 0;
-        }
-        .log-message--info { color: #00ff00; }
-        .log-message--error { color: #ff4444; }
-        .log-warn { color: #ffaa00; }
-    </style>
-</head>
-<body>
-    <h1>🧪 星语功能测试</h1>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>功能测试 - 星语</title>
+        <style>
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+                max-width: 800px;
+                margin: 0 auto;
+                padding: 20px;
+                background: #f5f5f5;
+            }
+            .test-section {
+                background: white;
+                padding: 20px;
+                margin: 20px 0;
+                border-radius: 8px;
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            }
+            .test-title {
+                font-size: 18px;
+                font-weight: bold;
+                margin-bottom: 15px;
+                color: #333;
+            }
+            .test-item {
+                padding: 10px;
+                margin: 5px 0;
+                border-left: 4px solid #ddd;
+                background: #f9f9f9;
+            }
+            .test-item.pass {
+                border-left-color: #4caf50;
+                background: #f1f8f4;
+            }
+            .test-item.fail {
+                border-left-color: #f44336;
+                background: #fef1f1;
+            }
+            .test-name {
+                font-weight: bold;
+            }
+            .test-result {
+                margin-left: 10px;
+                color: #666;
+            }
+            button {
+                background: #667eea;
+                color: white;
+                border: none;
+                padding: 10px 20px;
+                border-radius: 5px;
+                cursor: pointer;
+                font-size: 16px;
+                margin: 5px;
+            }
+            button:hover {
+                background: #5568d3;
+            }
+            #output {
+                background: #1e1e1e;
+                color: #00ff00;
+                padding: 15px;
+                border-radius: 5px;
+                font-family: monospace;
+                font-size: 14px;
+                max-height: 400px;
+                overflow-y: auto;
+                margin-top: 20px;
+            }
+            .log-entry {
+                margin: 2px 0;
+            }
+            .log-message--info {
+                color: #00ff00;
+            }
+            .log-message--error {
+                color: #ff4444;
+            }
+            .log-warn {
+                color: #ffaa00;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>🧪 星语功能测试</h1>
 
-    <div class="test-section">
-        <div class="test-title">📦 脚本加载测试</div>
-        <div id="script-tests"></div>
-        <button onclick="runScriptTests()">运行脚本测试</button>
-    </div>
+        <div class="test-section">
+            <div class="test-title">📦 脚本加载测试</div>
+            <div id="script-tests"></div>
+            <button onclick="runScriptTests()">运行脚本测试</button>
+        </div>
 
-    <div class="test-section">
-        <div class="test-title">🔧 核心函数测试</div>
-        <div id="function-tests"></div>
-        <button onclick="runFunctionTests()">运行函数测试</button>
-    </div>
+        <div class="test-section">
+            <div class="test-title">🔧 核心函数测试</div>
+            <div id="function-tests"></div>
+            <button onclick="runFunctionTests()">运行函数测试</button>
+        </div>
 
-    <div class="test-section">
-        <div class="test-title">📊 运势计算测试</div>
-        <div id="fortune-tests"></div>
-        <button onclick="runFortuneTests()">运行运势测试</button>
-    </div>
+        <div class="test-section">
+            <div class="test-title">📊 运势计算测试</div>
+            <div id="fortune-tests"></div>
+            <button onclick="runFortuneTests()">运行运势测试</button>
+        </div>
 
-    <div class="test-section">
-        <div class="test-title">📜 八字计算测试</div>
-        <div id="bazi-tests"></div>
-        <button onclick="runBaziTests()">运行八字测试</button>
-    </div>
+        <div class="test-section">
+            <div class="test-title">📜 八字计算测试</div>
+            <div id="bazi-tests"></div>
+            <button onclick="runBaziTests()">运行八字测试</button>
+        </div>
 
-    <div class="test-section">
-        <div class="test-title">📝 测试输出</div>
-        <div id="output"></div>
-        <button onclick="clearOutput()">清空输出</button>
-    </div>
+        <div class="test-section">
+            <div class="test-title">📝 测试输出</div>
+            <div id="output"></div>
+            <button onclick="clearOutput()">清空输出</button>
+        </div>
 
-    <!-- 加载所有脚本 -->
-    <script src="/js/utils/shared-metadata.js"></script>
-    <script src="/js/utils/ui-helpers.js"></script>
-    <script src="/js/utils/common.js"></script>
-    <script src="/js/modules/fortune-logic.js"></script>
-    <script src="/js/modules/bazi-module.js"></script>
+        <!-- 加载所有脚本 -->
+        <script src="/js/utils/shared-metadata.js"></script>
+        <script src="/js/utils/ui-helpers.js"></script>
+        <script src="/js/utils/common.js"></script>
+        <script src="/js/modules/fortune-logic.js"></script>
+        <script src="/js/modules/bazi-module.js"></script>
 
-    <script>
-        // 日志输出函数
-        function log(message, type = 'message--info') {
-            const output = document.getElementById('output');
-            const entry = document.createElement('div');
-            entry.className = `log-entry log-${type}`;
-            entry.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
-            output.appendChild(entry);
-            output.scrollTop = output.scrollHeight;
-            console.log(message);
-        }
-
-        function clearOutput() {
-            document.getElementById('output').innerHTML = '';
-        }
-
-        // 测试结果渲染
-        function renderTestResult(containerId, testName, passed, details) {
-            const container = document.getElementById(containerId);
-            const item = document.createElement('div');
-            item.className = `test-item ${passed ? 'pass' : 'fail'}`;
-            item.innerHTML = `
-                <div class="test-name">${passed ? '✅' : '❌'} ${testName}</div>
-                <div class="test-result">${details}</div>
-            `;
-            container.appendChild(item);
-        }
-
-        // 脚本加载测试
-        function runScriptTests() {
-            const container = document.getElementById('script-tests');
-            container.innerHTML = '';
-            log('开始脚本加载测试...');
-
-            const scripts = [
-                { name: 'shared-metadata.js', check: () => typeof TIAN_GAN !== 'undefined' },
-                { name: 'ui-helpers.js', check: () => typeof showToast === 'function' },
-                { name: 'common.js', check: () => typeof formatDate === 'function' },
-                { name: 'fortune-logic.js', check: () => typeof calcDailyFortune === 'function' },
-                { name: 'bazi-logic.js', check: () => typeof analyzeBazi === 'function' }
-            ];
-
-            scripts.forEach(script => {
-                const passed = script.check();
-                renderTestResult('script-tests', script.name, passed,
-                    passed ? '已正确加载' : '加载失败或未导出必要函数');
-                log(`${script.name}: ${passed ? '✓' : '✗'}`, passed ? 'message--info' : 'message--error');
-            });
-
-            log('脚本加载测试完成');
-        }
-
-        // 核心函数测试
-        function runFunctionTests() {
-            const container = document.getElementById('function-tests');
-            container.innerHTML = '';
-            log('开始核心函数测试...');
-
-            // shared-metadata.js 函数
-            const tests = [
-                {
-                    name: 'getGanZhi',
-                    check: () => typeof getGanZhi === 'function',
-                    test: () => {
-                        const result = getGanZhi(new Date());
-                        return result && result.year && result.month && result.day;
-                    }
-                },
-                {
-                    name: 'getZodiacSign',
-                    check: () => typeof getZodiacSign === 'function',
-                    test: () => {
-                        const result = getZodiacSign(3, 21);
-                        return result === '白羊座';
-                    }
-                },
-                {
-                    name: 'getChineseZodiac',
-                    check: () => typeof getChineseZodiac === 'function',
-                    test: () => {
-                        const result = getChineseZodiac(2024);
-                        return result.includes('龙');
-                    }
-                },
-                {
-                    name: 'isSheng',
-                    check: () => typeof isSheng === 'function',
-                    test: () => isSheng('木', '火') === true
-                },
-                {
-                    name: 'isKe',
-                    check: () => typeof isKe === 'function',
-                    test: () => isKe('木', '土') === true
-                },
-                {
-                    name: 'calcWuxingScore',
-                    check: () => typeof calcWuxingScore === 'function',
-                    test: () => typeof calcWuxingScore('木', '火') === 'number'
-                },
-                {
-                    name: 'normalizeScore',
-                    check: () => typeof normalizeScore === 'function',
-                    test: () => normalizeScore(150) === 100
-                },
-                {
-                    name: 'randomRange',
-                    check: () => typeof randomRange === 'function',
-                    test: () => typeof randomRange(1, 10) === 'number'
-                },
-                {
-                    name: 'getLuckyColor',
-                    check: () => typeof getLuckyColor === 'function',
-                    test: () => typeof getLuckyColor('白羊座', new Date()) === 'string'
-                },
-                {
-                    name: 'getLuckyNumber',
-                    check: () => typeof getLuckyNumber === 'function',
-                    test: () => typeof getLuckyNumber(new Date(), new Date()) === 'number'
-                },
-                {
-                    name: 'getLuckyDirection',
-                    check: () => typeof getLuckyDirection === 'function',
-                    test: () => typeof getLuckyDirection('白羊座', new Date()) === 'string'
-                },
-                {
-                    name: 'getOverallAdvice',
-                    check: () => typeof getOverallAdvice === 'function',
-                    test: () => typeof getOverallAdvice(85) === 'string'
-                }
-            ];
-
-            // ui-helpers.js 函数
-            const uiTests = [
-                {
-                    name: 'showToast',
-                    check: () => typeof showToast === 'function'
-                },
-                {
-                    name: 'saveData',
-                    check: () => typeof saveData === 'function',
-                    test: () => {
-                        saveData('test', { value: 1 });
-                        return true;
-                    }
-                },
-                {
-                    name: 'getData',
-                    check: () => typeof getData === 'function',
-                    test: () => {
-                        const data = getData('test');
-                        return data && data.value === 1;
-                    }
-                }
-            ];
-
-            // common.js 函数
-            const commonTests = [
-                {
-                    name: 'formatDate',
-                    check: () => typeof formatDate === 'function',
-                    test: () => {
-                        const result = formatDate(new Date('2024-03-15'), 'YYYY-MM-DD');
-                        return result === '2024-03-15';
-                    }
-                }
-            ];
-
-            [...tests, ...uiTests, ...commonTests].forEach(test => {
-                try {
-                    const exists = test.check();
-                    if (!exists) {
-                        renderTestResult('function-tests', test.name, false, '函数未定义');
-                        log(`${test.name}: ✗ 函数未定义`, 'message--error');
-                        return;
-                    }
-
-                    let testResult = '函数存在';
-                    if (test.test) {
-                        const passed = test.test();
-                        testResult = passed ? '测试通过' : '测试失败';
-                        renderTestResult('function-tests', test.name, passed, testResult);
-                        log(`${test.name}: ${passed ? '✓' : '✗'} ${testResult}`, passed ? 'message--info' : 'message--error');
-                    } else {
-                        renderTestResult('function-tests', test.name, true, testResult);
-                        log(`${test.name}: ✓ ${testResult}`, 'message--info');
-                    }
-                } catch (message--error) {
-                    renderTestResult('function-tests', test.name, false, `错误: ${message--error.message}`);
-                    log(`${test.name}: ✗ 错误 - ${message--error.message}`, 'message--error');
-                }
-            });
-
-            log('核心函数测试完成');
-        }
-
-        // 运势计算测试
-        function runFortuneTests() {
-            const container = document.getElementById('fortune-tests');
-            container.innerHTML = '';
-            log('开始运势计算测试...');
-
-            const birthDate = new Date('1990-03-15');
-            const targetDate = new Date();
-
-            try {
-                // 测试每日运势
-                log('测试 calcDailyFortune...');
-                const dailyFortune = calcDailyFortune(birthDate, targetDate);
-                const dailyPass = dailyFortune &&
-                    dailyFortune.overallScore &&
-                    dailyFortune.categories &&
-                    dailyFortune.lucky;
-
-                renderTestResult('fortune-tests', 'calcDailyFortune', dailyPass,
-                    dailyPass ? `综合得分: ${dailyFortune.overallScore}` : '返回结构不正确');
-                log(`calcDailyFortune: ${dailyPass ? '✓' : '✗'}`, dailyPass ? 'message--info' : 'message--error');
-
-                // 测试星座运势
-                log('测试 calcZodiacFortune...');
-                const zodiacFortune = calcZodiacFortune('双鱼座', birthDate, targetDate);
-                const zodiacPass = zodiacFortune &&
-                    zodiacFortune.score &&
-                    zodiacFortune.categories &&
-                    zodiacFortune.advice;
-
-                renderTestResult('fortune-tests', 'calcZodiacFortune', zodiacPass,
-                    zodiacPass ? `星座得分: ${zodiacFortune.score}` : '返回结构不正确');
-                log(`calcZodiacFortune: ${zodiacPass ? '✓' : '✗'}`, zodiacPass ? 'message--info' : 'message--error');
-
-                // 测试生肖运势
-                log('测试 calcChineseZodiacFortune...');
-                const chineseZodiacFortune = calcChineseZodiacFortune('🐴马', birthDate, targetDate);
-                const chineseZodiacPass = chineseZodiacFortune &&
-                    chineseZodiacFortune.score &&
-                    chineseZodiacFortune.categories &&
-                    chineseZodiacFortune.advice;
-
-                renderTestResult('fortune-tests', 'calcChineseZodiacFortune', chineseZodiacPass,
-                    chineseZodiacPass ? `生肖得分: ${chineseZodiacFortune.score}` : '返回结构不正确');
-                log(`calcChineseZodiacFortune: ${chineseZodiacPass ? '✓' : '✗'}`, chineseZodiacPass ? 'message--info' : 'message--error');
-
-            } catch (message--error) {
-                renderTestResult('fortune-tests', '运势计算', false, `错误: ${message--error.message}`);
-                log(`运势计算错误: ${message--error.message}`, 'message--error');
+        <script>
+            // 日志输出函数
+            function log(message, type = 'message--info') {
+                const output = document.getElementById('output');
+                const entry = document.createElement('div');
+                entry.className = `log-entry log-${type}`;
+                entry.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+                output.appendChild(entry);
+                output.scrollTop = output.scrollHeight;
+                console.log(message);
             }
 
-            log('运势计算测试完成');
-        }
+            function clearOutput() {
+                document.getElementById('output').innerHTML = '';
+            }
 
-        // 八字计算测试
-        function runBaziTests() {
-            const container = document.getElementById('bazi-tests');
-            container.innerHTML = '';
-            log('开始八字计算测试...');
+            // 测试结果渲染
+            function renderTestResult(containerId, testName, passed, details) {
+                const container = document.getElementById(containerId);
+                const item = document.createElement('div');
+                item.className = `test-item ${passed ? 'pass' : 'fail'}`;
+                item.innerHTML = `
+                    <div class="test-name">${passed ? '✅' : '❌'} ${testName}</div>
+                    <div class="test-result">${details}</div>
+                `;
+                container.appendChild(item);
+            }
 
-            try {
-                const birthDate = new Date('1990-03-15');
-                const birthHour = 6; // 午时
-                const gender = '男';
+            // 脚本加载测试
+            function runScriptTests() {
+                const container = document.getElementById('script-tests');
+                container.innerHTML = '';
+                log('开始脚本加载测试...');
 
-                log('测试 analyzeBazi...');
-                const baziResult = analyzeBazi(birthDate, birthHour, gender);
-
-                const checks = [
-                    { name: '四柱', check: baziResult.sizhu && baziResult.sizhu.length === 4 },
-                    { name: '五行', check: baziResult.wuxing && baziResult.wuxing.length === 5 },
-                    { name: '命格', check: baziResult.mingge && baziResult.mingge.name },
-                    { name: '十神', check: baziResult.shishen && baziResult.shishen.length > 0 },
-                    { name: '大运', check: baziResult.dayun && baziResult.dayun.length > 0 },
-                    { name: '神煞', check: baziResult.shensha },
-                    { name: '用神忌神', check: baziResult.yongji && baziResult.yongji.yongshen },
-                    { name: '流年', check: baziResult.liunian && baziResult.liunian.length > 0 }
+                const scripts = [
+                    { name: 'shared-metadata.js', check: () => typeof TIAN_GAN !== 'undefined' },
+                    { name: 'ui-helpers.js', check: () => typeof showToast === 'function' },
+                    { name: 'common.js', check: () => typeof formatDate === 'function' },
+                    { name: 'fortune-logic.js', check: () => typeof calcDailyFortune === 'function' },
+                    { name: 'bazi-logic.js', check: () => typeof analyzeBazi === 'function' }
                 ];
 
-                let allPass = true;
-                checks.forEach(check => {
-                    const passed = check.check;
-                    if (!passed) allPass = false;
-                    renderTestResult('bazi-tests', check.name, passed,
-                        passed ? '正常' : '数据缺失');
-                    log(`八字-${check.name}: ${passed ? '✓' : '✗'}`, passed ? 'message--info' : 'message--error');
+                scripts.forEach(script => {
+                    const passed = script.check();
+                    renderTestResult('script-tests', script.name, passed,
+                        passed ? '已正确加载' : '加载失败或未导出必要函数');
+                    log(`${script.name}: ${passed ? '✓' : '✗'}`, passed ? 'message--info' : 'message--error');
                 });
 
-                renderTestResult('bazi-tests', 'analyzeBazi', allPass,
-                    allPass ? '八字计算成功' : '部分数据缺失');
-                log(`analyzeBazi: ${allPass ? '✓' : '✗'}`, allPass ? 'message--info' : 'message--error');
-
-                // 输出八字信息
-                if (baziResult.sizhu) {
-                    log(`八字: ${baziResult.sizhu.map(s => s.gan.text + s.zhi.text).join(' ')}`);
-                }
-                if (baziResult.mingge) {
-                    log(`命格: ${baziResult.mingge.name}`);
-                }
-
-            } catch (message--error) {
-                renderTestResult('bazi-tests', 'analyzeBazi', false, `错误: ${message--error.message}`);
-                log(`八字计算错误: ${message--error.message}`, 'message--error');
-                log(`错误堆栈: ${message--error.stack}`, 'message--error');
+                log('脚本加载测试完成');
             }
 
-            log('八字计算测试完成');
-        }
+            // 核心函数测试
+            function runFunctionTests() {
+                const container = document.getElementById('function-tests');
+                container.innerHTML = '';
+                log('开始核心函数测试...');
 
-        // 页面加载完成后自动运行基础测试
-        window.addEventListener('load', function() {
-            log('=== 星语功能测试页面加载完成 ===');
-            log('点击上方按钮开始测试各项功能');
-        });
-    </script>
-</body>
+                // shared-metadata.js 函数
+                const tests = [
+                    {
+                        name: 'getGanZhi',
+                        check: () => typeof getGanZhi === 'function',
+                        test: () => {
+                            const result = getGanZhi(new Date());
+                            return result && result.year && result.month && result.day;
+                        }
+                    },
+                    {
+                        name: 'getZodiacSign',
+                        check: () => typeof getZodiacSign === 'function',
+                        test: () => {
+                            const result = getZodiacSign(3, 21);
+                            return result === '白羊座';
+                        }
+                    },
+                    {
+                        name: 'getChineseZodiac',
+                        check: () => typeof getChineseZodiac === 'function',
+                        test: () => {
+                            const result = getChineseZodiac(2024);
+                            return result.includes('龙');
+                        }
+                    },
+                    {
+                        name: 'isSheng',
+                        check: () => typeof isSheng === 'function',
+                        test: () => isSheng('木', '火') === true
+                    },
+                    {
+                        name: 'isKe',
+                        check: () => typeof isKe === 'function',
+                        test: () => isKe('木', '土') === true
+                    },
+                    {
+                        name: 'calcWuxingScore',
+                        check: () => typeof calcWuxingScore === 'function',
+                        test: () => typeof calcWuxingScore('木', '火') === 'number'
+                    },
+                    {
+                        name: 'normalizeScore',
+                        check: () => typeof normalizeScore === 'function',
+                        test: () => normalizeScore(150) === 100
+                    },
+                    {
+                        name: 'randomRange',
+                        check: () => typeof randomRange === 'function',
+                        test: () => typeof randomRange(1, 10) === 'number'
+                    },
+                    {
+                        name: 'getLuckyColor',
+                        check: () => typeof getLuckyColor === 'function',
+                        test: () => typeof getLuckyColor('白羊座', new Date()) === 'string'
+                    },
+                    {
+                        name: 'getLuckyNumber',
+                        check: () => typeof getLuckyNumber === 'function',
+                        test: () => typeof getLuckyNumber(new Date(), new Date()) === 'number'
+                    },
+                    {
+                        name: 'getLuckyDirection',
+                        check: () => typeof getLuckyDirection === 'function',
+                        test: () => typeof getLuckyDirection('白羊座', new Date()) === 'string'
+                    },
+                    {
+                        name: 'getOverallAdvice',
+                        check: () => typeof getOverallAdvice === 'function',
+                        test: () => typeof getOverallAdvice(85) === 'string'
+                    }
+                ];
+
+                // ui-helpers.js 函数
+                const uiTests = [
+                    {
+                        name: 'showToast',
+                        check: () => typeof showToast === 'function'
+                    },
+                    {
+                        name: 'saveData',
+                        check: () => typeof saveData === 'function',
+                        test: () => {
+                            saveData('test', { value: 1 });
+                            return true;
+                        }
+                    },
+                    {
+                        name: 'getData',
+                        check: () => typeof getData === 'function',
+                        test: () => {
+                            const data = getData('test');
+                            return data && data.value === 1;
+                        }
+                    }
+                ];
+
+                // common.js 函数
+                const commonTests = [
+                    {
+                        name: 'formatDate',
+                        check: () => typeof formatDate === 'function',
+                        test: () => {
+                            const result = formatDate(new Date('2024-03-15'), 'YYYY-MM-DD');
+                            return result === '2024-03-15';
+                        }
+                    }
+                ];
+
+                [...tests, ...uiTests, ...commonTests].forEach(test => {
+                    try {
+                        const exists = test.check();
+                        if (!exists) {
+                            renderTestResult('function-tests', test.name, false, '函数未定义');
+                            log(`${test.name}: ✗ 函数未定义`, 'message--error');
+                            return;
+                        }
+
+                        let testResult = '函数存在';
+                        if (test.test) {
+                            const passed = test.test();
+                            testResult = passed ? '测试通过' : '测试失败';
+                            renderTestResult('function-tests', test.name, passed, testResult);
+                            log(`${test.name}: ${passed ? '✓' : '✗'} ${testResult}`, passed ? 'message--info' : 'message--error');
+                        } else {
+                            renderTestResult('function-tests', test.name, true, testResult);
+                            log(`${test.name}: ✓ ${testResult}`, 'message--info');
+                        }
+                    } catch (message--error) {
+                        renderTestResult('function-tests', test.name, false, `错误: ${message--error.message}`);
+                        log(`${test.name}: ✗ 错误 - ${message--error.message}`, 'message--error');
+                    }
+                });
+
+                log('核心函数测试完成');
+            }
+
+            // 运势计算测试
+            function runFortuneTests() {
+                const container = document.getElementById('fortune-tests');
+                container.innerHTML = '';
+                log('开始运势计算测试...');
+
+                const birthDate = new Date('1990-03-15');
+                const targetDate = new Date();
+
+                try {
+                    // 测试每日运势
+                    log('测试 calcDailyFortune...');
+                    const dailyFortune = calcDailyFortune(birthDate, targetDate);
+                    const dailyPass = dailyFortune &&
+                        dailyFortune.overallScore &&
+                        dailyFortune.categories &&
+                        dailyFortune.lucky;
+
+                    renderTestResult('fortune-tests', 'calcDailyFortune', dailyPass,
+                        dailyPass ? `综合得分: ${dailyFortune.overallScore}` : '返回结构不正确');
+                    log(`calcDailyFortune: ${dailyPass ? '✓' : '✗'}`, dailyPass ? 'message--info' : 'message--error');
+
+                    // 测试星座运势
+                    log('测试 calcZodiacFortune...');
+                    const zodiacFortune = calcZodiacFortune('双鱼座', birthDate, targetDate);
+                    const zodiacPass = zodiacFortune &&
+                        zodiacFortune.score &&
+                        zodiacFortune.categories &&
+                        zodiacFortune.advice;
+
+                    renderTestResult('fortune-tests', 'calcZodiacFortune', zodiacPass,
+                        zodiacPass ? `星座得分: ${zodiacFortune.score}` : '返回结构不正确');
+                    log(`calcZodiacFortune: ${zodiacPass ? '✓' : '✗'}`, zodiacPass ? 'message--info' : 'message--error');
+
+                    // 测试生肖运势
+                    log('测试 calcChineseZodiacFortune...');
+                    const chineseZodiacFortune = calcChineseZodiacFortune('🐴马', birthDate, targetDate);
+                    const chineseZodiacPass = chineseZodiacFortune &&
+                        chineseZodiacFortune.score &&
+                        chineseZodiacFortune.categories &&
+                        chineseZodiacFortune.advice;
+
+                    renderTestResult('fortune-tests', 'calcChineseZodiacFortune', chineseZodiacPass,
+                        chineseZodiacPass ? `生肖得分: ${chineseZodiacFortune.score}` : '返回结构不正确');
+                    log(`calcChineseZodiacFortune: ${chineseZodiacPass ? '✓' : '✗'}`, chineseZodiacPass ? 'message--info' : 'message--error');
+
+                } catch (message--error) {
+                    renderTestResult('fortune-tests', '运势计算', false, `错误: ${message--error.message}`);
+                    log(`运势计算错误: ${message--error.message}`, 'message--error');
+                }
+
+                log('运势计算测试完成');
+            }
+
+            // 八字计算测试
+            function runBaziTests() {
+                const container = document.getElementById('bazi-tests');
+                container.innerHTML = '';
+                log('开始八字计算测试...');
+
+                try {
+                    const birthDate = new Date('1990-03-15');
+                    const birthHour = 6; // 午时
+                    const gender = '男';
+
+                    log('测试 analyzeBazi...');
+                    const baziResult = analyzeBazi(birthDate, birthHour, gender);
+
+                    const checks = [
+                        { name: '四柱', check: baziResult.sizhu && baziResult.sizhu.length === 4 },
+                        { name: '五行', check: baziResult.wuxing && baziResult.wuxing.length === 5 },
+                        { name: '命格', check: baziResult.mingge && baziResult.mingge.name },
+                        { name: '十神', check: baziResult.shishen && baziResult.shishen.length > 0 },
+                        { name: '大运', check: baziResult.dayun && baziResult.dayun.length > 0 },
+                        { name: '神煞', check: baziResult.shensha },
+                        { name: '用神忌神', check: baziResult.yongji && baziResult.yongji.yongshen },
+                        { name: '流年', check: baziResult.liunian && baziResult.liunian.length > 0 }
+                    ];
+
+                    let allPass = true;
+                    checks.forEach(check => {
+                        const passed = check.check;
+                        if (!passed) allPass = false;
+                        renderTestResult('bazi-tests', check.name, passed,
+                            passed ? '正常' : '数据缺失');
+                        log(`八字-${check.name}: ${passed ? '✓' : '✗'}`, passed ? 'message--info' : 'message--error');
+                    });
+
+                    renderTestResult('bazi-tests', 'analyzeBazi', allPass,
+                        allPass ? '八字计算成功' : '部分数据缺失');
+                    log(`analyzeBazi: ${allPass ? '✓' : '✗'}`, allPass ? 'message--info' : 'message--error');
+
+                    // 输出八字信息
+                    if (baziResult.sizhu) {
+                        log(`八字: ${baziResult.sizhu.map(s => s.gan.text + s.zhi.text).join(' ')}`);
+                    }
+                    if (baziResult.mingge) {
+                        log(`命格: ${baziResult.mingge.name}`);
+                    }
+
+                } catch (message--error) {
+                    renderTestResult('bazi-tests', 'analyzeBazi', false, `错误: ${message--error.message}`);
+                    log(`八字计算错误: ${message--error.message}`, 'message--error');
+                    log(`错误堆栈: ${message--error.stack}`, 'message--error');
+                }
+
+                log('八字计算测试完成');
+            }
+
+            // 页面加载完成后自动运行基础测试
+            window.addEventListener('load', function() {
+                log('=== 星语功能测试页面加载完成 ===');
+                log('点击上方按钮开始测试各项功能');
+            });
+        </script>
+    </body>
 </html>

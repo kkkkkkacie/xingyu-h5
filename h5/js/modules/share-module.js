@@ -4,7 +4,7 @@
  * 功能：海报生成、图片保存、微信分享
  */
 
-(function(window) {
+(function (window) {
     'use strict';
 
     // ========== 配置 ==========
@@ -24,6 +24,13 @@
             backgroundColor: '#FFFFFF',
             gradientStart: '#667eea',
             gradientEnd: '#764ba2'
+        },
+
+        // 朋友圈分享图配置（正方形800x800）
+        moments: {
+            width: 800,
+            height: 800,
+            backgroundColor: '#1A1A2E'
         },
 
         // 微信配置（需要后端提供签名）
@@ -392,6 +399,276 @@
         // 这里应该使用qrcode.js生成真实的二维码
         // 暂时返回占位图URL
         return 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI0U1RTdFQiIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LXNpemU9IjE2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjOUI3QjdEIj7kuozlvIDlm73ogZTnoJfmnI3lvzwvdGV4dD48L3N2Zz4=';
+    }
+
+    // ========== 朋友圈分享图生成 ==========
+
+    /**
+     * 生成朋友圈分享图（800x800正方形）
+     * @param {string} type - 测算类型
+     * @param {Object} result - 测算结果数据
+     * @param {Object} options - 配置选项
+     * @returns {Promise<string>} 返回图片DataURL
+     */
+    async function generateMomentsImage(type, result, options = {}) {
+        showLoading('生成分享图中...');
+
+        try {
+            if (typeof html2canvas === 'undefined') {
+                throw new Error('html2canvas未加载');
+            }
+
+            const imageId = 'moments-' + Date.now();
+            const element = createMomentsElement(type, result, imageId, options);
+
+            document.body.appendChild(element);
+            await new Promise(resolve => setTimeout(resolve, 100));
+
+            const canvas = await html2canvas(element, {
+                scale: 2,
+                useCORS: true,
+                allowTaint: true,
+                backgroundColor: null,
+                width: SHARE_CONFIG.moments.width,
+                height: SHARE_CONFIG.moments.height,
+                logging: false
+            });
+
+            document.body.removeChild(element);
+            const dataUrl = canvas.toDataURL('image/png', 0.95);
+
+            hideLoading();
+            return dataUrl;
+
+        } catch (error) {
+            hideLoading();
+            console.error('生成分享图失败:', error);
+            throw error;
+        }
+    }
+
+    /**
+     * 创建朋友圈分享图DOM元素
+     */
+    function createMomentsElement(type, result, id, options) {
+        const container = document.createElement('div');
+        container.id = id;
+        container.className = 'moments-share';
+
+        // 根据类型获取图标和颜色
+        const typeConfig = {
+            'bazi': { icon: '📜', name: '生辰八字', color: '#8B5CF6' },
+            'tarot': { icon: '🃏', name: '塔罗占卜', color: '#EC4899' },
+            'meihua': { icon: '🌸', name: '梅花易数', color: '#10B981' },
+            'stardice': { icon: '🎲', name: '星骰占卜', color: '#9C27B0' },
+            'ziwei': { icon: '🔮', name: '紫微斗数', color: '#7B1FA2' },
+            'astro-chart': { icon: '🔭', name: '星盘分析', color: '#4FC3F7' },
+            'fortune': { icon: '🌟', name: '综合运势', color: '#F59E0B' },
+            'peach': { icon: '💕', name: '桃花运势', color: '#FF69B4' },
+            'prayer': { icon: '🙏', name: '求签祈福', color: '#E91E63' },
+            'draw': { icon: '🎋', name: '抽签占卜', color: '#FFB300' },
+            'calendar': { icon: '📅', name: '黄历查询', color: '#FF5722' },
+            'coin': { icon: '🪙', name: '抛硬币', color: '#FFD700' }
+        };
+
+        const config = typeConfig[type] || { icon: '🔮', name: '测算结果', color: '#8B5CF6' };
+        const accentColor = options.color || config.color;
+
+        container.style.cssText = `
+            position: fixed;
+            top: -9999px;
+            left: -9999px;
+            width: ${SHARE_CONFIG.moments.width}px;
+            height: ${SHARE_CONFIG.moments.height}px;
+            background: linear-gradient(135deg, #1A1A2E 0%, #0F0F1A 100%);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            overflow: hidden;
+            padding: 40px;
+            box-sizing: border-box;
+        `;
+
+        // 生成内容摘要
+        const summary = generateMomentsSummary(type, result);
+
+        const elementHTML = `
+            <div style="
+                width: 100%;
+                height: 100%;
+                display: flex;
+                flex-direction: column;
+                background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
+                border-radius: 20px;
+                border: 2px solid ${accentColor};
+                padding: 30px;
+                box-sizing: border-box;
+            ">
+                <!-- 顶部标识 -->
+                <div style="
+                    display: flex;
+                    align-items: center;
+                    margin-bottom: 20px;
+                ">
+                    <div style="
+                        font-size: 40px;
+                        margin-right: 15px;
+                    ">${config.icon}</div>
+                    <div>
+                        <div style="font-size: 28px; font-weight: bold; color: #FFFFFF;">${config.name}</div>
+                        <div style="font-size: 16px; color: rgba(255,255,255,0.6);">星语 · 专业命理测算</div>
+                    </div>
+                </div>
+
+                <!-- 主要内容区 -->
+                <div style="
+                    flex: 1;
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: center;
+                ">
+                    <!-- 核心结果 -->
+                    <div style="
+                        text-align: center;
+                        margin-bottom: 25px;
+                    ">
+                        <div style="
+                            font-size: 60px;
+                            margin-bottom: 10px;
+                        ">${options.mainIcon || config.icon}</div>
+                        <div style="
+                            font-size: 36px;
+                            font-weight: bold;
+                            color: ${accentColor};
+                            margin-bottom: 15px;
+                        ">${options.mainResult || summary.title}</div>
+                        <div style="
+                            font-size: 22px;
+                            color: rgba(255,255,255,0.8);
+                            line-height: 1.6;
+                        ">${summary.content}</div>
+                    </div>
+
+                    <!-- 详情标签 -->
+                    <div style="
+                        display: flex;
+                        flex-wrap: wrap;
+                        justify-content: center;
+                        gap: 10px;
+                        margin-top: 15px;
+                    ">
+                        ${summary.tags.map(tag => `
+                            <div style="
+                                background: rgba(255,255,255,0.1);
+                                border: 1px solid rgba(255,255,255,0.2);
+                                border-radius: 20px;
+                                padding: 8px 16px;
+                                font-size: 16px;
+                                color: rgba(255,255,255,0.9);
+                            ">${tag}</div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <!-- 底部品牌 -->
+                <div style="
+                    text-align: center;
+                    padding-top: 20px;
+                    border-top: 1px solid rgba(255,255,255,0.1);
+                ">
+                    <div style="
+                        font-size: 18px;
+                        color: ${accentColor};
+                        font-weight: bold;
+                    ">🌟 星语 - 专业命理测算平台</div>
+                    <div style="
+                        font-size: 14px;
+                        color: rgba(255,255,255,0.5);
+                        margin-top: 5px;
+                    ">扫码体验更多测算工具</div>
+                </div>
+            </div>
+        `;
+
+        if (window.Xingyu && window.Xingyu.SecurityUtil) {
+            window.Xingyu.SecurityUtil.setInnerHTML(container, elementHTML);
+        } else {
+            container.innerHTML = elementHTML;
+        }
+
+        return container;
+    }
+
+    /**
+     * 生成朋友圈分享内容摘要
+     */
+    function generateMomentsSummary(type, result) {
+        const summaries = {
+            'bazi': {
+                title: result.mingge || '命格分析',
+                content: `五行${result.wuxing || '均衡'}，生肖${result.zodiac || '未知'}`,
+                tags: [result.zodiac, result.wuxing, result.dayGan].filter(Boolean)
+            },
+            'tarot': {
+                title: result.card || '塔罗牌',
+                content: result.meaning || '揭示命运的指引',
+                tags: [result.orientation, result.position].filter(Boolean)
+            },
+            'meihua': {
+                title: result.guaName || '卦象',
+                content: result.meaning || '易数玄机',
+                tags: [result.guaType, result.biangua].filter(Boolean)
+            },
+            'stardice': {
+                title: result.combination || '星骰组合',
+                content: result.meaning || '宇宙的启示',
+                tags: [result.planet, result.sign, result.house].filter(Boolean)
+            },
+            'ziwei': {
+                title: result.majorStar || '命宫主星',
+                content: result.summary || '紫微命盘解析',
+                tags: result.stars ? result.stars.slice(0, 3) : ['紫微', '斗数']
+            },
+            'astro-chart': {
+                title: `${result.sunSign || '太阳'}座`,
+                content: `上升${result.risingSign || '未知'}`,
+                tags: [result.sunSign, result.moonSign, result.risingSign].filter(Boolean)
+            },
+            'fortune': {
+                title: `${result.score || '85'}分`,
+                content: result.advice || '今日运势良好',
+                tags: [result.zodiac, result.chineseZodiac].filter(Boolean)
+            },
+            'peach': {
+                title: result.level || '桃花运',
+                content: result.advice || '姻缘运势分析',
+                tags: [result.score ? `${result.score}分` : '姻缘', result.status].filter(Boolean)
+            },
+            'prayer': {
+                title: result.level || '灵签',
+                content: result.poem || '祈福灵签',
+                tags: [result.type, result.level].filter(Boolean)
+            },
+            'draw': {
+                title: `第${result.number || '1'}签`,
+                content: result.level || '观音灵签',
+                tags: [result.level, `第${result.number}签`].filter(Boolean)
+            },
+            'calendar': {
+                title: result.date || '今日',
+                content: result.yi ? `宜：${result.yi.slice(0,3).join('、')}` : '黄道吉日',
+                tags: result.yi ? result.yi.slice(0, 3) : ['宜', '祭祀', '祈福']
+            },
+            'coin': {
+                title: result.result || '正面',
+                content: '命运的抉择',
+                tags: [result.result, `共抛${result.count || 1}次`].filter(Boolean)
+            }
+        };
+
+        return summaries[type] || {
+            title: '测算结果',
+            content: '命运的指引',
+            tags: ['星语', '命理']
+        };
     }
 
     // ========== 图片保存 ==========
@@ -932,6 +1209,7 @@
 
         // 核心功能
         generatePoster,
+        generateMomentsImage,
         saveImage,
         initWeChatShare,
         setWeChatShare,

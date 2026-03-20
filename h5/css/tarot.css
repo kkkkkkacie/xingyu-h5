@@ -14,6 +14,55 @@
     text-align: center;
 }
 
+/* 综合答案框样式 */
+.verdict-banner.verdict-comprehensive {
+    flex-direction: column;
+    padding: var(--spacing-lg);
+}
+
+.verdict-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-lg);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 1px solid var(--glass-border);
+    margin-bottom: var(--spacing-md);
+    width: 100%;
+}
+
+.verdict-details {
+    width: 100%;
+    text-align: left;
+}
+
+.verdict-section {
+    margin-bottom: var(--spacing-md);
+    padding: var(--spacing-md);
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: var(--radius-md);
+}
+
+.verdict-section:last-child {
+    margin-bottom: 0;
+}
+
+.verdict-section h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-sm);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.verdict-content {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
 .verdict-icon {
     font-size: 3rem;
 }
@@ -40,8 +89,17 @@
         gap: var(--spacing-md);
     }
 
+    .verdict-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
     .verdict-result {
         font-size: 1.5rem;
+    }
+
+    .verdict-section {
+        padding: var(--spacing-sm);
     }
 }
 
@@ -76,26 +134,26 @@
     }
 }
 
-/* 小屏幕手机优化 */
+/* 小屏幕手机优化 - 使用主题变量 */
 @media (max-width: 480px) {
     .spread-btn {
         padding: 1.25rem 1rem;
         border-radius: 16px;
-        background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
-        border: 2px solid #e5e7eb;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        background: var(--bg-card);
+        border: 2px solid var(--glass-border);
+        box-shadow: 0 2px 8px var(--shadow-color);
         transition: all 0.3s ease;
     }
 
     .spread-btn:active {
         transform: scale(0.99);
-        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+        box-shadow: 0 1px 4px var(--shadow-color);
     }
 
     .spread-btn.active {
-        background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
-        border-color: #f59e0b;
-        box-shadow: 0 4px 12px rgba(245, 158, 11, 0.25);
+        background: var(--bg-card-hover);
+        border-color: var(--primary-color);
+        box-shadow: 0 4px 12px var(--shadow-color);
     }
 
     .spread-icon {
@@ -105,12 +163,12 @@
     .spread-name {
         font-size: 1.1rem;
         font-weight: 700;
-        color: #1f2937;
+        color: var(--text-primary);
     }
 
     .spread-desc {
         font-size: 0.85rem;
-        color: #6b7280;
+        color: var(--text-secondary);
     }
 }
 
@@ -232,10 +290,19 @@
 }
 
 @keyframes jelly {
-    0%, 100% { transform: scale(1); }
-    25% { transform: scale(1.1); }
-    50% { transform: scale(0.9); }
-    75% { transform: scale(1.05); }
+    0%,
+    100% {
+        transform: scale(1);
+    }
+    25% {
+        transform: scale(1.1);
+    }
+    50% {
+        transform: scale(0.9);
+    }
+    75% {
+        transform: scale(1.05);
+    }
 }
 
 .result-header h2 {
@@ -288,7 +355,7 @@
 }
 
 .card-position::before {
-    content: '';
+    content: "";
     width: 6px;
     height: 6px;
     border-radius: 50%;
@@ -297,8 +364,13 @@
 }
 
 @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.5; }
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
 }
 
 .card-content {
@@ -342,13 +414,13 @@
 }
 
 .card-orientation.upright {
-    background: rgba(34, 197, 94, 0.2);
-    color: #22c55e;
+    background: rgba(52, 211, 153, 0.2);
+    color: var(--success-color);
 }
 
 .card-orientation.reversed {
-    background: rgba(249, 115, 22, 0.2);
-    color: #f97316;
+    background: rgba(251, 191, 36, 0.2);
+    color: var(--warning-color);
 }
 
 .card-keywords {
@@ -398,6 +470,164 @@
     color: var(--primary-light);
 }
 
+/* 综合分析卡片增强 */
+.verdict-banner.verdict-comprehensive {
+    flex-direction: column;
+    padding: 1.5rem;
+}
+
+.verdict-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-lg);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 1px solid var(--glass-border);
+    margin-bottom: var(--spacing-md);
+    width: 100%;
+}
+
+.verdict-details {
+    width: 100%;
+    text-align: left;
+}
+
+.verdict-section {
+    margin-bottom: 1rem;
+    padding: 1.25rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.verdict-section:last-child {
+    margin-bottom: 0;
+}
+
+.verdict-section h4 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.verdict-content {
+    font-size: 1rem;
+    color: var(--text-primary);
+    line-height: 1.9;
+    white-space: pre-line;
+}
+
+/* 行动建议列表 */
+.verdict-content ul,
+.result-guidance ul {
+    list-style: none;
+    padding-left: 0;
+    margin: 0.5rem 0;
+}
+
+.verdict-content li::before,
+.result-guidance li::before {
+    content: "•";
+    margin-right: 0.5rem;
+}
+
+/* 综合分析区 */
+.analysis-summary {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+    border-radius: var(--radius-md);
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.analysis-summary strong {
+    color: var(--primary-light);
+}
+
+/* 详细指引区增强 */
+.result-section {
+    margin-bottom: var(--spacing-xl);
+}
+
+.result-section h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: var(--spacing-md);
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.result-box {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: 1.25rem;
+    line-height: 1.9;
+}
+
+.result-guidance {
+    font-size: 1rem;
+    color: var(--text-primary);
+    white-space: pre-line;
+}
+
+/* 时间线分析 */
+.timeline-analysis {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: var(--radius-md);
+    border-left: 3px solid var(--primary-color);
+}
+
+.timeline-analysis h5 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--primary-light);
+    margin-bottom: 0.75rem;
+}
+
+.timeline-item {
+    padding: 0.5rem 0;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+}
+
+.timeline-item:last-child {
+    border-bottom: none;
+}
+
+.timeline-item strong {
+    color: var(--primary-light);
+}
+
+/* 肯定语卡片 */
+.affirmation-card {
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 165, 0, 0.1));
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    text-align: center;
+    margin-top: 1.5rem;
+}
+
+.affirmation-label {
+    font-size: 0.9rem;
+    color: #ffd700;
+    margin-bottom: 0.5rem;
+}
+
+.affirmation-text {
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--text-primary);
+    line-height: 1.8;
+}
+
 /* 加载动画 */
 .loading-cards {
     text-align: center;
@@ -415,7 +645,9 @@
 }
 
 @keyframes spin {
-    to { transform: rotate(360deg); }
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 /* 分数显示 */

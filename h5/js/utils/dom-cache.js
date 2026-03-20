@@ -8,7 +8,7 @@
  * @version 1.0.0
  */
 
-(function() {
+(function () {
     'use strict';
 
     // ==================== 配置 ====================
@@ -56,11 +56,11 @@
             // 检查缓存是否过期
             if (now - timestamp < CONFIG.cacheTimeout) {
                 return cache.get(selector);
-            } else {
-                // 缓存过期，清除
-                cache.delete(selector);
-                cacheTimestamps.delete(selector);
             }
+            // 缓存过期，清除
+            cache.delete(selector);
+            cacheTimestamps.delete(selector);
+
         }
 
         // 查询元素

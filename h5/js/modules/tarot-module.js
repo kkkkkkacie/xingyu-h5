@@ -4,7 +4,7 @@
  */
 var Xingyu = Xingyu || {};
 
-Xingyu.Tarot = (function() {
+Xingyu.Tarot = (function () {
     'use strict';
 
     // ============================================
@@ -353,11 +353,49 @@ Xingyu.Tarot = (function() {
     };
 
     const ACTION_TEMPLATES = {
-        high: ['现在就行动！', '抓住机会，别犹豫！', '这一刻就是最好的时机！'],
-        medium: ['稳扎稳打，步步为营', '保持耐心，时机快到了', '做好准备再出发'],
-        low: ['谨慎行事，多思考', '暂缓行动，观察局势', '先调整自己再行动'],
-        love: ['勇敢表达你的感受', '给彼此一些时间和空间', '真诚地沟通一次', '学会爱自己'],
-        career: ['主动出击，展现你的能力', '提升技能，为机会做准备', '拓展人脉，多结交贵人', '耐心积累，等待时机']
+        high: [
+            '现在就行动！抓住这波能量，立刻开始执行你的计划',
+            '机会就在眼前，果断出击，不要让犹豫成为你的绊脚石',
+            '这一刻就是最好的时机！相信自己的判断，全力以赴'
+        ],
+        medium: [
+            '稳扎稳打，步步为营。每一步都要想清楚，但不要过度犹豫',
+            '保持耐心，时机快到了。在等待的同时，完善你的准备',
+            '做好准备再出发。检查你的计划，确保万无一失'
+        ],
+        low: [
+            '谨慎行事，多思考。现在不是冲动的时候，冷静分析形势',
+            '暂缓行动，观察局势。有时候不作为反而是最好的策略',
+            '先调整自己再行动。提升内在状态，外部环境会随之改变'
+        ],
+        love: [
+            '勇敢表达你的感受，真诚的告白胜过千言万语的猜测',
+            '给彼此一些时间和空间，距离有时候能产生美',
+            '真诚地沟通一次，把心里话说出来，问题可能就解决了一半',
+            '学会爱自己，只有爱自己的人才能吸引到真正爱你的人',
+            '放下过去的伤痛，每一段感情都是一次学习',
+            '主动创造浪漫的机会，感情需要用心经营'
+        ],
+        career: [
+            '主动出击，展现你的能力，让领导和同事看到你的价值',
+            '提升技能，为机会做准备，机会总是留给有准备的人',
+            '拓展人脉，多结交贵人，有时候关系比能力更重要',
+            '耐心积累，等待时机，厚积薄发才是王道',
+            '重新审视你的职业规划，是否需要调整方向',
+            '学会向上管理，让你的成果被看见'
+        ],
+        money: [
+            '理性投资，不要被短期收益迷惑，看准长期趋势',
+            '控制消费欲望，区分需要和想要',
+            '增加收入来源，不要只依赖单一收入',
+            '建立紧急储备金，为未来不确定性做准备'
+        ],
+        health: [
+            '规律作息是健康的基础，从今天开始早睡早起',
+            '适度运动，每天30分钟就能带来巨大改变',
+            '关注心理健康，适当减压，不要把压力憋在心里',
+            '定期体检，预防胜于治疗'
+        ]
     };
 
     // ============================================
@@ -365,7 +403,7 @@ Xingyu.Tarot = (function() {
     // ============================================
 
     function seededRandom(seed) {
-        return function() {
+        return function () {
             seed = (seed * 9301 + 49297) % 233280;
             return seed / 233280;
         };
@@ -491,13 +529,13 @@ Xingyu.Tarot = (function() {
                 color: '#FFC107',
                 short: '中性'
             };
-        } else {
-            return {
-                text: '❌ 暂不建议',
-                color: '#F44336',
-                short: '不支持'
-            };
         }
+        return {
+            text: '❌ 暂不建议',
+            color: '#F44336',
+            short: '不支持'
+        };
+
     }
 
     function getEnhancedSummary(cardsDrawn, questionType, score) {
@@ -513,20 +551,44 @@ Xingyu.Tarot = (function() {
 
         const typeName = typeMap[questionType] || '运势';
 
+        // 收集所有牌的关键信息
+        const cardInfo = cardsDrawn.map(draw => ({
+            name: draw.card.name,
+            position: draw.position,
+            isReversed: draw.orientation === 'reversed',
+            keywords: draw.card.keywords,
+            advice: draw.card.advice,
+            areas: draw.card.areas || []
+        }));
+
         let summary = '';
 
+        // 根据分数生成总体判断
         if (score >= 90) {
-            summary = `🌟 你的${typeName}运势极佳！现在就是最佳时机，放手去做！`;
+            summary = `🌟 你的${typeName}运势极佳！现在就是最佳时机，放手去做！\n\n`;
         } else if (score >= 80) {
-            summary = `✨ 你的${typeName}运势很好，机会来了，抓住它！`;
+            summary = `✨ 你的${typeName}运势很好，机会来了，抓住它！\n\n`;
         } else if (score >= 70) {
-            summary = `👍 你的${typeName}运势平稳，可以继续推进，但别太急躁。`;
+            summary = `👍 你的${typeName}运势平稳，可以继续推进，但别太急躁。\n\n`;
         } else if (score >= 60) {
-            summary = `⚠️ 你的${typeName}运势一般，建议多观察、多准备再行动。`;
+            summary = `⚠️ 你的${typeName}运势一般，建议多观察、多准备再行动。\n\n`;
         } else {
-            summary = `🛑 你的${typeName}运势不佳，暂缓行动，先调整心态和策略。`;
+            summary = `🛑 你的${typeName}运势不佳，暂缓行动，先调整心态和策略。\n\n`;
         }
 
+        // 针对不同问题类型生成具体分析
+        const specificAnalysis = generateSpecificAnalysis(questionType, cardInfo, score);
+        summary += specificAnalysis;
+
+        // 时间线分析（综合牌阵专有）
+        if (cardsDrawn.length >= 3 && cardInfo[0] && cardInfo[1] && cardInfo[2]) {
+            summary += '\n\n📅 时间线分析：\n';
+            summary += `• 过去（${cardInfo[0].name}）：${getTimelineAdvice(cardInfo[0], 'past')}\n`;
+            summary += `• 现在（${cardInfo[1].name}）：${getTimelineAdvice(cardInfo[1], 'present')}\n`;
+            summary += `• 未来（${cardInfo[2].name}）：${getTimelineAdvice(cardInfo[2], 'future')}`;
+        }
+
+        // 单牌情况
         if (cardsDrawn.length === 1) {
             const card = cardsDrawn[0].card;
             const orientation = cardsDrawn[0].orientation === 'upright' ? '正位' : '逆位';
@@ -536,28 +598,279 @@ Xingyu.Tarot = (function() {
         return summary;
     }
 
-    function getEnhancedGuidance(cardsDrawn, questionType, score) {
-        let guidance = '💡 塔罗牌给你的具体指引：\n\n';
+    /**
+     * 生成针对特定问题类型的详细分析
+     */
+    function generateSpecificAnalysis(questionType, cardInfo, score) {
+        const analyses = {
+            love: () => {
+                let text = '💕 感情运势详细解读：\n\n';
+                const pastCard = cardInfo.find(c => c.position === '过去');
+                const presentCard = cardInfo.find(c => c.position === '现在');
+                const futureCard = cardInfo.find(c => c.position === '未来');
 
+                if (presentCard) {
+                    text += `【当前状态】${presentCard.name}${presentCard.isReversed ? '（逆位）' : ''}\n`;
+                    if (presentCard.isReversed) {
+                        text += '感情中可能存在一些阻碍或需要调整的地方。比如：沟通不畅、信任问题、或各自的目标不一致。\n';
+                    } else {
+                        text += `感情能量正面流动中。${presentCard.advice}\n`;
+                    }
+                }
+
+                text += '\n【具体建议】\n';
+                if (score >= 80) {
+                    text += '• 如果是单身：可以主动出击，多参加社交活动，有好感的人不妨主动联系\n';
+                    text += '• 如果有对象：现在适合深入沟通、表达爱意，甚至可以考虑更进一步的关系\n';
+                    text += '• 如果是复合问题：时机成熟，可以尝试联系，但记得先解决之前的问题';
+                } else if (score >= 60) {
+                    text += '• 如果是单身：不要着急，先提升自己，缘分会在合适的时候到来\n';
+                    text += '• 如果有对象：需要更多耐心，多一些理解和包容，避免因小事争吵\n';
+                    text += '• 如果是复合问题：建议先冷静一段时间，等双方都准备好了再联系';
+                } else {
+                    text += '• 如果是单身：暂时不适合主动追求，先专注于自我成长\n';
+                    text += '• 如果有对象：可能需要重新审视这段关系，看是否真的适合\n';
+                    text += '• 如果是复合问题：暂时不建议复合，先解决各自的问题';
+                }
+
+                return text;
+            },
+
+            career: () => {
+                let text = '💼 事业运势详细解读：\n\n';
+
+                text += '【当前状态】\n';
+                const presentCard = cardInfo.find(c => c.position === '现在');
+                if (presentCard) {
+                    text += `${presentCard.name}${presentCard.isReversed ? '（逆位）' : ''}出现在现在位置，`;
+                    text += presentCard.isReversed ?
+                        '提示工作中可能有一些挑战需要面对。\n' :
+                        '说明事业方面有积极的能量在流动。\n';
+                }
+
+                text += '\n【具体建议】\n';
+                if (score >= 80) {
+                    text += '• 跳槽/求职：现在是好时机，积极投递简历，面试时会给人留下好印象\n';
+                    text += '• 晋升加薪：可以主动和领导沟通，展示你的成果和价值\n';
+                    text += '• 创业/项目：有好的想法可以开始执行，容易得到支持\n';
+                    text += '• 人际关系：同事关系和谐，适合开展合作';
+                } else if (score >= 60) {
+                    text += '• 跳槽/求职：可以观望，但不要太急躁，机会还需要等待\n';
+                    text += '• 晋升加薪：继续积累成果，等时机成熟再提\n';
+                    text += '• 创业/项目：先做好充分准备，市场调研要仔细\n';
+                    text += '• 人际关系：保持专业，避免办公室纷争';
+                } else {
+                    text += '• 跳槽/求职：暂时不宜变动，先提升技能\n';
+                    text += '• 晋升加薪：需要更多努力，目前不是提的好时机\n';
+                    text += '• 创业/项目：风险较大，建议延后或重新规划\n';
+                    text += '• 人际关系：低调行事，避免冲突';
+                }
+
+                return text;
+            },
+
+            money: () => {
+                let text = '💰 财运详细解读：\n\n';
+
+                text += '【财务状态】\n';
+                const presentCard = cardInfo.find(c => c.position === '现在');
+                if (presentCard) {
+                    text += `${presentCard.name}${presentCard.isReversed ? '（逆位）' : ''}\n`;
+                    text += presentCard.isReversed ?
+                        '财务上可能需要更谨慎，避免冲动消费或高风险投资。\n' :
+                        '财运较为稳定，有获得收益的机会。\n';
+                }
+
+                text += '\n【具体建议】\n';
+                if (score >= 80) {
+                    text += '• 投资：可以考虑新的投资机会，但仍需理性分析\n';
+                    text += '• 消费：适度消费是可以的，但大额支出仍需考虑\n';
+                    text += '• 收入：有可能获得额外收入或奖金\n';
+                    text += '• 储蓄：在享受的同时，别忘了存一部分钱';
+                } else if (score >= 60) {
+                    text += '• 投资：保守为主，选择低风险的产品\n';
+                    text += '• 消费：控制开支，避免不必要的消费\n';
+                    text += '• 收入：保持稳定，可能需要等待机会\n';
+                    text += '• 储蓄：增加储蓄比例，为未来做准备';
+                } else {
+                    text += '• 投资：暂时不宜投资，现金为王\n';
+                    text += '• 消费：严格预算，减少非必要支出\n';
+                    text += '• 收入：可能面临收入波动，要有准备\n';
+                    text += '• 储蓄：尽量多存钱，以备不时之需';
+                }
+
+                return text;
+            },
+
+            general: () => {
+                let text = '🔮 综合运势详细解读：\n\n';
+
+                text += '【牌面分析】\n';
+                cardInfo.forEach(card => {
+                    text += `• ${card.position}：${card.name}${card.isReversed ? '（逆位）' : ''} - ${card.advice}\n`;
+                });
+
+                text += '\n【生活建议】\n';
+                if (score >= 80) {
+                    text += '• 适合开启新计划、新项目\n';
+                    text += '• 社交活动容易遇到贵人\n';
+                    text += '• 精神状态好，适合处理重要事务\n';
+                    text += '• 可以做一直想做但没勇气做的事';
+                } else if (score >= 60) {
+                    text += '• 保持日常节奏，不要急于求成\n';
+                    text += '• 多与亲友交流，获得支持\n';
+                    text += '• 注意休息，保持身心健康\n';
+                    text += '• 小步前进，积累也会有大成果';
+                } else {
+                    text += '• 放慢脚步，先调整好状态\n';
+                    text += '• 减少社交，给自己独处时间\n';
+                    text += '• 反思过去，规划未来\n';
+                    text += '• 暂时不要做重大决定';
+                }
+
+                return text;
+            }
+        };
+
+        const generator = analyses[questionType] || analyses['general'];
+        return generator();
+    }
+
+    /**
+     * 获取时间线建议
+     */
+    function getTimelineAdvice(card, timeframe) {
+        const advices = {
+            past: {
+                upright: [
+                    '过去的影响是积极的，为你现在奠定了良好基础',
+                    '之前的经历帮助你成长，让你更有准备面对现在',
+                    '过去的某个决定或行动正在带来正面回报'
+                ],
+                reversed: [
+                    '过去的一些事情可能阻碍了你的进展，但现在可以放下了',
+                    '之前的挑战让你变得更强大，虽然当时可能很艰难',
+                    '过去的问题已经过去，不要让它影响现在'
+                ]
+            },
+            present: {
+                upright: [
+                    '现在正是行动的好时机，把握当下',
+                    '当前能量正面，你可以自信地推进计划',
+                    '此刻是关键的转折点，做出明智的选择'
+                ],
+                reversed: [
+                    '现在可能面临一些挑战，但这正是成长的机会',
+                    '当前需要暂停和反思，不要急于行动',
+                    '现在的情况可能不如预期，但转机即将到来'
+                ]
+            },
+            future: {
+                upright: [
+                    '未来走势良好，继续保持当前的努力方向',
+                    '前方有好的机会在等待，保持开放心态',
+                    '结果会是积极的，你的努力会得到回报'
+                ],
+                reversed: [
+                    '未来可能需要面对一些挑战，提前做好准备',
+                    '结果可能不会如预期，但会有其他的收获',
+                    '注意规避风险，未雨绸缪很重要'
+                ]
+            }
+        };
+
+        const pool = advices[timeframe][card.isReversed ? 'reversed' : 'upright'];
+        return pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    function getEnhancedGuidance(cardsDrawn, questionType, score) {
+        let guidance = '🔮 牌面深度解读：\n\n';
+
+        // 每张牌的详细解读
         cardsDrawn.forEach((draw, index) => {
             const card = draw.card;
             const position = draw.position;
             const isReversed = draw.orientation === 'reversed';
             const orientation = isReversed ? '逆位' : '正位';
 
+            guidance += '━━━━━━━━━━━━━━━━━━━━━━\n';
             guidance += `📍 ${position}：${card.name}（${orientation}）\n`;
-            guidance += `   ${isReversed ? card.meaningReversed : card.meaning}\n`;
-            guidance += `   建议：${card.advice}\n\n`;
+            guidance += '━━━━━━━━━━━━━━━━━━━━━━\n\n';
+
+            // 关键词
+            guidance += `🔑 关键词：${card.keywords.join('、')}\n\n`;
+
+            // 核心含义
+            guidance += '📖 核心含义：\n';
+            guidance += `${isReversed ? card.meaningReversed : card.meaning}\n\n`;
+
+            // 在这个位置的特殊含义
+            guidance += `📍 在"${position}"位置的含义：\n`;
+            if (position === '过去') {
+                guidance += isReversed
+                    ? '过去的某些经历可能给你带来了一些阴影，但这正是成长的机会。这张牌提醒你：过去已经过去，不要让它影响现在和未来。\n'
+                    : '过去的基础打得很好，之前的努力和选择正在为现在铺路。感谢过去的自己做出的每一个决定。\n';
+            } else if (position === '现在' || position === '你的感受' || position === '当前状态') {
+                guidance += isReversed
+                    ? '当前可能面临一些挑战或阻碍，但这正是考验你的时候。保持冷静，困难终将过去。\n'
+                    : '当前能量正面，事情正在朝着好的方向发展。保持这股势头，继续前进！\n';
+            } else if (position === '未来' || position === '关系走向' || position === '结果') {
+                guidance += isReversed
+                    ? '如果继续当前的方式，可能会遇到一些波折。建议调整策略，避免不必要的风险。\n'
+                    : '未来可期！如果保持当前的努力方向，结果会令人满意。\n';
+            } else if (position === '对方的感受') {
+                guidance += isReversed
+                    ? '对方可能有自己的困扰或顾虑，需要更多理解和耐心。\n'
+                    : '对方对你的态度是积极的，关系有进一步发展的可能。\n';
+            } else if (position === '建议' || position === '行动指引') {
+                guidance += `这是牌面给你的直接建议：${card.advice}\n`;
+            }
+
+            // 行动建议
+            guidance += `\n💡 行动提示：${card.advice}\n\n`;
         });
 
+        // 整体牌面分析
         const uprightCount = cardsDrawn.filter(c => c.orientation === 'upright').length;
+        guidance += '━━━━━━━━━━━━━━━━━━━━━━\n';
+        guidance += '🌟 整体牌面分析：\n';
+        guidance += '━━━━━━━━━━━━━━━━━━━━━━\n\n';
 
         if (uprightCount === cardsDrawn.length) {
-            guidance += `\n✨ 所有牌都是正位，说明能量非常正面！这是行动的最佳时机，放手去做你想做的事吧！`;
+            guidance += '✨ 所有牌都是正位！这是一个非常积极的信号。\n\n';
+            guidance += '• 能量解读：当前各方面能量都在正向流动，是行动的最佳时机\n';
+            guidance += '• 建议：放手去做你想做的事，宇宙在支持你\n';
+            guidance += '• 注意：虽然运势很好，但也要保持谦逊和感恩\n';
         } else if (uprightCount === 0) {
-            guidance += `\n⚠️ 所有牌都是逆位，提醒你需要放慢节奏、反思内在。这不是停滞，而是积累力量的时机。`;
+            guidance += '⚠️ 所有牌都是逆位，提醒你需要放慢脚步。\n\n';
+            guidance += '• 能量解读：当前可能处于一个内省和调整的时期\n';
+            guidance += '• 建议：这不是停滞，而是积累力量的时机\n';
+            guidance += '• 注意：反思过去，调整心态，为下一个阶段做准备\n';
         } else {
-            guidance += `\n⚖️ 正逆位牌都有，说明事情有起伏。保持平常心，该进时进，该退时退。`;
+            guidance += '⚖️ 正逆位牌都有，说明事情发展有起有伏。\n\n';
+            guidance += '• 能量解读：生活本就是平衡的艺术，有高潮也有低谷\n';
+            guidance += '• 建议：保持平常心，该进时进，该退时退\n';
+            guidance += '• 注意：逆位的牌告诉你需要注意什么，正位的牌告诉你优势在哪里\n';
+        }
+
+        // 元素分析
+        const elements = cardsDrawn.map(d => d.card.element).filter(e => e);
+        const elementCounts = {};
+        elements.forEach(e => {
+            elementCounts[e] = (elementCounts[e] || 0) + 1;
+        });
+
+        if (Object.keys(elementCounts).length > 0) {
+            guidance += '\n🔮 元素能量分布：\n';
+            const elementMeanings = {
+                '火': '代表热情、行动力、创造力',
+                '水': '代表情感、直觉、潜意识',
+                '风': '代表思维、沟通、变化',
+                '土': '代表稳定、物质、实际'
+            };
+            for (const [element, count] of Object.entries(elementCounts)) {
+                guidance += `• ${element}（${count}张）：${elementMeanings[element] || '能量'}\n`;
+            }
         }
 
         return guidance;
@@ -566,31 +879,117 @@ Xingyu.Tarot = (function() {
     function getActionSuggestions(cardsDrawn, questionType, score) {
         let actions = '🎯 具体行动建议：\n\n';
 
-        if (questionType === 'love' && ACTION_TEMPLATES.love) {
-            const loveActions = ACTION_TEMPLATES.love.slice(0, 2);
-            actions += loveActions.map(a => `• ${a}`).join('\n');
-        } else if (questionType === 'career' && ACTION_TEMPLATES.career) {
-            const careerActions = ACTION_TEMPLATES.career.slice(0, 2);
-            actions += careerActions.map(a => `• ${a}`).join('\n');
-        } else {
-            let template;
-            if (score >= 80) {
-                template = ACTION_TEMPLATES.high[0];
-            } else if (score >= 60) {
-                template = ACTION_TEMPLATES.medium[0];
-            } else {
-                template = ACTION_TEMPLATES.low[0];
+        // 根据问题类型提供详细建议
+        const typeActions = {
+            love: () => {
+                let text = '';
+                if (score >= 80) {
+                    text += '💕 感情运势大好！建议采取以下行动：\n\n';
+                    text += '• 【表达】勇敢说出你的心声，真诚的告白比暗示更有力量\n';
+                    text += '• 【行动】安排一次特别的约会或惊喜，让对方感受到你的用心\n';
+                    text += '• 【深化】适合深入交流，了解彼此的价值观和未来规划\n';
+                    text += '• 【承诺】如果关系稳定，可以考虑更进一步的承诺\n';
+                } else if (score >= 60) {
+                    text += '💕 感情运势平稳，建议这样做：\n\n';
+                    text += '• 【沟通】找一个合适的时间，坦诚地聊聊彼此的感受\n';
+                    text += '• 【空间】给彼此一些个人空间，距离产生美\n';
+                    text += '• 【耐心】不要急于求成，好的感情需要时间培养\n';
+                    text += '• 【自爱】先学会爱自己，才能更好地爱别人\n';
+                } else {
+                    text += '💕 感情运势较弱，建议：\n\n';
+                    text += '• 【反思】审视这段关系是否真的适合你\n';
+                    text += '• 【调整】先调整好自己的状态，再去面对感情问题\n';
+                    text += '• 【放手】如果已经努力过，有时候放手也是一种选择\n';
+                    text += '• 【成长】把精力放在自我提升上，对的人会在对的时候出现\n';
+                }
+                return text;
+            },
+            career: () => {
+                let text = '';
+                if (score >= 80) {
+                    text += '💼 事业运势旺盛！建议抓住机会：\n\n';
+                    text += '• 【主动】主动承担重要项目，展现你的领导力\n';
+                    text += '• 【社交】多参加行业活动，扩大人脉圈\n';
+                    text += '• 【学习】趁热打铁，学习新技能提升竞争力\n';
+                    text += '• 【谈判】适合谈加薪或晋升，成功率很高\n';
+                } else if (score >= 60) {
+                    text += '💼 事业运势稳定，建议稳中求进：\n\n';
+                    text += '• 【积累】继续积累经验和成果，等待更好时机\n';
+                    text += '• 【提升】利用空闲时间提升专业技能\n';
+                    text += '• 【关系】维护好同事关系，避免办公室纷争\n';
+                    text += '• 【规划】为未来3-6个月制定清晰的职业规划\n';
+                } else {
+                    text += '💼 事业运势低迷，建议谨慎行事：\n\n';
+                    text += '• 【低调】保持低调，避免引人注目\n';
+                    text += '• 【学习】把精力放在自我提升上\n';
+                    text += '• 【观察】多观察公司动态，做好两手准备\n';
+                    text += '• 【耐心】暂不宜跳槽或大动作，等待时机\n';
+                }
+                return text;
+            },
+            money: () => {
+                let text = '';
+                if (score >= 80) {
+                    text += '💰 财运亨通！建议把握机会：\n\n';
+                    text += '• 【投资】可以考虑新的投资机会，但仍需理性分析\n';
+                    text += '• 【收入】有机会获得额外收入或奖金\n';
+                    text += '• 【消费】适度消费是可以的，但要量入为出\n';
+                } else if (score >= 60) {
+                    text += '💰 财运平稳，建议保守理财：\n\n';
+                    text += '• 【储蓄】增加储蓄比例，为未来做准备\n';
+                    text += '• 【消费】控制非必要支出，做好预算\n';
+                    text += '• 【投资】选择低风险的理财产品\n';
+                } else {
+                    text += '💰 财运不佳，建议谨慎理财：\n\n';
+                    text += '• 【储蓄】现金为王，尽量多存钱\n';
+                    text += '• 【避险】避免高风险投资和大额支出\n';
+                    text += '• 【开源】考虑增加收入来源\n';
+                }
+                return text;
+            },
+            general: () => {
+                let text = '';
+                if (score >= 80) {
+                    text += '🌟 整体运势极佳！建议：\n\n';
+                    text += '• 【把握】抓住这波好运气，开始你一直想做的事\n';
+                    text += '• 【社交】多与人交流，容易遇到贵人\n';
+                    text += '• 【决策】适合做重要决定，直觉会很准\n';
+                    text += '• 【行动】不要犹豫，行动力是你现在最大的优势\n';
+                } else if (score >= 60) {
+                    text += '🌟 整体运势平稳，建议：\n\n';
+                    text += '• 【稳健】保持日常节奏，不要急于求成\n';
+                    text += '• 【规划】为未来做好规划，小步前进\n';
+                    text += '• 【平衡】注意工作与生活的平衡\n';
+                    text += '• 【耐心】好事多磨，保持平常心\n';
+                } else {
+                    text += '🌟 整体运势较弱，建议：\n\n';
+                    text += '• 【休息】给自己一些休息和反思的时间\n';
+                    text += '• 【调整】调整心态和状态，重新出发\n';
+                    text += '• 【谨慎】暂缓重要决定，避免冲动\n';
+                    text += '• 【学习】把这段时间当作充电期\n';
+                }
+                return text;
             }
-            actions += `• ${template}`;
-        }
+        };
 
+        const generator = typeActions[questionType] || typeActions['general'];
+        actions += generator();
+
+        // 添加牌面特有的建议
         const allAreas = cardsDrawn.map(d => d.card.areas).flat();
-        const uniqueAreas = [...new Set(allAreas)].slice(0, 3);
+        const uniqueAreas = [...new Set(allAreas)].slice(0, 4);
 
         if (uniqueAreas.length > 0) {
-            actions += '\n\n📌 重点关注领域：\n';
-            actions += uniqueAreas.map(a => `• ${a}`).join('、');
+            actions += '\n📌 根据牌面，你最近适合关注的领域：\n';
+            actions += uniqueAreas.map(a => `• ${a}`).join('\n');
         }
+
+        // 添加本周行动清单
+        actions += '\n\n📅 建议本周行动清单：\n';
+        actions += '□ 今天：记录下你想要问的问题和期待的结果\n';
+        actions += '□ 明天：根据建议制定一个简单的行动计划\n';
+        actions += '□ 本周：采取第一个小行动，哪怕是很小的步骤\n';
+        actions += '□ 周末：回顾这一周的进展，调整下一步计划';
 
         return actions;
     }

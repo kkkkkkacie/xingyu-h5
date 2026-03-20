@@ -4,7 +4,7 @@
  * 管理定时器、事件监听器、动画帧等资源，防止内存泄漏
  */
 
-(function(window) {
+(function (window) {
     'use strict';
 
     // ========== 资源管理器类 ==========

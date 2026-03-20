@@ -21,6 +21,19 @@
     color: white;
 }
 
+/* 命格卡片内的所有文字强制使用白色 */
+.mingge-card * {
+    color: white;
+}
+
+.mingge-card .strong {
+    color: #ffcdd2 !important;
+}
+
+.mingge-card .weak {
+    color: #c8e6c9 !important;
+}
+
 .mingge-header {
     margin-bottom: var(--spacing-md);
 }
@@ -59,12 +72,12 @@
 }
 
 .mingge-details .strong {
-    color: #C62828;
+    color: #ffcdd2;
     font-weight: 600;
 }
 
 .mingge-details .weak {
-    color: #2E7D32;
+    color: #c8e6c9;
     font-weight: 600;
 }
 
@@ -72,6 +85,23 @@
     opacity: 0.85;
     font-size: 0.85rem;
     font-style: italic;
+}
+
+/* 命格批语区域 */
+.mingge-commentary {
+    color: white !important;
+}
+
+.mingge-commentary h3 {
+    color: rgba(255, 255, 255, 0.95) !important;
+}
+
+.mingge-commentary * {
+    color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.mingge-commentary strong {
+    color: white !important;
 }
 
 /* 四柱八字 */
@@ -107,17 +137,37 @@
     font-weight: 700;
 }
 
-.gan.木 { color: #4CAF50; }
-.gan.火 { color: #F44336; }
-.gan.土 { color: #FF9800; }
-.gan.金 { color: #FFC107; }
-.gan.水 { color: #2196F3; }
+.gan.木 {
+    color: #4caf50;
+}
+.gan.火 {
+    color: #f44336;
+}
+.gan.土 {
+    color: #ff9800;
+}
+.gan.金 {
+    color: #ffc107;
+}
+.gan.水 {
+    color: #2196f3;
+}
 
-.zhi.木 { color: #4CAF50; }
-.zhi.火 { color: #F44336; }
-.zhi.土 { color: #FF9800; }
-.zhi.金 { color: #FFC107; }
-.zhi.水 { color: #2196F3; }
+.zhi.木 {
+    color: #4caf50;
+}
+.zhi.火 {
+    color: #f44336;
+}
+.zhi.土 {
+    color: #ff9800;
+}
+.zhi.金 {
+    color: #ffc107;
+}
+.zhi.水 {
+    color: #2196f3;
+}
 
 .pillar-element {
     font-size: 0.9rem;
@@ -395,11 +445,11 @@
 }
 
 .shensha-group.good .shensha-group-title {
-    color: #4CAF50;
+    color: var(--success-color);
 }
 
 .shensha-group.bad .shensha-group-title {
-    color: #F44336;
+    color: var(--error-color);
 }
 
 .shensha-tags {
@@ -416,13 +466,13 @@
 }
 
 .shensha-tag.good {
-    background: #E8F5E9;
-    color: #2E7D32;
+    background: color-mix(in srgb, var(--success-color) 12%, transparent);
+    color: var(--success-color);
 }
 
 .shensha-tag.bad {
-    background: #FFEBEE;
-    color: #C62828;
+    background: color-mix(in srgb, var(--error-color) 12%, transparent);
+    color: var(--error-color);
 }
 
 .no-shensha {
@@ -503,13 +553,13 @@
 }
 
 .yongshen-tag {
-    background: #E8F5E9;
-    color: #2E7D32;
+    background: color-mix(in srgb, var(--success-color) 12%, transparent);
+    color: var(--success-color);
 }
 
 .jishen-tag {
-    background: #FFEBEE;
-    color: #C62828;
+    background: color-mix(in srgb, var(--error-color) 12%, transparent);
+    color: var(--error-color);
 }
 
 .yongji-advice {
@@ -572,13 +622,13 @@
 }
 
 .liunian-level.good {
-    background: #E8F5E9;
-    color: #2E7D32;
+    background: color-mix(in srgb, var(--success-color) 12%, transparent);
+    color: var(--success-color);
 }
 
 .liunian-level.bad {
-    background: #FFEBEE;
-    color: #C62828;
+    background: color-mix(in srgb, var(--error-color) 12%, transparent);
+    color: var(--error-color);
 }
 
 .liunian-score {

@@ -402,7 +402,7 @@ function generateNatalInterpretation(natalChart) {
     const moonSign = ASTRO_SIGNS[planets.moon.sign];
     const ascSign = ASTRO_SIGNS[ascendant.sign];
 
-    let interpretation = `【本命盘解读】\n\n`;
+    let interpretation = '【本命盘解读】\n\n';
 
     interpretation += `🌞 太阳在${sunSign.name}：核心自我\n`;
     interpretation += `你的核心性格表现为${sunSign.element}特质，${ASTRO_PLANETS.sun.keywords.join('、')}。\n\n`;
@@ -414,16 +414,16 @@ function generateNatalInterpretation(natalChart) {
     interpretation += `你给人的第一印象是${ascSign.name}特质，表现为${ascSign.mode}方式。\n\n`;
 
     // 三巨头分析
-    interpretation += `【三巨头分析】\n`;
+    interpretation += '【三巨头分析】\n';
     interpretation += `太阳(${sunSign.symbol}${sunSign.name}) + `;
     interpretation += `月亮(${moonSign.symbol}${moonSign.name}) + `;
     interpretation += `上升(${ascendant.symbol}${ascSign.name})\n`;
-    interpretation += `这构成你性格的三大支柱。\n\n`;
+    interpretation += '这构成你性格的三大支柱。\n\n';
 
     // 主要相位
     const majorAspects = aspects.slice(0, 5);
     if (majorAspects.length > 0) {
-        interpretation += `【主要相位】\n`;
+        interpretation += '【主要相位】\n';
         majorAspects.forEach(asp => {
             const p1 = ASTRO_PLANETS[asp.planet1];
             const p2 = ASTRO_PLANETS[asp.planet2];
@@ -442,8 +442,8 @@ function generateNatalInterpretation(natalChart) {
 function generateTransitInterpretation(transitChart) {
     const { transitPlanets, natalChart, transitAspects } = transitChart;
 
-    let interpretation = `【行运盘解读】\n\n`;
-    interpretation += `当前时刻行星位置与你本命盘的互动：\n\n`;
+    let interpretation = '【行运盘解读】\n\n';
+    interpretation += '当前时刻行星位置与你本命盘的互动：\n\n';
 
     // 重要行运相位
     const importantAspects = transitAspects
@@ -451,7 +451,7 @@ function generateTransitInterpretation(transitChart) {
         .slice(0, 5);
 
     if (importantAspects.length > 0) {
-        interpretation += `【当前影响】\n`;
+        interpretation += '【当前影响】\n';
         importantAspects.forEach(asp => {
             const tp = ASTRO_PLANETS[asp.transitPlanet];
             const np = ASTRO_PLANETS[asp.natalPlanet];

@@ -4,7 +4,7 @@
  * 统一管理所有魔法数字和配置项
  */
 
-(function(window) {
+(function (window) {
     'use strict';
 
     // ========== 应用配置 ==========
@@ -40,7 +40,7 @@
 
         // 滚动动画
         SCROLL_BEHAVIOR: 'smooth',
-        SCROLL_DURATION: 500,             // ms - 滚动时间
+        SCROLL_DURATION: 500             // ms - 滚动时间
     };
 
     // ========== UI配置 ==========
@@ -63,7 +63,7 @@
 
         // 防抖/节流配置
         DEBOUNCE_DELAY: 300,              // ms - 防抖延迟
-        THROTTLE_DELAY: 200,              // ms - 节流延迟
+        THROTTLE_DELAY: 200              // ms - 节流延迟
     };
 
     // ========== 数据配置 ==========
@@ -80,7 +80,7 @@
 
         // 缓存配置
         CACHE_VERSION: 'v1',
-        CACHE_EXPIRE_TIME: 24 * 60 * 60 * 1000,  // 24小时
+        CACHE_EXPIRE_TIME: 24 * 60 * 60 * 1000  // 24小时
     };
 
     // ========== 业务配置 ==========
@@ -92,7 +92,7 @@
             MAX_YEAR: 2100,
             HOUR_RANGE: [0, 11],           // 时辰范围
             GAN_COUNT: 10,                // 天干数量
-            ZHI_COUNT: 12,                // 地支数量
+            ZHI_COUNT: 12                // 地支数量
         },
 
         // 星座配置
@@ -100,7 +100,7 @@
             SIGNS: 12,                    // 星座数量
             DATES_PER_SIGN: 30,           // 每个星座天数（近似）
             ELEMENTS: 4,                  // 四元素数量
-            MODES: 3,                     // 三种模式（基本/固定/变动）
+            MODES: 3                     // 三种模式（基本/固定/变动）
         },
 
         // 塔罗配置
@@ -108,14 +108,14 @@
             MAJOR_ARCANA: 22,            // 大阿尔卡纳数量
             MINOR_ARCANA: 56,            // 小阿尔卡纳数量
             SPREAD_CARDS_MIN: 1,         // 最小抽牌数
-            SPREAD_CARDS_MAX: 10,        // 最大抽牌数
+            SPREAD_CARDS_MAX: 10        // 最大抽牌数
         },
 
         // 梅花易数配置
         MEIHUA: {
             GUA_COUNT: 64,               // 六十四卦数量
             YAO_COUNT: 6,                // 爻数量
-            ELEMENTS: 4,                 // 四象数量
+            ELEMENTS: 4                 // 四象数量
         },
 
         // 星盘配置
@@ -128,7 +128,7 @@
                 OPPOSITION: 10,          // 对分相容差度数
                 TRINE: 8,                // 三分相容差度数
                 SQUARE: 8,               // 四分相容差度数
-                SEXTILE: 6,              // 六分相容差度数
+                SEXTILE: 6              // 六分相容差度数
             }
         },
 
@@ -136,8 +136,8 @@
         STARDICE: {
             DICE_COUNT: 3,               // 骰子数量
             FACES_PER_DIE: 12,          // 每个骰子面数
-            TOTAL_COMBINATIONS: 1728,    // 12×12×12组合数
-        },
+            TOTAL_COMBINATIONS: 1728    // 12×12×12组合数
+        }
     };
 
     // ========== 网络配置 ==========
@@ -147,21 +147,21 @@
         TIMEOUT: {
             SHORT: 3000,                 // 3秒 - 简单请求
             NORMAL: 10000,               // 10秒 - 普通请求
-            LONG: 30000,                 // 30秒 - 复杂请求
+            LONG: 30000                 // 30秒 - 复杂请求
         },
 
         // 重试配置
         RETRY: {
             MAX_ATTEMPTS: 3,             // 最大重试次数
             DELAY: 1000,                 // 初始重试延迟(ms)
-            BACKOFF: 2,                  // 退避倍数
+            BACKOFF: 2                  // 退避倍数
         },
 
         // 缓存配置
         CACHE: {
             ENABLED: true,
-            DEFAULT_TTL: 300000,         // 5分钟
-        },
+            DEFAULT_TTL: 300000         // 5分钟
+        }
     };
 
     // ========== 分数配置 ==========
@@ -173,7 +173,7 @@
             GOOD: { min: 70, label: '吉', stars: '⭐⭐⭐⭐' },
             AVERAGE: { min: 55, label: '平', stars: '⭐⭐⭐' },
             BELOW_AVERAGE: { min: 40, label: '小凶', stars: '⭐⭐' },
-            POOR: { min: 0, label: '凶', stars: '⭐' },
+            POOR: { min: 0, label: '凶', stars: '⭐' }
         },
 
         // 匹配度评分
@@ -182,7 +182,7 @@
             EXCELLENT: { min: 75, label: '非常合', color: '#4ECDC4' },
             GOOD: { min: 60, label: '比较合', color: '#95E1D3' },
             AVERAGE: { min: 40, label: '一般般', color: '#FFE66D' },
-            POOR: { min: 0, label: '不合', color: '#F38181' },
+            POOR: { min: 0, label: '不合', color: '#F38181' }
         },
 
         // 五行平衡评分
@@ -190,8 +190,8 @@
             BALANCED: { min: 80, label: '五行平衡' },
             SLIGHT_IMBALANCE: { min: 60, label: '轻微失衡' },
             MODERATE_IMBALANCE: { min: 40, label: '中度失衡' },
-            SEVERE_IMBALANCE: { min: 0, label: '严重失衡' },
-        },
+            SEVERE_IMBALANCE: { min: 0, label: '严重失衡' }
+        }
     };
 
     // ========== 时间配置 ==========
@@ -210,7 +210,7 @@
             { name: '申时', hours: [15, 17], label: '15:00-17:00' },
             { name: '酉时', hours: [17, 19], label: '17:00-19:00' },
             { name: '戌时', hours: [19, 21], label: '19:00-21:00' },
-            { name: '亥时', hours: [21, 23], label: '21:00-23:00' },
+            { name: '亥时', hours: [21, 23], label: '21:00-23:00' }
         ],
 
         // 节气（简化版，用于粗略计算）
@@ -238,8 +238,8 @@
             MAJOR_SNOW: [12, 7],       // 大雪
             WINTER_SOLSTICE: [12, 22], // 冬至
             MINOR_COLD: [1, 6],        // 小寒
-            MAJOR_COLD: [1, 20],       // 大寒
-        },
+            MAJOR_COLD: [1, 20]       // 大寒
+        }
     };
 
     // ========== 文本配置 ==========
@@ -249,7 +249,7 @@
         MAX_LENGTH: {
             NICKNAME: 20,
             INPUT_TEXT: 500,
-            RESULT_TEXT: 5000,
+            RESULT_TEXT: 5000
         },
 
         // 默认文本
@@ -259,7 +259,7 @@
             CALCULATING: '计算中...',
             ERROR: '操作失败，请重试',
             NETWORK_ERROR: '网络连接失败，请检查网络',
-            TIMEOUT: '操作超时，请重试',
+            TIMEOUT: '操作超时，请重试'
         },
 
         // 成功消息
@@ -267,8 +267,8 @@
             SAVED: '保存成功',
             DELETED: '删除成功',
             UPDATED: '更新成功',
-            COPIED: '已复制到剪贴板',
-        },
+            COPIED: '已复制到剪贴板'
+        }
     };
 
     // ========== 调试配置 ==========
@@ -285,7 +285,7 @@
         PERF_MONITOR: true,
 
         // 错误追踪
-        ERROR_TRACKING: true,
+        ERROR_TRACKING: true
     };
 
     // ========== 导出配置对象 ==========
@@ -300,7 +300,7 @@
         SCORE: SCORE_CONFIG,
         TIME: TIME_CONFIG,
         TEXT: TEXT_CONFIG,
-        DEBUG: DEBUG_CONFIG,
+        DEBUG: DEBUG_CONFIG
     };
 
     // ========== 导出 ==========

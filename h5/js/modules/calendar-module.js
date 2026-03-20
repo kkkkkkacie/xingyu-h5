@@ -1,10 +1,10 @@
 /**
- * 黄历查询模块 (Xingyu.Calendar)
- * 黄历查询 UI 交互模块
+ * 黄历查询模块 (Xingyu.Calendar) v2.0
+ * 黄历查询 UI 交互模块 - 增强版
  */
 var Xingyu = Xingyu || {};
 
-Xingyu.Calendar = (function() {
+Xingyu.Calendar = (function () {
     'use strict';
 
     // ============================================
@@ -51,7 +51,7 @@ Xingyu.Calendar = (function() {
         }
     }
 
-    // 渲染结果
+    // 渲染结果 - 增强版
     function renderResult(result) {
         try {
             // 日期信息
@@ -82,6 +82,10 @@ Xingyu.Calendar = (function() {
             document.getElementById('chong-sha').textContent =
                 `${result.chongsha?.chong || ''} ${result.chongsha?.sha || ''}`;
 
+            // 五行
+            document.getElementById('wuxing').textContent = result.ganzhi?.day ?
+                `${GAN_WUXING[result.ganzhi.day[0]] || ''}${ZHI_WUXING[result.ganzhi.day[1]] || ''}` : '';
+
             // 二十八星宿
             const starFortune = result.star?.fortune === '吉' ? '吉' : result.star?.fortune === '凶' ? '凶' : '平';
             document.getElementById('star-message--info').textContent =
@@ -93,7 +97,98 @@ Xingyu.Calendar = (function() {
                 <div class="direction-text">${result.wealth?.direction || '未知'}</div>
             `;
 
-            // 每日建议
+            // 增强版内容
+            if (result.detailedAdvice) {
+                const advice = result.detailedAdvice;
+
+                // 运势等级
+                const fortuneBanner = document.getElementById('fortune-banner');
+                const fortuneIcon = document.getElementById('fortune-icon');
+                const fortuneLevel = document.getElementById('fortune-level');
+                const fortuneScore = document.getElementById('fortune-score');
+
+                if (fortuneBanner && fortuneIcon && fortuneLevel) {
+                    fortuneLevel.textContent = advice.fortuneLevel;
+                    fortuneScore.textContent = `综合评分: ${advice.fortuneScore}分`;
+
+                    const fortuneConfig = {
+                        '大吉': { icon: '🌟', bg: 'rgba(76, 175, 80, 0.15)', border: '#4CAF50', color: '#4CAF50' },
+                        '吉': { icon: '✨', bg: 'rgba(139, 195, 74, 0.15)', border: '#8BC34A', color: '#8BC34A' },
+                        '中平': { icon: '⚪', bg: 'rgba(255, 193, 7, 0.15)', border: '#FFC107', color: '#FFC107' },
+                        '凶': { icon: '⚠️', bg: 'rgba(255, 152, 0, 0.15)', border: '#FF9800', color: '#FF9800' },
+                        '大凶': { icon: '❌', bg: 'rgba(244, 67, 54, 0.15)', border: '#F44336', color: '#F44336' }
+                    };
+
+                    const config = fortuneConfig[advice.fortuneLevel] || fortuneConfig['中平'];
+                    fortuneIcon.textContent = config.icon;
+                    fortuneBanner.style.background = config.bg;
+                    fortuneBanner.style.borderColor = config.border;
+                    fortuneLevel.style.color = config.color;
+                }
+
+                // 详细解读
+                const interpretationSection = document.getElementById('interpretation-section');
+                const interpretationContent = document.getElementById('interpretation-content');
+                if (interpretationSection && interpretationContent && advice.interpretation) {
+                    interpretationSection.style.display = 'block';
+                    interpretationContent.innerHTML = `
+                        <div class="interpretation-item overall">
+                            <div class="interpretation-label">综合运势</div>
+                            <div class="interpretation-text">${advice.interpretation.overall}</div>
+                        </div>
+                        <div class="interpretation-grid">
+                            <div class="interpretation-item">
+                                <div class="interpretation-label">💼 事业</div>
+                                <div class="interpretation-text">${advice.interpretation.career}</div>
+                            </div>
+                            <div class="interpretation-item">
+                                <div class="interpretation-label">💰 财运</div>
+                                <div class="interpretation-text">${advice.interpretation.wealth}</div>
+                            </div>
+                            <div class="interpretation-item">
+                                <div class="interpretation-label">💕 感情</div>
+                                <div class="interpretation-text">${advice.interpretation.love}</div>
+                            </div>
+                            <div class="interpretation-item">
+                                <div class="interpretation-label">💪 健康</div>
+                                <div class="interpretation-text">${advice.interpretation.health}</div>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                // 行动建议
+                const actionsSection = document.getElementById('actions-section');
+                const actionsList = document.getElementById('calendar-actions-list');
+                if (actionsSection && actionsList && advice.actions && advice.actions.length > 0) {
+                    actionsSection.style.display = 'block';
+                    actionsList.innerHTML = advice.actions.map(action =>
+                        `<li>${action}</li>`
+                    ).join('');
+                }
+
+                // 幸运指南
+                const luckySection = document.getElementById('lucky-section');
+                if (luckySection && advice.lucky) {
+                    luckySection.style.display = 'block';
+                    document.getElementById('lucky-colors').textContent = advice.lucky.colors;
+                    document.getElementById('lucky-direction').textContent = advice.lucky.direction;
+                    document.getElementById('lucky-numbers').textContent = advice.lucky.number;
+                    document.getElementById('lucky-time').textContent = advice.lucky.time;
+                }
+
+                // 注意事项
+                const cautionsSection = document.getElementById('cautions-section');
+                const cautionsList = document.getElementById('cautions-list');
+                if (cautionsSection && cautionsList && advice.cautions && advice.cautions.length > 0) {
+                    cautionsSection.style.display = 'block';
+                    cautionsList.innerHTML = advice.cautions.map(caution =>
+                        `<li>${caution}</li>`
+                    ).join('');
+                }
+            }
+
+            // 每日建议（简版）
             document.getElementById('daily-advice').textContent = result.advice || '';
 
             // 显示结果
@@ -105,18 +200,70 @@ Xingyu.Calendar = (function() {
         }
     }
 
-    // 分享结果
+    // 分享结果 - 增强版
     function shareResult() {
         if (!currentResult) return;
 
-        const text = `【黄历查询】\n${currentResult.date.dateString} ${currentResult.ganzhi.year}\n\n✅ 宜：${currentResult.yiji.yi.join('、')}\n❌ 忌：${currentResult.yiji.ji.join('、')}\n${currentResult.chongsha.chong} ${currentResult.chongsha.sha}\n💡 ${currentResult.advice}`;
+        let text = '【黄历查询】\n';
+        text += `${currentResult.date.dateString} ${currentResult.ganzhi.year} ${currentResult.date.weekday}\n\n`;
 
-        shareToClipboard(text);
+        text += `✅ 宜：${currentResult.yiji.yi.join('、')}\n`;
+        text += `❌ 忌：${currentResult.yiji.ji.join('、')}\n\n`;
+        text += `${currentResult.chongsha.chong} ${currentResult.chongsha.sha}\n`;
+        text += `💰 财神方位：${currentResult.wealth.direction}\n\n`;
+
+        if (currentResult.detailedAdvice) {
+            const advice = currentResult.detailedAdvice;
+            text += `${advice.fortuneLevel} (${advice.fortuneScore}分)\n\n`;
+            text += `💡 ${advice.interpretation.overall}\n\n`;
+
+            if (advice.actions && advice.actions.length > 0) {
+                text += '🎯 行动建议：\n';
+                advice.actions.forEach((action, i) => {
+                    text += `${i + 1}. ${action}\n`;
+                });
+                text += '\n';
+            }
+
+            if (advice.lucky) {
+                text += '🍀 幸运指南：\n';
+                text += `颜色：${advice.lucky.colors}\n`;
+                text += `方位：${advice.lucky.direction}\n`;
+                text += `数字：${advice.lucky.number}\n`;
+                text += `时辰：${advice.lucky.time}\n\n`;
+            }
+
+            if (advice.cautions && advice.cautions.length > 0) {
+                text += '⚠️ 注意事项：\n';
+                advice.cautions.forEach(caution => {
+                    text += `• ${caution}\n`;
+                });
+            }
+        }
+
+        text += '\n🙏 来自星语 - 专业命理测算平台';
+
+        if (navigator.share) {
+            navigator.share({
+                title: `黄历查询 - ${currentResult.date.dateString}`,
+                text: text
+            }).catch(() => {
+                shareToClipboard(text);
+            });
+        } else {
+            shareToClipboard(text);
+        }
     }
 
     // 重置工具
     function resetTool() {
         document.getElementById('result-container').style.display = 'none';
+        // 隐藏增强区域
+        document.getElementById('interpretation-section').style.display = 'none';
+        document.getElementById('actions-section').style.display = 'none';
+        document.getElementById('lucky-section').style.display = 'none';
+        document.getElementById('cautions-section').style.display = 'none';
+
         document.querySelector('.tool-input').scrollIntoView({ behavior: 'smooth' });
     }
 
@@ -148,4 +295,4 @@ window.setToday = Xingyu.Calendar.setToday;
 window.shareResult = Xingyu.Calendar.shareResult;
 window.resetTool = Xingyu.Calendar.resetTool;
 
-console.log('✅ Xingyu.Calendar 模块已加载');
+console.log('✅ Xingyu.Calendar 模块 v2.0 已加载 - 增强解读版');

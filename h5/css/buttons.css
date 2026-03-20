@@ -1,0 +1,586 @@
+/**
+ * 星语H5 - 现代化按钮样式系统
+ * 版本: 1.0.0
+ *
+ * 设计理念：
+ * - 柔和渐变而非纯色
+ * - 圆润边角（8-16px）
+ * - 柔和阴影与光晕
+ * - 流畅的悬停动画
+ * - 点击时的微妙反馈
+ */
+
+/* ============================================
+   基础按钮样式
+   ============================================ */
+
+/* 重置所有按钮的基础样式 */
+.btn,
+.button,
+button,
+input[type="submit"],
+input[type="button"],
+.btn-primary,
+.btn-secondary,
+.action-btn,
+.tool-btn,
+.fortune-btn,
+.calculate-btn,
+.submit-btn {
+    /* 基础样式 */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm, 8px);
+    padding: 12px 24px;
+    border: none;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    outline: none;
+
+    /* 柔和阴影 */
+    box-shadow:
+        0 2px 4px rgba(0, 0, 0, 0.05),
+        0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* 移除点击时的默认高亮 */
+.btn:focus,
+.button:focus,
+button:focus {
+    outline: none;
+}
+
+/* 点击反馈 */
+.btn:active,
+.button:active,
+button:active {
+    transform: scale(0.97);
+    transition: transform 0.1s ease;
+}
+
+/* ============================================
+   主要按钮 - 渐变样式
+   ============================================ */
+
+.btn-primary,
+.button--primary,
+.calculate-btn,
+.submit-btn,
+.btn-action {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    color: white;
+    border: none;
+    box-shadow:
+        0 4px 12px color-mix(in srgb, var(--primary-color) 30%, transparent),
+        0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary:hover,
+.button--primary:hover,
+.calculate-btn:hover,
+.submit-btn:hover,
+.btn-action:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 8px 20px color-mix(in srgb, var(--primary-color) 40%, transparent),
+        0 4px 12px rgba(0, 0, 0, 0.15);
+    filter: brightness(1.05);
+}
+
+.btn-primary:active,
+.button--primary:active,
+.calculate-btn:active,
+.submit-btn:active,
+.btn-action:active {
+    transform: translateY(0) scale(0.98);
+    box-shadow:
+        0 2px 8px color-mix(in srgb, var(--primary-color) 25%, transparent),
+        0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* 主按钮光泽效果 */
+.btn-primary::before,
+.button--primary::before,
+.calculate-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.btn-primary:hover::before,
+.button--primary:hover::before,
+.calculate-btn:hover::before {
+    left: 100%;
+}
+
+/* ============================================
+   次要按钮 - 描边样式
+   ============================================ */
+
+.btn-secondary,
+.button--secondary,
+.btn-outline {
+    background: transparent;
+    color: var(--text-primary);
+    border: 2px solid var(--glass-border);
+    backdrop-filter: blur(8px);
+    box-shadow: none;
+}
+
+.btn-secondary:hover,
+.button--secondary:hover,
+.btn-outline:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--primary-color);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.btn-secondary:active,
+.button--secondary:active,
+.btn-outline:active {
+    transform: translateY(0) scale(0.98);
+    background: var(--bg-card);
+}
+
+/* ============================================
+   玻璃按钮 - 毛玻璃效果
+   ============================================ */
+
+.btn-glass,
+.glass-btn {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: var(--text-primary);
+    border: 1px solid var(--glass-border);
+    box-shadow:
+        0 4px 16px rgba(0, 0, 0, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.btn-glass:hover,
+.glass-btn:hover {
+    background: var(--bg-card-hover);
+    border-color: color-mix(in srgb, var(--primary-color) 50%, var(--glass-border));
+    transform: translateY(-2px);
+    box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+/* ============================================
+   发光按钮 - 霓虹效果
+   ============================================ */
+
+.btn-glow {
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color, var(--primary-color)));
+    color: white;
+    border: none;
+    animation: btnGlow 2s ease-in-out infinite;
+}
+
+.btn-glow:hover {
+    animation: btnGlowIntense 1s ease-in-out infinite;
+    transform: translateY(-2px);
+}
+
+@keyframes btnGlow {
+    0%,
+    100% {
+        box-shadow:
+            0 0 5px var(--primary-color),
+            0 0 10px color-mix(in srgb, var(--primary-color) 50%, transparent),
+            0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+    50% {
+        box-shadow:
+            0 0 10px var(--primary-color),
+            0 0 20px color-mix(in srgb, var(--primary-color) 40%, transparent),
+            0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+}
+
+@keyframes btnGlowIntense {
+    0%,
+    100% {
+        box-shadow:
+            0 0 10px var(--primary-color),
+            0 0 25px color-mix(in srgb, var(--primary-color) 40%, transparent),
+            0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+    50% {
+        box-shadow:
+            0 0 20px var(--primary-color),
+            0 0 35px color-mix(in srgb, var(--primary-color) 35%, transparent),
+            0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+}
+
+/* ============================================
+   工具卡片按钮
+   ============================================ */
+
+.tool-card .btn,
+.tool-card .button,
+.tool-btn {
+    width: 100%;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    background: linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--primary-color) 15%, transparent) 0%,
+        color-mix(in srgb, var(--primary-dark) 20%, transparent) 100%
+    );
+    color: var(--primary-light);
+    border: 1px solid color-mix(in srgb, var(--primary-color) 25%, transparent);
+}
+
+.tool-card .btn:hover,
+.tool-card .button:hover,
+.tool-btn:hover {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* ============================================
+   运势计算按钮
+   ============================================ */
+
+.fortune-btn {
+    min-width: 160px;
+    padding: 14px 32px;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color, var(--primary-dark)) 100%);
+    color: white;
+    position: relative;
+}
+
+.fortune-btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.fortune-btn:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow:
+        0 12px 28px color-mix(in srgb, var(--primary-color) 35%, transparent),
+        0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* ============================================
+   图标按钮
+   ============================================ */
+
+.btn-icon,
+.icon-btn {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 12px;
+    background: var(--glass-bg);
+    color: var(--text-secondary);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(8px);
+}
+
+.btn-icon:hover,
+.icon-btn:hover {
+    background: var(--bg-card-hover);
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+    transform: translateY(-2px) rotate(5deg);
+}
+
+/* ============================================
+   小型按钮
+   ============================================ */
+
+.btn-sm,
+.button--sm {
+    padding: 8px 16px;
+    font-size: 13px;
+    border-radius: 8px;
+}
+
+/* ============================================
+   大型按钮
+   ============================================ */
+
+.btn-lg,
+.button--lg {
+    padding: 16px 32px;
+    font-size: 17px;
+    border-radius: 14px;
+}
+
+/* ============================================
+   全宽按钮
+   ============================================ */
+
+.btn-block,
+.button--block {
+    width: 100%;
+    display: flex;
+}
+
+/* ============================================
+   禁用状态
+   ============================================ */
+
+.btn:disabled,
+.button:disabled,
+button:disabled,
+.btn-disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+    filter: grayscale(0.3);
+}
+
+.btn:disabled:hover,
+.button:disabled:hover,
+button:disabled:hover {
+    transform: none;
+}
+
+/* ============================================
+   加载状态
+   ============================================ */
+
+.btn-loading {
+    position: relative;
+    color: transparent !important;
+    pointer-events: none;
+}
+
+.btn-loading::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: btnSpin 0.8s linear infinite;
+}
+
+@keyframes btnSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ============================================
+   按钮组
+   ============================================ */
+
+.btn-group {
+    display: flex;
+    gap: var(--spacing-sm, 8px);
+    flex-wrap: wrap;
+}
+
+.btn-group .btn,
+.btn-group .button {
+    flex: 1;
+    min-width: 120px;
+}
+
+/* ============================================
+   响应式调整
+   ============================================ */
+
+@media (max-width: 768px) {
+    .btn,
+    .button,
+    button {
+        padding: 12px 20px;
+        font-size: 14px;
+    }
+
+    .btn-lg,
+    .button--lg {
+        padding: 14px 24px;
+        font-size: 15px;
+    }
+
+    .fortune-btn {
+        min-width: 140px;
+        padding: 12px 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    .btn-group {
+        flex-direction: column;
+    }
+
+    .btn-group .btn,
+    .btn-group .button {
+        width: 100%;
+        min-width: auto;
+    }
+}
+
+/* ============================================
+   特殊场景按钮
+   ============================================ */
+
+/* 主题选择按钮 */
+.theme-nav-btn,
+.theme-btn {
+    background: var(--glass-bg);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--glass-border);
+    color: var(--text-primary);
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+.theme-nav-btn:hover,
+.theme-btn:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+/* VIP按钮 */
+.vip-btn,
+.btn-vip {
+    background: linear-gradient(135deg, #ffd700, #ffa500);
+    color: #1a1410;
+    font-weight: 700;
+    box-shadow:
+        0 4px 12px rgba(255, 165, 0, 0.3),
+        0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.vip-btn:hover,
+.btn-vip:hover {
+    background: linear-gradient(135deg, #ffe44d, #ffb733);
+    transform: translateY(-2px);
+    box-shadow:
+        0 8px 20px rgba(255, 165, 0, 0.4),
+        0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* 社交登录按钮 */
+.social-btn,
+.oauth-btn {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--text-primary);
+    padding: 12px 20px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.social-btn:hover,
+.oauth-btn:hover {
+    background: var(--bg-card-hover);
+    transform: translateY(-2px);
+}
+
+.social-btn.wechat {
+    border-color: #07c160;
+    color: #07c160;
+}
+
+.social-btn.wechat:hover {
+    background: rgba(7, 193, 96, 0.1);
+    border-color: #07c160;
+}
+
+.social-btn.qq {
+    border-color: #12b7f5;
+    color: #12b7f5;
+}
+
+.social-btn.qq:hover {
+    background: rgba(18, 183, 245, 0.1);
+    border-color: #12b7f5;
+}
+
+/* 危险操作按钮 */
+.btn-danger,
+.btn-delete {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: white;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+}
+
+.btn-danger:hover,
+.btn-delete:hover {
+    background: linear-gradient(135deg, #f87171, #ef4444);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(239, 68, 68, 0.4);
+}
+
+/* 成功按钮 */
+.btn-success {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.btn-success:hover {
+    background: linear-gradient(135deg, #34d399, #10b981);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
+}
+
+/* ============================================
+   浮动操作按钮 (FAB)
+   ============================================ */
+
+.fab,
+.fab-btn {
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    padding: 0;
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    color: white;
+    box-shadow:
+        0 6px 20px color-mix(in srgb, var(--primary-color) 40%, transparent),
+        0 3px 10px rgba(0, 0, 0, 0.2);
+    z-index: 90;
+}
+
+.fab:hover,
+.fab-btn:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow:
+        0 10px 28px color-mix(in srgb, var(--primary-color) 45%, transparent),
+        0 6px 16px rgba(0, 0, 0, 0.25);
+}

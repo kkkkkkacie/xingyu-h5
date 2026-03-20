@@ -4,7 +4,7 @@
  */
 var Xingyu = Xingyu || {};
 
-Xingyu.Peach = (function() {
+Xingyu.Peach = (function () {
     'use strict';
 
     // ============================================
@@ -22,7 +22,7 @@ Xingyu.Peach = (function() {
     function initPeachPage() {
         // 性别选择
         document.querySelectorAll('.gender-btn').forEach(btn => {
-            btn.addEventListener('click', function() {
+            btn.addEventListener('click', function () {
                 document.querySelectorAll('.gender-btn').forEach(b => b.classList.remove('active'));
                 this.classList.add('active');
                 currentGender = this.dataset.gender;
@@ -41,7 +41,7 @@ Xingyu.Peach = (function() {
 
     // 加载用户信息
     function loadUserInfo() {
-        const userInfo = getData('xingyu:userInfo');
+        const userInfo = getData('userInfo');
         if (userInfo) {
             if (userInfo.birthDate) {
                 document.getElementById('birth-date').value = userInfo.birthDate;
@@ -91,10 +91,55 @@ Xingyu.Peach = (function() {
         document.getElementById('detail-color').textContent = `${peachFortune.color.name}（${peachFortune.color.meaning}）`;
         document.getElementById('detail-zodiac').textContent = peachFortune.zodiac;
         document.getElementById('detail-chinese-zodiac').textContent = peachFortune.chineseZodiac;
-        document.getElementById('advice-text').textContent = peachFortune.advice;
+
+        // 格式化建议内容（保留换行）
+        const adviceElement = document.getElementById('advice-text');
+        adviceElement.innerHTML = formatAdviceContent(peachFortune.advice);
 
         // 保存记录
         saveFortuneRecord();
+
+        // 保存到统一历史记录
+        try {
+            if (window.Xingyu && window.Xingyu.History) {
+                window.Xingyu.History.saveHistory('PEACH', {
+                    gender: currentGender,
+                    birthDate: birthDate,
+                    score: peachFortune.score,
+                    level: peachFortune.level.name
+                }, `${peachFortune.level.name} | ${peachFortune.score}分`);
+                console.log('桃花运势历史记录已保存');
+            }
+        } catch (e) {
+            console.log('保存桃花运势历史记录失败:', e);
+        }
+    }
+
+    // 格式化建议内容
+    function formatAdviceContent(advice) {
+        if (!advice) return '';
+
+        // 将建议按段落分割并格式化
+        let formatted = advice
+            // 先处理方位提示（🧭）
+            .replace(/🧭 桃花方位提示：([^🧭\n]+)/g, '<div class="advice-direction"><strong>🧭 桃花方位提示</strong><br>$1</div>')
+            // 处理五行提示（💚/❤️/💛/🤍/💙）
+            .replace(/(💚|❤️|💛|🤍|💙) 桃花五行属([^，。]+)，([^。]+)/g, '<div class="advice-wuxing"><strong>$1 桃花五行$2</strong><br>$3</div>')
+            // 将双换行转换为段落分隔
+            .replace(/\n\n/g, '</p><p>')
+            // 将单换行转换为br
+            .replace(/\n/g, '<br>')
+            // 包裹在段落标签中
+            ;
+
+        // 如果没有段落标签，包裹整个内容
+        if (!formatted.startsWith('<')) {
+            formatted = '<p>' + formatted + '</p>';
+        } else {
+            formatted = '<p>' + formatted + '</p>';
+        }
+
+        return formatted;
     }
 
     // 保存运势记录
@@ -117,14 +162,14 @@ Xingyu.Peach = (function() {
 
     // 分享结果
     function shareResult() {
-        const shareText = `🌸 桃花运势测算\n\n` +
+        const shareText = '🌸 桃花运势测算\n\n' +
             `评分：${peachFortune.score}分\n` +
             `${peachFortune.level.icon} ${peachFortune.level.name}\n\n` +
             `🧭 桃花方位：${peachFortune.direction.name}\n` +
             `🎨 桃花颜色：${peachFortune.color.name}\n\n` +
             `📜 ${peachFortune.poem}\n\n` +
             `💡 ${peachFortune.advice}\n\n` +
-            `来自星语 - 专业命理测算平台`;
+            '来自星语 - 专业命理测算平台';
 
         if (navigator.share) {
             navigator.share({
@@ -149,7 +194,7 @@ Xingyu.Peach = (function() {
     // 页面初始化
     // ============================================
 
-    document.addEventListener('DOMContentLoaded', function() {
+    document.addEventListener('DOMContentLoaded', function () {
         initPeachPage();
         loadUserInfo();
     });

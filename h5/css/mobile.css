@@ -35,6 +35,33 @@
         border-radius: 12px; /* 更大的圆角 */
     }
 
+    /* 主题切换按钮移动端优化 */
+    .theme-nav-btn,
+    .theme-btn {
+        min-width: 44px !important;
+        min-height: 44px !important;
+        padding: 10px 14px !important;
+    }
+
+    /* 触摸反馈效果 */
+    .btn:active,
+    button:active,
+    .theme-nav-btn:active,
+    .theme-btn:active {
+        transform: scale(0.97);
+        opacity: 0.9;
+    }
+
+    /* 导航按钮间距 */
+    .tool-nav {
+        gap: 8px;
+    }
+
+    .tool-nav a,
+    .tool-nav button {
+        padding: 8px 12px;
+    }
+
     /* 输入框增大字体防止iOS自动缩放 */
     input[type="text"],
     input[type="number"],
@@ -54,38 +81,47 @@
     }
 
     /* 文字大小调整 */
-    h1 { font-size: 1.6rem; font-weight: 700; }
-    h2 { font-size: 1.3rem; font-weight: 600; }
-    h3 { font-size: 1.15rem; font-weight: 600; }
+    h1 {
+        font-size: 1.6rem;
+        font-weight: 700;
+    }
+    h2 {
+        font-size: 1.3rem;
+        font-weight: 600;
+    }
+    h3 {
+        font-size: 1.15rem;
+        font-weight: 600;
+    }
 
     /* 内边距调整 */
     .section {
         padding: 1.25rem;
     }
 
-    /* 工具卡片增强 */
+    /* 工具卡片增强 - 使用主题变量 */
     .tool-card {
-        background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+        background: var(--bg-card);
         border-radius: 16px;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        box-shadow: 0 4px 15px var(--shadow-color);
         transition: all 0.3s ease;
         overflow: hidden;
         position: relative;
     }
 
     .tool-card::before {
-        content: '';
+        content: "";
         position: absolute;
         top: 0;
         left: 0;
         right: 0;
         height: 4px;
-        background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+        background: linear-gradient(90deg, var(--primary-color) 0%, var(--secondary-color) 100%);
     }
 
     .tool-card:active {
         transform: scale(0.98);
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+        box-shadow: 0 2px 8px var(--shadow-color);
     }
 
     /* 工具图标优化 */
@@ -99,14 +135,14 @@
     .tool-card__name {
         font-size: 1.1rem;
         font-weight: 700;
-        color: #1f2937;
+        color: var(--text-primary);
         margin-bottom: 0.5rem;
     }
 
     /* 工具描述优化 */
     .tool-card__desc {
         font-size: 0.85rem;
-        color: #6b7280;
+        color: var(--text-secondary);
         line-height: 1.5;
         display: -webkit-box;
         -webkit-line-clamp: 2;
@@ -143,7 +179,7 @@
     }
 
     body {
-        background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+        background: var(--body-gradient);
         min-height: 100vh;
     }
 
@@ -195,7 +231,7 @@
         letter-spacing: 0.025em;
     }
 
-    /* 横幅调整 */
+    /* 横幅调整 - 使用主题变量 */
     .luck-banner,
     .verdict-banner,
     .fortune-advice {
@@ -203,8 +239,9 @@
         text-align: left;
         padding: 1rem;
         border-radius: 16px;
-        background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
-        box-shadow: 0 4px 12px rgba(251, 191, 36, 0.25);
+        background: var(--bg-card);
+        border: 1px solid var(--glass-border);
+        box-shadow: 0 4px 12px var(--shadow-color);
     }
 
     .luck-icon,
@@ -257,22 +294,23 @@
         border-radius: 20px;
     }
 
-    /* 运势结果 */
+    /* 运势结果 - 使用主题变量 */
     .fortune-item {
         flex-direction: row;
         align-items: center;
         gap: 0.75rem;
         padding: 1rem;
         border-radius: 12px;
-        background: white;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        background: var(--bg-card);
+        border: 1px solid var(--glass-border);
+        box-shadow: 0 2px 8px var(--shadow-color);
     }
 
     .fortune-bar {
         width: 100%;
         height: 8px;
         border-radius: 4px;
-        background: #e5e7eb;
+        background: var(--glass-bg);
         overflow: hidden;
     }
 
@@ -437,7 +475,7 @@
         font-size: 3.5rem;
     }
 
-    /* 塔罗牌阵选择按钮优化 */
+    /* 塔罗牌阵选择按钮优化 - 使用主题变量 */
     .spread-selector {
         display: flex;
         flex-direction: column;
@@ -448,18 +486,18 @@
         width: 100%;
         padding: 1rem;
         border-radius: 16px;
-        background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
-        border: 2px solid #e5e7eb;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        background: var(--bg-card);
+        border: 2px solid var(--glass-border);
+        box-shadow: 0 2px 8px var(--shadow-color);
         transition: all 0.3s ease;
         cursor: pointer;
     }
 
     .spread-btn:active,
     .spread-btn.active {
-        background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
-        border-color: #f59e0b;
-        box-shadow: 0 4px 12px rgba(245, 158, 11, 0.25);
+        background: var(--bg-card-hover);
+        border-color: var(--primary-color);
+        box-shadow: 0 4px 12px var(--shadow-color);
         transform: scale(0.99);
     }
 
@@ -471,17 +509,17 @@
     .spread-name {
         font-size: 1.1rem;
         font-weight: 700;
-        color: #1f2937;
+        color: var(--text-primary);
     }
 
     .spread-desc {
         font-size: 0.85rem;
-        color: #6b7280;
+        color: var(--text-secondary);
         margin-top: 0.25rem;
         line-height: 1.4;
     }
 
-    /* 塔罗牌结果卡片 */
+    /* 塔罗牌结果卡片 - 使用主题变量 */
     .cards-container {
         display: flex;
         flex-direction: column;
@@ -492,25 +530,28 @@
     .tarot-result-card {
         padding: 1.25rem;
         border-radius: 16px;
-        background: linear-gradient(135deg, #ffffff 0%, #fefefe 100%);
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        background: var(--bg-card);
+        border: 1px solid var(--glass-border);
+        box-shadow: 0 4px 15px var(--shadow-color);
     }
 
-    /* === 八字 === */
+    /* === 八字 - 使用主题变量 === */
     .sizhu-pillar {
         font-size: 0.95rem;
         padding: 0.875rem 0.5rem;
-        background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+        background: var(--bg-card);
+        border: 1px solid var(--glass-border);
         border-radius: 12px;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        box-shadow: 0 2px 8px var(--shadow-color);
     }
 
-    /* === 紫微斗数 === */
+    /* === 紫微斗数 - 使用主题变量 === */
     .palace-card {
         padding: 0.875rem;
         border-radius: 12px;
-        background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        background: var(--bg-card);
+        border: 1px solid var(--glass-border);
+        box-shadow: 0 2px 8px var(--shadow-color);
     }
 
     .palace-major-stars {
@@ -565,11 +606,12 @@
    ============================================ */
 
 @media (max-width: 480px) {
-    /* 工具头部优化 */
+    /* 工具头部优化 - 使用主题变量 */
     .tool-header {
         text-align: center;
         padding: 1.5rem 1rem;
-        background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+        background: var(--bg-card);
+        border: 1px solid var(--glass-border);
     }
 
     .tool-card__icon-large {
@@ -581,7 +623,7 @@
     .tool-title {
         font-size: 1.5rem;
         font-weight: 800;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        background: linear-gradient(135deg, var(--primary-light) 0%, var(--secondary-color) 100%);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         background-clip: text;
@@ -589,38 +631,39 @@
 
     .tool-intro {
         font-size: 0.95rem;
-        color: #6b7280;
+        color: var(--text-secondary);
         line-height: 1.6;
         margin-top: 0.5rem;
     }
 
-    /* 输入区域优化 */
+    /* 输入区域优化 - 使用主题变量 */
     .tool-input {
-        background: white;
+        background: var(--bg-card);
+        border: 1px solid var(--glass-border);
         border-radius: 16px;
         padding: 1.25rem;
         margin: 0 0.5rem 1rem 0.5rem;
-        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+        box-shadow: 0 2px 12px var(--shadow-color);
     }
 
     .input-title {
         font-size: 1.1rem;
         font-weight: 700;
-        color: #1f2937;
+        color: var(--text-primary);
         margin-bottom: 1rem;
     }
 
     .input-group label {
         font-size: 0.9rem;
         font-weight: 600;
-        color: #374151;
+        color: var(--text-secondary);
         margin-bottom: 0.5rem;
     }
 
     .input-group input,
     .input-group select,
     .input-group textarea {
-        border: 2px solid #e5e7eb;
+        border: 2px solid var(--input-border);
         border-radius: 12px;
         padding: 0.875rem 1rem;
         font-size: 1rem;
@@ -630,40 +673,41 @@
     .input-group input:focus,
     .input-group select:focus,
     .input-group textarea:focus {
-        border-color: #667eea;
-        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 3px rgba(var(--primary-rgb, 139, 92, 246), 0.15);
         outline: none;
     }
 
-    /* 按钮优化 */
+    /* 按钮优化 - 使用主题变量 */
     .button--primary {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
         border: none;
         color: white;
         font-weight: 700;
-        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        box-shadow: 0 4px 15px rgba(var(--primary-rgb, 139, 92, 246), 0.4);
         transition: all 0.3s ease;
     }
 
     .button--primary:active {
         transform: scale(0.98);
-        box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+        box-shadow: 0 2px 8px rgba(var(--primary-rgb, 139, 92, 246), 0.3);
     }
 
     .button--secondary {
-        background: white;
-        border: 2px solid #e5e7eb;
-        color: #374151;
+        background: var(--bg-card);
+        border: 2px solid var(--glass-border);
+        color: var(--text-primary);
         font-weight: 600;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        box-shadow: 0 2px 8px var(--shadow-color);
     }
 
-    /* 结果区域优化 */
+    /* 结果区域优化 - 跟随主题 */
     .tool-result {
-        background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+        background: var(--bg-secondary);
         border-radius: 20px 20px 0 0;
         padding: 1.5rem 1rem;
         margin-top: 1rem;
+        border: 1px solid var(--glass-border);
     }
 
     .chart-result__title {
@@ -671,14 +715,14 @@
         font-weight: 800;
         text-align: center;
         margin-bottom: 1.5rem;
-        color: #1f2937;
+        color: var(--text-primary);
     }
 
-    /* 导航优化 */
+    /* 导航优化 - 跟随主题 */
     .tool-nav {
-        background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+        background: linear-gradient(90deg, var(--primary-color) 0%, var(--secondary-color) 100%);
         padding: 1rem 1.25rem;
-        box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+        box-shadow: 0 2px 8px var(--shadow-color);
     }
 
     .tool-nav a {
@@ -693,18 +737,19 @@
         font-size: 1rem;
     }
 
-    /* 方法选择按钮优化 */
+    /* 方法选择按钮优化 - 跟随主题 */
     .method-btn {
         padding: 1.25rem;
         border-radius: 16px;
-        background: white;
-        border: 2px solid #e5e7eb;
+        background: var(--bg-card);
+        border: 2px solid var(--glass-border);
         transition: all 0.3s ease;
+        color: var(--text-primary);
     }
 
     .method-btn:active,
     .method-btn.active {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
         border-color: transparent;
         color: white;
         transform: scale(0.99);
@@ -715,7 +760,7 @@
         color: white;
     }
 
-    /* 性别按钮优化 */
+    /* 性别按钮优化 - 跟随主题 */
     .gender-buttons {
         display: flex;
         gap: 0.75rem;
@@ -725,32 +770,35 @@
         flex: 1;
         padding: 0.875rem;
         border-radius: 12px;
-        border: 2px solid #e5e7eb;
-        background: white;
+        border: 2px solid var(--glass-border);
+        background: var(--bg-card);
+        color: var(--text-primary);
         font-weight: 600;
         transition: all 0.3s ease;
     }
 
     .gender-btn:active,
     .gender-btn.active {
-        background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
         border-color: transparent;
         color: white;
         transform: scale(0.98);
     }
 
-    /* 加载动画优化 */
+    /* 加载动画优化 - 跟随主题 */
     .loading-spinner {
         width: 50px;
         height: 50px;
-        border: 4px solid #e5e7eb;
-        border-top-color: #667eea;
+        border: 4px solid var(--glass-border);
+        border-top-color: var(--primary-color);
         border-radius: 50%;
         animation: spin 0.8s linear infinite;
     }
 
     @keyframes spin {
-        to { transform: rotate(360deg); }
+        to {
+            transform: rotate(360deg);
+        }
     }
 }
 

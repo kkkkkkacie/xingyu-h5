@@ -8,7 +8,7 @@
  * @version 1.0.0
  */
 
-(function() {
+(function () {
     'use strict';
 
     // ==================== 配置 ====================
@@ -68,7 +68,7 @@
         }
 
         // 内部状态
-        let state = {
+        const state = {
             items: config.items,
             scrollTop: 0,
             containerHeight: config.containerHeight,
@@ -237,7 +237,7 @@
 
         // 重写渲染逻辑
         const originalRenderItem = config.renderItem;
-        config.renderItem = function(item, index) {
+        config.renderItem = function (item, index) {
             const html = originalRenderItem(item, index);
             return html;
         };
@@ -246,7 +246,7 @@
 
         // 劫持render方法以测量高度
         const originalRender = instance.render.bind(instance);
-        instance.render = function() {
+        instance.render = function () {
             originalRender();
 
             // 测量新渲染的项目

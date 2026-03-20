@@ -1,0 +1,375 @@
+"""
+支付服务
+统一支付逻辑，支持微信和支付宝
+"""
+from typing import Optional, Dict, Any
+from datetime import datetime, timedelta
+from sqlalchemy.orm import Session
+from app.models.order import Order, OrderStatus, PaymentMethod, ProductType
+from app.models.user import User
+from app.payments.wechat import wechat_pay
+from app.payments.alipay import alipay
+from app.core.config import settings
+
+
+class PaymentService:
+    """支付服务"""
+
+    # 商品价格配置（单位：分）
+    PRODUCT_PRICES = {
+        ProductType.VIP_MONTHLY: {"price": 1800, "name": "VIP月卡", "desc": "30天会员特权"},
+        ProductType.VIP_QUARTERLY: {"price": 4800, "name": "VIP季卡", "desc": "90天会员特权"},
+        ProductType.VIP_YEARLY: {"price": 15800, "name": "VIP年卡", "desc": "365天会员特权"},
+        ProductType.POINTS_100: {"price": 600, "name": "100积分", "desc": "100积分充值"},
+        ProductType.POINTS_500: {"price": 2500, "name": "500积分", "desc": "500积分充值"},
+        ProductType.POINTS_1000: {"price": 4500, "name": "1000积分", "desc": "1000积分充值"},
+    }
+
+    # VIP等级映射
+    VIP_LEVEL_MAP = {
+        ProductType.VIP_MONTHLY: 1,
+        ProductType.VIP_QUARTERLY: 2,
+        ProductType.VIP_YEARLY: 3,
+    }
+
+    # VIP天数映射
+    VIP_DAYS_MAP = {
+        ProductType.VIP_MONTHLY: 30,
+        ProductType.VIP_QUARTERLY: 90,
+        ProductType.VIP_YEARLY: 365,
+    }
+
+    # 积分数量映射
+    POINTS_MAP = {
+        ProductType.POINTS_100: 100,
+        ProductType.POINTS_500: 500,
+        ProductType.POINTS_1000: 1000,
+    }
+
+    def __init__(self, db: Session):
+        self.db = db
+
+    def create_order(
+        self,
+        user_id: int,
+        product_type: ProductType,
+        payment_method: PaymentMethod,
+        **kwargs
+    ) -> Order:
+        """
+        创建订单
+
+        Args:
+            user_id: 用户ID
+            product_type: 商品类型
+            payment_method: 支付方式
+
+        Returns:
+            订单对象
+        """
+        # 获取商品信息
+        product_info = self.PRODUCT_PRICES.get(product_type)
+        if not product_info:
+            raise ValueError(f"未知的商品类型: {product_type}")
+
+        # 生成订单号
+        order_no = self._generate_order_no()
+
+        # 创建订单
+        order = Order(
+            order_no=order_no,
+            user_id=user_id,
+            product_type=product_type,
+            product_name=product_info["name"],
+            product_desc=product_info["desc"],
+            original_amount=product_info["price"],
+            discount_amount=0,
+            actual_amount=product_info["price"],
+            payment_method=payment_method,
+            status=OrderStatus.PENDING,
+            expired_at=datetime.now() + timedelta(minutes=30),  # 30分钟过期
+        )
+
+        self.db.add(order)
+        self.db.commit()
+        self.db.refresh(order)
+
+        return order
+
+    def get_pay_params(
+        self,
+        order: Order,
+        user: User,
+        client_ip: str = "127.0.0.1",
+        **kwargs
+    ) -> Dict[str, Any]:
+        """
+        获取支付参数
+
+        Args:
+            order: 订单对象
+            user: 用户对象
+            client_ip: 客户端IP
+
+        Returns:
+            支付参数
+        """
+        if order.status != OrderStatus.PENDING:
+            raise ValueError(f"订单状态不允许支付: {order.status}")
+
+        amount = order.actual_amount  # 分
+        description = f"星语H5-{order.product_name}"
+
+        if order.payment_method == PaymentMethod.WECHAT:
+            # 微信支付
+            openid = kwargs.get("openid")
+            if openid:
+                # JSAPI支付（微信内）
+                return wechat_pay.create_jsapi_order(
+                    order_no=order.order_no,
+                    amount=amount,
+                    description=description,
+                    openid=openid,
+                    client_ip=client_ip,
+                )
+            else:
+                # H5支付（外部浏览器）
+                return wechat_pay.create_h5_order(
+                    order_no=order.order_no,
+                    amount=amount,
+                    description=description,
+                    client_ip=client_ip,
+                )
+
+        elif order.payment_method == PaymentMethod.ALIPAY:
+            # 支付宝支付
+            amount_yuan = amount / 100  # 转换为元
+            return alipay.create_wap_order(
+                order_no=order.order_no,
+                amount=amount_yuan,
+                subject=description,
+                body=order.product_desc,
+            )
+
+        else:
+            raise ValueError(f"不支持的支付方式: {order.payment_method}")
+
+    def handle_payment_callback(
+        self,
+        payment_method: PaymentMethod,
+        callback_data: Dict[str, Any]
+    ) -> Order:
+        """
+        处理支付回调
+
+        Args:
+            payment_method: 支付方式
+            callback_data: 回调数据
+
+        Returns:
+            订单对象
+        """
+        # 解析回调数据
+        if payment_method == PaymentMethod.WECHAT:
+            parsed_data = wechat_pay.parse_callback(callback_data.get("xml", ""))
+            order_no = parsed_data.get("out_trade_no")
+            transaction_id = parsed_data.get("transaction_id")
+            trade_state = parsed_data.get("result_code")
+
+        elif payment_method == PaymentMethod.ALIPAY:
+            parsed_data = alipay.parse_callback(callback_data)
+            order_no = parsed_data.get("out_trade_no")
+            transaction_id = parsed_data.get("trade_no")
+            trade_state = parsed_data.get("trade_status")
+
+        else:
+            raise ValueError(f"不支持的支付方式: {payment_method}")
+
+        # 查询订单
+        order = self.db.query(Order).filter(Order.order_no == order_no).first()
+        if not order:
+            raise ValueError(f"订单不存在: {order_no}")
+
+        # 更新订单状态
+        order.transaction_id = transaction_id
+
+        if self._is_payment_success(payment_method, trade_state):
+            order.status = OrderStatus.PAID
+            order.paid_at = datetime.now()
+
+            # 完成订单（开通服务）
+            self._complete_order(order)
+
+        self.db.commit()
+        self.db.refresh(order)
+
+        return order
+
+    def query_order_status(self, order_no: str) -> Dict[str, Any]:
+        """
+        查询订单状态
+
+        Args:
+            order_no: 订单号
+
+        Returns:
+            订单状态信息
+        """
+        order = self.db.query(Order).filter(Order.order_no == order_no).first()
+        if not order:
+            raise ValueError(f"订单不存在: {order_no}")
+
+        # 如果订单待支付，主动查询支付状态
+        if order.status == OrderStatus.PENDING:
+            if order.payment_method == PaymentMethod.WECHAT:
+                result = wechat_pay.query_order(order_no)
+                if result.get("trade_state") == "SUCCESS":
+                    order.status = OrderStatus.PAID
+                    order.paid_at = datetime.now()
+                    order.transaction_id = result.get("transaction_id")
+                    self._complete_order(order)
+                    self.db.commit()
+
+            elif order.payment_method == PaymentMethod.ALIPAY:
+                result = alipay.query_order(order_no)
+                if result.get("trade_status") in ("TRADE_SUCCESS", "TRADE_FINISHED"):
+                    order.status = OrderStatus.PAID
+                    order.paid_at = datetime.now()
+                    order.transaction_id = result.get("trade_no")
+                    self._complete_order(order)
+                    self.db.commit()
+
+        return {
+            "order_no": order.order_no,
+            "status": order.status.value,
+            "product_name": order.product_name,
+            "actual_amount": order.actual_amount,
+            "paid_at": order.paid_at.isoformat() if order.paid_at else None,
+        }
+
+    def _complete_order(self, order: Order) -> None:
+        """
+        完成订单，开通服务
+
+        Args:
+            order: 订单对象
+        """
+        user = self.db.query(User).filter(User.id == order.user_id).first()
+        if not user:
+            return
+
+        # 处理VIP
+        if order.product_type in self.VIP_LEVEL_MAP:
+            vip_level = self.VIP_LEVEL_MAP[order.product_type]
+            vip_days = self.VIP_DAYS_MAP[order.product_type]
+
+            # 计算过期时间
+            if user.vip_expires_at and user.vip_expires_at > datetime.now():
+                # 续费
+                user.vip_expires_at += timedelta(days=vip_days)
+            else:
+                # 新购买
+                user.vip_expires_at = datetime.now() + timedelta(days=vip_days)
+
+            user.vip_level = max(user.vip_level, vip_level)
+
+        # 处理积分
+        if order.product_type in self.POINTS_MAP:
+            points = self.POINTS_MAP[order.product_type]
+            user.points += points
+
+        order.status = OrderStatus.COMPLETED
+        order.completed_at = datetime.now()
+
+    def _generate_order_no(self) -> str:
+        """生成订单号"""
+        import time
+        timestamp = int(time.time() * 1000)
+        random_str = str(uuid.uuid4().int)[:6]
+        return f"XY{timestamp}{random_str}"
+
+    def _is_payment_success(self, payment_method: PaymentMethod, trade_state: str) -> bool:
+        """判断支付是否成功"""
+        if payment_method == PaymentMethod.WECHAT:
+            return trade_state == "SUCCESS"
+        elif payment_method == PaymentMethod.ALIPAY:
+            return trade_state in ("TRADE_SUCCESS", "TRADE_FINISHED")
+        return False
+
+    def cancel_order(self, order_no: str) -> bool:
+        """
+        取消订单
+
+        Args:
+            order_no: 订单号
+
+        Returns:
+            是否成功
+        """
+        order = self.db.query(Order).filter(Order.order_no == order_no).first()
+        if not order:
+            raise ValueError(f"订单不存在: {order_no}")
+
+        if order.status != OrderStatus.PENDING:
+            raise ValueError(f"订单状态不允许取消: {order.status}")
+
+        # 关闭第三方订单
+        if order.payment_method == PaymentMethod.WECHAT:
+            wechat_pay.close_order(order_no)
+        elif order.payment_method == PaymentMethod.ALIPAY:
+            alipay.close_order(order_no)
+
+        order.status = OrderStatus.CANCELLED
+        self.db.commit()
+
+        return True
+
+    def refund_order(
+        self,
+        order_no: str,
+        refund_reason: str = "用户申请退款"
+    ) -> Dict[str, Any]:
+        """
+        退款
+
+        Args:
+            order_no: 订单号
+            refund_reason: 退款原因
+
+        Returns:
+            退款结果
+        """
+        order = self.db.query(Order).filter(Order.order_no == order_no).first()
+        if not order:
+            raise ValueError(f"订单不存在: {order_no}")
+
+        if order.status not in (OrderStatus.PAID, OrderStatus.COMPLETED):
+            raise ValueError(f"订单状态不允许退款: {order.status}")
+
+        refund_no = f"{order_no}_refund"
+
+        if order.payment_method == PaymentMethod.WECHAT:
+            result = wechat_pay.refund(
+                order_no=order_no,
+                refund_no=refund_no,
+                total_fee=order.actual_amount,
+                refund_fee=order.actual_amount,
+                refund_reason=refund_reason,
+            )
+        elif order.payment_method == PaymentMethod.ALIPAY:
+            result = alipay.refund(
+                order_no=order_no,
+                refund_amount=order.actual_amount / 100,
+                refund_reason=refund_reason,
+                refund_no=refund_no,
+            )
+        else:
+            raise ValueError(f"不支持的支付方式: {order.payment_method}")
+
+        order.status = OrderStatus.REFUNDED
+        self.db.commit()
+
+        return result
+
+
+import uuid

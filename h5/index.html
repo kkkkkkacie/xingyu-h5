@@ -2,6 +2,9 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
+
+    <!-- 安全策略：CSP -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https:; frame-src 'none'; object-src 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>星语 - 专业命理测算工具平台</title>
     <meta name="description" content="紫微斗数、塔罗占卜、梅花易数等20+专业命理工具，免费在线测算">
@@ -27,6 +30,8 @@
     <!-- 样式 -->
     <link rel="stylesheet" href="css/variables.css">
     <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/buttons.css">
+    <link rel="stylesheet" href="css/theme-selector.css">
     <link rel="stylesheet" href="css/mobile.css">
 
     <!-- 图标 -->
@@ -36,6 +41,14 @@
     <link rel="preload" href="js/utils/shared-metadata.js" as="script">
     <link rel="preload" href="js/utils/common.js" as="script">
 
+    <!-- PWA支持 -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#6366f1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="星语">
+    <link rel="apple-touch-icon" href="/assets/images/icons/icon-192.png">
+
     <!-- 安全库：DOMPurify用于XSS防护 -->
     <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.6/dist/purify.min.js"
             integrity="sha256-u8yW26cPGUf/7IVdNeI7qTK6a5GhKUs8B/zHL9XKpME="
@@ -43,177 +56,171 @@
 </head>
 <body>
     <!-- 头部 -->
-    <header class="header">
+    <header class="header" role="banner">
         <div class="header-content">
-            <h1 class="logo">🌟 星语</h1>
-            <p class="tagline">专业命理测算工具平台</p>
-            <nav class="nav">
-                <a href="#tools" class="nav-link">工具大全</a>
-                <a href="#daily" class="nav-link">今日运势</a>
-                <a href="#about" class="nav-link">关于</a>
+            <h1 class="logo">🌟 <span data-i18n="app.name">星语</span></h1>
+            <p class="tagline" data-i18n="app.tagline">专业命理测算工具平台</p>
+            <nav class="nav" role="navigation" aria-label="主导航">
+                <a href="#tools" class="nav-link" data-i18n="nav.tools">工具大全</a>
+                <a href="#daily" class="nav-link" data-i18n="nav.daily">今日运势</a>
+                <button class="theme-nav-btn" onclick="Xingyu.Theme.toggleSelector()" title="切换主题" style="background: var(--bg-card); border-radius: 20px; padding: 6px 12px; border: none; cursor: pointer; font-size: 16px;">🎨</button>
+                <a href="profile.html" class="nav-link" data-i18n="nav.profile" style="background: var(--bg-card); border-radius: 20px; padding: 6px 16px;">
+                    👤 我的
+                </a>
             </nav>
         </div>
     </header>
 
     <!-- 主要内容 -->
-    <main class="main">
+    <main class="main" id="main" role="main" tabindex="-1">
         <!-- 今日运势快查 -->
-        <section class="section daily-quick" id="daily">
+        <section class="section daily-quick" id="daily" aria-labelledby="daily-title">
             <div class="section-header">
-                <h2 class="section-title">📅 今日运势</h2>
+                <h2 class="section-title" id="daily-title">📅 <span data-i18n="fortune.daily">今日运势</span></h2>
                 <p class="section-subtitle">输入生日，查看今日运势</p>
             </div>
 
-            <div class="fortune-input">
-                <div class="message--info-card">
-                    <h3 style="margin-bottom:1rem;color:var(--text-primary);">👤 您的信息</h3>
-                    <div class="input-row">
-                        <div class="input-group" style="flex: 2;">
-                            <label>生日 <span style="color:var(--text-secondary);font-size:0.85rem;">（公历）</span></label>
-                            <input type="date" id="birth-date" class="input">
-                            <div id="lunar-date-display" style="margin-top:0.5rem;font-size:0.9rem;color:var(--primary-light);display:none;">
+            <!-- 信息输入框（未保存时显示） -->
+            <div id="fortune-input" class="fortune-input">
+                <div class="message--info-card" style="padding: 1rem 1.2rem;">
+                    <h3 style="margin-bottom:0.8rem;color:var(--text-primary);font-size:1rem;">👤 您的信息</h3>
+                    <div class="input-row" style="gap: 0.8rem;">
+                        <div class="input-group" style="flex: 2; margin-bottom: 0.5rem;">
+                            <label style="font-size:0.85rem;">生日</label>
+                            <input type="date" id="birth-date" class="input" style="padding: 0.5rem;">
+                            <div id="lunar-date-display" style="margin-top:0.3rem;font-size:0.8rem;color:var(--primary-light);display:none;">
                                 <span style="color:var(--text-secondary);">农历：</span>
                                 <span id="lunar-date-text">-</span>
                             </div>
                         </div>
-                        <div class="input-group">
-                            <label>性别</label>
-                            <select id="gender" class="input">
+                        <div class="input-group" style="flex: 1; margin-bottom: 0.5rem;">
+                            <label style="font-size:0.85rem;">性别</label>
+                            <select id="gender" class="input" style="padding: 0.5rem;">
                                 <option value="女">女</option>
                                 <option value="男">男</option>
                             </select>
                         </div>
-                    </div>
-                    <div class="input-row">
-                        <div class="input-group">
-                            <label>时辰</label>
-                            <select id="birth-hour" class="input">
-                                <option value="">不知道/不记得</option>
-                                <option value="0">子时 (23:00-01:00)</option>
-                                <option value="1">丑时 (01:00-03:00)</option>
-                                <option value="2">寅时 (03:00-05:00)</option>
-                                <option value="3">卯时 (05:00-07:00)</option>
-                                <option value="4">辰时 (07:00-09:00)</option>
-                                <option value="5">巳时 (09:00-11:00)</option>
-                                <option value="6">午时 (11:00-13:00)</option>
-                                <option value="7">未时 (13:00-15:00)</option>
-                                <option value="8">申时 (15:00-17:00)</option>
-                                <option value="9">酉时 (17:00-19:00)</option>
-                                <option value="10">戌时 (19:00-21:00)</option>
-                                <option value="11">亥时 (21:00-23:00)</option>
+                        <div class="input-group" style="flex: 1.2; margin-bottom: 0.5rem;">
+                            <label style="font-size:0.85rem;">时辰 <span style="color:var(--text-secondary);font-size:0.75rem;">（可选）</span></label>
+                            <select id="birth-hour" class="input" style="padding: 0.5rem; font-size: 0.85rem;">
+                                <option value="">不知道</option>
+                                <option value="0">子时</option>
+                                <option value="1">丑时</option>
+                                <option value="2">寅时</option>
+                                <option value="3">卯时</option>
+                                <option value="4">辰时</option>
+                                <option value="5">巳时</option>
+                                <option value="6">午时</option>
+                                <option value="7">未时</option>
+                                <option value="8">申时</option>
+                                <option value="9">酉时</option>
+                                <option value="10">戌时</option>
+                                <option value="11">亥时</option>
                             </select>
                         </div>
                     </div>
-                    <button onclick="saveUserInfo()" class="btn button--primary button--large" style="width:100%;margin-top:1rem;">💾 保存信息并查看运势</button>
-                    <p id="save-status" style="text-align:center;margin-top:0.5rem;color:var(--text-secondary);font-size:0.85rem;"></p>
+                    <button onclick="saveUserInfo()" class="btn button--primary" style="width:100%;padding: 0.6rem;margin-top:0.3rem;">💾 保存并查看运势</button>
+                    <p id="save-status" style="text-align:center;margin-top:0.3rem;color:var(--text-secondary);font-size:0.8rem;"></p>
                 </div>
             </div>
 
+            <!-- 运势结果（保存后显示） -->
             <div id="fortune-result" class="fortune-card" style="display: none;">
                 <!-- 动态加载运势结果 -->
             </div>
         </section>
 
         <!-- 热门工具网格 -->
-        <section class="section tools-section" id="tools">
+        <section class="section tools-section" id="tools" aria-labelledby="tools-title">
             <div class="section-header">
-                <h2 class="section-title">🛠️ 命理工具大全</h2>
+                <h2 class="section-title" id="tools-title">🛠️ <span data-i18n="nav.tools">命理工具大全</span></h2>
                 <p class="section-subtitle">专业命理工具，免费在线测算</p>
             </div>
 
-            <!-- 核心测算工具 -->
-            <div class="tools-category">
-                <h3 class="category-title">核心测算</h3>
-                <div class="tools-grid">
-                    <div class="tool-card">
-                        <div class="tool-card__icon">📜</div>
-                        <h3 class="tool-card__name">生辰八字</h3>
-                        <p class="tool-card__desc">命格分析、五行均衡、大运推算</p>
-                        <a href="tools/bazi.html" class="btn button--primary">开始排盘</a>
-                    </div>
-
-                    <div class="tool-card">
-                        <div class="tool-card__icon">🃏</div>
-                        <h3 class="tool-card__name">塔罗占卜</h3>
-                        <p class="tool-card__desc">22张大阿尔卡纳，5种牌阵</p>
-                        <a href="tools/tarot.html" class="btn button--primary">立即占卜</a>
-                    </div>
-
-                    <div class="tool-card">
-                        <div class="tool-card__icon">🌸</div>
-                        <h3 class="tool-card__name">梅花易数</h3>
-                        <p class="tool-card__desc">传统易经占卜，64卦完整解读</p>
-                        <a href="tools/meihua.html" class="btn button--primary">立即占卜</a>
-                    </div>
-
-                    <div class="tool-card">
-                        <div class="tool-card__icon">🌟</div>
-                        <h3 class="tool-card__name">综合运势</h3>
-                        <p class="tool-card__desc">每日运势、星座、生肖统一查询</p>
-                        <a href="/fortune/index.html" class="btn button--primary">查看运势</a>
-                    </div>
-
-                    <div class="tool-card" style="border: 2px solid #FF69B4;">
-                        <div class="tool-card__icon">🌸</div>
-                        <h3 class="tool-card__name">桃花运势</h3>
-                        <p class="tool-card__desc">查看姻缘、感情、婚姻桃花运势</p>
-                        <a href="tools/peach.html" class="btn button--primary">查看桃花</a>
-                    </div>
-
-                    <div class="tool-card" style="border: 2px solid #9C27B0;">
-                        <div class="tool-card__icon">🎲</div>
-                        <h3 class="tool-card__name">星骰占卜</h3>
-                        <p class="tool-card__desc">投掷占星骰子，1728种命运组合</p>
-                        <a href="tools/stardice.html" class="btn button--primary">立即占卜</a>
-                    </div>
-
-                    <div class="tool-card" style="border: 2px solid #4FC3F7;">
-                        <div class="tool-card__icon">🌟</div>
-                        <h3 class="tool-card__name">星盘分析</h3>
-                        <p class="tool-card__desc">本命盘、行运盘在线测算</p>
-                        <a href="tools/astro-chart.html" class="btn button--primary">查看星盘</a>
-                    </div>
-
-                    <div class="tool-card" style="border: 2px solid #7B1FA2;">
-                        <div class="tool-card__icon">🔮</div>
-                        <h3 class="tool-card__name">紫微斗数</h3>
-                        <p class="tool-card__desc">紫微命盘排盘、十二宫详解</p>
-                        <a href="tools/ziwei.html" class="btn button--primary">排盘测算</a>
-                    </div>
+            <!-- 所有工具统一展示 -->
+            <div class="tools-grid tools-grid-unified" role="list">
+                <div class="tool-card tool-card--accent" style="--card-accent: #8B5CF6;" role="listitem" tabindex="0">
+                    <div class="tool-card__icon" aria-hidden="true">📜</div>
+                    <h3 class="tool-card__name" data-i18n="tool.bazi">生辰八字</h3>
+                    <p class="tool-card__desc">命格分析、五行均衡、大运推算</p>
+                    <a href="tools/bazi.html" class="btn button--primary" onclick="return navigateToTool(event, this.href)">开始排盘</a>
                 </div>
-            </div>
 
-            <!-- 祈福求签工具 -->
-            <div class="tools-category" style="margin-top: 2rem;">
-                <h3 class="category-title">祈福求签</h3>
-                <div class="tools-grid">
-                    <div class="tool-card" style="border: 2px solid #9C27B0;">
-                        <div class="tool-card__icon">🙏</div>
-                        <h3 class="tool-card__name">求签祈福</h3>
-                        <p class="tool-card__desc">月老、财神、健康、学业、幸福灵签</p>
-                        <a href="tools/prayer.html" class="btn button--primary">开始祈福</a>
-                    </div>
+                <div class="tool-card tool-card--accent" style="--card-accent: #EC4899;" role="listitem" tabindex="0">
+                    <div class="tool-card__icon" aria-hidden="true">🃏</div>
+                    <h3 class="tool-card__name" data-i18n="tool.tarot">塔罗占卜</h3>
+                    <p class="tool-card__desc">78张塔罗牌，2种专业牌阵</p>
+                    <a href="tools/tarot.html" class="btn button--primary">立即占卜</a>
+                </div>
 
-                    <div class="tool-card" style="border: 2px solid #FFB300;">
-                        <div class="tool-card__icon">🎋</div>
-                        <h3 class="tool-card__name">抽签占卜</h3>
-                        <p class="tool-card__desc">观音灵签100签，在线抽签解签</p>
-                        <a href="tools/draw.html" class="btn button--primary">立即抽签</a>
-                    </div>
+                <div class="tool-card tool-card--accent" style="--card-accent: #10B981;" role="listitem" tabindex="0">
+                    <div class="tool-card__icon" aria-hidden="true">🌸</div>
+                    <h3 class="tool-card__name" data-i18n="tool.meihua">梅花易数</h3>
+                    <p class="tool-card__desc">传统易经占卜，64卦完整解读</p>
+                    <a href="tools/meihua.html" class="btn button--primary">立即占卜</a>
+                </div>
 
-                    <div class="tool-card" style="border: 2px solid #FF5722;">
-                        <div class="tool-card__icon">📅</div>
-                        <h3 class="tool-card__name">黄历查询</h3>
-                        <p class="tool-card__desc">每日宜忌、冲煞、财神方位</p>
-                        <a href="tools/calendar.html" class="btn button--primary">查看黄历</a>
-                    </div>
+                <div class="tool-card tool-card--accent" style="--card-accent: #F59E0B;" role="listitem" tabindex="0">
+                    <div class="tool-card__icon" aria-hidden="true">🌟</div>
+                    <h3 class="tool-card__name">综合运势</h3>
+                    <p class="tool-card__desc">每日运势、星座、生肖统一查询</p>
+                    <a href="/fortune/index.html" class="btn button--primary">查看运势</a>
+                </div>
 
-                    <div class="tool-card" style="border: 2px solid #FFD700;">
-                        <div class="tool-card__icon">🪙</div>
-                        <h3 class="tool-card__name">抛硬币</h3>
-                        <p class="tool-card__desc">帮助您做决定，支持多次抛掷</p>
-                        <a href="tools/coin.html" class="btn button--primary">开始抛硬币</a>
-                    </div>
+                <div class="tool-card tool-card--accent" style="--card-accent: #FF69B4;" role="listitem" tabindex="0">
+                    <div class="tool-card__icon" aria-hidden="true">💕</div>
+                    <h3 class="tool-card__name" data-i18n="tool.peach">桃花运势</h3>
+                    <p class="tool-card__desc">查看姻缘、感情、婚姻桃花运势</p>
+                    <a href="tools/peach.html" class="btn button--primary">查看桃花</a>
+                </div>
+
+                <div class="tool-card tool-card--accent" style="--card-accent: #9C27B0;" role="listitem" tabindex="0">
+                    <div class="tool-card__icon" aria-hidden="true">🎲</div>
+                    <h3 class="tool-card__name" data-i18n="tool.stardice">星骰占卜</h3>
+                    <p class="tool-card__desc">投掷占星骰子，1728种命运组合</p>
+                    <a href="tools/stardice.html" class="btn button--primary">立即占卜</a>
+                </div>
+
+                <div class="tool-card tool-card--accent" style="--card-accent: #4FC3F7;" role="listitem" tabindex="0">
+                    <div class="tool-card__icon" aria-hidden="true">🔭</div>
+                    <h3 class="tool-card__name" data-i18n="tool.astro">星盘分析</h3>
+                    <p class="tool-card__desc">本命盘、行运盘在线测算</p>
+                    <a href="tools/astro-chart.html" class="btn button--primary">查看星盘</a>
+                </div>
+
+                <div class="tool-card tool-card--accent" style="--card-accent: #7B1FA2;" role="listitem" tabindex="0">
+                    <div class="tool-card__icon" aria-hidden="true">🔮</div>
+                    <h3 class="tool-card__name" data-i18n="tool.ziwei">紫微斗数</h3>
+                    <p class="tool-card__desc">紫微命盘排盘、十二宫详解</p>
+                    <a href="tools/ziwei.html" class="btn button--primary" onclick="return navigateToTool(event, this.href)">排盘测算</a>
+                </div>
+
+                <div class="tool-card tool-card--accent" style="--card-accent: #E91E63;" role="listitem" tabindex="0">
+                    <div class="tool-card__icon" aria-hidden="true">🙏</div>
+                    <h3 class="tool-card__name" data-i18n="tool.prayer">求签祈福</h3>
+                    <p class="tool-card__desc">月老、财神、健康、学业、幸福灵签</p>
+                    <a href="tools/prayer.html" class="btn button--primary">开始祈福</a>
+                </div>
+
+                <div class="tool-card tool-card--accent" style="--card-accent: #FFB300;" role="listitem" tabindex="0">
+                    <div class="tool-card__icon" aria-hidden="true">🎋</div>
+                    <h3 class="tool-card__name" data-i18n="tool.draw">抽签占卜</h3>
+                    <p class="tool-card__desc">观音灵签100签，在线抽签解签</p>
+                    <a href="tools/draw.html" class="btn button--primary">立即抽签</a>
+                </div>
+
+                <div class="tool-card tool-card--accent" style="--card-accent: #FF5722;" role="listitem" tabindex="0">
+                    <div class="tool-card__icon" aria-hidden="true">📅</div>
+                    <h3 class="tool-card__name" data-i18n="tool.calendar">黄历查询</h3>
+                    <p class="tool-card__desc">每日宜忌、冲煞、财神方位</p>
+                    <a href="tools/calendar.html" class="btn button--primary">查看黄历</a>
+                </div>
+
+                <div class="tool-card tool-card--accent" style="--card-accent: #FFD700;" role="listitem" tabindex="0">
+                    <div class="tool-card__icon" aria-hidden="true">🪙</div>
+                    <h3 class="tool-card__name" data-i18n="tool.coin">抛硬币</h3>
+                    <p class="tool-card__desc">帮助您做决定，支持多次抛掷</p>
+                    <a href="tools/coin.html" class="btn button--primary">开始抛硬币</a>
                 </div>
             </div>
         </section>
@@ -250,13 +257,17 @@
     </footer>
 
     <!-- 脚本 -->
+    <!-- 主题切换模块（最先加载） -->
+    <script src="js/modules/theme-module.js"></script>
     <!-- 调试控制（最先加载，生产环境自动禁用console） -->
     <script src="js/utils/debug.js"></script>
     <!-- 错误处理和资源管理（必须最先加载） -->
     <script src="js/core/error-handler.js"></script>
     <script src="js/core/resource-manager.js"></script>
     <script src="js/utils/shared-metadata.js"></script>
+    <script src="js/utils/ui-components.js"></script>
     <script src="js/utils/ui-helpers.js"></script>
+    <script src="js/utils/navigation-helper.js"></script>
     <script src="js/utils/common.js"></script>
     <script src="js/data/lunar-converter.js"></script>
     <script src="js/modules/fortune-logic.js"></script>
@@ -279,12 +290,61 @@
     <script src="js/utils/performance.js"></script>
     <!-- 历史记录模块 -->
     <script src="js/modules/history-module.js"></script>
+    <!-- 无障碍支持模块 -->
+    <script src="js/utils/a11y.js"></script>
+    <!-- 国际化模块 -->
+    <script src="js/utils/i18n.js"></script>
     <script>
         // 页面加载时恢复用户信息
         document.addEventListener('DOMContentLoaded', function() {
             loadUserInfo();
             setupBirthDateListener();
         });
+
+        // 工具跳转辅助函数（带用户信息传递）
+        function navigateToTool(event, url) {
+            if (event) event.preventDefault();
+
+            try {
+                // 获取用户信息 - 直接从localStorage读取
+                let userInfo = null;
+                try {
+                    const stored = localStorage.getItem('xingyu:userInfo');
+                    if (stored) {
+                        userInfo = JSON.parse(stored);
+                    }
+                } catch (e) {
+                    console.error('读取用户信息失败:', e);
+                }
+
+                console.log('navigateToTool - userInfo:', userInfo);
+                console.log('navigateToTool - url:', url);
+
+                // 构建跳转URL
+                if (userInfo && userInfo.birthDate) {
+                    // 有用户信息，带上参数跳转
+                    const params = new URLSearchParams({
+                        birthDate: userInfo.birthDate,
+                        gender: userInfo.gender || '女',
+                        birthHour: userInfo.birthHour || '0',
+                        autoStart: 'true'
+                    });
+                    const targetUrl = url + '?' + params.toString();
+                    console.log('跳转到:', targetUrl);
+                    window.location.href = targetUrl;
+                } else {
+                    // 无用户信息，直接跳转
+                    console.log('无用户信息，直接跳转:', url);
+                    window.location.href = url;
+                }
+            } catch (error) {
+                console.error('navigateToTool出错:', error);
+                // 出错时仍然尝试跳转
+                window.location.href = url;
+            }
+
+            return false;
+        }
 
         // 设置生日日期监听器
         function setupBirthDateListener() {
@@ -317,20 +377,20 @@
             }
         }
 
-        // 加载用户信息（使用安全模块）
+        // 加载用户信息
         function loadUserInfo() {
-            const userInfo = getSecureData('xingyu:userInfo', false);
+            const userInfo = getData('userInfo');
             if (userInfo) {
+                // 填充表单数据（用于编辑时）
                 document.getElementById('birth-date').value = userInfo.birthDate || '';
                 document.getElementById('gender').value = userInfo.gender || '女';
                 document.getElementById('birth-hour').value = userInfo.birthHour || '';
-                updateSaveStatus('✅ 已保存您的信息，各工具将自动使用');
 
-                // 恢复农历显示
-                if (userInfo.birthDate) {
-                    updateLunarDisplay();
-                }
+                // 隐藏输入框，直接显示运势结果
+                document.getElementById('fortune-input').style.display = 'none';
+                showDailyFortune(userInfo);
             }
+            // 如果没有保存的信息，保持输入框显示
         }
 
         // 保存用户信息（带安全验证）
@@ -370,11 +430,11 @@
                 savedAt: new Date().toISOString()
             };
 
-            // 使用安全保存函数
-            saveSecureData('xingyu:userInfo', userInfo, false);
+            // 使用统一保存函数（getData会自动加xingyu:前缀）
+            saveData('userInfo', userInfo);
 
-            // 显示成功提示
-            updateSaveStatus('✅ 信息已保存！现在打开任何工具都会自动使用');
+            // 隐藏输入框
+            document.getElementById('fortune-input').style.display = 'none';
 
             // 自动计算并显示今日运势
             showDailyFortune(userInfo);
@@ -400,32 +460,56 @@
 
             const fortuneDate = formatDate(today, 'YYYY年MM月DD日');
 
+            // 格式化用户信息显示
+            const lunarDisplay = userInfo.lunarInfo ? formatLunarDisplay(userInfo.lunarInfo) : '';
+            const hourDisplay = userInfo.birthHour !== '' ? ['子时','丑时','寅时','卯时','辰时','巳时','午时','未时','申时','酉时','戌时','亥时'][parseInt(userInfo.birthHour)] : '';
+
             resultDiv.innerHTML = `
                 <div class="fortune-result" style="text-align:center;">
-                    <h3 style="margin-bottom:1rem;color:var(--text-primary);">📅 ${fortuneDate}</h3>
-                    <div style="font-size:2rem;font-weight:700;color:var(--accent-color);margin:0.5rem 0;">${dailyFortune.overallScore}分</div>
-                    <div style="font-size:1rem;color:var(--primary-light);margin-bottom:1rem;">${dailyFortune.stars}</div>
-                    <div style="background:var(--glass-bg);padding:1rem;border-radius:var(--radius-md);margin-bottom:1rem;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.8rem;">
+                        <h3 style="margin:0;color:var(--text-primary);font-size:1rem;">📅 ${fortuneDate}</h3>
+                        <button onclick="editUserInfo()" class="btn button--secondary" style="padding:0.3rem 0.6rem;font-size:0.75rem;">✏️ 修改</button>
+                    </div>
+                    <div style="font-size:2.5rem;font-weight:700;color:var(--accent-color);margin:0.3rem 0;">${dailyFortune.overallScore}分</div>
+                    <div style="font-size:1.1rem;color:var(--primary-light);margin-bottom:1rem;">${dailyFortune.stars}</div>
+                    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0.5rem;margin-bottom:1rem;">
                         ${Object.values(dailyFortune.categories).map(cat => `
-                            <p style="margin:0.25rem 0;">${cat.icon} ${cat.name}: ${cat.score}分</p>
+                            <div style="background:var(--glass-bg);padding:0.6rem;border-radius:var(--radius-md);">
+                                <div style="font-size:1.2rem;">${cat.icon}</div>
+                                <div style="font-size:0.75rem;color:var(--text-secondary);">${cat.name}</div>
+                                <div style="font-size:1rem;font-weight:600;color:var(--text-primary);">${cat.score}</div>
+                            </div>
                         `).join('')}
                     </div>
-                    <div style="background:var(--glass-bg);padding:1rem;border-radius:var(--radius-md);margin-bottom:1rem;">
-                        <p style="margin:0.25rem 0;">🍀 幸运色: ${dailyFortune.lucky.color}</p>
-                        <p style="margin:0.25rem 0;">🍀 幸运数字: ${dailyFortune.lucky.number}</p>
-                        <p style="margin:0.25rem 0;">🍀 幸运方位: ${dailyFortune.lucky.direction}</p>
+                    <div style="background:var(--glass-bg);padding:0.8rem;border-radius:var(--radius-md);margin-bottom:1rem;">
+                        <div style="display:flex;justify-content:space-around;">
+                            <span>🎨 ${dailyFortune.lucky.color}</span>
+                            <span>🔢 ${dailyFortune.lucky.number}</span>
+                            <span>🧭 ${dailyFortune.lucky.direction}</span>
+                        </div>
                     </div>
-                    <div class="fortune-advice">
-                        <p style="margin:0;color:var(--text-secondary);font-style:italic;">💡 ${getOverallAdvice(dailyFortune.overallScore)}</p>
+                    <div class="fortune-advice" style="background:linear-gradient(135deg,rgba(var(--primary-rgb),0.1),rgba(var(--accent-rgb),0.1));padding:0.8rem;border-radius:var(--radius-md);">
+                        <p style="margin:0;color:var(--text-primary);font-size:0.9rem;">💡 ${getOverallAdvice(dailyFortune.overallScore)}</p>
                     </div>
-                    <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--glass-border);">
-                        <p style="font-size:0.85rem;color:var(--text-muted);margin:0.25rem 0;">您的星座: ${dailyFortune.zodiac}</p>
-                        <p style="font-size:0.85rem;color:var(--text-muted);margin:0.25rem 0;">您的生肖: ${dailyFortune.chineseZodiac}</p>
+                    <div style="margin-top:0.8rem;padding-top:0.8rem;border-top:1px solid var(--glass-border);font-size:0.8rem;color:var(--text-muted);">
+                        <span>${dailyFortune.zodiac}</span> · <span>${dailyFortune.chineseZodiac}</span>
+                        ${lunarDisplay ? ` · <span>${lunarDisplay}</span>` : ''}
+                        ${hourDisplay ? ` · <span>${hourDisplay}生</span>` : ''}
                     </div>
                 </div>
             `;
 
             resultDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 编辑用户信息
+        function editUserInfo() {
+            // 显示输入框
+            document.getElementById('fortune-input').style.display = 'block';
+            // 隐藏结果
+            document.getElementById('fortune-result').style.display = 'none';
+            // 滚动到输入框
+            document.getElementById('fortune-input').scrollIntoView({ behavior: 'smooth' });
         }
 
         function getOverallAdvice(score) {
@@ -434,6 +518,31 @@
             if (score >= 55) return '运势平稳，保持稳定！';
             if (score >= 40) return '运势一般，谨慎行事！';
             return '运势低迷，韬光养晦！';
+        }
+    </script>
+
+    <!-- Service Worker 注册 (PWA离线支持) -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then((registration) => {
+                        console.log('✅ SW注册成功:', registration.scope);
+
+                        // 检查更新
+                        registration.addEventListener('updatefound', () => {
+                            const newWorker = registration.installing;
+                            newWorker.addEventListener('statechange', () => {
+                                if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                                    console.log('🆕 新版本可用，刷新页面以更新');
+                                }
+                            });
+                        });
+                    })
+                    .catch((error) => {
+                        console.log('⚠️ SW注册失败:', error);
+                    });
+            });
         }
     </script>
 </body>

@@ -20,7 +20,7 @@
  */
 var Xingyu = Xingyu || {};
 
-Xingyu.Bazi = (function() {
+Xingyu.Bazi = (function () {
     'use strict';
 
     // ============================================
@@ -374,14 +374,163 @@ Xingyu.Bazi = (function() {
         const types = minggeTypes[element] || ['五行平和'];
         const name = types[Math.floor(Math.random() * types.length)];
 
+        // 生成命格批语
+        const commentary = generateMinggeCommentary(dayGan, dayZhi, element, strength, wuxingCount, shishenMap);
+
         return {
             name,
             description: `日主为${dayGan}，${strength}之格，${element === '金' || element === '木' ? '性格坚毅' : '性格温和'}`,
             strength,
             strengthScore: Math.min(100, Math.max(0, strengthScore)),
             pattern: strength >= 55 ? '身旺财官格' : '身弱印比格',
-            patternDesc: strength >= 55 ? '日主得令，喜财官以成其富' : '日主失令，喜印比以助其身'
+            patternDesc: strength >= 55 ? '日主得令，喜财官以成其富' : '日主失令，喜印比以助其身',
+            commentary: commentary
         };
+    }
+
+    // 生成命格批语（基于八字全局分析）
+    function generateMinggeCommentary(dayGan, dayZhi, element, strength, wuxingCount, shishenMap) {
+        // 命格诗批
+        const poems = {
+            '甲': {
+                strong: '甲木参天，栋梁之材。生于春月，枝叶繁茂；遇金修剪，方成大器。',
+                weak: '甲木初生，待雨露滋。逢春则发，得水则荣；宜静养息，厚积薄发。'
+            },
+            '乙': {
+                strong: '乙木逢春，花繁叶茂。柔中带刚，曲直有度；遇金成器，逢土生根。',
+                weak: '乙木柔弱，需水滋养。春日和煦，方能生长；避金克伐，静待时机。'
+            },
+            '丙': {
+                strong: '丙火炎炎，普照四方。光明磊落，热忱待人；逢土泄秀，遇金成器。',
+                weak: '丙火微弱，需木助燃。朝阳初升，温暖和煦；厚积光热，方能远照。'
+            },
+            '丁': {
+                strong: '丁火星光，照亮夜空。温和细腻，善于思考；逢甲则明，遇庚则利。',
+                weak: '丁火如烛，需油滋养。静心守候，方能长明；逢木则旺，遇水则危。'
+            },
+            '戊': {
+                strong: '戊土厚重，承载万物。稳重可靠，诚实守信；逢金泄秀，遇木成林。',
+                weak: '戊土浅薄，需火温暖。厚积薄发，方能承载；得丙丁助，万物生辉。'
+            },
+            '己': {
+                strong: '己土肥沃，孕育生灵。温和包容，善于培养；逢金成器，遇木生花。',
+                weak: '己土贫瘠，需肥滋养。静待春雨，方能生发；得火温暖，万物复苏。'
+            },
+            '庚': {
+                strong: '庚金锋利，削铁如泥。刚毅果断，雷厉风行；逢水洗涤，光芒四射。',
+                weak: '庚金未炼，需火淬炼。千锤百炼，方成宝剑；厚积锐气，一鸣惊人。'
+            },
+            '辛': {
+                strong: '辛金珠玉，光彩夺目。细腻精致，善于创造；逢水洗涤，愈发光彩。',
+                weak: '辛金蒙尘，需水洗涤。精心打磨，方能成器；避土埋没，静待发掘。'
+            },
+            '壬': {
+                strong: '壬水汪洋，浩浩荡荡。智慧过人，心胸宽广；逢木泄秀，遇土成池。',
+                weak: '壬水涓涓，需源不断。积少成多，终成江河；得金生助，源远流长。'
+            },
+            '癸': {
+                strong: '癸水滋润，泽被万物。温柔细腻，善于滋养；逢木则发，遇火则济。',
+                weak: '癸水微弱，需源补充。点滴积累，终成甘露；得辛金生，源源不断。'
+            }
+        };
+
+        // 五行批语
+        const wuxingAdvice = generateWuxingAdvice(wuxingCount);
+
+        // 十神批语
+        const shishenAdvice = generateShishenAdvice(shishenMap);
+
+        // 综合批语
+        const poem = poems[dayGan]?.[strength === '身强' ? 'strong' : 'weak'] || '命格中和，五行流通。';
+
+        return {
+            poem: poem,
+            wuxing: wuxingAdvice,
+            shishen: shishenAdvice,
+            summary: generateSummary(dayGan, element, strength, wuxingCount)
+        };
+    }
+
+    // 生成五行批语
+    function generateWuxingAdvice(wuxingCount) {
+        const sorted = Object.entries(wuxingCount).sort((a, b) => b[1] - a[1]);
+        const dominant = sorted[0];
+        const weakest = sorted[sorted.length - 1];
+
+        const wuxingNames = {
+            '金': { trait: '果断坚毅', career: '金融、法律、军警', avoid: '过度刚硬伤人' },
+            '木': { trait: '仁慈宽厚', career: '教育、医疗、艺术', avoid: '优柔寡断' },
+            '水': { trait: '智慧灵活', career: '商业、咨询、传播', avoid: '漂浮不定' },
+            '火': { trait: '热情开朗', career: '演艺、销售、餐饮', avoid: '急躁冲动' },
+            '土': { trait: '稳重可靠', career: '地产、建筑、农业', avoid: '固步自封' }
+        };
+
+        const info = wuxingNames[dominant[0]] || wuxingNames['土'];
+
+        return {
+            dominant: dominant[0],
+            dominantCount: dominant[1],
+            weakest: weakest[0],
+            weakestCount: weakest[1],
+            trait: info.trait,
+            career: info.career,
+            avoid: info.avoid,
+            advice: dominant[1] >= 4
+                ? `${dominant[0]}行过旺，宜${weakest[0]}以调和，注意${info.avoid}`
+                : dominant[1] === weakest[1]
+                    ? '五行均衡流通，运势平稳顺遂'
+                    : `${dominant[0]}行偏旺，性格${info.trait}，适合从事${info.career}行业`
+        };
+    }
+
+    // 生成十神批语
+    function generateShishenAdvice(shishenMap) {
+        const sorted = Object.entries(shishenMap).sort((a, b) => b[1] - a[1]);
+        const top3 = sorted.slice(0, 3);
+
+        const shishenMeaning = {
+            '比肩': { trait: '独立自主', advice: '适合独立创业，善于自我奋斗' },
+            '劫财': { trait: '豪爽大方', advice: '人缘好但需防破财，宜合作共赢' },
+            '食神': { trait: '才华横溢', advice: '适合艺术创作，表达能力强' },
+            '伤官': { trait: '创造力强', advice: '思维活跃，适合创新领域' },
+            '偏财': { trait: '商业敏锐', advice: '善于理财投资，财运亨通' },
+            '正财': { trait: '勤俭持家', advice: '脚踏实地，财源稳健' },
+            '七杀': { trait: '魄力十足', advice: '适合管理决策，敢于冒险' },
+            '正官': { trait: '正直稳重', advice: '适合公职管理，有领导力' },
+            '偏印': { trait: '思维独特', advice: '学习能力强，适合研究' },
+            '正印': { trait: '仁慈博学', advice: '学识渊博，受人尊敬' }
+        };
+
+        const mainShishen = shishenMeaning[top3[0]?.[0]] || shishenMeaning['比肩'];
+
+        return {
+            dominant: top3.map(s => ({ name: s[0], count: s[1] })),
+            trait: mainShishen.trait,
+            advice: mainShishen.advice,
+            summary: `命局以${top3.map(s => s[0]).join('、')}为主，${mainShishen.trait}，${mainShishen.advice}`
+        };
+    }
+
+    // 生成综合批语
+    function generateSummary(dayGan, element, strength, wuxingCount) {
+        const balanced = Math.max(...Object.values(wuxingCount)) - Math.min(...Object.values(wuxingCount)) <= 2;
+
+        let summary = '【命格总评】\n';
+        summary += `日主${dayGan}${element}，${strength}之命。`;
+
+        if (balanced) {
+            summary += '五行流通有情，命格中和，一生运势平稳，遇事多贵人相助。';
+        } else {
+            const dominant = Object.entries(wuxingCount).sort((a, b) => b[1] - a[1])[0][0];
+            summary += `${dominant}行偏旺，性格鲜明，有独特才能，但需注意调和五行，方能事事顺遂。`;
+        }
+
+        summary += '\n\n【人生指引】\n';
+        summary += strength === '身强'
+            ? '身强之人，宜主动进取，把握机遇。财运事业皆可有为，婚姻感情需防过于强势。宜修身养性，刚柔并济。'
+            : '身弱之人，宜稳扎稳打，厚积薄发。宜寻求贵人相助，借助他人之力成就事业。宜修身养德，静待时机。';
+
+        return summary;
     }
 
     // 获取十神分析
@@ -410,9 +559,9 @@ Xingyu.Bazi = (function() {
 
         if (gender === '男') {
             return isYangYear;  // 阳年男顺行，阴年男逆行
-        } else {
-            return !isYangYear; // 阴年女顺行，阳年女逆行
         }
+        return !isYangYear; // 阴年女顺行，阳年女逆行
+
     }
 
     // 计算大运起运年龄
@@ -494,7 +643,7 @@ Xingyu.Bazi = (function() {
 
             // 华盖
             if (HUAGAI_MAP[gan]?.includes(zhi)) {
-                good.push(`华盖`);
+                good.push('华盖');
             }
 
             // 驿马

@@ -1,161 +1,194 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>生辰八字 - 星语</title>
-    <meta name="description" content="专业生辰八字排盘，命格分析、五行均衡、大运推算、十神占比、神煞查询">
-    <meta name="keywords" content="生辰八字,八字排盘,命格分析,五行,大运,十神,神煞">
+    <head>
+        <meta charset="UTF-8" />
 
-    <link rel="stylesheet" href="../css/variables.css">
-    <link rel="stylesheet" href="../css/common.css">
-    <link rel="stylesheet" href="../css/bazi.css">
-    <link rel="stylesheet" href="../css/mobile.css">
-</head>
-<body>
-    <nav class="tool-nav">
-        <a href="/">← 返回首页</a>
-        <span>生辰八字</span>
-    </nav>
+        <!-- 安全策略：CSP -->
+        <meta
+            http-equiv="Content-Security-Policy"
+            content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https:; frame-src 'none'; object-src 'none'"
+        />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+        <title>生辰八字 - 星语</title>
+        <meta name="description" content="专业生辰八字排盘，命格分析、五行均衡、大运推算、十神占比、神煞查询" />
+        <meta name="keywords" content="生辰八字,八字排盘,命格分析,五行,大运,十神,神煞" />
 
-    <main class="tool-main">
-        <div class="tool-header">
-            <div class="tool-card__icon-large">📜</div>
-            <h1 class="tool-title">生辰八字</h1>
-            <p class="tool-intro">传统八字命理，全面解析您的命格运势</p>
-        </div>
+        <link rel="stylesheet" href="../css/variables.css" />
+        <link rel="stylesheet" href="../css/common.css" />
+        <link rel="stylesheet" href="../css/bazi.css" />
+        <link rel="stylesheet" href="../css/theme-selector.css" />
+        <link rel="stylesheet" href="../css/mobile.css" />
+    </head>
+    <body>
+        <nav class="tool-nav">
+            <button class="theme-nav-btn" onclick="Xingyu.Theme.toggleSelector()" title="切换主题">🎨</button>
+            <a href="/">← 返回首页</a>
+            <span>生辰八字</span>
+        </nav>
 
-        <div class="tool-input">
-            <h2 class="input-title">请输入您的生辰信息</h2>
-            <div class="input-row">
-                <div class="input-group">
-                    <label>性别</label>
-                    <select id="gender" class="input">
-                        <option value="女">女</option>
-                        <option value="男">男</option>
-                    </select>
-                </div>
-                <div class="input-group">
-                    <label>出生日期</label>
-                    <input type="date" id="birth-date" class="input">
-                </div>
+        <main class="tool-main">
+            <div class="tool-header">
+                <div class="tool-card__icon-large">📜</div>
+                <h1 class="tool-title">生辰八字</h1>
+                <p class="tool-intro">传统八字命理，全面解析您的命格运势</p>
             </div>
-            <div class="input-row">
-                <div class="input-group">
-                    <label>出生时辰</label>
-                    <select id="birth-hour" class="input">
-                        <option value="">不知道/不记得</option>
-                        <option value="0">子时 (23:00-01:00)</option>
-                        <option value="1">丑时 (01:00-03:00)</option>
-                        <option value="2">寅时 (03:00-05:00)</option>
-                        <option value="3">卯时 (05:00-07:00)</option>
-                        <option value="4">辰时 (07:00-09:00)</option>
-                        <option value="5">巳时 (09:00-11:00)</option>
-                        <option value="6">午时 (11:00-13:00)</option>
-                        <option value="7">未时 (13:00-15:00)</option>
-                        <option value="8">申时 (15:00-17:00)</option>
-                        <option value="9">酉时 (17:00-19:00)</option>
-                        <option value="10">戌时 (19:00-21:00)</option>
-                        <option value="11">亥时 (21:00-23:00)</option>
-                    </select>
+
+            <div class="tool-input">
+                <h2 class="input-title">请输入您的生辰信息</h2>
+                <div class="input-row">
+                    <div class="input-group">
+                        <label>性别</label>
+                        <select id="gender" class="input">
+                            <option value="女">女</option>
+                            <option value="男">男</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>出生日期</label>
+                        <input type="date" id="birth-date" class="input" />
+                    </div>
                 </div>
+                <div class="input-row">
+                    <div class="input-group">
+                        <label>出生时辰</label>
+                        <select id="birth-hour" class="input">
+                            <option value="">不知道/不记得</option>
+                            <option value="0">子时 (23:00-01:00)</option>
+                            <option value="1">丑时 (01:00-03:00)</option>
+                            <option value="2">寅时 (03:00-05:00)</option>
+                            <option value="3">卯时 (05:00-07:00)</option>
+                            <option value="4">辰时 (07:00-09:00)</option>
+                            <option value="5">巳时 (09:00-11:00)</option>
+                            <option value="6">午时 (11:00-13:00)</option>
+                            <option value="7">未时 (13:00-15:00)</option>
+                            <option value="8">申时 (15:00-17:00)</option>
+                            <option value="9">酉时 (17:00-19:00)</option>
+                            <option value="10">戌时 (19:00-21:00)</option>
+                            <option value="11">亥时 (21:00-23:00)</option>
+                        </select>
+                    </div>
+                </div>
+                <button onclick="calculateBazi()" class="btn button--primary button--large">开始排盘</button>
             </div>
-            <button onclick="calculateBazi()" class="btn button--primary button--large">开始排盘</button>
-        </div>
 
-        <div id="result-container" class="bazi-result" style="display: none;">
-            <!-- 动态加载八字结果 -->
-        </div>
-    </main>
+            <div id="result-container" class="bazi-result" style="display: none">
+                <!-- 动态加载八字结果 -->
+            </div>
+        </main>
 
-    <footer class="footer">
-        <div class="footer-content">
-            <p>© 2026 星语 - 专业命理测算平台</p>
-            <p class="disclaimer">⚠️ 本工具基于传统八字命理，仅供娱乐参考，请勿迷信</p>
-        </div>
-    </footer>
+        <footer class="footer">
+            <div class="footer-content">
+                <p>© 2026 星语 - 专业命理测算平台</p>
+                <p class="disclaimer">⚠️ 本工具基于传统八字命理，仅供娱乐参考，请勿迷信</p>
+            </div>
+        </footer>
 
-    <script src="../js/core/error-handler.js"></script>
-    <script src="../js/core/resource-manager.js"></script>
-    <script src="../js/core/core.js"></script>
-    <script src="../js/utils/ui-helpers.js"></script>
-    <script src="../js/utils/common.js"></script>
-    <script src="../js/modules/bazi-module.js"></script>
-    <!-- html2canvas library for poster generation -->
-    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-    <!-- Share module -->
-    <script src="../js/modules/share-module.js"></script>
-    <script>
-        let currentResult = null;
+        <!-- Theme module - load first for consistent theming -->
+        <script src="../js/modules/theme-module.js"></script>
+        <script src="../js/core/error-handler.js"></script>
+        <script src="../js/core/resource-manager.js"></script>
+        <script src="../js/core/core.js"></script>
+        <script src="../js/utils/ui-components.js"></script>
+        <script src="../js/utils/ui-helpers.js"></script>
+        <script src="../js/utils/common.js"></script>
+        <script src="../js/modules/bazi-module.js"></script>
+        <script src="../js/modules/history-module.js"></script>
+        <!-- html2canvas library for poster generation -->
+        <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+        <!-- Share module -->
+        <script src="../js/modules/share-module.js"></script>
+        <script>
+            let currentResult = null;
 
-        // 初始化
-        document.addEventListener('DOMContentLoaded', () => {
-            loadUserInfo();
-        });
+            // 初始化
+            document.addEventListener('DOMContentLoaded', () => {
+                loadUserInfo();
+            });
 
-        // 加载用户信息
-        function loadUserInfo() {
-            const userInfo = getData('xingyu:userInfo');
-            if (userInfo && userInfo.birthDate) {
-                document.getElementById('gender').value = userInfo.gender || '女';
-                document.getElementById('birth-date').value = userInfo.birthDate;
-                document.getElementById('birth-hour').value = userInfo.birthHour || '';
-                // 自动计算
-                calculateBazi();
+            // 加载用户信息
+            function loadUserInfo() {
+                const userInfo = getData('userInfo');
+                if (userInfo && userInfo.birthDate) {
+                    document.getElementById('gender').value = userInfo.gender || '女';
+                    document.getElementById('birth-date').value = userInfo.birthDate;
+                    document.getElementById('birth-hour').value = userInfo.birthHour || '';
+                    // 自动计算
+                    calculateBazi();
+                }
             }
-        }
 
-        function calculateBazi() {
-            try {
-                console.log('开始计算八字...');
+            function calculateBazi() {
+                try {
+                    console.log('开始计算八字...');
 
-                if (typeof Xingyu?.Bazi?.analyzeBazi !== 'function') {
-                    console.error('Xingyu.Bazi.analyzeBazi 函数未定义！');
-                    showToast('系统错误：Xingyu.Bazi 模块未加载', 'error');
-                    return;
+                    if (typeof Xingyu?.Bazi?.analyzeBazi !== 'function') {
+                        console.error('Xingyu.Bazi.analyzeBazi 函数未定义！');
+                        showToast('系统错误：Xingyu.Bazi 模块未加载', 'error');
+                        return;
+                    }
+
+                    const gender = document.getElementById('gender').value;
+                    const birthDate = document.getElementById('birth-date').value;
+                    const birthHour = document.getElementById('birth-hour').value;
+
+                    console.log('输入参数:', { gender, birthDate, birthHour });
+
+                    if (!birthDate) {
+                        showToast('请选择出生日期', 'warning');
+                        return;
+                    }
+
+                    const date = new Date(birthDate);
+                    const hour = birthHour !== '' ? parseInt(birthHour) : null;
+
+                    console.log('解析后参数:', { date, hour, gender });
+
+                    // 计算八字
+                    console.log('调用 Xingyu.Bazi.analyzeBazi...');
+                    currentResult = Xingyu.Bazi.analyzeBazi(date, hour, gender);
+                    console.log('Xingyu.Bazi.analyzeBazi 返回结果:', currentResult);
+
+                    if (!currentResult) {
+                        console.error('analyzeBazi 返回 null');
+                        showToast('计算失败：未返回结果', 'error');
+                        return;
+                    }
+
+                    console.log('调用 renderBazi...');
+                    renderBazi(currentResult);
+
+                    // 保存历史记录
+                    try {
+                        if (window.Xingyu && window.Xingyu.History) {
+                            window.Xingyu.History.saveHistory(
+                                'BAZI',
+                                {
+                                    gender: gender,
+                                    birthDate: birthDate,
+                                    hour: hour,
+                                    mingge: currentResult.mingge.name,
+                                    pattern: currentResult.mingge.pattern
+                                },
+                                `${currentResult.mingge.name} | ${currentResult.mingge.pattern}`
+                            );
+                            console.log('八字历史记录已保存');
+                        }
+                    } catch (e) {
+                        console.log('保存历史记录失败:', e);
+                    }
+
+                    console.log('计算完成');
+                } catch (error) {
+                    console.error('calculateBazi 错误:', error);
+                    showToast('计算八字时出错：' + error.message, 'error');
                 }
-
-                const gender = document.getElementById('gender').value;
-                const birthDate = document.getElementById('birth-date').value;
-                const birthHour = document.getElementById('birth-hour').value;
-
-                console.log('输入参数:', { gender, birthDate, birthHour });
-
-                if (!birthDate) {
-                    showToast('请选择出生日期', 'warning');
-                    return;
-                }
-
-                const date = new Date(birthDate);
-                const hour = birthHour !== '' ? parseInt(birthHour) : null;
-
-                console.log('解析后参数:', { date, hour, gender });
-
-                // 计算八字
-                console.log('调用 Xingyu.Bazi.analyzeBazi...');
-                currentResult = Xingyu.Bazi.analyzeBazi(date, hour, gender);
-                console.log('Xingyu.Bazi.analyzeBazi 返回结果:', currentResult);
-
-                if (!currentResult) {
-                    console.error('analyzeBazi 返回 null');
-                    showToast('计算失败：未返回结果', 'error');
-                    return;
-                }
-
-                console.log('调用 renderBazi...');
-                renderBazi(currentResult);
-                console.log('计算完成');
-            } catch (error) {
-                console.error('calculateBazi 错误:', error);
-                showToast('计算八字时出错：' + error.message, 'error');
             }
-        }
 
-        // 渲染八字结果
-        function renderBazi(result) {
-            const container = document.getElementById('result-container');
+            // 渲染八字结果
+            function renderBazi(result) {
+                const container = document.getElementById('result-container');
 
-            const html = `
+                const html = `
                 <!-- 命格概览 -->
                 <section class="bazi-section">
                     <h2 class="section-title">🎯 命格概览</h2>
@@ -170,6 +203,27 @@
                             <p><strong>格局类型：</strong>${result.mingge.pattern}</p>
                             <p class="mingge-pattern-desc">${result.mingge.patternDesc}</p>
                         </div>
+                        ${
+                            result.mingge.commentary
+                                ? `
+                        <div class="mingge-commentary" style="margin-top: 1.5rem; padding: 1.5rem; background: rgba(0,0,0,0.2); border-radius: 12px; border-left: 4px solid rgba(255,255,255,0.5);">
+                            <h3 style="margin-bottom: 1rem;">📜 命格批语</h3>
+                            <div class="commentary-poem" style="font-style: italic; line-height: 1.8; margin-bottom: 1rem; opacity: 0.9;">
+                                ${result.mingge.commentary.poem}
+                            </div>
+                            <div class="commentary-wuxing" style="margin-bottom: 0.5rem;">
+                                <strong>五行分析：</strong>${result.mingge.commentary.wuxing.advice}
+                            </div>
+                            <div class="commentary-shishen" style="margin-bottom: 0.5rem;">
+                                <strong>十神分析：</strong>${result.mingge.commentary.shishen.summary}
+                            </div>
+                            <div class="commentary-summary" style="margin-top: 1rem; padding-top: 1rem; border-top: 1px dashed rgba(255,255,255,0.3);">
+                                ${result.mingge.commentary.summary.replace(/\n/g, '<br>')}
+                            </div>
+                        </div>
+                        `
+                                : ''
+                        }
                     </div>
                 </section>
 
@@ -177,7 +231,9 @@
                 <section class="bazi-section">
                     <h2 class="section-title">📅 生辰历</h2>
                     <div class="sizhu-grid">
-                        ${result.sizhu.map((pillar, index) => `
+                        ${result.sizhu
+                            .map(
+                                (pillar, index) => `
                             <div class="sizhu-pillar">
                                 <div class="pillar-title">${pillar.title}</div>
                                 <div class="pillar-ganzhi">
@@ -186,16 +242,26 @@
                                 </div>
                                 <div class="pillar-element">${pillar.gan.element}${pillar.zhi.element}</div>
                                 <div class="pillar-changsheng">${result.changsheng[index].stage}</div>
-                                ${result.canggan[index].hidden.length > 0 ? `
+                                ${
+                                    result.canggan[index].hidden.length > 0
+                                        ? `
                                     <div class="pillar-canggan">
                                         <span class="canggan-label">藏干：</span>
-                                        ${result.canggan[index].hidden.map(h => `
+                                        ${result.canggan[index].hidden
+                                            .map(
+                                                h => `
                                             <span class="canggan-gan ${h.element}">${h.gan}</span>
-                                        `).join('')}
+                                        `
+                                            )
+                                            .join('')}
                                     </div>
-                                ` : ''}
+                                `
+                                        : ''
+                                }
                             </div>
-                        `).join('')}
+                        `
+                            )
+                            .join('')}
                     </div>
                 </section>
 
@@ -226,7 +292,9 @@
                     <h2 class="section-title">☯️ 五行分析</h2>
                     <div class="wuxing-container">
                         <div class="wuxing-bars">
-                            ${result.wuxing.map(wx => `
+                            ${result.wuxing
+                                .map(
+                                    wx => `
                                 <div class="wuxing-bar-item">
                                     <div class="wuxing-label">${wx.name}</div>
                                     <div class="wuxing-bar-track">
@@ -234,7 +302,9 @@
                                     </div>
                                     <div class="wuxing-count">${wx.count}个</div>
                                 </div>
-                            `).join('')}
+                            `
+                                )
+                                .join('')}
                         </div>
                         <div class="wuxing-summary">
                             <p>五行${result.wuxingResult.isBalanced ? '均衡' : '失衡'}</p>
@@ -251,18 +321,26 @@
                             <h3>✅ 用神</h3>
                             <p>日主${result.yongji.level}，宜用以下五行：</p>
                             <div class="yongji-tags">
-                                ${result.yongji.yongshen.map(e => `
+                                ${result.yongji.yongshen
+                                    .map(
+                                        e => `
                                     <span class="yongji-tag yongshen-tag">${e}</span>
-                                `).join('')}
+                                `
+                                    )
+                                    .join('')}
                             </div>
                         </div>
                         <div class="yongji-box jishen">
                             <h3>❌ 忌神</h3>
                             <p>应避免以下五行：</p>
                             <div class="yongji-tags">
-                                ${result.yongji.jishen.map(e => `
+                                ${result.yongji.jishen
+                                    .map(
+                                        e => `
                                     <span class="yongji-tag jishen-tag">${e}</span>
-                                `).join('')}
+                                `
+                                    )
+                                    .join('')}
                             </div>
                         </div>
                     </div>
@@ -275,7 +353,9 @@
                 <section class="bazi-section">
                     <h2 class="section-title">📊 十神占比</h2>
                     <div class="shishen-grid">
-                        ${result.shishen.map(ss => `
+                        ${result.shishen
+                            .map(
+                                ss => `
                             <div class="shishen-item">
                                 <div class="shishen-name">${ss.name}</div>
                                 <div class="shishen-bar">
@@ -283,7 +363,9 @@
                                 </div>
                                 <div class="shishen-count">${ss.count}个</div>
                             </div>
-                        `).join('')}
+                        `
+                            )
+                            .join('')}
                     </div>
                     <div class="shishen-summary">
                         <p>主导十神：<strong>${result.dominantShishen}</strong></p>
@@ -295,14 +377,18 @@
                 <section class="bazi-section">
                     <h2 class="section-title">🔄 大运</h2>
                     <div class="dayun-scroll">
-                        ${result.dayun.map((dy, index) => `
+                        ${result.dayun
+                            .map(
+                                (dy, index) => `
                             <div class="dayun-item ${dy.isCurrent ? 'current' : ''}">
                                 <div class="dayun-age">${dy.startAge}-${dy.endAge}岁</div>
                                 <div class="dayun-ganzhi">${dy.gan}${dy.zhi}</div>
                                 <div class="dayun-element">${dy.element}</div>
                                 ${dy.isCurrent ? '<div class="dayun-badge">当前</div>' : ''}
                             </div>
-                        `).join('')}
+                        `
+                            )
+                            .join('')}
                     </div>
                 </section>
 
@@ -310,29 +396,49 @@
                 <section class="bazi-section">
                     <h2 class="section-title">⭐ 神煞</h2>
                     <div class="shensha-grid">
-                        ${result.shensha.good.length > 0 ? `
+                        ${
+                            result.shensha.good.length > 0
+                                ? `
                             <div class="shensha-group good">
                                 <div class="shensha-group-title">吉神</div>
                                 <div class="shensha-tags">
-                                    ${result.shensha.good.map(ss => `
+                                    ${result.shensha.good
+                                        .map(
+                                            ss => `
                                         <div class="shensha-tag good">${ss}</div>
-                                    `).join('')}
+                                    `
+                                        )
+                                        .join('')}
                                 </div>
                             </div>
-                        ` : ''}
-                        ${result.shensha.bad.length > 0 ? `
+                        `
+                                : ''
+                        }
+                        ${
+                            result.shensha.bad.length > 0
+                                ? `
                             <div class="shensha-group bad">
                                 <div class="shensha-group-title">凶煞</div>
                                 <div class="shensha-tags">
-                                    ${result.shensha.bad.map(ss => `
+                                    ${result.shensha.bad
+                                        .map(
+                                            ss => `
                                         <div class="shensha-tag bad">${ss}</div>
-                                    `).join('')}
+                                    `
+                                        )
+                                        .join('')}
                                 </div>
                             </div>
-                        ` : ''}
-                        ${result.shensha.good.length === 0 && result.shensha.bad.length === 0 ? `
+                        `
+                                : ''
+                        }
+                        ${
+                            result.shensha.good.length === 0 && result.shensha.bad.length === 0
+                                ? `
                             <p class="no-shensha">八字清奇，无明显神煞</p>
-                        ` : ''}
+                        `
+                                : ''
+                        }
                     </div>
                     <div class="shensha-explanation">
                         <h3>📖 神煞详解</h3>
@@ -346,7 +452,9 @@
                 <section class="bazi-section">
                     <h2 class="section-title">📅 流年运势</h2>
                     <div class="liunian-scroll">
-                        ${result.liunian.map(ln => `
+                        ${result.liunian
+                            .map(
+                                ln => `
                             <div class="liunian-item ${ln.isCurrent ? 'current' : ''}">
                                 <div class="liunian-year">${ln.year}年</div>
                                 <div class="liunian-ganzhi">${ln.gan}${ln.zhi}</div>
@@ -355,7 +463,9 @@
                                 <div class="liunian-details">${ln.details}</div>
                                 ${ln.isCurrent ? '<div class="liunian-badge">当年</div>' : ''}
                             </div>
-                        `).join('')}
+                        `
+                            )
+                            .join('')}
                     </div>
                 </section>
 
@@ -366,216 +476,232 @@
                 </div>
             `;
 
-            container.innerHTML = html;
-            container.style.display = 'block';
-            container.scrollIntoView({ behavior: 'smooth' });
-        }
-
-        // 分享结果
-        function shareResult() {
-            if (!currentResult) {
-                showToast('请先进行八字排盘', 'warning');
-                return;
+                container.innerHTML = html;
+                container.style.display = 'block';
+                container.scrollIntoView({ behavior: 'smooth' });
             }
 
-            // 准备分享数据
-            const shareData = {
-                type: 'bazi',
-                title: `我的八字命盘 - ${currentResult.mingge.name}`,
-                description: `生肖：${currentResult.wuxingResult.zodiacAnimal} | 五行：${currentResult.wuxingResult.wuxingObj.map((w, i) => {
-                    const names = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'];
-                    return w.count > 0 ? names[i] : '';
-                }).filter(Boolean).join(' ')}`,
-                link: window.location.href,
-                result: {
-                    zodiac: currentResult.wuxingResult.zodiacAnimal,
-                    wuxing: currentResult.wuxingResult.wuxingObj.map((w, i) => {
-                        const names = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'];
-                        const elements = ['木', '木', '火', '火', '土', '土', '金', '金', '水', '水'];
-                        return w.count > 0 ? elements[i] : '';
-                    }).filter(Boolean).join(''),
-                    score: currentResult.wuxingResult.isBalanced ? 85 : 65,
-                    advice: currentResult.wuxingResult.isBalanced ? '五行均衡，运势平稳' : '五行偏颇，需调和'
-                },
-                options: {
-                    title: currentResult.mingge.name,
-                    qrCode: window.location.href
+            // 分享结果
+            function shareResult() {
+                if (!currentResult) {
+                    showToast('请先进行八字排盘', 'warning');
+                    return;
                 }
-            };
 
-            // 使用分享模块
-            if (typeof ShareModule !== 'undefined') {
-                ShareModule.showSharePanel(shareData);
-            } else {
-                // 降级方案：复制文本
-                const text = `【生辰八字】\n命格：${currentResult.mingge.name}\n八字：${currentResult.sizhu.map(s => s.gan.text + s.zhi.text).join(' ')}\n五行：${currentResult.wuxingResult.isBalanced ? '均衡' : '失衡'}`;
+                // 准备分享数据
+                const shareData = {
+                    type: 'bazi',
+                    title: `我的八字命盘 - ${currentResult.mingge.name}`,
+                    description: `生肖：${currentResult.wuxingResult.zodiacAnimal} | 五行：${currentResult.wuxingResult.wuxingObj
+                        .map((w, i) => {
+                            const names = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'];
+                            return w.count > 0 ? names[i] : '';
+                        })
+                        .filter(Boolean)
+                        .join(' ')}`,
+                    link: window.location.href,
+                    result: {
+                        zodiac: currentResult.wuxingResult.zodiacAnimal,
+                        wuxing: currentResult.wuxingResult.wuxingObj
+                            .map((w, i) => {
+                                const names = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'];
+                                const elements = ['木', '木', '火', '火', '土', '土', '金', '金', '水', '水'];
+                                return w.count > 0 ? elements[i] : '';
+                            })
+                            .filter(Boolean)
+                            .join(''),
+                        score: currentResult.wuxingResult.isBalanced ? 85 : 65,
+                        advice: currentResult.wuxingResult.isBalanced ? '五行均衡，运势平稳' : '五行偏颇，需调和'
+                    },
+                    options: {
+                        title: currentResult.mingge.name,
+                        qrCode: window.location.href
+                    }
+                };
 
-                if (navigator.clipboard) {
-                    navigator.clipboard.writeText(text).then(() => {
-                        showToast('结果已复制', 'success');
-                    });
-                }
-            }
-        }
+                // 使用分享模块
+                if (typeof ShareModule !== 'undefined') {
+                    ShareModule.showSharePanel(shareData);
+                } else {
+                    // 降级方案：复制文本
+                    const text = `【生辰八字】\n命格：${currentResult.mingge.name}\n八字：${currentResult.sizhu.map(s => s.gan.text + s.zhi.text).join(' ')}\n五行：${currentResult.wuxingResult.isBalanced ? '均衡' : '失衡'}`;
 
-        // 重置工具
-        function resetTool() {
-            document.getElementById('result-container').style.display = 'none';
-            document.querySelector('.tool-input').scrollIntoView({ behavior: 'smooth' });
-        }
-
-        // 获取神煞解释
-        function getShenShaExplanation(shensha) {
-            const allShenSha = [...shensha.good, ...shensha.bad];
-            const explanations = [];
-
-            const shenshaMeanings = {
-                '天乙贵人（年）': '解危化灾，贵人相助',
-                '天乙贵人（月）': '月令贵人，助力更旺',
-                '天乙贵人（日）': '日坐贵人，自身有能',
-                '天乙贵人（时）': '晚运贵人，晚年有助',
-                '文昌（年）': '文章华盖，利于考试',
-                '文昌（月）': '月令文昌，才华横溢',
-                '文昌（日）': '日坐文昌，聪明好学',
-                '文昌（时）': '时坐文昌，子女有才',
-                '华盖': '才华出众，但易孤独',
-                '驿马（月）': '奔波劳碌，利于出行',
-                '驿马（日）': '日坐驿马，一生奔波',
-                '驿马（时）': '晚运奔波，他乡发展',
-                '天德（年）': '天德加身，逢凶化吉',
-                '天德（日）': '日坐天德，吉庆有余',
-                '天德（时）': '时逢天德，晚年安康',
-                '月德（年）': '月德照命，诸事顺遂',
-                '月德（日）': '日坐月德，贵人扶持',
-                '月德（时）': '时临月德，晚运亨通',
-                '天上三奇': '甲戊庚三奇，富贵双全',
-                '地上三奇': '丙丁癸三奇，才华盖世',
-                '人中三奇': '乙己辛三奇，处世圆融',
-                '桃花（月）': '月令桃花，异性缘旺',
-                '桃花（日）': '日坐桃花，风流多情',
-                '桃花（时）': '时带桃花，晚运桃花',
-                '羊刃（日）': '性刚毅，易惹是非',
-                '劫煞（月）': '月带劫煞，破财之灾',
-                '劫煞（日）': '日坐劫煞，一生奔波',
-                '劫煞（时）': '时逢劫煞，晚运多劫',
-                '灾煞（月）': '月带灾煞，疾病官非',
-                '灾煞（日）': '日坐灾煞，多灾多难',
-                '灾煞（时）': '时值灾煞，晚年多病',
-                '旬空（月）': '月逢旬空，财帛难聚',
-                '旬空（日）': '日坐旬空，做事多败',
-                '旬空（时）': '时临旬空，子女缘薄'
-            };
-
-            allShenSha.forEach(ss => {
-                if (shenshaMeanings[ss]) {
-                    explanations.push(`<p><strong>${ss}</strong>：${shenshaMeanings[ss]}</p>`);
-                }
-            });
-
-            if (explanations.length === 0) {
-                return '<p>暂无神煞解释</p>';
-            }
-
-            return explanations.join('');
-        }
-
-        // 获取天干关系
-        function getGanRelation(sizhu) {
-            const ganArray = sizhu.map(p => p.gan.text);
-            const relations = [];
-
-            // 天干五合
-            const ganHe = {
-                '甲': '己', '己': '甲',
-                '乙': '庚', '庚': '乙',
-                '丙': '辛', '辛': '丙',
-                '丁': '壬', '壬': '丁',
-                '戊': '癸', '癸': '戊'
-            };
-
-            // 天干相克
-            const ganKe = {
-                '甲': '戊', '乙': '戊',
-                '丙': '庚', '丁': '庚',
-                '戊': '壬', '己': '壬',
-                '庚': '甲', '辛': '甲',
-                '壬': '丙', '癸': '丙'
-            };
-
-            // 检查天干五合
-            const hePairs = [];
-            for (let i = 0; i < ganArray.length; i++) {
-                for (let j = i + 1; j < ganArray.length; j++) {
-                    if (ganHe[ganArray[i]] === ganArray[j]) {
-                        hePairs.push(`${ganArray[i]}${ganArray[j]}合`);
+                    if (navigator.clipboard) {
+                        navigator.clipboard.writeText(text).then(() => {
+                            showToast('结果已复制', 'success');
+                        });
                     }
                 }
             }
-            if (hePairs.length > 0) {
-                relations.push(`<p>✨ 天干五合：${hePairs.join('、')}</p>`);
+
+            // 重置工具
+            function resetTool() {
+                document.getElementById('result-container').style.display = 'none';
+                document.querySelector('.tool-input').scrollIntoView({ behavior: 'smooth' });
             }
 
-            // 检查天干相克
-            const kePairs = [];
-            for (let i = 0; i < ganArray.length; i++) {
-                for (let j = i + 1; j < ganArray.length; j++) {
-                    if (ganKe[ganArray[i]] === ganArray[j]) {
-                        const gan1Element = Xingyu.Core.GAN_ELEMENT[ganArray[i]];
-                        const gan2Element = Xingyu.Core.GAN_ELEMENT[ganArray[j]];
-                        kePairs.push(`${ganArray[i]}(${gan1Element})克${ganArray[j]}(${gan2Element})`);
+            // 获取神煞解释
+            function getShenShaExplanation(shensha) {
+                const allShenSha = [...shensha.good, ...shensha.bad];
+                const explanations = [];
+
+                const shenshaMeanings = {
+                    '天乙贵人（年）': '解危化灾，贵人相助',
+                    '天乙贵人（月）': '月令贵人，助力更旺',
+                    '天乙贵人（日）': '日坐贵人，自身有能',
+                    '天乙贵人（时）': '晚运贵人，晚年有助',
+                    '文昌（年）': '文章华盖，利于考试',
+                    '文昌（月）': '月令文昌，才华横溢',
+                    '文昌（日）': '日坐文昌，聪明好学',
+                    '文昌（时）': '时坐文昌，子女有才',
+                    华盖: '才华出众，但易孤独',
+                    '驿马（月）': '奔波劳碌，利于出行',
+                    '驿马（日）': '日坐驿马，一生奔波',
+                    '驿马（时）': '晚运奔波，他乡发展',
+                    '天德（年）': '天德加身，逢凶化吉',
+                    '天德（日）': '日坐天德，吉庆有余',
+                    '天德（时）': '时逢天德，晚年安康',
+                    '月德（年）': '月德照命，诸事顺遂',
+                    '月德（日）': '日坐月德，贵人扶持',
+                    '月德（时）': '时临月德，晚运亨通',
+                    天上三奇: '甲戊庚三奇，富贵双全',
+                    地上三奇: '丙丁癸三奇，才华盖世',
+                    人中三奇: '乙己辛三奇，处世圆融',
+                    '桃花（月）': '月令桃花，异性缘旺',
+                    '桃花（日）': '日坐桃花，风流多情',
+                    '桃花（时）': '时带桃花，晚运桃花',
+                    '羊刃（日）': '性刚毅，易惹是非',
+                    '劫煞（月）': '月带劫煞，破财之灾',
+                    '劫煞（日）': '日坐劫煞，一生奔波',
+                    '劫煞（时）': '时逢劫煞，晚运多劫',
+                    '灾煞（月）': '月带灾煞，疾病官非',
+                    '灾煞（日）': '日坐灾煞，多灾多难',
+                    '灾煞（时）': '时值灾煞，晚年多病',
+                    '旬空（月）': '月逢旬空，财帛难聚',
+                    '旬空（日）': '日坐旬空，做事多败',
+                    '旬空（时）': '时临旬空，子女缘薄'
+                };
+
+                allShenSha.forEach(ss => {
+                    if (shenshaMeanings[ss]) {
+                        explanations.push(`<p><strong>${ss}</strong>：${shenshaMeanings[ss]}</p>`);
+                    }
+                });
+
+                if (explanations.length === 0) {
+                    return '<p>暂无神煞解释</p>';
+                }
+
+                return explanations.join('');
+            }
+
+            // 获取天干关系
+            function getGanRelation(sizhu) {
+                const ganArray = sizhu.map(p => p.gan.text);
+                const relations = [];
+
+                // 天干五合
+                const ganHe = {
+                    甲: '己',
+                    己: '甲',
+                    乙: '庚',
+                    庚: '乙',
+                    丙: '辛',
+                    辛: '丙',
+                    丁: '壬',
+                    壬: '丁',
+                    戊: '癸',
+                    癸: '戊'
+                };
+
+                // 天干相克
+                const ganKe = {
+                    甲: '戊',
+                    乙: '戊',
+                    丙: '庚',
+                    丁: '庚',
+                    戊: '壬',
+                    己: '壬',
+                    庚: '甲',
+                    辛: '甲',
+                    壬: '丙',
+                    癸: '丙'
+                };
+
+                // 检查天干五合
+                const hePairs = [];
+                for (let i = 0; i < ganArray.length; i++) {
+                    for (let j = i + 1; j < ganArray.length; j++) {
+                        if (ganHe[ganArray[i]] === ganArray[j]) {
+                            hePairs.push(`${ganArray[i]}${ganArray[j]}合`);
+                        }
                     }
                 }
-            }
-            if (kePairs.length > 0) {
-                relations.push(`<p>⚔️ 天干相克：${kePairs.join('、')}</p>`);
-            }
+                if (hePairs.length > 0) {
+                    relations.push(`<p>✨ 天干五合：${hePairs.join('、')}</p>`);
+                }
 
-            // 检查比劫（同五行）
-            const biJie = [];
-            for (let i = 0; i < ganArray.length; i++) {
-                for (let j = i + 1; j < ganArray.length; j++) {
-                    if (Xingyu.Core.GAN_ELEMENT[ganArray[i]] === Xingyu.Core.GAN_ELEMENT[ganArray[j]]) {
-                        biJie.push(`${ganArray[i]}${ganArray[j]}（${Xingyu.Core.GAN_ELEMENT[ganArray[i]]}）`);
+                // 检查天干相克
+                const kePairs = [];
+                for (let i = 0; i < ganArray.length; i++) {
+                    for (let j = i + 1; j < ganArray.length; j++) {
+                        if (ganKe[ganArray[i]] === ganArray[j]) {
+                            const gan1Element = Xingyu.Core.GAN_ELEMENT[ganArray[i]];
+                            const gan2Element = Xingyu.Core.GAN_ELEMENT[ganArray[j]];
+                            kePairs.push(`${ganArray[i]}(${gan1Element})克${ganArray[j]}(${gan2Element})`);
+                        }
                     }
                 }
-            }
-            if (biJie.length > 0) {
-                relations.push(`<p>👥 天干比劫：${biJie.join('、')}</p>`);
-            }
+                if (kePairs.length > 0) {
+                    relations.push(`<p>⚔️ 天干相克：${kePairs.join('、')}</p>`);
+                }
 
-            if (relations.length === 0) {
-                return '<p>天干之间无明显冲合</p>';
-            }
+                // 检查比劫（同五行）
+                const biJie = [];
+                for (let i = 0; i < ganArray.length; i++) {
+                    for (let j = i + 1; j < ganArray.length; j++) {
+                        if (Xingyu.Core.GAN_ELEMENT[ganArray[i]] === Xingyu.Core.GAN_ELEMENT[ganArray[j]]) {
+                            biJie.push(`${ganArray[i]}${ganArray[j]}（${Xingyu.Core.GAN_ELEMENT[ganArray[i]]}）`);
+                        }
+                    }
+                }
+                if (biJie.length > 0) {
+                    relations.push(`<p>👥 天干比劫：${biJie.join('、')}</p>`);
+                }
 
-            return relations.join('');
-        }
+                if (relations.length === 0) {
+                    return '<p>天干之间无明显冲合</p>';
+                }
 
-        // 获取地支关系
-        function getZhiRelation(chonghe) {
-            const parts = [];
-
-            if (chonghe.chong && chonghe.chong.length > 0) {
-                parts.push(`<p>⚔️ 六冲：${chonghe.chong.map(c => `${c.zhi1}冲${c.zhi2}`).join('、')}</p>`);
-            }
-
-            if (chonghe.he && chonghe.he.length > 0) {
-                parts.push(`<p>💞 六合：${chonghe.he.map(h => `${h.zhi1}合${h.zhi2}`).join('、')}</p>`);
-            }
-
-            if (chonghe.sanhe && chonghe.sanhe.length > 0) {
-                parts.push(`<p>✨ 三合：${chonghe.sanhe.map(s => `${s.zhi1}${s.zhi2}${s.zhi3}合`).join('、')}</p>`);
+                return relations.join('');
             }
 
-            if (chonghe.hai && chonghe.hai.length > 0) {
-                parts.push(`<p>⚠️ 相害：${chonghe.hai.map(h => `${h.zhi1}害${h.zhi2}`).join('、')}</p>`);
-            }
+            // 获取地支关系
+            function getZhiRelation(chonghe) {
+                const parts = [];
 
-            if (parts.length === 0) {
-                return '<p>地支和谐，无明显冲合</p>';
-            }
+                if (chonghe.chong && chonghe.chong.length > 0) {
+                    parts.push(`<p>⚔️ 六冲：${chonghe.chong.map(c => `${c.zhi1}冲${c.zhi2}`).join('、')}</p>`);
+                }
 
-            return parts.join('');
-        }
-    </script>
-</body>
+                if (chonghe.he && chonghe.he.length > 0) {
+                    parts.push(`<p>💞 六合：${chonghe.he.map(h => `${h.zhi1}合${h.zhi2}`).join('、')}</p>`);
+                }
+
+                if (chonghe.sanhe && chonghe.sanhe.length > 0) {
+                    parts.push(`<p>✨ 三合：${chonghe.sanhe.map(s => `${s.zhi1}${s.zhi2}${s.zhi3}合`).join('、')}</p>`);
+                }
+
+                if (chonghe.hai && chonghe.hai.length > 0) {
+                    parts.push(`<p>⚠️ 相害：${chonghe.hai.map(h => `${h.zhi1}害${h.zhi2}`).join('、')}</p>`);
+                }
+
+                if (parts.length === 0) {
+                    return '<p>地支和谐，无明显冲合</p>';
+                }
+
+                return parts.join('');
+            }
+        </script>
+    </body>
 </html>

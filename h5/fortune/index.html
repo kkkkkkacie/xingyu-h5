@@ -1,227 +1,247 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>综合运势 - 星语</title>
-    <meta name="description" content="全方位运势分析，包括每日运势、星座运势、生肖运势">
-    <meta name="keywords" content="综合运势,星座运势,生肖运势,每日运势">
+    <head>
+        <meta charset="UTF-8" />
 
-    <link rel="stylesheet" href="css/variables.css">
-    <link rel="stylesheet" href="/css/common.css">
-    <link rel="stylesheet" href="/css/fortune-index.css">
-    <link rel="stylesheet" href="/css/mobile.css">
-</head>
-<body>
-    <nav class="tool-nav">
-        <a href="/">← 返回首页</a>
-        <span>综合运势</span>
-    </nav>
+        <!-- 安全策略：CSP -->
+        <meta
+            http-equiv="Content-Security-Policy"
+            content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https:; frame-src 'none'; object-src 'none'"
+        />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+        <title>综合运势 - 星语</title>
+        <meta name="description" content="全方位运势分析，包括每日运势、星座运势、生肖运势" />
+        <meta name="keywords" content="综合运势,星座运势,生肖运势,每日运势" />
 
-    <main class="tool-main">
-        <div class="tool-header">
-            <div class="tool-card__icon-large">🌟</div>
-            <h1 class="tool-title">综合运势</h1>
-            <p class="tool-intro">全方位运势分析，一网打尽</p>
-        </div>
+        <link rel="stylesheet" href="/css/variables.css" />
+        <link rel="stylesheet" href="/css/common.css" />
+        <link rel="stylesheet" href="/css/theme-selector.css" />
+        <link rel="stylesheet" href="/css/fortune-index.css" />
+        <link rel="stylesheet" href="/css/mobile.css" />
+    </head>
+    <body>
+        <nav class="tool-nav">
+            <a href="/">← 返回首页</a>
+            <span>综合运势</span>
+            <button class="theme-nav-btn" onclick="Xingyu.Theme.toggleSelector()" title="切换主题">🎨</button>
+        </nav>
 
-        <!-- 用户信息输入 -->
-        <div id="input-container" class="tool-input">
-            <div class="input-card">
-                <h3>请输入您的信息</h3>
-                <div class="input-group">
-                    <label for="birth-date">生日</label>
-                    <input type="date" id="birth-date" class="input">
-                </div>
-                <div class="input-group">
-                    <label for="gender">性别</label>
-                    <select id="gender" class="input">
-                        <option value="女">女</option>
-                        <option value="男">男</option>
-                    </select>
-                </div>
-                <button id="check-fortune-btn" class="btn button--primary button--large">查看运势</button>
+        <main class="tool-main">
+            <div class="tool-header">
+                <div class="tool-card__icon-large">🌟</div>
+                <h1 class="tool-title">综合运势</h1>
+                <p class="tool-intro">全方位运势分析，一网打尽</p>
             </div>
-        </div>
 
-        <!-- 运势结果 -->
-        <div id="result-container" class="tool-result" style="display: none;">
-            <!-- 动态加载运势结果 -->
-        </div>
-    </main>
+            <!-- 用户信息输入 -->
+            <div id="input-container" class="tool-input">
+                <div class="input-card">
+                    <h3>请输入您的信息</h3>
+                    <div class="input-group">
+                        <label for="birth-date">生日</label>
+                        <input type="date" id="birth-date" class="input" />
+                    </div>
+                    <div class="input-group">
+                        <label for="gender">性别</label>
+                        <select id="gender" class="input">
+                            <option value="女">女</option>
+                            <option value="男">男</option>
+                        </select>
+                    </div>
+                    <button id="check-fortune-btn" class="btn button--primary button--large">查看运势</button>
+                </div>
+            </div>
 
-    <footer class="footer">
-        <div class="footer-content">
-            <p>© 2026 星语 - 专业命理测算平台</p>
-            <p class="disclaimer">⚠️ 本工具仅供娱乐参考，运势基于传统历法推演，请勿迷信</p>
-        </div>
-    </footer>
+            <!-- 运势结果 -->
+            <div id="result-container" class="tool-result" style="display: none">
+                <!-- 动态加载运势结果 -->
+            </div>
+        </main>
 
-    <script src="js/core/core.js"></script>
-    <script src="js/utils/ui-helpers.js"></script>
-    <script src="js/utils/common.js"></script>
-    <script src="js/modules/fortune-module.js"></script>
-    <script>
-        // 调试：检查关键模块是否加载
-        window.addEventListener('load', function() {
-            console.log('=== 脚本加载检查 ===');
-            console.log('Xingyu.Core:', typeof Xingyu);
-            console.log('Xingyu.Fortune:', typeof Xingyu?.Fortune);
-            console.log('getZodiacSign:', typeof Xingyu?.Core?.getZodiacSign);
-            console.log('getChineseZodiac:', typeof Xingyu?.Core?.getChineseZodiac);
-            console.log('calcDailyFortune:', typeof Xingyu?.Fortune?.calcDailyFortune);
-            console.log('calcZodiacFortune:', typeof Xingyu?.Fortune?.calcZodiacFortune);
-            console.log('calcChineseZodiacFortune:', typeof Xingyu?.Fortune?.calcChineseZodiacFortune);
-        });
+        <footer class="footer">
+            <div class="footer-content">
+                <p>© 2026 星语 - 专业命理测算平台</p>
+                <p class="disclaimer">⚠️ 本工具仅供娱乐参考，运势基于传统历法推演，请勿迷信</p>
+            </div>
+        </footer>
 
-        let userInfo = null;
+        <script src="../js/modules/theme-module.js"></script>
+        <script src="../js/core/core.js"></script>
+        <script src="../js/utils/ui-helpers.js"></script>
+        <script src="../js/utils/common.js"></script>
+        <script src="../js/modules/fortune-module.js"></script>
+        <script src="../js/modules/history-module.js"></script>
+        <script>
+            // 调试：检查关键模块是否加载
+            window.addEventListener('load', function () {
+                console.log('=== 脚本加载检查 ===');
+                console.log('Xingyu.Core:', typeof Xingyu);
+                console.log('Xingyu.Fortune:', typeof Xingyu?.Fortune);
+                console.log('getZodiacSign:', typeof Xingyu?.Core?.getZodiacSign);
+                console.log('getChineseZodiac:', typeof Xingyu?.Core?.getChineseZodiac);
+                console.log('calcDailyFortune:', typeof Xingyu?.Fortune?.calcDailyFortune);
+                console.log('calcZodiacFortune:', typeof Xingyu?.Fortune?.calcZodiacFortune);
+                console.log('calcChineseZodiacFortune:', typeof Xingyu?.Fortune?.calcChineseZodiacFortune);
+            });
 
-        // 初始化
-        document.addEventListener('DOMContentLoaded', () => {
-            // 绑定查看运势按钮
-            const checkBtn = document.getElementById('check-fortune-btn');
-            if (checkBtn) {
-                checkBtn.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    checkFortune();
-                });
+            let userInfo = null;
+
+            // 初始化
+            document.addEventListener('DOMContentLoaded', () => {
+                // 绑定查看运势按钮
+                const checkBtn = document.getElementById('check-fortune-btn');
+                if (checkBtn) {
+                    checkBtn.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        checkFortune();
+                    });
+                }
+                loadUserInfo();
+            });
+
+            // 加载用户信息
+            function loadUserInfo() {
+                userInfo = getData('userInfo');
+                if (userInfo && userInfo.birthDate) {
+                    // 自动填充表单并显示运势
+                    document.getElementById('birth-date').value = userInfo.birthDate;
+                    document.getElementById('gender').value = userInfo.gender || '女';
+                    showAllFortunes();
+                }
+                // 如果没有用户信息，显示输入表单
             }
-            loadUserInfo();
-        });
 
-        // 加载用户信息
-        function loadUserInfo() {
-            userInfo = getData('xingyu:userInfo');
-            if (userInfo && userInfo.birthDate) {
-                // 自动填充表单并显示运势
-                document.getElementById('birth-date').value = userInfo.birthDate;
-                document.getElementById('gender').value = userInfo.gender || '女';
-                showAllFortunes();
+            // 查看运势
+            function checkFortune() {
+                try {
+                    const birthDate = document.getElementById('birth-date').value;
+                    const gender = document.getElementById('gender').value;
+
+                    if (!birthDate) {
+                        showToast('请选择您的生日', 'warning');
+                        return;
+                    }
+
+                    // 保存用户信息
+                    userInfo = {
+                        birthDate: birthDate,
+                        gender: gender,
+                        savedAt: new Date().toISOString()
+                    };
+                    saveData('userInfo', userInfo);
+
+                    console.log('userInfo:', userInfo);
+
+                    // 显示运势
+                    showAllFortunes();
+                } catch (error) {
+                    console.error('checkFortune error:', error);
+                    showToast('计算运势时出错：' + error.message, 'error');
+                }
             }
-            // 如果没有用户信息，显示输入表单
-        }
 
-        // 查看运势
-        function checkFortune() {
-            try {
-                const birthDate = document.getElementById('birth-date').value;
-                const gender = document.getElementById('gender').value;
+            // 显示所有运势
+            function showAllFortunes() {
+                try {
+                    console.log('=== showAllFortunes 开始 ===');
+                    console.log('userInfo:', userInfo);
 
-                if (!birthDate) {
-                    showToast('请选择您的生日', 'message--warning');
-                    return;
+                    if (!userInfo || !userInfo.birthDate) {
+                        console.log('No userInfo or birthDate');
+                        return;
+                    }
+
+                    const birth = new Date(userInfo.birthDate);
+                    const today = new Date();
+
+                    console.log('birth:', birth, 'today:', today);
+
+                    // 检查必要模块是否存在
+                    if (typeof Xingyu?.Core?.getZodiacSign !== 'function') {
+                        console.error('Xingyu.Core.getZodiacSign 函数未定义！');
+                        showToast('系统错误：Xingyu.Core 模块未加载', 'error');
+                        return;
+                    }
+                    if (typeof Xingyu?.Fortune?.calcDailyFortune !== 'function') {
+                        console.error('Xingyu.Fortune.calcDailyFortune 函数未定义！');
+                        showToast('系统错误：Xingyu.Fortune 模块未加载', 'error');
+                        return;
+                    }
+
+                    // 计算所有运势
+                    console.log('开始计算星座...');
+                    const zodiac = Xingyu.Core.getZodiacSign(birth.getMonth() + 1, birth.getDate());
+                    console.log('星座:', zodiac);
+
+                    console.log('开始计算生肖...');
+                    const chineseZodiac = Xingyu.Core.getChineseZodiac(birth.getFullYear());
+                    console.log('生肖:', chineseZodiac);
+
+                    console.log('计算每日运势...');
+                    const dailyFortune = Xingyu.Fortune.calcDailyFortune(birth, today);
+                    console.log('每日运势结果:', dailyFortune);
+
+                    console.log('计算星座运势...');
+                    const zodiacFortune = Xingyu.Fortune.calcZodiacFortune(zodiac, birth, today);
+                    console.log('星座运势结果:', zodiacFortune);
+
+                    console.log('计算生肖运势...');
+                    const chineseZodiacFortune = Xingyu.Fortune.calcChineseZodiacFortune(chineseZodiac, birth, today);
+                    console.log('生肖运势结果:', chineseZodiacFortune);
+
+                    // 隐藏输入表单，显示结果
+                    document.getElementById('input-container').style.display = 'none';
+                    document.getElementById('result-container').style.display = 'block';
+
+                    // 渲染所有运势
+                    console.log('开始渲染...');
+                    renderAllFortunes({
+                        daily: dailyFortune,
+                        zodiac: zodiacFortune,
+                        chineseZodiac: chineseZodiacFortune
+                    });
+                    console.log('=== showAllFortunes 完成 ===');
+                } catch (error) {
+                    console.error('showAllFortunes error:', error);
+                    console.error('错误堆栈:', error.stack);
+                    showToast('显示运势时出错：' + error.message, 'error');
+                }
+            }
+
+            // 渲染所有运势
+            function renderAllFortunes(fortunes) {
+                const container = document.getElementById('result-container');
+
+                const fortuneDate = formatDate(new Date(), 'YYYY年MM月DD日');
+
+                // 分数转文字评价
+                function scoreToLevel(score) {
+                    if (score >= 85) return '大吉';
+                    if (score >= 70) return '吉';
+                    if (score >= 55) return '平';
+                    return '需注意';
                 }
 
-                // 保存用户信息
-                userInfo = {
-                    birthDate: birthDate,
-                    gender: gender,
-                    savedAt: new Date().toISOString()
-                };
-                saveData('xingyu:userInfo', userInfo);
-
-                console.log('userInfo:', userInfo);
-
-                // 显示运势
-                showAllFortunes();
-            } catch (message--error) {
-                console.message--error('checkFortune message--error:', message--error);
-                showToast('计算运势时出错：' + message--error.message, 'message--error');
-            }
-        }
-
-        // 显示所有运势
-        function showAllFortunes() {
-            try {
-                console.log('=== showAllFortunes 开始 ===');
-                console.log('userInfo:', userInfo);
-
-                if (!userInfo || !userInfo.birthDate) {
-                    console.log('No userInfo or birthDate');
-                    return;
-                }
-
-                const birth = new Date(userInfo.birthDate);
-                const today = new Date();
-
-                console.log('birth:', birth, 'today:', today);
-
-                // 检查必要模块是否存在
-                if (typeof Xingyu?.Core?.getZodiacSign !== 'function') {
-                    console.message--error('Xingyu.Core.getZodiacSign 函数未定义！');
-                    showToast('系统错误：Xingyu.Core 模块未加载', 'message--error');
-                    return;
-                }
-                if (typeof Xingyu?.Fortune?.calcDailyFortune !== 'function') {
-                    console.message--error('Xingyu.Fortune.calcDailyFortune 函数未定义！');
-                    showToast('系统错误：Xingyu.Fortune 模块未加载', 'message--error');
-                    return;
-                }
-
-                // 计算所有运势
-                console.log('开始计算星座...');
-                const zodiac = Xingyu.Core.getZodiacSign(birth.getMonth() + 1, birth.getDate());
-                console.log('星座:', zodiac);
-
-                console.log('开始计算生肖...');
-                const chineseZodiac = Xingyu.Core.getChineseZodiac(birth.getFullYear());
-                console.log('生肖:', chineseZodiac);
-
-                console.log('计算每日运势...');
-                const dailyFortune = Xingyu.Fortune.calcDailyFortune(birth, today);
-                console.log('每日运势结果:', dailyFortune);
-
-                console.log('计算星座运势...');
-                const zodiacFortune = Xingyu.Fortune.calcZodiacFortune(zodiac, birth, today);
-                console.log('星座运势结果:', zodiacFortune);
-
-                console.log('计算生肖运势...');
-                const chineseZodiacFortune = Xingyu.Fortune.calcChineseZodiacFortune(chineseZodiac, birth, today);
-                console.log('生肖运势结果:', chineseZodiacFortune);
-
-                // 隐藏输入表单，显示结果
-                document.getElementById('input-container').style.display = 'none';
-                document.getElementById('result-container').style.display = 'block';
-
-                // 渲染所有运势
-                console.log('开始渲染...');
-                renderAllFortunes({
-                    daily: dailyFortune,
-                    zodiac: zodiacFortune,
-                    chineseZodiac: chineseZodiacFortune
-                });
-                console.log('=== showAllFortunes 完成 ===');
-            } catch (message--error) {
-                console.message--error('showAllFortunes message--error:', message--error);
-                console.message--error('错误堆栈:', message--error.stack);
-                showToast('显示运势时出错：' + message--error.message, 'message--error');
-            }
-        }
-
-        // 渲染所有运势
-        function renderAllFortunes(fortunes) {
-            const container = document.getElementById('result-container');
-
-            const fortuneDate = formatDate(new Date(), 'YYYY年MM月DD日');
-
-            const html = `
+                const html = `
                 <!-- 顶部核心信息 -->
                 <div class="top-fortune-summary">
                     <h2 class="section-title">📅 ${fortuneDate} · ${fortunes.daily.zodiac} · ${fortunes.daily.chineseZodiac}</h2>
 
                     <!-- 今日综合运势 -->
                     <div class="fortune-advice" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
-                        <h3>🌟 今日综合运势 ${fortunes.daily.overallScore}分</h3>
+                        <h3>🌟 今日综合运势 · ${scoreToLevel(fortunes.daily.overallScore)}</h3>
                         <p style="font-size:1.1rem;line-height:1.8;">
                             ${Xingyu.Core.getOverallAdvice(fortunes.daily.overallScore)}
                         </p>
                     </div>
 
-                    <!-- 详细建议 -->
+                    <!-- 详细建议（整合星座+生肖建议） -->
                     <div class="fortune-advice" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); margin-bottom: var(--spacing-lg);">
                         <h3 style="font-size:1.2rem;margin-bottom:var(--spacing-md);">💡 今日建议</h3>
                         <div class="detailed-advice-top">
-                            ${fortunes.daily.detailedAdvice.map(advice => `
+                            ${fortunes.daily.detailedAdvice
+                                .map(
+                                    advice => `
                                 <div class="advice-card-small">
                                     <h4 class="advice-title-small">✨ ${advice.title}</h4>
                                     <p class="advice-content-small">${advice.content}</p>
@@ -229,9 +249,69 @@
                                         ${advice.tips.map(tip => `<span class="tip-tag-small">💡 ${tip}</span>`).join('')}
                                     </div>
                                 </div>
-                            `).join('')}
+                            `
+                                )
+                                .join('')}
+                        </div>
+                        <!-- 星座专属建议 -->
+                        <div class="advice-card-small" style="margin-top: 0.8rem; border-color: rgba(255,255,255,0.4);">
+                            <h4 class="advice-title-small">${fortunes.zodiac.symbol} ${fortunes.zodiac.name}专属指引</h4>
+                            <p class="advice-content-small">${fortunes.zodiac.advice}</p>
+                            <div class="advice-tips-small">
+                                <span class="tip-tag-small">综合运势：${scoreToLevel(fortunes.zodiac.score)}</span>
+                            </div>
+                        </div>
+                        <!-- 生肖专属建议 -->
+                        <div class="advice-card-small" style="margin-top: 0.8rem; border-color: rgba(255,255,255,0.4);">
+                            <h4 class="advice-title-small">${fortunes.chineseZodiac.symbol} ${fortunes.chineseZodiac.name}专属指引</h4>
+                            <p class="advice-content-small">${fortunes.chineseZodiac.advice}</p>
+                            <div class="advice-tips-small">
+                                <span class="tip-tag-small">综合运势：${scoreToLevel(fortunes.chineseZodiac.score)}</span>
+                            </div>
                         </div>
                     </div>
+
+                    <!-- 宜忌事项 - 移动到今日建议下方 -->
+                    <section class="fortune-section" style="margin-top: var(--spacing-lg);">
+                        <h2 class="section-title">📜 今日宜忌</h2>
+                        <div class="yiji-container">
+                            <div class="yiji-box yiji-yi">
+                                <h4>✅ 宜</h4>
+                                <div class="yiji-tags">
+                                    ${fortunes.daily.yiji.yi.map(item => `<span class="yiji-tag yi-tag">${item}</span>`).join('')}
+                                </div>
+                            </div>
+                            <div class="yiji-box yiji-ji">
+                                <h4>❌ 忌</h4>
+                                <div class="yiji-tags">
+                                    ${fortunes.daily.yiji.ji.map(item => `<span class="yiji-tag ji-tag">${item}</span>`).join('')}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chongsha-message--info">
+                            <span class="chongsha-item">${fortunes.daily.yiji.chong}</span>
+                            <span class="chongsha-item">${fortunes.daily.yiji.sha}</span>
+                        </div>
+                    </section>
+
+                    <!-- 时辰运势 - 移动到今日宜忌下方 -->
+                    <section class="fortune-section">
+                        <h2 class="section-title">⏰ 时辰运势</h2>
+                        <div class="hourly-fortune-grid">
+                            ${fortunes.daily.hourlyFortune
+                                .map(
+                                    hour => `
+                                <div class="hourly-fortune-item ${hour.level === '大吉' ? 'hour-daji' : hour.level === '吉' ? 'hour-ji' : hour.level === '凶' ? 'hour-xiong' : 'hour-ping'}">
+                                    <div class="hour-name">${hour.name}</div>
+                                    <div class="hour-range">${hour.range}</div>
+                                    <div class="hour-level">${hour.level}</div>
+                                    <div class="hour-advice">${hour.advice}</div>
+                                </div>
+                            `
+                                )
+                                .join('')}
+                        </div>
+                    </section>
 
                     <!-- 幸运指南 -->
                     <div class="lucky-guide">
@@ -242,116 +322,32 @@
                             <div class="lucky-item"><span class="lucky-label">幸运方位</span><span class="lucky-value">${fortunes.daily.lucky.direction}</span></div>
                         </div>
                     </div>
-
-                    <!-- 生肖建议 -->
-                    <div class="fortune-advice" style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));">
-                        <h3>🐲 生肖建议</h3>
-                        <p>${fortunes.chineseZodiac.advice}</p>
-                    </div>
-
-                    <!-- 星座建议 -->
-                    <div class="fortune-advice">
-                        <h3>💡 星座建议</h3>
-                        <p>${fortunes.zodiac.advice}</p>
-                    </div>
                 </div>
-
-                <!-- 每日运势详情 -->
-                <section class="fortune-section">
-                    <h2 class="section-title">📊 每日运势详情</h2>
-                    <div class="category-fortunes">
-                        ${Object.values(fortunes.daily.categories).map(cat => `
-                            <div class="fortune-item">
-                                <span class="fortune-icon">${cat.icon}</span>
-                                <span class="fortune-name">${cat.name}</span>
-                                <span class="fortune-score">${cat.score}分</span>
-                                <div class="fortune-bar"><div class="fortune-progress" style="width:${cat.score}%"></div></div>
-                            </div>
-                        `).join('')}
-                    </div>
-                </section>
-
-                <!-- 星座运势 -->
-                <section class="fortune-section">
-                    <h2 class="section-title">${fortunes.zodiac.symbol} ${fortunes.zodiac.name}运势</h2>
-                    <div class="overall-fortune">
-                        <div class="fortune-score">${fortunes.zodiac.score}分</div>
-                    </div>
-                    <div class="category-fortunes">
-                        ${Object.values(fortunes.zodiac.categories).map(cat => `
-                            <div class="fortune-item">
-                                <span class="fortune-icon">${cat.icon}</span>
-                                <span class="fortune-name">${cat.name}</span>
-                                <span class="fortune-score">${cat.score}分</span>
-                                <div class="fortune-bar"><div class="fortune-progress" style="width:${cat.score}%"></div></div>
-                                <p class="fortune-desc">${cat.description}</p>
-                            </div>
-                        `).join('')}
-                    </div>
-                </section>
-
-                <!-- 生肖运势详情 -->
-                <section class="fortune-section">
-                    <h2 class="section-title">${fortunes.chineseZodiac.symbol} ${fortunes.chineseZodiac.name}运势详情</h2>
-                    <div class="overall-fortune">
-                        <div class="fortune-score">${fortunes.chineseZodiac.score}分</div>
-                    </div>
-                    <div class="category-fortunes">
-                        ${Object.values(fortunes.chineseZodiac.categories).map(cat => `
-                            <div class="fortune-item">
-                                <span class="fortune-icon">${cat.icon}</span>
-                                <span class="fortune-name">${cat.name}</span>
-                                <span class="fortune-score">${cat.score}分</span>
-                                <div class="fortune-bar"><div class="fortune-progress" style="width:${cat.score}%"></div></div>
-                                <p class="fortune-desc">${cat.description}</p>
-                            </div>
-                        `).join('')}
-                    </div>
-                </section>
-
-                <!-- 宜忌事项 -->
-                <section class="fortune-section">
-                    <h2 class="section-title">📜 今日宜忌</h2>
-                    <div class="yiji-container">
-                        <div class="yiji-box yiji-yi">
-                            <h4>✅ 宜</h4>
-                            <div class="yiji-tags">
-                                ${fortunes.daily.yiji.yi.map(item => `<span class="yiji-tag yi-tag">${item}</span>`).join('')}
-                            </div>
-                        </div>
-                        <div class="yiji-box yiji-ji">
-                            <h4>❌ 忌</h4>
-                            <div class="yiji-tags">
-                                ${fortunes.daily.yiji.ji.map(item => `<span class="yiji-tag ji-tag">${item}</span>`).join('')}
-                            </div>
-                        </div>
-                    </div>
-                    <div class="chongsha-message--info">
-                        <span class="chongsha-item">${fortunes.daily.yiji.chong}</span>
-                        <span class="chongsha-item">${fortunes.daily.yiji.sha}</span>
-                    </div>
-                </section>
-
-                <!-- 时辰运势 -->
-                <section class="fortune-section">
-                    <h2 class="section-title">⏰ 时辰运势</h2>
-                    <div class="hourly-fortune-grid">
-                        ${fortunes.daily.hourlyFortune.map(hour => `
-                            <div class="hourly-fortune-item ${hour.level === '大吉' ? 'hour-daji' : hour.level === '吉' ? 'hour-ji' : hour.level === '凶' ? 'hour-xiong' : 'hour-ping'}">
-                                <div class="hour-name">${hour.name}</div>
-                                <div class="hour-range">${hour.range}</div>
-                                <div class="hour-level">${hour.level}</div>
-                                <div class="hour-score">${hour.score}分</div>
-                                <div class="hour-advice">${hour.advice}</div>
-                            </div>
-                        `).join('')}
-                    </div>
-                </section>
             `;
 
-            container.innerHTML = html;
-        }
-        // 注意：getOverallAdvice 函数已在 shared-metadata.js 中定义
-    </script>
-</body>
+                container.innerHTML = html;
+
+                // 保存到统一历史记录
+                try {
+                    if (window.Xingyu && window.Xingyu.History) {
+                        window.Xingyu.History.saveHistory(
+                            'FORTUNE',
+                            {
+                                birthDate: userInfo.birthDate,
+                                gender: userInfo.gender,
+                                zodiac: fortunes.daily.zodiac,
+                                chineseZodiac: fortunes.daily.chineseZodiac,
+                                overallScore: fortunes.daily.overallScore
+                            },
+                            `综合运势 | ${fortunes.daily.zodiac} ${scoreToLevel(fortunes.daily.overallScore)}`
+                        );
+                        console.log('运势历史记录已保存');
+                    }
+                } catch (e) {
+                    console.log('保存运势历史记录失败:', e);
+                }
+            }
+            // 注意：getOverallAdvice 函数已在 shared-metadata.js 中定义
+        </script>
+    </body>
 </html>

@@ -1,0 +1,102 @@
+{
+  "env": {
+    "browser": true,
+    "es2021": true,
+    "jest": true,
+    "node": true
+  },
+  "extends": [
+    "eslint:recommended"
+  ],
+  "parserOptions": {
+    "ecmaVersion": "latest",
+    "sourceType": "script"
+  },
+  "globals": {
+    "Xingyu": "writable",
+    "ShareModule": "readonly",
+    "html2canvas": "readonly",
+    "DOMPurify": "readonly"
+  },
+  "rules": {
+    "no-unused-vars": ["warn", {
+      "argsIgnorePattern": "^_",
+      "varsIgnorePattern": "^_"
+    }],
+    "no-console": ["warn", {
+      "allow": ["warn", "error", "log"]
+    }],
+    "no-debugger": "warn",
+    "no-alert": "warn",
+    "eqeqeq": ["error", "always"],
+    "curly": ["error", "multi-line"],
+    "no-var": "off",
+    "prefer-const": "warn",
+    "prefer-arrow-callback": "off",
+    "no-throw-literal": "error",
+    "no-duplicate-imports": "error",
+    "no-template-curly-in-string": "error",
+    "require-await": "warn",
+    "comma-dangle": ["error", "never"],
+    "semi": ["error", "always"],
+    "quotes": ["warn", "single", {
+      "avoidEscape": true
+    }],
+    "indent": ["warn", 4, {
+      "SwitchCase": 1
+    }],
+    "keyword-spacing": "error",
+    "space-before-blocks": "error",
+    "space-before-function-paren": ["error", {
+      "anonymous": "always",
+      "named": "never",
+      "asyncArrow": "always"
+    }],
+    "arrow-spacing": "error",
+    "no-trailing-spaces": "error",
+    "eol-last": ["error", "always"],
+    "no-multiple-empty-lines": ["error", {
+      "max": 2,
+      "maxEOF": 1
+    }],
+    "spaced-comment": ["warn", "always"],
+    "max-len": ["warn", {
+      "code": 120,
+      "ignoreUrls": true,
+      "ignoreStrings": true,
+      "ignoreTemplateLiterals": true
+    }],
+    "complexity": ["warn", 20],
+    "max-depth": ["warn", 5],
+    "max-lines-per-function": ["warn", 300],
+    "no-else-return": "warn",
+    "no-empty-function": "warn",
+    "no-eval": "error",
+    "no-implied-eval": "error",
+    "no-new-func": "error",
+    "no-script-url": "error",
+    "strict": "off"
+  },
+  "overrides": [
+    {
+      "files": ["tests/**/*.js"],
+      "rules": {
+        "no-console": "off",
+        "max-lines-per-function": "off"
+      }
+    },
+    {
+      "files": ["h5/js/data/**/*.js"],
+      "rules": {
+        "max-len": "off"
+      }
+    }
+  ],
+  "ignorePatterns": [
+    "node_modules/",
+    "dist/",
+    "coverage/",
+    "*.min.js",
+    "h5/js/vendor/"
+  ]
+}

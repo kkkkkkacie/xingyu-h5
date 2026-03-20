@@ -1,0 +1,255 @@
+/**
+ * 星语H5 - Service Worker
+ * @version v2.3.0
+ * @description 实现离线缓存策略，支持PWA
+ */
+
+const CACHE_VERSION = 'v2.3.0';
+const CACHE_NAME = `xingyu-${CACHE_VERSION}`;
+const RUNTIME_CACHE = `xingyu-runtime-${CACHE_VERSION}`;
+
+// ============================================
+// 静态资源缓存列表
+// ============================================
+const STATIC_ASSETS = [
+  // 核心页面
+  '/',
+  '/index.html',
+  '/offline.html',
+
+  // PWA配置
+  '/manifest.json',
+
+  // 核心CSS
+  '/css/variables.css',
+  '/css/common.css',
+  '/css/mobile.css',
+  '/css/theme-selector.css',
+
+  // 核心JS模块
+  '/js/core/error-handler.js',
+  '/js/core/resource-manager.js',
+  '/js/utils/shared-metadata.js',
+  '/js/core/core.js',
+  '/js/utils/ui-components.js',
+  '/js/utils/ui-helpers.js',
+  '/js/utils/common.js',
+  '/js/utils/security.js',
+  '/js/utils/performance.js',
+  '/js/modules/theme-module.js',
+  '/js/modules/history-module.js'
+];
+
+// 工具页面（按需缓存）
+const TOOL_PAGES = [
+  '/tools/bazi.html',
+  '/tools/tarot.html',
+  '/tools/meihua.html',
+  '/tools/stardice.html',
+  '/tools/astro-chart.html',
+  '/tools/ziwei.html',
+  '/tools/peach.html',
+  '/tools/prayer.html',
+  '/tools/draw.html',
+  '/tools/calendar.html',
+  '/tools/coin.html',
+  '/tools/fortune.html'
+];
+// ============================================
+// 安装事件 - 预缓存核心资源
+// ============================================
+self.addEventListener('install', (event) => {
+  console.log('[SW] Installing Service Worker v' + CACHE_VERSION);
+
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then((cache) => {
+        console.log('[SW] Caching static assets');
+        return cache.addAll(STATIC_ASSETS);
+      })
+      .then(() => {
+        console.log('[SW] Installation complete');
+        return self.skipWaiting();
+      })
+      .catch((error) => {
+        console.error('[SW] Installation failed:', error);
+      })
+  );
+});
+
+// ============================================
+// 激活事件 - 清理旧缓存
+// ============================================
+self.addEventListener('activate', (event) => {
+  console.log('[SW] Activating Service Worker v' + CACHE_VERSION);
+
+  event.waitUntil(
+    caches.keys()
+      .then((cacheNames) => {
+        return Promise.all(
+          cacheNames
+            .filter((name) => name !== CACHE_NAME && name !== RUNTIME_CACHE)
+            .map((name) => {
+              console.log('[SW] Deleting old cache:', name);
+              return caches.delete(name);
+            })
+        );
+      })
+      .then(() => {
+        console.log('[SW] Activation complete');
+        return self.clients.claim();
+      })
+  );
+});
+
+// ============================================
+// 请求拦截 - 缓存策略
+// ============================================
+self.addEventListener('fetch', (event) => {
+  const { request } = event;
+  const url = new URL(request.url);
+
+  // 只缓存同源请求
+  if (url.origin !== location.origin) {
+    return;
+  }
+
+  // API请求使用网络优先策略
+  if (url.pathname.startsWith('/api/')) {
+    event.respondWith(networkFirst(request));
+    return;
+  }
+
+  // HTML页面使用网络优先策略
+  if (request.headers.get('accept')?.includes('text/html')) {
+    event.respondWith(networkFirst(request));
+    return;
+  }
+
+  // 飘泰资源使用缓存优先策略
+  if (isStaticAsset(url.pathname)) {
+    event.respondWith(cacheFirst(request));
+    return;
+  }
+
+  // 其他请求使用网络优先策略
+  event.respondWith(networkFirst(request));
+});
+
+// ============================================
+// 缓存优先策略
+// ============================================
+async function cacheFirst(request) {
+  const cached = await caches.match(request);
+  if (cached) {
+    // 后台更新缓存
+    fetchAndCache(request);
+    return cached;
+  }
+  return fetchAndCache(request);
+}
+
+// ============================================
+// 网络优先策略
+// ============================================
+async function networkFirst(request) {
+  try {
+    const response = await fetch(request);
+    if (response.ok) {
+      const cache = await caches.open(RUNTIME_CACHE);
+      cache.put(request, response.clone());
+    }
+    return response;
+  } catch (error) {
+    const cached = await caches.match(request);
+    if (cached) {
+      return cached;
+    }
+    // 对于导航请求返回离线页面
+    if (request.mode === 'navigate') {
+      return caches.match('/offline.html');
+    }
+    // 其他请求返回首页
+    return caches.match('/index.html');
+  }
+}
+
+// ============================================
+// 获取并缓存
+// ============================================
+async function fetchAndCache(request) {
+  const response = await fetch(request);
+  if (response.ok) {
+    const cache = await caches.open(RUNTIME_CACHE);
+      cache.put(request, response.clone());
+  }
+  return response;
+}
+
+// ============================================
+// 判断是否为静态资源
+// ============================================
+function isStaticAsset(pathname) {
+  return /\.(js|css|png|jpg|jpeg|gif|svg|ico|woff|woff2)$/.test(pathname);
+}
+
+// ============================================
+// 消息处理 - 预缓存工具页面 & 更新检查
+// ============================================
+self.addEventListener('message', (event) => {
+  if (event.data === 'cache-tools') {
+    event.waitUntil(
+      caches.open(RUNTIME_CACHE)
+        .then((cache) => cache.addAll(TOOL_PAGES))
+    );
+  }
+
+  // 跳过等待，立即激活新版本
+  if (event.data === 'skip-waiting') {
+    self.skipWaiting();
+  }
+
+  // 检查更新
+  if (event.data === 'check-update') {
+    checkForUpdate();
+  }
+});
+
+// ============================================
+// 更新检查
+// ============================================
+async function checkForUpdate() {
+  try {
+    const response = await fetch('/manifest.json', { cache: 'no-store' });
+    const manifest = await response.json();
+    const allClients = await self.clients.matchAll({ includeUncontrolled: true });
+
+    allClients.forEach(client => {
+      client.postMessage({
+        type: 'UPDATE_CHECK',
+        version: CACHE_VERSION,
+        timestamp: Date.now()
+      });
+    });
+  } catch (error) {
+    console.error('[SW] Update check failed:', error);
+  }
+}
+
+// ============================================
+// 更新通知 - 通知客户端有新版本
+// ============================================
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    self.clients.matchAll({ includeUncontrolled: true }).then(clients => {
+      clients.forEach(client => {
+        client.postMessage({
+          type: 'SW_UPDATED',
+          version: CACHE_VERSION
+        });
+      });
+    })
+  );
+});
+
+console.log('[SW] Service Worker loaded successfully');

@@ -385,21 +385,222 @@ function queryCalendar(date) {
         wealth: {
             direction: wealthDirection
         },
-        advice: generateDailyAdvice(yiji, starFortune)
+        advice: generateDailyAdvice(yiji, starFortune, ganzhi, chongsha).shortAdvice,
+        // 增强版详细数据
+        detailedAdvice: generateDailyAdvice(yiji, starFortune, ganzhi, chongsha)
     };
 }
 
 /**
- * 生成每日建议
+ * 生成每日建议 - 增强版
  */
-function generateDailyAdvice(yiji, starFortune) {
-    const fortune = starFortune === '吉' ? '好' : starFortune === '凶' ? '一般' : '平';
+function generateDailyAdvice(yiji, starFortune, ganzhi, chongsha) {
+    // 判断吉凶等级
+    let fortuneLevel = '中平';
+    let fortuneScore = 50;
 
-    if (yiji.yi.includes('出行') || yiji.yi.includes('嫁娶')) {
-        return `今日${fortune}，宜积极行动，把握机会。`;
-    } else if (yiji.ji.length > 4) {
-        return `今日宜静不宜动，谨慎行事为佳。`;
-    } else {
-        return `今日运势${fortune}，平常心对待一切。`;
+    if (starFortune === '吉') {
+        fortuneScore += 20;
+    } else if (starFortune === '凶') {
+        fortuneScore -= 20;
     }
+
+    // 根据宜忌数量调整
+    fortuneScore += yiji.yi.length * 3;
+    fortuneScore -= yiji.ji.length * 2;
+
+    if (fortuneScore >= 70) {
+        fortuneLevel = '大吉';
+    } else if (fortuneScore >= 55) {
+        fortuneLevel = '吉';
+    } else if (fortuneScore >= 45) {
+        fortuneLevel = '中平';
+    } else if (fortuneScore >= 30) {
+        fortuneLevel = '凶';
+    } else {
+        fortuneLevel = '大凶';
+    }
+
+    // 生成解读
+    const interpretation = generateDetailedInterpretation(yiji, starFortune, fortuneLevel, chongsha);
+
+    // 生成行动建议
+    const actions = generateActions(yiji, fortuneLevel);
+
+    // 生成注意事项
+    const cautions = generateCautions(yiji, chongsha);
+
+    // 生成幸运指南
+    const lucky = generateLuckyGuide(ganzhi, starFortune);
+
+    return {
+        fortuneLevel,
+        fortuneScore,
+        interpretation,
+        actions,
+        cautions,
+        lucky,
+        // 兼容旧版
+        shortAdvice: interpretation.overall
+    };
+}
+
+/**
+ * 生成详细解读
+ */
+function generateDetailedInterpretation(yiji, starFortune, fortuneLevel, chongsha) {
+    const interpretations = {
+        '大吉': {
+            overall: '今日大吉大利，诸事皆宜。把握良机，积极行动，定能事半功倍。',
+            career: '事业运势极佳，适合开展新项目、签约、面试或重要会议。贵人相助，事半功倍。',
+            wealth: '财运亨通，正财偏财皆旺。可适度投资，但不可贪心。',
+            love: '感情运势甜蜜，单身者有机会遇到心仪对象，有伴侣者感情升温。',
+            health: '身体康健，精力充沛。适合运动锻炼，强身健体。'
+        },
+        '吉': {
+            overall: '今日运势不错，宜积极进取。稳扎稳打，必有所获。',
+            career: '工作顺利，适合推进计划。保持专注，避免分心。',
+            wealth: '财运平稳向好，理财保守为上。积少成多，细水长流。',
+            love: '感情和谐，适合沟通表达。单身者可多参加社交活动。',
+            health: '健康状况良好，注意劳逸结合。保持规律作息。'
+        },
+        '中平': {
+            overall: '今日运势平稳，宜守不宜攻。保持平常心，稳步前行。',
+            career: '工作平淡，不宜大动作。做好本职工作，静待时机。',
+            wealth: '财运一般，开源节流。避免大额消费和不必要的开支。',
+            love: '感情稳定，无大起大落。多花时间陪伴家人。',
+            health: '健康无碍，注意饮食卫生。适当休息，避免熬夜。'
+        },
+        '凶': {
+            overall: '今日运势欠佳，宜静不宜动。谨言慎行，避免冲突。',
+            career: '工作多阻，不宜冒进。保守行事，避免与人口角。',
+            wealth: '财运低迷，守财为主。不宜投资，避免借贷。',
+            love: '感情易生波澜，需多沟通理解。避免争执，以和为贵。',
+            health: '注意身体，避免过度劳累。多休息，少应酬。'
+        },
+        '大凶': {
+            overall: '今日诸事不宜，宜静待时机。减少外出，避免重大决策。',
+            career: '事业多舛，不宜行动。韬光养晦，等待转机。',
+            wealth: '财运不佳，防破财之虞。不宜任何投资行为。',
+            love: '感情易出问题，需要耐心。多包容，少指责。',
+            health: '健康堪忧，注意休息。如有不适，及时就医。'
+        }
+    };
+
+    return interpretations[fortuneLevel] || interpretations['中平'];
+}
+
+/**
+ * 生成行动建议
+ */
+function generateActions(yiji, fortuneLevel) {
+    const actions = [];
+
+    // 根据宜事生成建议
+    if (yiji.yi.includes('嫁娶')) {
+        actions.push('今日适合谈婚论嫁，可安排相亲或求婚');
+    }
+    if (yiji.yi.includes('出行')) {
+        actions.push('适合出行旅游，一路平安');
+    }
+    if (yiji.yi.includes('开市')) {
+        actions.push('适合开业、签约、投资等商业活动');
+    }
+    if (yiji.yi.includes('祈福')) {
+        actions.push('适合祈福许愿，可到寺庙或静心祈祷');
+    }
+    if (yiji.yi.includes('移徙')) {
+        actions.push('适合搬家、入宅、换工作');
+    }
+    if (yiji.yi.includes('纳财')) {
+        actions.push('适合理财、收款、讨债');
+    }
+
+    // 根据运势等级添加通用建议
+    if (fortuneLevel === '大吉' || fortuneLevel === '吉') {
+        if (actions.length < 3) {
+            actions.push('好时机已到，不要犹豫，勇敢迈出第一步');
+        }
+        if (actions.length < 4) {
+            actions.push('多与正能量的人交流，会带来好运');
+        }
+    } else if (fortuneLevel === '中平') {
+        if (actions.length < 2) {
+            actions.push('保持平常心，做好手头的事情');
+        }
+    } else {
+        actions.length = 0;
+        actions.push('今日不宜大事，以静制动为佳');
+        actions.push('多反思总结，为将来做准备');
+        actions.push('保持低调，避免与人争执');
+    }
+
+    return actions.slice(0, 4);
+}
+
+/**
+ * 生成注意事项
+ */
+function generateCautions(yiji, chongsha) {
+    const cautions = [];
+
+    // 根据忌事生成警告
+    if (yiji.ji.includes('动土')) {
+        cautions.push('今日不宜动土装修，如必须请择他日');
+    }
+    if (yiji.ji.includes('安葬')) {
+        cautions.push('今日不宜丧葬相关事宜');
+    }
+    if (yiji.ji.includes('开市')) {
+        cautions.push('今日不宜开业或重大商业决策');
+    }
+    if (yiji.ji.includes('嫁娶')) {
+        cautions.push('今日不宜婚嫁相关事宜');
+    }
+
+    // 冲煞提醒
+    if (chongsha && chongsha.chong) {
+        const chongAnimal = chongsha.chong.replace('冲', '');
+        cautions.push(`属${chongAnimal}之人今日宜谨慎，可佩戴化解物品`);
+    }
+
+    if (cautions.length === 0) {
+        cautions.push('今日无特殊禁忌，但凡事仍需谨慎');
+    }
+
+    return cautions;
+}
+
+/**
+ * 生成幸运指南
+ */
+function generateLuckyGuide(ganzhi, starFortune) {
+    // 基于干支生成幸运指南
+    const gan = ganzhi?.gan || '甲';
+    const wuxing = GAN_WUXING[gan] || '木';
+
+    const wuxingColors = {
+        '木': { colors: '绿色、青色', direction: '东方', number: '3, 8' },
+        '火': { colors: '红色、紫色', direction: '南方', number: '2, 7' },
+        '土': { colors: '黄色、棕色', direction: '中央', number: '5, 6' },
+        '金': { colors: '白色、金色', direction: '西方', number: '4, 9' },
+        '水': { colors: '黑色、蓝色', direction: '北方', number: '1, 6' }
+    };
+
+    const guide = wuxingColors[wuxing] || wuxingColors['木'];
+
+    // 根据星宿吉凶调整
+    let luckyTime = '辰时 (07:00-09:00)';
+    if (starFortune === '吉') {
+        luckyTime = '午时 (11:00-13:00)、申时 (15:00-17:00)';
+    } else if (starFortune === '凶') {
+        luckyTime = '卯时 (05:00-07:00)';
+    }
+
+    return {
+        colors: guide.colors,
+        direction: guide.direction,
+        number: guide.number,
+        time: luckyTime
+    };
 }

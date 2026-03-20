@@ -168,6 +168,7 @@ npm run format     # 代码格式化
 | [部署文档](DEPLOYMENT.md) | 部署指南和配置 |
 | [架构文档](ARCHITECTURE.md) | 项目架构和技术栈 |
 | [贡献指南](CONTRIBUTING.md) | 贡献流程和规范 |
+| [代码审查](docs/CODE_REVIEW.md) | 代码质量分析报告 |
 | [文档中心](docs/README.md) | 完整文档索引 |
 
 ### 快速链接
@@ -225,4 +226,4 @@ npm run format     # 代码格式化
 
 ---
 
-**版本**：v2.0.1 | **更新**：2026-03-19
+**版本**：v2.3.0 | **更新**：2026-03-20

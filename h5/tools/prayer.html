@@ -1,145 +1,188 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>求签祈福 - 星语</title>
-    <meta name="description" content="月老灵签、财神灵签、健康灵签、学业灵签、幸福灵签，在线求签祈福">
+    <head>
+        <meta charset="UTF-8" />
 
-    <!-- 样式 -->
-    <link rel="stylesheet" href="../css/variables.css">
-    <link rel="stylesheet" href="../css/common.css">
-    <link rel="stylesheet" href="../css/prayer.css">
-    <link rel="stylesheet" href="../css/mobile.css">
-</head>
-<body>
-    <!-- 头部导航 -->
-    <header class="tool-header">
-        <a href="/" class="back-btn">← 返回</a>
-        <h1 class="tool-title">🙏 求签祈福</h1>
-    </header>
+        <!-- 安全策略：CSP -->
+        <meta
+            http-equiv="Content-Security-Policy"
+            content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https:; frame-src 'none'; object-src 'none'"
+        />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+        <title>求签祈福 - 星语</title>
+        <meta name="description" content="月老灵签、财神灵签、健康灵签、学业灵签、幸福灵签，在线求签祈福" />
 
-    <!-- 主内容 -->
-    <main class="tool-main">
-        <!-- 祈福类型选择 -->
-        <section class="prayer-types-section">
-            <h2 class="section-title">选择祈福类型</h2>
-            <div class="prayer-types-grid">
-                <button class="prayer-type-btn" data-type="yuelao" style="--type-color: #FF6B9D;">
-                    <div class="type-icon">💑</div>
-                    <div class="type-name">月老灵签</div>
-                    <div class="type-desc">姻缘求签</div>
-                </button>
-                <button class="prayer-type-btn" data-type="caishen" style="--type-color: #FFD700;">
-                    <div class="type-icon">💰</div>
-                    <div class="type-name">财神灵签</div>
-                    <div class="type-desc">财运求签</div>
-                </button>
-                <button class="prayer-type-btn" data-type="health" style="--type-color: #4CAF50;">
-                    <div class="type-icon">🏥</div>
-                    <div class="type-name">健康灵签</div>
-                    <div class="type-desc">健康求签</div>
-                </button>
-                <button class="prayer-type-btn" data-type="xueye" style="--type-color: #2196F3;">
-                    <div class="type-icon">📚</div>
-                    <div class="type-name">学业灵签</div>
-                    <div class="type-desc">学业求签</div>
-                </button>
-                <button class="prayer-type-btn" data-type="guanyin" style="--type-color: #9C27B0;">
-                    <div class="type-icon">🙏</div>
-                    <div class="type-name">幸福灵签</div>
-                    <div class="type-desc">家庭平安</div>
-                </button>
-            </div>
-        </section>
+        <!-- 样式 -->
+        <link rel="stylesheet" href="../css/variables.css" />
+        <link rel="stylesheet" href="../css/common.css" />
+        <link rel="stylesheet" href="../css/prayer.css" />
+        <link rel="stylesheet" href="../css/theme-selector.css" />
+        <link rel="stylesheet" href="../css/mobile.css" />
+    </head>
+    <body>
+        <nav class="tool-nav">
+            <button class="theme-nav-btn" onclick="Xingyu.Theme.toggleSelector()" title="切换主题">🎨</button>
+            <a href="/">← 返回首页</a>
+            <span>求签祈福</span>
+        </nav>
 
-        <!-- 祈福问题输入 -->
-        <section class="prayer-input-section" style="display: none;">
-            <div class="input-card">
-                <h3 class="input-title" id="prayer-type-title">月老灵签</h3>
-                <p class="input-desc">诚心祈福，心诚则灵</p>
-
-                <div class="input-group">
-                    <label for="prayer-question">祈福心愿（可选）</label>
-                    <textarea id="prayer-question" class="textarea" rows="3"
-                        placeholder="写下您的祈福心愿，例如：祈求姻缘美满、早日找到良缘..."></textarea>
-                </div>
-
-                <button id="start-prayer-btn" class="btn button--primary button--large">
-                    🙏 开始祈福
-                </button>
-
-                <button id="change-type-btn" class="btn button--secondary">
-                    ← 更换祈福类型
-                </button>
-            </div>
-        </section>
-
-        <!-- 祈福动画 -->
-        <section class="prayer-animation-section" style="display: none;">
-            <div class="prayer-animation">
-                <div class="prayer-flame"></div>
-                <div class="prayer-smoke"></div>
-                <div class="prayer-text">
-                    <div class="prayer-mantra">诚心祈祷</div>
-                    <div class="prayer-mantra">心诚则灵</div>
-                    <div class="prayer-mantra">祈福祈福</div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 祈福结果 -->
-        <section class="prayer-result-section" style="display: none;">
-            <div class="result-card">
-                <!-- 结果头部 -->
-                <div class="result-header">
-                    <div class="result-icon" id="result-icon">💑</div>
-                    <div class="result-type" id="result-type">月老灵签</div>
-                </div>
-
-                <!-- 签号 -->
-                <div class="lot-number-box">
-                    <div class="lot-number-label">第</div>
-                    <div class="lot-number" id="lot-number">一</div>
-                    <div class="lot-number-label">签</div>
-                </div>
-
-                <!-- 签文 -->
-                <div class="lot-poem-box">
-                    <h3>📜 签文</h3>
-                    <p class="lot-poem" id="lot-poem"></p>
-                </div>
-
-                <!-- 解签 -->
-                <div class="lot-interpretation-box">
-                    <h3>💭 解签</h3>
-                    <p class="lot-interpretation" id="lot-interpretation"></p>
-                </div>
-
-                <!-- 建议 -->
-                <div class="lot-advice-box">
-                    <h3>💡 祈福建议</h3>
-                    <p class="lot-advice" id="lot-advice"></p>
-                </div>
-
-                <!-- 操作按钮 -->
-                <div class="result-actions">
-                    <button id="share-result-btn" class="btn button--secondary">
-                        📤 分享结果
+        <!-- 主内容 -->
+        <main class="tool-main">
+            <!-- 祈福类型选择 -->
+            <section class="prayer-types-section">
+                <h2 class="section-title">选择祈福类型</h2>
+                <div class="prayer-types-grid">
+                    <button class="prayer-type-btn" data-type="yuelao" style="--type-color: #ff6b9d">
+                        <div class="type-icon">💑</div>
+                        <div class="type-name">月老灵签</div>
+                        <div class="type-desc">姻缘求签</div>
                     </button>
-                    <button id="retry-btn" class="btn button--primary">
-                        🔄 再次祈福
+                    <button class="prayer-type-btn" data-type="caishen" style="--type-color: #ffd700">
+                        <div class="type-icon">💰</div>
+                        <div class="type-name">财神灵签</div>
+                        <div class="type-desc">财运求签</div>
+                    </button>
+                    <button class="prayer-type-btn" data-type="health" style="--type-color: #4caf50">
+                        <div class="type-icon">🏥</div>
+                        <div class="type-name">健康灵签</div>
+                        <div class="type-desc">健康求签</div>
+                    </button>
+                    <button class="prayer-type-btn" data-type="xueye" style="--type-color: #2196f3">
+                        <div class="type-icon">📚</div>
+                        <div class="type-name">学业灵签</div>
+                        <div class="type-desc">学业求签</div>
+                    </button>
+                    <button class="prayer-type-btn" data-type="guanyin" style="--type-color: #9c27b0">
+                        <div class="type-icon">🙏</div>
+                        <div class="type-name">幸福灵签</div>
+                        <div class="type-desc">家庭平安</div>
                     </button>
                 </div>
-            </div>
-        </section>
-    </main>
+            </section>
 
-    <!-- 脚本 -->
-    <script src="../js/utils/shared-metadata.js"></script>
-    <script src="../js/utils/ui-helpers.js"></script>
-    <script src="../js/utils/common.js"></script>
-    <script src="../js/data/prayer-data.js"></script>
-    <script src="../js/modules/prayer-module.js"></script>
-</body>
+            <!-- 祈福问题输入 -->
+            <section class="prayer-input-section" style="display: none">
+                <div class="input-card">
+                    <h3 class="input-title" id="prayer-type-title">月老灵签</h3>
+                    <p class="input-desc">诚心祈福，心诚则灵</p>
+
+                    <div class="input-group">
+                        <label for="prayer-question">祈福心愿（可选）</label>
+                        <textarea
+                            id="prayer-question"
+                            class="textarea"
+                            rows="3"
+                            placeholder="写下您的祈福心愿，例如：祈求姻缘美满、早日找到良缘..."
+                        ></textarea>
+                    </div>
+
+                    <button id="start-prayer-btn" class="btn button--primary button--large">🙏 开始祈福</button>
+
+                    <button id="change-type-btn" class="btn button--secondary">← 更换祈福类型</button>
+                </div>
+            </section>
+
+            <!-- 祈福动画 -->
+            <section class="prayer-animation-section" style="display: none">
+                <div class="prayer-animation">
+                    <div class="prayer-flame"></div>
+                    <div class="prayer-smoke"></div>
+                    <div class="prayer-text">
+                        <div class="prayer-mantra">诚心祈祷</div>
+                        <div class="prayer-mantra">心诚则灵</div>
+                        <div class="prayer-mantra">祈福祈福</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 祈福结果 -->
+            <section class="prayer-result-section" style="display: none">
+                <div class="result-card">
+                    <!-- 结果头部 -->
+                    <div class="result-header">
+                        <div class="result-icon" id="result-icon">💑</div>
+                        <div class="result-type" id="result-type">月老灵签</div>
+                    </div>
+
+                    <!-- 签号 -->
+                    <div class="lot-number-box">
+                        <div class="lot-number-label">第</div>
+                        <div class="lot-number" id="lot-number">一</div>
+                        <div class="lot-number-label">签</div>
+                    </div>
+
+                    <!-- 签文 -->
+                    <div class="lot-poem-box">
+                        <h3>📜 签文</h3>
+                        <p class="lot-poem" id="lot-poem"></p>
+                    </div>
+
+                    <!-- 解签 -->
+                    <div class="lot-interpretation-box">
+                        <h3>💭 解签</h3>
+                        <p class="lot-interpretation" id="lot-interpretation"></p>
+                    </div>
+
+                    <!-- 个性化解读（针对用户问题） -->
+                    <div
+                        class="lot-personal-box"
+                        id="lot-personal-box"
+                        style="
+                            display: none;
+                            background: linear-gradient(135deg, rgba(156, 39, 176, 0.1), rgba(103, 58, 183, 0.1));
+                            border: 1px solid rgba(156, 39, 176, 0.3);
+                            border-radius: var(--radius-lg);
+                            padding: 1.2rem;
+                            margin: 1rem 0;
+                        "
+                    >
+                        <h3 style="color: #9c27b0; margin-bottom: 0.8rem">🎯 针对您的问题</h3>
+                        <p class="lot-personal-content" id="lot-personal-content" style="line-height: 1.8; color: var(--text-primary)"></p>
+                    </div>
+
+                    <!-- 详细解读 -->
+                    <div class="lot-detail-box" id="lot-detail-box" style="display: none">
+                        <h3>📖 详细解读</h3>
+                        <div class="lot-detail-content" id="lot-detail-content"></div>
+                    </div>
+
+                    <!-- 行动指南 -->
+                    <div class="lot-actions-box" id="lot-actions-box" style="display: none">
+                        <h3>🎯 行动指南</h3>
+                        <div class="lot-actions-list" id="lot-actions-list"></div>
+                    </div>
+
+                    <!-- 建议 -->
+                    <div class="lot-advice-box">
+                        <h3>💡 祈福建议</h3>
+                        <p class="lot-advice" id="lot-advice"></p>
+                    </div>
+
+                    <!-- 操作按钮 -->
+                    <div class="result-actions">
+                        <button id="share-result-btn" class="btn button--secondary">📤 分享结果</button>
+                        <button id="retry-btn" class="btn button--primary">🔄 再次祈福</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <p>© 2026 星语 - 专业命理测算平台</p>
+                <p class="disclaimer">⚠️ 本工具仅供娱乐参考</p>
+            </div>
+        </footer>
+
+        <!-- 脚本 -->
+        <!-- Theme module - load first for consistent theming -->
+        <script src="../js/modules/theme-module.js"></script>
+        <script src="../js/utils/shared-metadata.js"></script>
+        <script src="../js/utils/ui-components.js"></script>
+        <script src="../js/utils/ui-helpers.js"></script>
+        <script src="../js/utils/common.js"></script>
+        <script src="../js/data/prayer-data.js"></script>
+        <script src="../js/modules/prayer-module.js"></script>
+        <script src="../js/modules/history-module.js"></script>
+    </body>
 </html>

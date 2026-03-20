@@ -3,11 +3,11 @@
  * 生产环境自动禁用console输出
  */
 
-(function() {
+(function () {
     'use strict';
 
     // 检测是否为生产环境
-    const isProduction = function() {
+    const isProduction = function () {
         // 检查hostname
         if (window.location.hostname !== 'localhost' &&
             window.location.hostname !== '127.0.0.1' &&
@@ -21,9 +21,9 @@
     // 生产环境禁用调试输出
     if (isProduction()) {
         // 禁用console.log
-        console.log = function() {};
-        console.info = function() {};
-        console.warn = function() {};
+        console.log = function () {};
+        console.info = function () {};
+        console.warn = function () {};
         // 保留console.error用于错误追踪
     }
 
@@ -35,14 +35,14 @@
 
     // 暴露调试API
     window.DEBUG = {
-        log: function() {
+        log: function () {
             if (!window.XingyuDebug.enabled) return;
             console.log.apply(console, arguments);
         },
-        error: function() {
+        error: function () {
             console.error.apply(console, arguments);
         },
-        warn: function() {
+        warn: function () {
             if (!window.XingyuDebug.enabled) return;
             console.warn.apply(console, arguments);
         }

@@ -5,6 +5,24 @@
  * 更新: 2026-03-17
  */
 
+// ========== 工具函数 ==========
+
+/**
+ * HTML转义函数，防止XSS攻击
+ */
+function escapeHTML(str) {
+    if (typeof str !== 'string') return '';
+    const escapeMap = {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;',
+        '/': '&#x2F;'
+    };
+    return str.replace(/[&<>"'/]/g, char => escapeMap[char]);
+}
+
 // ========== 加载动画 ==========
 
 /**
@@ -128,7 +146,7 @@ function showToast(message, type = 'message--info', duration = 3000) {
 
     const toastHTML = `
         <div id="${toastId}" class="toast toast-${type}">
-            <div class="toast-icon">${iconMap[type] || iconMap.message--info}</div>
+            <div class="toast-icon">${iconMap[type] || iconMap['message--info']}</div>
             <div class="toast-message">${escapeHTML(message)}</div>
             <button class="toast-close" onclick="hideToast('${toastId}')">✕</button>
         </div>
