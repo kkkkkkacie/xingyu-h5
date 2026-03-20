@@ -8,7 +8,7 @@
 
 var Xingyu = Xingyu || {};
 
-Xingyu.Performance = (function() {
+Xingyu.Performance = (function () {
     'use strict';
 
     // ============================================
@@ -138,7 +138,7 @@ Xingyu.Performance = (function() {
         let lastArgs = null;
         let lastContext = null;
 
-        return function(...args) {
+        return function (...args) {
             const context = this;
             lastArgs = args;
             lastContext = context;
@@ -171,7 +171,7 @@ Xingyu.Performance = (function() {
         let lastTime = 0;
         let timeoutId = null;
 
-        return function(...args) {
+        return function (...args) {
             const context = this;
             const now = Date.now();
 
@@ -409,7 +409,7 @@ Xingyu.Performance = (function() {
     function rafThrottle(callback) {
         let rafId = null;
 
-        return function(...args) {
+        return function (...args) {
             if (rafId === null) {
                 rafId = requestAnimationFrame(() => {
                     callback.apply(this, args);

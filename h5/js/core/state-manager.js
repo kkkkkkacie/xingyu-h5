@@ -8,7 +8,7 @@
  * @version 1.0.0
  */
 
-(function() {
+(function () {
     'use strict';
 
     // ==================== 配置 ====================
@@ -110,7 +110,7 @@
      * Xingyu.StateManager.setState('counter', prev => prev + 1);
      */
     function setState(key, value) {
-        let prevState = { ...state };
+        const prevState = { ...state };
         let newState;
 
         // 处理不同的调用方式

@@ -221,9 +221,9 @@ async function shareToClipboard(text, successMsg = '已复制到剪贴板') {
         if (success) {
             showToast(successMsg, 'message--success');
             return true;
-        } else {
-            throw new Error('execCommand failed');
         }
+        throw new Error('execCommand failed');
+
     } catch (error) {
         handleError(error, '复制', false);
         showToast('复制失败，请手动复制', 'message--warning');

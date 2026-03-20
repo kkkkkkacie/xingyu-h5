@@ -1,0 +1,40 @@
+{
+  "compilerOptions": {
+    "target": "ES2021",
+    "module": "ESNext",
+    "moduleResolution": "node",
+    "strict": false,
+    "checkJs": false,
+    "allowJs": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["h5/js/*"],
+      "@core/*": ["h5/js/core/*"],
+      "@utils/*": ["h5/js/utils/*"],
+      "@modules/*": ["h5/js/modules/*"],
+      "@data/*": ["h5/js/data/*"],
+      "@components/*": ["h5/js/components/*"]
+    },
+    "typeAcquisition": {
+      "enable": true,
+      "include": ["jest", "node"]
+    }
+  },
+  "include": [
+    "h5/js/**/*",
+    "tests/**/*"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "coverage"
+  ],
+  "typeAcquisition": {
+    "enable": true,
+    "include": ["jest"]
+  }
+}

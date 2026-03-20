@@ -7,7 +7,7 @@
 
 var Xingyu = Xingyu || {};
 
-Xingyu.Config = (function() {
+Xingyu.Config = (function () {
     'use strict';
 
     // ============================================

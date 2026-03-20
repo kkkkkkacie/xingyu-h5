@@ -8,7 +8,7 @@
 
 var Xingyu = Xingyu || {};
 
-Xingyu.History = (function() {
+Xingyu.History = (function () {
     'use strict';
 
     // ============================================
@@ -25,11 +25,12 @@ Xingyu.History = (function() {
             ZIWEI: { name: '紫微斗数', icon: '🌟' },
             ASTRO: { name: '星盘分析', icon: '🌌' },
             STARDICE: { name: '星骰占卜', icon: '🎲' },
-            PEACH: { name: '桃花运势', icon: '🌸' },
+            PEACH: { name: '桃花运势', icon: '💕' },
             PRAYER: { name: '求签祈福', icon: '🙏' },
             DRAW: { name: '抽签占卜', icon: '🎋' },
             CALENDAR: { name: '黄历查询', icon: '📅' },
             COIN: { name: '抛硬币', icon: '🪙' },
+            FORTUNE: { name: '综合运势', icon: '🌟' },
             DAILY: { name: '每日运势', icon: '✨' }
         }
     };

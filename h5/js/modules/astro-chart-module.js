@@ -53,13 +53,13 @@ function generateNatalChartUI() {
 
     // 验证输入
     if (!birthDate) {
-        showToast('请选择出生日期', 'message--warning');
+        showToast('请选择出生日期', 'warning');
         return;
     }
 
     const city = CITY_COORDINATES[cityKey];
     if (!city) {
-        showToast('请选择有效的出生城市', 'message--error');
+        showToast('请选择有效的出生城市', 'error');
         return;
     }
 
@@ -106,17 +106,35 @@ function generateNatalChartUI() {
                 // 保存到历史
                 saveChartToHistory(chart, 'natal');
 
+                // 保存到统一历史记录
+                try {
+                    if (window.Xingyu && window.Xingyu.History) {
+                        const sunSign = ASTRO_SIGNS[chart.planets.sun.sign];
+                        const moonSign = ASTRO_SIGNS[chart.planets.moon.sign];
+                        const ascSign = ASTRO_SIGNS[chart.ascendant.sign];
+                        window.Xingyu.History.saveHistory('ASTRO', {
+                            birthData: chart.birthData,
+                            sun: chart.planets.sun,
+                            moon: chart.planets.moon,
+                            ascendant: chart.ascendant
+                        }, `星盘 | ${sunSign.name}太阳 ${moonSign.name}月亮 ${ascSign.name}上升`);
+                        console.log('星盘历史记录已保存');
+                    }
+                } catch (e) {
+                    console.log('保存星盘历史记录失败:', e);
+                }
+
                 hideLoading();
             } catch (innerError) {
                 console.error('星盘生成内部错误：', innerError);
                 hideLoading();
-                showToast('星盘生成失败：' + innerError.message, 'message--error');
+                showToast('星盘生成失败：' + innerError.message, 'error');
             }
         }, 1500);
     } catch (error) {
         console.error('星盘生成外部错误：', error);
         hideLoading();
-        showToast('星盘生成失败：' + error.message, 'message--error');
+        showToast('星盘生成失败：' + error.message, 'error');
     }
 }
 
@@ -125,7 +143,7 @@ function generateNatalChartUI() {
  */
 function generateTransitUI() {
     if (!currentNatalChart) {
-        showToast('请先生成本命盘', 'message--warning');
+        showToast('请先生成本命盘', 'warning');
         return;
     }
 
@@ -156,13 +174,13 @@ function generateTransitUI() {
             } catch (innerError) {
                 console.error('行运计算内部错误：', innerError);
                 hideLoading();
-                showToast('行运计算失败：' + innerError.message, 'message--error');
+                showToast('行运计算失败：' + innerError.message, 'error');
             }
         }, 1500);
     } catch (error) {
         console.error('行运计算外部错误：', error);
         hideLoading();
-        showToast('行运计算失败：' + error.message, 'message--error');
+        showToast('行运计算失败：' + error.message, 'error');
     }
 }
 
@@ -182,10 +200,11 @@ function displayNatalChart(chart) {
     const ASTRO_SIGNS = window.ASTRO_SIGNS;
     const ASTRO_PLANETS = window.ASTRO_PLANETS;
     const ASTRO_ASPECTS = window.ASTRO_ASPECTS;
+    const ASTRO_HOUSES = window.ASTRO_HOUSES;
 
-    if (!ASTRO_SIGNS || !ASTRO_PLANETS) {
-        console.error('ASTRO_SIGNS 或 ASTRO_PLANETS 未定义');
-        resultDiv.innerHTML = '<div class="message--error">数据加载错误，请刷新页面重试</div>';
+    if (!ASTRO_SIGNS || !ASTRO_PLANETS || !ASTRO_HOUSES) {
+        console.error('ASTRO_SIGNS, ASTRO_PLANETS 或 ASTRO_HOUSES 未定义');
+        resultDiv.innerHTML = '<div class="error">数据加载错误，请刷新页面重试</div>';
         resultDiv.style.display = 'block';
         return;
     }
@@ -269,6 +288,14 @@ function displayNatalChart(chart) {
         </p>
 
         ${bigThreeHTML}
+
+        <!-- 整体星盘评语 -->
+        <div class="chart-summary" style="background: linear-gradient(135deg, var(--bg-tertiary) 0%, var(--glass-bg) 100%); border: 1px solid var(--glass-border); border-radius: 12px; padding: 1.5rem; margin: 1.5rem 0;">
+            <h3 style="color: var(--primary-color); margin-bottom: 1rem;">🔮 整体命盘解读</h3>
+            <div class="summary-content" style="color: var(--text-primary); line-height: 1.8;">
+                ${generateChartSummary(chart, sunSign, moonSign, ascSign)}
+            </div>
+        </div>
 
         <div class="chart-section">
             <h3>🪐 十大行星位置</h3>
@@ -356,11 +383,77 @@ function displayTransitChart(chart) {
 }
 
 /**
+ * 生成整体星盘评语
+ */
+function generateChartSummary(chart, sunSign, moonSign, ascSign) {
+    const ASTRO_PLANETS = window.ASTRO_PLANETS;
+    const ASTRO_HOUSES = window.ASTRO_HOUSES;
+
+    // 收集关键信息
+    const sunHouse = ASTRO_HOUSES[chart.planets.sun.house];
+    const moonHouse = ASTRO_HOUSES[chart.planets.moon.house];
+
+    // 根据太阳、月亮、上升组合生成评语
+    let summary = '';
+
+    // 1. 核心性格分析
+    summary += '<p style="margin-bottom: 1rem;"><strong>🎯 核心性格：</strong>';
+    summary += `你的太阳${sunSign.symbol}${sunSign.name}赋予你${sunSign.trait || '独特的个性'}，`;
+    summary += `月亮${moonSign.symbol}${moonSign.name}让你内在${moonSign.trait || '情感丰富'}，`;
+    summary += `上升${ascSign.symbol}${ascSign.name}则塑造了你给他人的第一印象——${ascSign.trait || '独特魅力'}。</p>`;
+
+    // 2. 人生重点领域
+    summary += '<p style="margin-bottom: 1rem;"><strong>🌟 人生重点：</strong>';
+    if (sunHouse) {
+        summary += `太阳落在${sunHouse.aka}，说明你的人生重心在"${sunHouse.areas ? sunHouse.areas[0] : '自我发展'}"领域。`;
+    }
+    if (moonHouse) {
+        summary += `月亮在${moonHouse.aka}，情感安全感来源于"${moonHouse.areas ? moonHouse.areas[0] : '内心需求'}"。`;
+    }
+    summary += '</p>';
+
+    // 3. 能量模式分析
+    const elementCount = { '火': 0, '土': 0, '风': 0, '水': 0 };
+    Object.values(chart.planets).forEach(p => {
+        if (p && p.sign && window.ASTRO_SIGNS && window.ASTRO_SIGNS[p.sign]) {
+            const el = window.ASTRO_SIGNS[p.sign].element;
+            if (el) elementCount[el]++;
+        }
+    });
+
+    const dominantElements = Object.entries(elementCount)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 2)
+        .filter(e => e[1] > 0);
+
+    summary += '<p style="margin-bottom: 1rem;"><strong>⚖️ 能量模式：</strong>';
+    if (dominantElements.length > 0) {
+        const elementTraits = {
+            '火': '热情、行动力强、直觉敏锐',
+            '土': '务实、稳重、有耐心',
+            '风': '理性、善于沟通、思维活跃',
+            '水': '感性、直觉强、情感丰富'
+        };
+        summary += `你的星盘以${dominantElements.map(e => e[0]).join('、')}元素为主，`;
+        summary += `表现为${dominantElements.map(e => elementTraits[e[0]]).join('与')}。`;
+    }
+    summary += '</p>';
+
+    // 4. 综合建议
+    summary += '<p><strong>💡 成长建议：</strong>';
+    summary += `发挥${sunSign.name}的${sunSign.strength || '优势'}，`;
+    summary += `平衡${moonSign.name}的情感需求，`;
+    summary += `用${ascSign.name}的方式与世界互动，你将在人生道路上越走越顺！</p>`;
+
+    return summary;
+}
+
+/**
  * 分享星盘结果
  */
 function shareChartResult() {
     if (!currentNatalChart) {
-        showToast('请先生成星盘', 'message--warning');
+        showToast('请先生成星盘', 'warning');
         return;
     }
 
@@ -427,9 +520,9 @@ function fallbackCopyTextToClipboard(text) {
 
     try {
         document.execCommand('copy');
-        showToast('已复制到剪贴板', 'message--success');
+        showToast('已复制到剪贴板', 'success');
     } catch (err) {
-        showToast('复制失败，请手动复制', 'message--error');
+        showToast('复制失败，请手动复制', 'error');
     }
 
     document.body.removeChild(textArea);
@@ -438,7 +531,7 @@ function fallbackCopyTextToClipboard(text) {
 /**
  * 页面初始化
  */
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     // 设置默认出生日期
     const birthDateInput = document.getElementById('birth-date');
     if (birthDateInput) {
@@ -448,12 +541,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // 从localStorage恢复用户信息
     try {
-        const userInfoStr = localStorage.getItem('xingyu:userInfo');
-        if (userInfoStr) {
-            const userInfo = JSON.parse(userInfoStr);
-            if (userInfo && userInfo.birthDate) {
-                birthDateInput.value = userInfo.birthDate;
-            }
+        const userInfo = getData('userInfo');
+        if (userInfo && userInfo.birthDate) {
+            birthDateInput.value = userInfo.birthDate;
         }
     } catch (e) {
         console.log('无法恢复用户信息', e);

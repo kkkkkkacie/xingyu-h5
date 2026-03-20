@@ -1,175 +1,208 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>星盘分析 - 星语</title>
-    <meta name="description" content="专业占星星盘分析，本命盘、行运盘在线测算">
-    <meta name="keywords" content="星盘,占星,本命盘,行运盘,星座,运势">
+    <head>
+        <meta charset="UTF-8" />
 
-    <link rel="stylesheet" href="../css/variables.css">
-    <link rel="stylesheet" href="../css/common.css">
-    <link rel="stylesheet" href="../css/astro-chart.css">
-    <link rel="stylesheet" href="../css/mobile.css">
-</head>
-<body>
-    <nav class="tool-nav">
-        <a href="/">← 返回首页</a>
-        <span>星盘分析</span>
-    </nav>
+        <!-- 安全策略：CSP -->
+        <meta
+            http-equiv="Content-Security-Policy"
+            content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https:; frame-src 'none'; object-src 'none'"
+        />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+        <title>星盘分析 - 星语</title>
+        <meta name="description" content="专业占星星盘分析，本命盘、行运盘在线测算" />
+        <meta name="keywords" content="星盘,占星,本命盘,行运盘,星座,运势" />
 
-    <main class="tool-main">
-        <div class="tool-header">
-            <div class="tool-card__icon-large">🌟</div>
-            <h1 class="tool-title">占星星盘</h1>
-            <p class="tool-intro">输入你的出生信息，生成专属命盘解读</p>
-        </div>
+        <link rel="stylesheet" href="../css/variables.css" />
+        <link rel="stylesheet" href="../css/common.css" />
+        <link rel="stylesheet" href="../css/astro-chart.css" />
+        <link rel="stylesheet" href="../css/theme-selector.css" />
+        <link rel="stylesheet" href="../css/mobile.css" />
+    </head>
+    <body>
+        <nav class="tool-nav">
+            <button class="theme-nav-btn" onclick="Xingyu.Theme.toggleSelector()" title="切换主题">🎨</button>
+            <a href="/">← 返回首页</a>
+            <span>星盘分析</span>
+        </nav>
 
-        <!-- 星盘类型选择 -->
-        <div class="chart-type-selector">
-            <button class="chart-type-btn active" data-type="natal" onclick="switchChartType('natal')">
-                <span class="type-icon">🎂</span>
-                <span class="type-name">本命盘</span>
-                <span class="type-desc">性格、天赋、人生</span>
-            </button>
-            <button class="chart-type-btn" data-type="transit" onclick="switchChartType('transit')">
-                <span class="type-icon">🔄</span>
-                <span class="type-name">行运盘</span>
-                <span class="type-desc">当前运势、影响</span>
-            </button>
-        </div>
-
-        <!-- 本命盘输入 -->
-        <div id="natal-input" class="birth-input-section">
-            <h2 class="input-title">📅 出生信息</h2>
-
-            <div class="input-group">
-                <label>出生日期</label>
-                <input type="date" id="birth-date" class="input">
+        <main class="tool-main">
+            <div class="tool-header">
+                <div class="tool-card__icon-large">🌟</div>
+                <h1 class="tool-title">占星星盘</h1>
+                <p class="tool-intro">输入你的出生信息，生成专属命盘解读</p>
             </div>
 
-            <div class="input-row">
+            <!-- 星盘类型选择 -->
+            <div class="chart-type-selector">
+                <button class="chart-type-btn active" data-type="natal" onclick="switchChartType('natal')">
+                    <span class="type-icon">🎂</span>
+                    <span class="type-name">本命盘</span>
+                    <span class="type-desc">性格、天赋、人生</span>
+                </button>
+                <button class="chart-type-btn" data-type="transit" onclick="switchChartType('transit')">
+                    <span class="type-icon">🔄</span>
+                    <span class="type-name">行运盘</span>
+                    <span class="type-desc">当前运势、影响</span>
+                </button>
+            </div>
+
+            <!-- 本命盘输入 -->
+            <div id="natal-input" class="birth-input-section">
+                <h2 class="input-title">📅 出生信息</h2>
+
                 <div class="input-group">
-                    <label>出生时间</label>
-                    <input type="time" id="birth-time" class="input" value="12:00">
+                    <label>出生日期</label>
+                    <input type="date" id="birth-date" class="input" />
                 </div>
+
+                <div class="input-row">
+                    <div class="input-group">
+                        <label>出生时间</label>
+                        <input type="time" id="birth-time" class="input" value="12:00" />
+                    </div>
+                    <div class="input-group">
+                        <label>性别</label>
+                        <select id="gender" class="input">
+                            <option value="女">女</option>
+                            <option value="男">男</option>
+                        </select>
+                    </div>
+                </div>
+
                 <div class="input-group">
-                    <label>性别</label>
-                    <select id="gender" class="input">
-                        <option value="女">女</option>
-                        <option value="男">男</option>
+                    <label>出生地点</label>
+                    <select id="birth-city" class="input">
+                        <option value="beijing">北京</option>
+                        <option value="shanghai">上海</option>
+                        <option value="guangzhou">广州</option>
+                        <option value="shenzhen">深圳</option>
+                        <option value="hangzhou">杭州</option>
+                        <option value="chengdu">成都</option>
+                        <option value="wuhan">武汉</option>
+                        <option value="xian">西安</option>
+                        <option value="nanjing">南京</option>
+                        <option value="other">其他城市</option>
                     </select>
                 </div>
+
+                <button onclick="generateNatalChartUI()" class="btn button--primary button--large" style="width: 100%">🌟 生成我的星盘</button>
             </div>
 
-            <div class="input-group">
-                <label>出生地点</label>
-                <select id="birth-city" class="input">
-                    <option value="beijing">北京</option>
-                    <option value="shanghai">上海</option>
-                    <option value="guangzhou">广州</option>
-                    <option value="shenzhen">深圳</option>
-                    <option value="hangzhou">杭州</option>
-                    <option value="chengdu">成都</option>
-                    <option value="wuhan">武汉</option>
-                    <option value="xian">西安</option>
-                    <option value="nanjing">南京</option>
-                    <option value="other">其他城市</option>
-                </select>
+            <!-- 星盘结果显示 -->
+            <div id="chart-result" class="chart-result" style="display: none">
+                <!-- 动态生成 -->
             </div>
 
-            <button onclick="generateNatalChartUI()" class="btn button--primary button--large" style="width:100%;">
-                🌟 生成我的星盘
-            </button>
-        </div>
+            <!-- 星盘说明 -->
+            <div class="astro-message--info">
+                <h3>📖 什么是星盘？</h3>
+                <div class="message--info-content">
+                    <p>
+                        <strong>星盘</strong>
+                        （Birth Chart）是占星学中最核心的工具，根据你出生时刻的行星位置绘制而成。
+                    </p>
 
-        <!-- 星盘结果显示 -->
-        <div id="chart-result" class="chart-result" style="display: none;">
-            <!-- 动态生成 -->
-        </div>
+                    <h4>🌞 三大巨头</h4>
+                    <ul>
+                        <li>
+                            <strong>太阳星座</strong>
+                            ：核心自我、人生目标
+                        </li>
+                        <li>
+                            <strong>月亮星座</strong>
+                            ：情感需求、潜意识
+                        </li>
+                        <li>
+                            <strong>上升星座</strong>
+                            ：外在形象、第一印象
+                        </li>
+                    </ul>
 
-        <!-- 星盘说明 -->
-        <div class="astro-message--info">
-            <h3>📖 什么是星盘？</h3>
-            <div class="message--info-content">
-                <p><strong>星盘</strong>（Birth Chart）是占星学中最核心的工具，根据你出生时刻的行星位置绘制而成。</p>
+                    <h4>🏠 十二宫位</h4>
+                    <p>星盘被划分为12个宫位，代表生活的不同领域：</p>
+                    <ul>
+                        <li>第1宫（命宫）- 自我、性格</li>
+                        <li>第2宫（财帛宫）- 金钱、价值观</li>
+                        <li>第3宫（兄弟宫）- 沟通、学习</li>
+                        <li>第4宫（田宅宫）- 家庭、根基</li>
+                        <li>第5宫（子女宫）- 爱情、创作</li>
+                        <li>第6宫（奴仆宫）- 工作、健康</li>
+                        <li>第7宫（伴侣宫）- 合作、婚姻</li>
+                        <li>第8宫（疾厄宫）- 转化、共享</li>
+                        <li>第9宫（迁移宫）- 旅行、哲学</li>
+                        <li>第10宫（官禄宫）- 事业、成就</li>
+                        <li>第11宫（福德宫）- 社交、理想</li>
+                        <li>第12宫（玄秘宫）- 潜意识、灵性</li>
+                    </ul>
 
-                <h4>🌞 三大巨头</h4>
-                <ul>
-                    <li><strong>太阳星座</strong>：核心自我、人生目标</li>
-                    <li><strong>月亮星座</strong>：情感需求、潜意识</li>
-                    <li><strong>上升星座</strong>：外在形象、第一印象</li>
-                </ul>
-
-                <h4>🏠 十二宫位</h4>
-                <p>星盘被划分为12个宫位，代表生活的不同领域：</p>
-                <ul>
-                    <li>第1宫（命宫）- 自我、性格</li>
-                    <li>第2宫（财帛宫）- 金钱、价值观</li>
-                    <li>第3宫（兄弟宫）- 沟通、学习</li>
-                    <li>第4宫（田宅宫）- 家庭、根基</li>
-                    <li>第5宫（子女宫）- 爱情、创作</li>
-                    <li>第6宫（奴仆宫）- 工作、健康</li>
-                    <li>第7宫（伴侣宫）- 合作、婚姻</li>
-                    <li>第8宫（疾厄宫）- 转化、共享</li>
-                    <li>第9宫（迁移宫）- 旅行、哲学</li>
-                    <li>第10宫（官禄宫）- 事业、成就</li>
-                    <li>第11宫（福德宫）- 社交、理想</li>
-                    <li>第12宫（玄秘宫）- 潜意识、灵性</li>
-                </ul>
-
-                <p style="margin-top: 1rem; padding: 1rem; background: #e3f2fd; border-radius: 8px; font-size: 0.9rem;">
-                    💡 <strong>温馨提示</strong>：本星盘功能为简化版，适合快速了解自己的星盘配置。专业级精准星盘需要详细的出生时间（精确到分钟）和地理位置。
-                </p>
-            </div>
-        </div>
-    </main>
-
-    <section class="related-tools">
-        <div class="tool-main">
-            <h3>相关工具</h3>
-            <div class="tools-grid">
-                <div class="tool-card">
-                    <div class="tool-card__icon">🎲</div>
-                    <h3 class="tool-card__name">星骰占卜</h3>
-                    <a href="/tools/stardice.html" class="btn button--secondary">立即占卜</a>
-                </div>
-                <div class="tool-card">
-                    <div class="tool-card__icon">🃏</div>
-                    <h3 class="tool-card__name">塔罗占卜</h3>
-                    <a href="/tools/tarot.html" class="btn button--secondary">立即占卜</a>
-                </div>
-                <div class="tool-card">
-                    <div class="tool-card__icon">📜</div>
-                    <h3 class="tool-card__name">生辰八字</h3>
-                    <a href="/tools/bazi.html" class="btn button--secondary">开始排盘</a>
+                    <p
+                        style="
+                            margin-top: 1rem;
+                            padding: 1rem;
+                            background: var(--bg-tertiary);
+                            border-radius: 8px;
+                            font-size: 0.9rem;
+                            color: var(--text-secondary);
+                        "
+                    >
+                        💡
+                        <strong>温馨提示</strong>
+                        ：本星盘功能为简化版，适合快速了解自己的星盘配置。专业级精准星盘需要详细的出生时间（精确到分钟）和地理位置。
+                    </p>
                 </div>
             </div>
-        </div>
-    </section>
+        </main>
 
-    <footer class="footer">
-        <div class="footer-content">
-            <p>© 2026 星语 - 专业命理测算平台</p>
-        </div>
-    </footer>
+        <section class="related-tools">
+            <div class="tool-main">
+                <h3>相关工具</h3>
+                <div class="tools-grid">
+                    <div class="tool-card">
+                        <div class="tool-card__icon">🎲</div>
+                        <h3 class="tool-card__name">星骰占卜</h3>
+                        <a href="/tools/stardice.html" class="btn button--secondary">立即占卜</a>
+                    </div>
+                    <div class="tool-card">
+                        <div class="tool-card__icon">🃏</div>
+                        <h3 class="tool-card__name">塔罗占卜</h3>
+                        <a href="/tools/tarot.html" class="btn button--secondary">立即占卜</a>
+                    </div>
+                    <div class="tool-card">
+                        <div class="tool-card__icon">📜</div>
+                        <h3 class="tool-card__name">生辰八字</h3>
+                        <a href="/tools/bazi.html" class="btn button--secondary">开始排盘</a>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-    <script src="../js/core/error-handler.js"></script>
-    <script src="../js/core/resource-manager.js"></script>
-    <script src="../js/core/core.js"></script>
-    <script src="../js/utils/ui-helpers.js"></script>
-    <script src="../js/utils/security.js"></script>
-    <script src="../js/utils/ux-enhancements.js"></script>
-    <script src="../js/utils/common.js"></script>
-    <script src="../js/data/astro-chart-data.js"></script>
-    <script src="../js/modules/astro-chart-calc.js"></script>
-    <script src="../js/modules/astro-chart-module.js"></script>
+        <footer class="footer">
+            <div class="footer-content">
+                <p>© 2026 星语 - 专业命理测算平台</p>
+            </div>
+        </footer>
 
-<!-- html2canvas for poster generation -->
-<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-<!-- Share module -->
-<script src="../js/modules/share-module.js"></script>
-<!-- Share integration -->
-<script src="../js/utils/share-integration.js"></script>
-</body>
+        <!-- Theme module - load first for consistent theming -->
+        <script src="../js/modules/theme-module.js"></script>
+        <script src="../js/core/error-handler.js"></script>
+        <script src="../js/core/resource-manager.js"></script>
+        <script src="../js/core/core.js"></script>
+        <script src="../js/utils/ui-components.js"></script>
+        <script src="../js/utils/ui-helpers.js"></script>
+        <script src="../js/utils/security.js"></script>
+        <script src="../js/utils/ux-enhancements.js"></script>
+        <script src="../js/utils/common.js"></script>
+        <script src="../js/data/astro-chart-data.js"></script>
+        <script src="../js/modules/astro-chart-calc.js"></script>
+        <script src="../js/modules/astro-chart-module.js"></script>
+        <script src="../js/modules/history-module.js"></script>
+
+        <!-- html2canvas for poster generation -->
+        <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+        <!-- Share module -->
+        <script src="../js/modules/share-module.js"></script>
+        <!-- Share integration -->
+        <script src="../js/utils/share-integration.js"></script>
+    </body>
 </html>

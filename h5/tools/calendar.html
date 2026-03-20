@@ -1,135 +1,213 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>黄历查询 - 星语</title>
-    <meta name="description" content="黄历查询、宜忌事项、吉凶方位">
-    <meta name="keywords" content="黄历,宜忌,择吉日,老黄历">
+    <head>
+        <meta charset="UTF-8" />
 
-    <link rel="stylesheet" href="../css/variables.css">
-    <link rel="stylesheet" href="../css/common.css">
-    <link rel="stylesheet" href="../css/calendar.css">
-    <link rel="stylesheet" href="../css/mobile.css">
-</head>
-<body>
-    <nav class="tool-nav">
-        <a href="/">← 返回首页</a>
-        <span>黄历查询</span>
-    </nav>
+        <!-- 安全策略：CSP -->
+        <meta
+            http-equiv="Content-Security-Policy"
+            content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https:; frame-src 'none'; object-src 'none'"
+        />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+        <title>黄历查询 - 星语</title>
+        <meta name="description" content="黄历查询、宜忌事项、吉凶方位" />
+        <meta name="keywords" content="黄历,宜忌,择吉日,老黄历" />
 
-    <main class="tool-main">
-        <div class="tool-header">
-            <div class="tool-card__icon-large">📅</div>
-            <h1 class="tool-title">黄历查询</h1>
-            <p class="tool-intro">查宜忌、择吉日，顺时应势</p>
-        </div>
+        <link rel="stylesheet" href="../css/variables.css" />
+        <link rel="stylesheet" href="../css/common.css" />
+        <link rel="stylesheet" href="../css/calendar.css" />
+        <link rel="stylesheet" href="../css/theme-selector.css" />
+        <link rel="stylesheet" href="../css/mobile.css" />
+    </head>
+    <body>
+        <nav class="tool-nav">
+            <button class="theme-nav-btn" onclick="Xingyu.Theme.toggleSelector()" title="切换主题">🎨</button>
+            <a href="/">← 返回首页</a>
+            <span>黄历查询</span>
+        </nav>
 
-        <div class="tool-input">
-            <h2 class="input-title">选择日期</h2>
-            <div class="input-row">
-                <div class="input-group">
-                    <label>查询日期</label>
-                    <input type="date" id="query-date" class="input">
-                </div>
+        <main class="tool-main">
+            <div class="tool-header">
+                <div class="tool-card__icon-large">📅</div>
+                <h1 class="tool-title">黄历查询</h1>
+                <p class="tool-intro">查宜忌、择吉日，顺时应势</p>
             </div>
-            <button onclick="doQueryCalendar()" class="btn button--primary button--large">🔮 查询黄历</button>
-            <button onclick="setToday()" class="btn button--secondary" style="margin-top: 0.5rem;">📅 查看今日</button>
-        </div>
 
-        <div id="result-container" class="calendar-result" style="display: none;">
-            <!-- 日期信息 -->
-            <section class="result-section">
-                <div class="date-header">
-                    <div class="date-large" id="result-date">3月15日</div>
-                    <div class="date-message--info">
-                        <span id="result-year">甲辰年</span>
-                        <span id="result-weekday">星期五</span>
-                        <span id="result-festival"></span>
+            <div class="tool-input">
+                <h2 class="input-title">选择日期</h2>
+                <div class="input-row">
+                    <div class="input-group">
+                        <label>查询日期</label>
+                        <input type="date" id="query-date" class="input" />
                     </div>
                 </div>
-            </section>
+                <button onclick="doQueryCalendar()" class="btn button--primary button--large">🔮 查询黄历</button>
+                <button onclick="setToday()" class="btn button--secondary" style="margin-top: 0.5rem">📅 查看今日</button>
+            </div>
 
-            <!-- 宜忌 -->
-            <section class="result-section">
-                <div class="yiji-container">
-                    <div class="yiji-box yi-box">
-                        <h3>✅ 宜</h3>
-                        <div class="yiji-list" id="yi-list">
-                            <span class="yiji-item">嫁娶</span>
-                            <span class="yiji-item">祭祀</span>
-                            <span class="yiji-item">祈福</span>
+            <div id="result-container" class="calendar-result" style="display: none">
+                <!-- 日期信息 -->
+                <section class="result-section">
+                    <div class="date-header">
+                        <div class="date-large" id="result-date">3月15日</div>
+                        <div class="date-message--info">
+                            <span id="result-year">甲辰年</span>
+                            <span id="result-weekday">星期五</span>
+                            <span id="result-festival"></span>
                         </div>
                     </div>
-                    <div class="yiji-box ji-box">
-                        <h3>❌ 忌</h3>
-                        <div class="yiji-list" id="ji-list">
-                            <span class="yiji-item">开市</span>
-                            <span class="yiji-item">动土</span>
-                            <span class="yiji-item">安葬</span>
+                </section>
+
+                <!-- 运势等级 -->
+                <section class="result-section">
+                    <div class="fortune-banner" id="fortune-banner">
+                        <div class="fortune-icon" id="fortune-icon">✨</div>
+                        <div class="fortune-info">
+                            <div class="fortune-level" id="fortune-level">吉</div>
+                            <div class="fortune-score" id="fortune-score">综合评分: 65分</div>
                         </div>
                     </div>
-                </div>
-            </section>
+                </section>
 
-            <!-- 冲煞 -->
-            <section class="result-section">
-                <div class="message--info-grid">
-                    <div class="message--info-item">
-                        <span class="message--info-label">冲煞</span>
-                        <span class="message--info-value" id="chong-sha">冲马 煞南</span>
+                <!-- 宜忌 -->
+                <section class="result-section">
+                    <div class="yiji-container">
+                        <div class="yiji-box yi-box">
+                            <h3>✅ 宜</h3>
+                            <div class="yiji-list" id="yi-list">
+                                <span class="yiji-item">嫁娶</span>
+                                <span class="yiji-item">祭祀</span>
+                                <span class="yiji-item">祈福</span>
+                            </div>
+                        </div>
+                        <div class="yiji-box ji-box">
+                            <h3>❌ 忌</h3>
+                            <div class="yiji-list" id="ji-list">
+                                <span class="yiji-item">开市</span>
+                                <span class="yiji-item">动土</span>
+                                <span class="yiji-item">安葬</span>
+                            </div>
+                        </div>
                     </div>
-                    <div class="message--info-item">
-                        <span class="message--info-label">五行</span>
-                        <span class="message--info-value" id="wuxing">金木水火土</span>
-                    </div>
-                    <div class="message--info-item">
-                        <span class="message--info-label">二十八星宿</span>
-                        <span class="message--info-value" id="star-message--info">角吉</span>
-                    </div>
-                </div>
-            </section>
+                </section>
 
-            <!-- 方位 -->
-            <section class="result-section">
-                <div class="direction-box">
-                    <h3>💰 财神方位</h3>
-                    <div class="direction-display" id="wealth-direction">
-                        <div class="direction-icon">🧭</div>
-                        <div class="direction-text">正北</div>
+                <!-- 冲煞 -->
+                <section class="result-section">
+                    <div class="message--info-grid">
+                        <div class="message--info-item">
+                            <span class="message--info-label">冲煞</span>
+                            <span class="message--info-value" id="chong-sha">冲马 煞南</span>
+                        </div>
+                        <div class="message--info-item">
+                            <span class="message--info-label">五行</span>
+                            <span class="message--info-value" id="wuxing">金木水火土</span>
+                        </div>
+                        <div class="message--info-item">
+                            <span class="message--info-label">二十八星宿</span>
+                            <span class="message--info-value" id="star-message--info">角吉</span>
+                        </div>
                     </div>
-                </div>
-            </section>
+                </section>
 
-            <!-- 每日建议 -->
-            <section class="result-section">
-                <div class="advice-box">
-                    <h3>💡 今日建议</h3>
-                    <p id="daily-advice">今日吉，宜积极行动，把握机会。</p>
-                </div>
-            </section>
+                <!-- 详细解读 -->
+                <section class="result-section" id="interpretation-section" style="display: none">
+                    <div class="interpretation-box">
+                        <h3>📖 详细解读</h3>
+                        <div id="interpretation-content">
+                            <!-- 动态生成 -->
+                        </div>
+                    </div>
+                </section>
 
-            <!-- 操作按钮 -->
-            <div class="result-actions">
-                <button onclick="shareResult()" class="btn button--primary">📤 分享</button>
-                <button onclick="resetTool()" class="btn button--secondary">🔄 重新查询</button>
+                <!-- 行动建议 -->
+                <section class="result-section" id="actions-section" style="display: none">
+                    <div class="actions-box">
+                        <h3>🎯 行动建议</h3>
+                        <ul class="actions-list" id="calendar-actions-list">
+                            <!-- 动态生成 -->
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- 幸运指南 -->
+                <section class="result-section" id="lucky-section" style="display: none">
+                    <div class="lucky-box">
+                        <h3>🍀 幸运指南</h3>
+                        <div class="lucky-grid">
+                            <div class="lucky-item">
+                                <span class="lucky-label">幸运颜色</span>
+                                <span class="lucky-value" id="lucky-colors">绿色、青色</span>
+                            </div>
+                            <div class="lucky-item">
+                                <span class="lucky-label">吉利方位</span>
+                                <span class="lucky-value" id="lucky-direction">东方</span>
+                            </div>
+                            <div class="lucky-item">
+                                <span class="lucky-label">幸运数字</span>
+                                <span class="lucky-value" id="lucky-numbers">3, 8</span>
+                            </div>
+                            <div class="lucky-item">
+                                <span class="lucky-label">吉时</span>
+                                <span class="lucky-value" id="lucky-time">辰时 (07:00-09:00)</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 注意事项 -->
+                <section class="result-section" id="cautions-section" style="display: none">
+                    <div class="cautions-box">
+                        <h3>⚠️ 注意事项</h3>
+                        <ul class="cautions-list" id="cautions-list">
+                            <!-- 动态生成 -->
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- 财神方位 -->
+                <section class="result-section">
+                    <div class="direction-box">
+                        <h3>💰 财神方位</h3>
+                        <div class="direction-display" id="wealth-direction">
+                            <div class="direction-icon">🧭</div>
+                            <div class="direction-text">正北</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 每日建议 -->
+                <section class="result-section">
+                    <div class="advice-box">
+                        <h3>💡 今日建议</h3>
+                        <p id="daily-advice">今日吉，宜积极行动，把握机会。</p>
+                    </div>
+                </section>
+
+                <!-- 操作按钮 -->
+                <div class="result-actions">
+                    <button onclick="shareResult()" class="btn button--primary">📤 分享</button>
+                    <button onclick="resetTool()" class="btn button--secondary">🔄 重新查询</button>
+                </div>
             </div>
-        </div>
-    </main>
+        </main>
 
-    <footer class="footer">
-        <div class="footer-content">
-            <p>© 2026 星语 - 专业命理测算平台</p>
-            <p class="disclaimer">⚠️ 本工具基于传统黄历算法，仅供参考</p>
-        </div>
-    </footer>
+        <footer class="footer">
+            <div class="footer-content">
+                <p>© 2026 星语 - 专业命理测算平台</p>
+                <p class="disclaimer">⚠️ 本工具基于传统黄历算法，仅供参考</p>
+            </div>
+        </footer>
 
-    <script src="../js/core/error-handler.js"></script>
-    <script src="../js/core/resource-manager.js"></script>
-    <script src="../js/core/core.js"></script>
-    <script src="../js/utils/ui-helpers.js"></script>
-    <script src="../js/utils/common.js"></script>
-    <script src="../js/data/calendar-data.js"></script>
-    <script src="../js/modules/calendar-module.js"></script>
-</body>
+        <!-- Theme module - load first for consistent theming -->
+        <script src="../js/modules/theme-module.js"></script>
+        <script src="../js/core/error-handler.js"></script>
+        <script src="../js/core/resource-manager.js"></script>
+        <script src="../js/core/core.js"></script>
+        <script src="../js/utils/ui-components.js"></script>
+        <script src="../js/utils/ui-helpers.js"></script>
+        <script src="../js/utils/common.js"></script>
+        <script src="../js/data/calendar-data.js"></script>
+        <script src="../js/modules/calendar-module.js"></script>
+        <script src="../js/modules/history-module.js"></script>
+    </body>
 </html>

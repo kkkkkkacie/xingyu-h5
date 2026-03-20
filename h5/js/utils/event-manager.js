@@ -8,7 +8,7 @@
  * @version 1.0.0
  */
 
-(function() {
+(function () {
     'use strict';
 
     // ==================== 配置 ====================
@@ -95,7 +95,7 @@
     function once(element, event, handler, options = false) {
         let remove;
 
-        const onceHandler = function(...args) {
+        const onceHandler = function (...args) {
             handler.apply(this, args);
             if (remove) remove();
         };
@@ -119,7 +119,7 @@
      * });
      */
     function delegate(element, event, selector, handler) {
-        const delegateHandler = function(e) {
+        const delegateHandler = function (e) {
             const target = e.target.closest(selector);
             if (target && element.contains(target)) {
                 handler.call(target, e, target);

@@ -152,7 +152,7 @@
     transform: translateX(-50%);
     width: 80px;
     height: 120px;
-    background: linear-gradient(180deg, #FF6B35 0%, #FF8C42 30%, #FFD93D 70%, transparent 100%);
+    background: linear-gradient(180deg, #ff6b35 0%, #ff8c42 30%, #ffd93d 70%, transparent 100%);
     border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
     opacity: 0;
     transition: opacity var(--transition-normal);
@@ -191,7 +191,7 @@
 
 .prayer-smoke::before,
 .prayer-smoke::after {
-    content: '';
+    content: "";
     position: absolute;
     bottom: 0;
     width: 100%;
@@ -217,7 +217,8 @@
 }
 
 @keyframes smokeParticle {
-    0%, 100% {
+    0%,
+    100% {
         transform: translateX(0) translateY(0) scale(1);
     }
     50% {
@@ -378,8 +379,8 @@
 
 /* 建议 */
 .lot-advice-box {
-    background: linear-gradient(135deg, rgba(76, 175, 80, 0.1), rgba(139, 195, 74, 0.1));
-    border: 2px solid rgba(76, 175, 80, 0.3);
+    background: linear-gradient(135deg, rgba(52, 211, 153, 0.1), rgba(74, 222, 128, 0.1));
+    border: 2px solid rgba(52, 211, 153, 0.3);
     border-radius: var(--radius-xl);
     padding: var(--spacing-lg);
     margin-bottom: var(--spacing-lg);
@@ -388,7 +389,7 @@
 .lot-advice-box h3 {
     font-size: 1.2rem;
     margin-bottom: var(--spacing-md);
-    color: #4CAF50;
+    color: var(--success-color);
 }
 
 .lot-advice {
@@ -424,5 +425,79 @@
 
     .result-actions {
         flex-direction: column;
+    }
+}
+
+/* 详细解读区域 */
+.lot-detail-box {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.08), rgba(236, 72, 153, 0.08));
+    border: 1px solid rgba(139, 92, 246, 0.2);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+}
+
+.lot-detail-box h3 {
+    font-size: 1.2rem;
+    margin-bottom: var(--spacing-md);
+    color: var(--primary-color);
+}
+
+.lot-detail-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.lot-aspect-item {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--text-secondary);
+    padding: var(--spacing-sm);
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: var(--radius-md);
+}
+
+/* 行动指南区域 */
+.lot-actions-box {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.08), rgba(14, 165, 233, 0.08));
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+}
+
+.lot-actions-box h3 {
+    font-size: 1.2rem;
+    margin-bottom: var(--spacing-md);
+    color: var(--info-color);
+}
+
+.lot-actions-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+}
+
+.lot-action-tag {
+    display: inline-block;
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: rgba(59, 130, 246, 0.1);
+    color: var(--info-color);
+    border-radius: var(--radius-lg);
+    font-size: 0.9rem;
+    font-weight: 500;
+    border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+/* 移动端适配 */
+@media (max-width: 480px) {
+    .lot-aspect-item {
+        font-size: 0.9rem;
+    }
+
+    .lot-action-tag {
+        font-size: 0.85rem;
+        padding: 6px 12px;
     }
 }

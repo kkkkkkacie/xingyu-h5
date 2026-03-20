@@ -8,13 +8,7 @@ console.log('='.repeat(60));
 
 // 读取并检查所有JS文件
 const jsDir = path.join(__dirname, 'js');
-const files = [
-    'shared-metadata.js',
-    'ui-helpers.js',
-    'common.js',
-    'fortune-logic.js',
-    'bazi-logic.js'
-];
+const files = ['shared-metadata.js', 'ui-helpers.js', 'common.js', 'fortune-logic.js', 'bazi-logic.js'];
 
 let totalChecks = 0;
 let passedChecks = 0;
@@ -88,7 +82,7 @@ files.forEach(file => {
 });
 
 console.log('\n' + '='.repeat(60));
-console.log(`检查结果: ${passedChecks}/${totalChecks} 通过 (${Math.round(passedChecks/totalChecks*100)}%)`);
+console.log(`检查结果: ${passedChecks}/${totalChecks} 通过 (${Math.round((passedChecks / totalChecks) * 100)}%)`);
 console.log('='.repeat(60));
 
 if (passedChecks === totalChecks) {

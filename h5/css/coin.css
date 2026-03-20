@@ -166,7 +166,56 @@
     height: 150px;
     position: relative;
     transform-style: preserve-3d;
-    transition: transform 2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transition: transform 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    animation: coinToss 1.5s ease-out;
+}
+
+/* 硬币抛掷动画 - 添加上升和下落效果 */
+@keyframes coinToss {
+    0% {
+        transform: translateY(0) rotateY(0deg) scale(1);
+    }
+    15% {
+        transform: translateY(-120px) rotateY(180deg) scale(1.1);
+    }
+    30% {
+        transform: translateY(-180px) rotateY(540deg) scale(1.15);
+    }
+    50% {
+        transform: translateY(-200px) rotateY(900deg) scale(1.2);
+    }
+    70% {
+        transform: translateY(-150px) rotateY(1260deg) scale(1.1);
+    }
+    85% {
+        transform: translateY(-80px) rotateY(1620deg) scale(1.05);
+    }
+    100% {
+        transform: translateY(0) rotateY(var(--final-rotation, 1800deg)) scale(1);
+    }
+}
+
+/* 硬币落地弹跳效果 */
+.coin.landing {
+    animation: coinBounce 0.5s ease-out forwards;
+}
+
+@keyframes coinBounce {
+    0% {
+        transform: translateY(0) scale(1);
+    }
+    30% {
+        transform: translateY(-30px) scale(0.95);
+    }
+    50% {
+        transform: translateY(-15px) scale(0.98);
+    }
+    70% {
+        transform: translateY(-8px) scale(0.99);
+    }
+    100% {
+        transform: translateY(0) scale(1);
+    }
 }
 
 .coin-side {
@@ -182,13 +231,13 @@
 }
 
 .coin-front {
-    background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
-    border: 6px solid #DAA520;
+    background: linear-gradient(135deg, #ffd700 0%, #ffa500 100%);
+    border: 6px solid #daa520;
 }
 
 .coin-back {
-    background: linear-gradient(135deg, #C0C0C0 0%, #A8A8A8 100%);
-    border: 6px solid #9B9B9B;
+    background: linear-gradient(135deg, #c0c0c0 0%, #a8a8a8 100%);
+    border: 6px solid #9b9b9b;
     transform: rotateY(180deg);
 }
 
@@ -203,7 +252,7 @@
 .coin-text {
     font-size: 1.5rem;
     font-weight: 700;
-    color: #5D4037;
+    color: #5d4037;
     text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5);
 }
 
@@ -214,8 +263,13 @@
 }
 
 @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.5; }
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
 }
 
 /* 结果区域 */
@@ -258,19 +312,19 @@
 }
 
 .final-coin.heads {
-    background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
-    border: 6px solid #DAA520;
+    background: linear-gradient(135deg, #ffd700 0%, #ffa500 100%);
+    border: 6px solid #daa520;
 }
 
 .final-coin.tails {
-    background: linear-gradient(135deg, #C0C0C0 0%, #A8A8A8 100%);
-    border: 6px solid #9B9B9B;
+    background: linear-gradient(135deg, #c0c0c0 0%, #a8a8a8 100%);
+    border: 6px solid #9b9b9b;
 }
 
 .final-coin-content {
     font-size: 1.3rem;
     font-weight: 700;
-    color: #5D4037;
+    color: #5d4037;
 }
 
 .result-suggestion {
@@ -304,12 +358,12 @@
 }
 
 .summary-item.heads {
-    border-color: #FFD700;
+    border-color: #ffd700;
     background: rgba(255, 215, 0, 0.1);
 }
 
 .summary-item.tails {
-    border-color: #C0C0C0;
+    border-color: #c0c0c0;
     background: rgba(192, 192, 192, 0.1);
 }
 
@@ -354,12 +408,12 @@
 }
 
 .result-item.heads {
-    border-color: #FFD700;
+    border-color: #ffd700;
     background: rgba(255, 215, 0, 0.1);
 }
 
 .result-item.tails {
-    border-color: #C0C0C0;
+    border-color: #c0c0c0;
     background: rgba(192, 192, 192, 0.1);
 }
 
@@ -456,6 +510,263 @@
     color: var(--primary-color);
 }
 
+/* ============================================
+   增强解读样式 v2.0
+   ============================================ */
+
+/* 解读卡片 */
+.result-suggestion .interpretation-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+    text-align: left;
+}
+
+.interpretation-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-sm);
+    padding-bottom: var(--spacing-sm);
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.interpretation-icon {
+    font-size: 1.5rem;
+}
+
+.interpretation-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    flex: 1;
+}
+
+.interpretation-confidence {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    background: var(--glass-bg);
+    padding: 2px 8px;
+    border-radius: var(--radius-full);
+}
+
+.main-reading {
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* 多维度解读 */
+.aspects-section {
+    margin-bottom: var(--spacing-md);
+    text-align: left;
+}
+
+.aspects-section h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-sm);
+}
+
+.aspects-grid {
+    display: grid;
+    gap: var(--spacing-sm);
+}
+
+.aspect-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-sm);
+    background: var(--glass-bg);
+    border-radius: var(--radius-md);
+    border-left: 3px solid var(--primary-color);
+}
+
+.aspect-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--primary-light);
+}
+
+.aspect-content {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+/* 行动建议 */
+.actions-section {
+    margin-bottom: var(--spacing-md);
+    text-align: left;
+}
+
+.actions-section h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-sm);
+}
+
+.actions-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.actions-list li {
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--glass-bg);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--spacing-xs);
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    position: relative;
+    padding-left: 2rem;
+}
+
+.actions-list li::before {
+    content: "✓";
+    position: absolute;
+    left: var(--spacing-sm);
+    color: var(--success-color, #4caf50);
+    font-weight: bold;
+}
+
+/* 肯定语 */
+.affirmation-section {
+    margin-bottom: var(--spacing-md);
+    text-align: center;
+    padding: var(--spacing-md);
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(244, 114, 182, 0.1));
+    border-radius: var(--radius-lg);
+}
+
+.affirmation-section h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: var(--spacing-sm);
+}
+
+.affirmation-text {
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--text-primary);
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* 提示 */
+.tip-section {
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: rgba(251, 191, 36, 0.1);
+    border-radius: var(--radius-md);
+    border-left: 3px solid var(--accent-color, #fbbf24);
+}
+
+.tip-text {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+/* 多次结果综合解读 */
+.multiple-interpretation {
+    grid-column: 1 / -1;
+    margin-top: var(--spacing-md);
+    padding: var(--spacing-md);
+    background: var(--glass-bg);
+    border-radius: var(--radius-lg);
+    text-align: left;
+}
+
+.verdict-badge {
+    display: inline-block;
+    padding: var(--spacing-xs) var(--spacing-md);
+    border-radius: var(--radius-full);
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: var(--spacing-sm);
+}
+
+.verdict-badge.positive {
+    background: rgba(76, 175, 80, 0.2);
+    color: #4caf50;
+}
+
+.verdict-badge.negative {
+    background: rgba(244, 67, 54, 0.2);
+    color: #f44336;
+}
+
+.verdict-badge.neutral {
+    background: rgba(255, 193, 7, 0.2);
+    color: #ffc107;
+}
+
+.verdict-description {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: var(--spacing-sm);
+}
+
+.verdict-advice {
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    padding: var(--spacing-sm);
+    background: rgba(139, 92, 246, 0.1);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--spacing-sm);
+}
+
+.streak-analysis {
+    font-size: 0.85rem;
+    color: var(--primary-light);
+    font-style: italic;
+    margin-bottom: var(--spacing-sm);
+}
+
+.confidence-bar {
+    height: 8px;
+    background: var(--glass-bg);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+    position: relative;
+}
+
+.confidence-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    border-radius: var(--radius-full);
+    transition: width 0.5s ease;
+}
+
+.confidence-label {
+    position: absolute;
+    right: 0;
+    top: -20px;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+/* 结果项符号 */
+.result-symbol {
+    font-size: 0.8rem;
+}
+
+/* 历史解读标签 */
+.history-interpretation {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
 /* 响应式 */
 @media (max-width: 480px) {
     .coin-types-grid {
@@ -474,5 +785,16 @@
 
     .results-summary {
         grid-template-columns: 1fr;
+    }
+
+    .interpretation-header {
+        flex-wrap: wrap;
+    }
+
+    .interpretation-confidence {
+        order: 3;
+        width: 100%;
+        text-align: center;
+        margin-top: var(--spacing-xs);
     }
 }

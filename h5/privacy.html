@@ -2,6 +2,9 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
+
+    <!-- 安全策略：CSP -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https:; frame-src 'none'; object-src 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>隐私政策 - 星语</title>
     <meta name="description" content="星语隐私政策 - 了解我们如何收集、使用、存储您的个人信息">
@@ -14,6 +17,7 @@
 </head>
 <body>
     <nav class="tool-nav">
+        <button class="theme-nav-btn" onclick="Xingyu.Theme.toggleSelector()" title="切换主题">🎨</button>
         <a href="/">← 返回首页</a>
         <span>隐私政策</span>
     </nav>
@@ -226,5 +230,6 @@
     </footer>
 
     <script src="js/utils/common.js"></script>
+    <script src="js/modules/theme-module.js"></script>
 </body>
 </html>

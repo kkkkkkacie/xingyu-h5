@@ -1,5 +1,5 @@
 /**
- * 黄历查询专属样式
+ * 黄历查询专属样式 v2.0 - 增强版
  */
 
 /* 日期信息头部 */
@@ -30,7 +30,43 @@
     color: var(--text-secondary);
 }
 
-/* 宜忌容器 */
+/* 运势等级横幅 - 使用主题变量 */
+.fortune-banner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-lg);
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-xl);
+    margin-bottom: var(--spacing-lg);
+    text-align: center;
+    background: rgba(251, 191, 36, 0.15);
+    border: 2px solid var(--warning-color);
+    transition: all var(--transition-normal);
+}
+
+.fortune-icon {
+    font-size: 3rem;
+}
+
+.fortune-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+}
+
+.fortune-level {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--warning-color);
+}
+
+.fortune-score {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+/* 宜忌容器 - 使用主题变量 */
 .yiji-container {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -46,13 +82,13 @@
 }
 
 .yi-box {
-    border-color: rgba(76, 175, 80, 0.3);
-    background: rgba(76, 175, 80, 0.05);
+    border-color: rgba(52, 211, 153, 0.3);
+    background: rgba(52, 211, 153, 0.05);
 }
 
 .ji-box {
-    border-color: rgba(244, 67, 54, 0.3);
-    background: rgba(244, 67, 54, 0.05);
+    border-color: rgba(248, 113, 113, 0.3);
+    background: rgba(248, 113, 113, 0.05);
 }
 
 .yiji-box h3 {
@@ -62,11 +98,11 @@
 }
 
 .yi-box h3 {
-    color: #4CAF50;
+    color: var(--success-color);
 }
 
 .ji-box h3 {
-    color: #F44336;
+    color: var(--error-color);
 }
 
 .yiji-list {
@@ -85,13 +121,13 @@
 }
 
 .yi-box .yiji-item {
-    color: #4CAF50;
-    border: 1px solid rgba(76, 175, 80, 0.2);
+    color: var(--success-color);
+    border: 1px solid rgba(52, 211, 153, 0.2);
 }
 
 .ji-box .yiji-item {
-    color: #F44336;
-    border: 1px solid rgba(244, 67, 54, 0.2);
+    color: var(--error-color);
+    border: 1px solid rgba(248, 113, 113, 0.2);
 }
 
 /* 信息网格 */
@@ -121,6 +157,190 @@
     font-size: 1rem;
     font-weight: 600;
     color: var(--text-primary);
+}
+
+/* ============================================
+   增强解读样式 v2.0
+   ============================================ */
+
+/* 详细解读框 */
+.interpretation-box {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+}
+
+.interpretation-box h3 {
+    font-size: 1.2rem;
+    margin-bottom: var(--spacing-md);
+    color: var(--text-primary);
+}
+
+.interpretation-item {
+    padding: var(--spacing-md);
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--spacing-sm);
+}
+
+.interpretation-item.overall {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(236, 72, 153, 0.1));
+    border-left: 4px solid var(--primary-color);
+    margin-bottom: var(--spacing-md);
+}
+
+.interpretation-item.overall .interpretation-text {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.interpretation-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-sm);
+}
+
+.interpretation-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: var(--spacing-xs);
+}
+
+.interpretation-text {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+/* 行动建议框 */
+.actions-box {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+}
+
+.actions-box h3 {
+    font-size: 1.2rem;
+    margin-bottom: var(--spacing-md);
+    color: var(--text-primary);
+}
+
+.actions-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.actions-list li {
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--glass-bg);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--spacing-sm);
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    position: relative;
+    padding-left: 2.5rem;
+    transition: all var(--transition-fast);
+}
+
+.actions-list li:hover {
+    background: var(--bg-card-hover);
+    transform: translateX(5px);
+}
+
+.actions-list li::before {
+    content: "✓";
+    position: absolute;
+    left: var(--spacing-md);
+    color: var(--success-color, #4caf50);
+    font-weight: bold;
+}
+
+/* 幸运指南框 */
+.lucky-box {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(236, 72, 153, 0.1));
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+}
+
+.lucky-box h3 {
+    font-size: 1.2rem;
+    margin-bottom: var(--spacing-md);
+    color: var(--text-primary);
+    text-align: center;
+}
+
+.lucky-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-md);
+}
+
+.lucky-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: var(--spacing-md);
+    background: var(--glass-bg);
+    border-radius: var(--radius-lg);
+}
+
+.lucky-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: var(--spacing-xs);
+}
+
+.lucky-value {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+/* 注意事项框 - 使用主题变量 */
+.cautions-box {
+    background: rgba(251, 191, 36, 0.1);
+    border: 1px solid rgba(251, 191, 36, 0.3);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+    border-left: 4px solid var(--warning-color);
+}
+
+.cautions-box h3 {
+    font-size: 1.2rem;
+    margin-bottom: var(--spacing-md);
+    color: var(--warning-color);
+}
+
+.cautions-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.cautions-list li {
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    position: relative;
+    padding-left: 1.5rem;
+}
+
+.cautions-list li::before {
+    content: "•";
+    position: absolute;
+    left: var(--spacing-sm);
+    color: var(--warning-color);
+    font-weight: bold;
 }
 
 /* 财神方位 */
@@ -153,9 +373,16 @@
 }
 
 @keyframes rotate {
-    0%, 100% { transform: rotate(0deg); }
-    25% { transform: rotate(15deg); }
-    75% { transform: rotate(-15deg); }
+    0%,
+    100% {
+        transform: rotate(0deg);
+    }
+    25% {
+        transform: rotate(15deg);
+    }
+    75% {
+        transform: rotate(-15deg);
+    }
 }
 
 .direction-text {
@@ -208,5 +435,26 @@
     .direction-display {
         flex-direction: column;
         gap: var(--spacing-sm);
+    }
+
+    .fortune-banner {
+        flex-direction: column;
+        gap: var(--spacing-md);
+    }
+
+    .fortune-icon {
+        font-size: 2.5rem;
+    }
+
+    .fortune-level {
+        font-size: 1.5rem;
+    }
+
+    .interpretation-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .lucky-grid {
+        grid-template-columns: 1fr;
     }
 }

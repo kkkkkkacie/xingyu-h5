@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+
+    <!-- 安全策略：CSP -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https:; frame-src 'none'; object-src 'none'">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>登录 - 星语H5</title>
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/mobile.css">
+    <style>
+        .login-page { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: var(--spacing-xl); }
+        .login-header { text-align: center; margin-bottom: var(--spacing-2xl); }
+        .logo { font-size: 4rem; margin-bottom: var(--spacing-md); }
+        .login-header h1 { font-size: 1.8rem; color: var(--text-primary); margin-bottom: var(--spacing-sm); }
+        .login-header p { color: var(--text-secondary); font-size: 0.95rem; }
+        .login-form { background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: var(--radius-xl); padding: var(--spacing-xl); margin-bottom: var(--spacing-xl); }
+        .form-group { margin-bottom: var(--spacing-lg); }
+        .form-group label { display: block; font-size: 0.9rem; color: var(--text-secondary); margin-bottom: var(--spacing-sm); }
+        .form-group input { width: 100%; padding: var(--spacing-md); background: var(--bg-card); border: 1px solid var(--glass-border); border-radius: var(--radius-lg); color: var(--text-primary); font-size: 1rem; transition: all var(--transition-fast); }
+        .form-group input:focus { outline: none; border-color: var(--primary-color); }
+        .form-group input::placeholder { color: var(--text-muted); }
+        .form-options { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--spacing-lg); }
+        .remember-me { display: flex; align-items: center; gap: var(--spacing-sm); font-size: 0.85rem; color: var(--text-secondary); }
+        .forgot-password { font-size: 0.85rem; color: var(--primary-color); text-decoration: none; }
+        .login-btn { width: 100%; padding: var(--spacing-lg); background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); border: none; border-radius: var(--radius-xl); color: white; font-size: 1.1rem; font-weight: 700; cursor: pointer; transition: all var(--transition-normal); margin-bottom: var(--spacing-lg); }
+        .login-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4); }
+        .login-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+        .divider { display: flex; align-items: center; margin: var(--spacing-xl) 0; }
+        .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--glass-border); }
+        .divider span { padding: 0 var(--spacing-md); color: var(--text-muted); font-size: 0.85rem; }
+        .social-login { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--spacing-md); }
+        .social-btn { display: flex; align-items: center; justify-content: center; gap: var(--spacing-sm); padding: var(--spacing-md); background: var(--bg-card); border: 1px solid var(--glass-border); border-radius: var(--radius-lg); color: var(--text-primary); font-size: 0.95rem; cursor: pointer; transition: all var(--transition-fast); }
+        .social-btn:hover { background: var(--bg-card-hover); border-color: var(--primary-color); }
+        .social-btn .icon { font-size: 1.2rem; }
+        .social-btn.wechat { border-color: #07C160; }
+        .social-btn.wechat:hover { background: rgba(7, 193, 96, 0.1); }
+        .register-link { text-align: center; margin-top: var(--spacing-xl); }
+        .register-link a { color: var(--primary-color); text-decoration: none; }
+        .toast { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(0, 0, 0, 0.8); color: white; padding: var(--spacing-md) var(--spacing-xl); border-radius: var(--radius-lg); font-size: 0.95rem; z-index: 1000; opacity: 0; transition: opacity var(--transition-normal); }
+        .toast.show { opacity: 1; }
+    </style>
+</head>
+<body>
+    <div class="container login-page">
+        <div class="login-header">
+            <div class="logo">🌟</div>
+            <h1>欢迎回到星语</h1>
+            <p>登录后解锁更多精彩功能</p>
+        </div>
+
+        <form class="login-form" onsubmit="handleLogin(event)">
+            <div class="form-group">
+                <label>手机号/邮箱</label>
+                <input type="text" id="username" placeholder="请输入手机号或邮箱" required>
+            </div>
+            <div class="form-group">
+                <label>密码</label>
+                <input type="password" id="password" placeholder="请输入密码" required>
+            </div>
+            <div class="form-options">
+                <label class="remember-me">
+                    <input type="checkbox" id="remember">
+                    <span>记住我</span>
+                </label>
+                <a href="#" class="forgot-password" onclick="showResetPassword()">忘记密码?</a>
+            </div>
+            <button type="submit" class="login-btn" id="loginBtn">登 录</button>
+        </form>
+
+        <div class="divider"><span>其他登录方式</span></div>
+
+        <div class="social-login">
+            <button class="social-btn wechat" onclick="wechatLogin()">
+                <span class="icon">💬</span>
+                <span>微信登录</span>
+            </button>
+            <button class="social-btn" onclick="qqLogin()">
+                <span class="icon">🐧</span>
+                <span>QQ登录</span>
+            </button>
+        </div>
+
+        <div class="register-link">
+            还没有账号? <a href="register.html">立即注册</a>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="js/core/core.js"></script>
+    <script src="js/modules/theme-module.js"></script>
+    <script>
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2000);
+        }
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            const btn = document.getElementById('loginBtn');
+            btn.disabled = true;
+            btn.textContent = '登录中...';
+
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            try {
+                // 模拟API调用
+                await new Promise(resolve => setTimeout(resolve, 1000));
+
+                // 演示：直接跳转
+                showToast('登录成功');
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1000);
+
+            } catch (error) {
+                showToast('登录失败，请检查账号密码');
+                btn.disabled = false;
+                btn.textContent = '登 录';
+            }
+        }
+
+        function wechatLogin() {
+            // 获取微信授权URL
+            const appId = 'YOUR_WECHAT_APP_ID';
+            const redirectUri = encodeURIComponent(window.location.origin + '/callback.html?type=wechat');
+            const state = Math.random().toString(36).substring(7);
+
+            // 保存state用于验证
+            localStorage.setItem('oauth_state', state);
+
+            // 跳转到微信授权页面
+            const authUrl = `https://open.weixin.qq.com/connect/oauth2/authorize?appid=${appId}&redirect_uri=${redirectUri}&response_type=code&scope=snsapi_userinfo&state=${state}#wechat_redirect`;
+
+            showToast('正在跳转到微信授权...');
+            // window.location.href = authUrl;
+
+            // 演示：模拟登录成功
+            setTimeout(() => {
+                showToast('微信登录成功');
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1000);
+            }, 1500);
+        }
+
+        function qqLogin() {
+            showToast('QQ登录开发中...');
+        }
+
+        function showResetPassword() {
+            // 跳转到密码重置页面
+            window.location.href = 'reset-password.html';
+        }
+    </script>
+</body>
+</html>

@@ -38,12 +38,12 @@
 
 .status-btn:hover {
     transform: translateY(-4px);
-    border-color: #FF6B9D;
+    border-color: #ff6b9d;
     box-shadow: 0 8px 20px rgba(255, 107, 157, 0.3);
 }
 
 .status-btn.active {
-    border-color: #FF6B9D;
+    border-color: #ff6b9d;
     background: rgba(255, 107, 157, 0.1);
 }
 
@@ -108,7 +108,7 @@
 
 .input:focus {
     outline: none;
-    border-color: #FF6B9D;
+    border-color: #ff6b9d;
 }
 
 .gender-buttons {
@@ -129,20 +129,20 @@
 }
 
 .gender-btn:hover {
-    border-color: #FF6B9D;
+    border-color: #ff6b9d;
 }
 
 .gender-btn.active {
-    background: #FF6B9D;
+    background: #ff6b9d;
     color: white;
-    border-color: #FF6B9D;
+    border-color: #ff6b9d;
 }
 
 .button--large {
     width: 100%;
     padding: var(--spacing-md);
     font-size: 1.1rem;
-    background: linear-gradient(135deg, #FF6B9D, #FF4081);
+    background: linear-gradient(135deg, #ff6b9d, #ff4081);
 }
 
 /* 加载动画区域 */
@@ -187,7 +187,7 @@
     position: absolute;
     width: 20px;
     height: 20px;
-    background: radial-gradient(circle, #FFC0CB 0%, #FF69B4 100%);
+    background: radial-gradient(circle, #ffc0cb 0%, #ff69b4 100%);
     border-radius: 50% 0 50% 50%;
     opacity: 0;
 }
@@ -251,8 +251,13 @@
 }
 
 @keyframes textPulse {
-    0%, 100% { opacity: 0.5; }
-    50% { opacity: 1; }
+    0%,
+    100% {
+        opacity: 0.5;
+    }
+    50% {
+        opacity: 1;
+    }
 }
 
 /* 运势结果区域 */
@@ -297,13 +302,13 @@
     font-size: 1.5rem;
     font-weight: 700;
     margin-bottom: var(--spacing-sm);
-    color: #FF1493;
+    color: #ff1493;
 }
 
 .result-score {
     font-size: 2.5rem;
     font-weight: 700;
-    background: linear-gradient(135deg, #FF6B9D, #FF4081);
+    background: linear-gradient(135deg, #ff6b9d, #ff4081);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -321,7 +326,7 @@
 .poem-box h3 {
     font-size: 1.2rem;
     margin-bottom: var(--spacing-md);
-    color: #FF6B9D;
+    color: #ff6b9d;
 }
 
 .poem-text {
@@ -371,29 +376,29 @@
 }
 
 .detail-item.direction {
-    border-color: #2196F3;
+    border-color: #2196f3;
     background: rgba(33, 150, 243, 0.05);
 }
 
 .detail-item.color {
-    border-color: #FF69B4;
+    border-color: #ff69b4;
     background: rgba(255, 105, 180, 0.05);
 }
 
 .detail-item.zodiac {
-    border-color: #FFD700;
+    border-color: #ffd700;
     background: rgba(255, 215, 0, 0.05);
 }
 
 .detail-item.chinese-zodiac {
-    border-color: #FF5722;
+    border-color: #ff5722;
     background: rgba(255, 87, 34, 0.05);
 }
 
 /* 运势建议 */
 .advice-box {
-    background: linear-gradient(135deg, rgba(76, 175, 80, 0.1), rgba(139, 195, 74, 0.1));
-    border: 2px solid rgba(76, 175, 80, 0.3);
+    background: linear-gradient(135deg, rgba(255, 182, 193, 0.15) 0%, rgba(255, 105, 180, 0.1) 100%);
+    border: 2px solid rgba(255, 105, 180, 0.3);
     border-radius: var(--radius-xl);
     padding: var(--spacing-lg);
     margin-bottom: var(--spacing-lg);
@@ -402,13 +407,38 @@
 .advice-box h3 {
     font-size: 1.2rem;
     margin-bottom: var(--spacing-md);
-    color: #4CAF50;
+    color: #ff69b4;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
 }
 
 .advice-text {
     font-size: 1rem;
-    line-height: 1.8;
-    color: var(--text-secondary);
+    line-height: 1.9;
+    color: var(--text-primary);
+    white-space: pre-line;
+}
+
+/* 建议内容分段 */
+.advice-text p {
+    margin-bottom: 0.75rem;
+}
+
+.advice-direction {
+    margin-top: 1rem;
+    padding: 0.75rem 1rem;
+    background: rgba(33, 150, 243, 0.1);
+    border-left: 3px solid #2196f3;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.advice-wuxing {
+    margin-top: 0.75rem;
+    padding: 0.75rem 1rem;
+    background: rgba(156, 39, 176, 0.1);
+    border-left: 3px solid #9c27b0;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
 }
 
 /* 操作按钮 */
@@ -458,7 +488,7 @@
 }
 
 .tips-list li::before {
-    content: '🌸';
+    content: "🌸";
     position: absolute;
     left: 0;
 }

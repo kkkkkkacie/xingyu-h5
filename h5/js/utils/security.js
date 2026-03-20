@@ -7,7 +7,7 @@
  * @version 2.0.0
  */
 
-(function() {
+(function () {
     'use strict';
 
     // ==================== 配置 ====================
@@ -306,7 +306,7 @@
         if (r.pattern && !r.pattern.test(input)) {
             errors.push(r.patternError || '输入格式不正确');
         }
-        if (r.forbidden && r.forbidden.some(function(str) { return input.includes(str); })) {
+        if (r.forbidden && r.forbidden.some(function (str) { return input.includes(str); })) {
             errors.push('输入包含禁止的内容');
         }
 
@@ -323,7 +323,7 @@
             /<iframe/i, /<object/i, /<embed/i,
             /eval\s*\(/i, /expression\s*\(/i
         ];
-        return patterns.some(function(p) { return p.test(str); });
+        return patterns.some(function (p) { return p.test(str); });
     }
 
     // ==================== 数据加密（简单混淆） ====================

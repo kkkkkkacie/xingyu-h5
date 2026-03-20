@@ -3,12 +3,20 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.core.config import settings
 from app.core.database import engine, Base
 from app.core.errors import setup_error_handlers
-from app.core.cache import cache_manager
+from app.core.cache import cache
 from app.core.logging import setup_logging
 from app.core.monitoring import PerformanceMonitorMiddleware, RequestLoggingMiddleware
 from app.core.security import SecurityHeadersMiddleware, RateLimitMiddleware
-from app.api import auth, astrolabe, daily, explanation, ai, marriage, weekly, share, checkin, level, tarot, zodiac, chinese_zodiac, blood_type
+from app.middleware.validation import InputValidationMiddleware
+from app.api import auth, astrolabe, daily, explanation, ai, marriage, weekly, share, checkin, level, tarot, zodiac, chinese_zodiac, blood_type, health
 from app.api import settings as user_settings
+
+# 导入新增的API模块
+try:
+    from app.api import payments, oauth, password, vip
+    HAS_NEW_MODULES = True
+except ImportError:
+    HAS_NEW_MODULES = False
 
 # 初始化日志系统
 setup_logging()
@@ -32,6 +40,9 @@ setup_error_handlers(app)
 app.add_middleware(SecurityHeadersMiddleware)
 app.add_middleware(RateLimitMiddleware, max_requests=100, window_seconds=60)
 
+# 添加输入验证中间件
+app.add_middleware(InputValidationMiddleware)
+
 # 添加监控中间件
 app.add_middleware(PerformanceMonitorMiddleware)
 app.add_middleware(RequestLoggingMiddleware)
@@ -49,7 +60,7 @@ app.add_middleware(
 @app.on_event("startup")
 async def startup_event():
     """应用启动时初始化"""
-    cache_manager.init_redis()
+    cache.init_redis()
     print("✅ 星语App API 已启动")
 
 # 注册路由
@@ -139,6 +150,36 @@ app.include_router(
     tags=["血型运势"]
 )
 
+# 注册新增的路由（如果模块存在）
+if HAS_NEW_MODULES:
+    app.include_router(
+        payments.router,
+        prefix=f"{settings.API_V1_STR}/payments",
+        tags=["支付"]
+    )
+
+    app.include_router(
+        oauth.router,
+        prefix=f"{settings.API_V1_STR}/oauth",
+        tags=["第三方登录"]
+    )
+
+    app.include_router(
+        password.router,
+        prefix=f"{settings.API_V1_STR}",
+        tags=["密码管理"]
+    )
+
+    app.include_router(
+        vip.router,
+        prefix=f"{settings.API_V1_STR}",
+        tags=["VIP会员"]
+    )
+
+# 注册健康检查路由（无需API前缀）
+app.include_router(health.router)
+
+
 @app.get("/")
 def read_root():
     return {
@@ -146,8 +187,3 @@ def read_root():
         "version": settings.VERSION,
         "docs": "/docs"
     }
-
-
-@app.get("/health")
-def health_check():
-    return {"status": "healthy"}

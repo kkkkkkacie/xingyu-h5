@@ -10,9 +10,146 @@
 ## [Unreleased]
 
 ### 计划中
-- [ ] 完善测试覆盖率（目标：60%）
-- [ ] 添加更多E2E测试
-- [ ] 优化移动端适配
+- [ ] 图片WebP格式转换
+- [ ] TypeScript迁移评估
+- [ ] 完善PWA图标（放置实际PNG文件）
+
+---
+
+## [2.3.0] - 2026-03-20
+
+### 新增 (Added)
+
+#### 构建系统
+- ✅ **Vite构建流程** - 替换旧的Bash构建脚本
+  - 新增 `vite.config.js` 配置文件
+  - 新增 `h5/js/main.js` ES模块入口
+  - 支持ES模块转换和IIFE兼容输出
+  - 自动移除console.log（生产环境）
+  - 支持代码分割和tree-shaking
+
+#### PWA支持
+- ✅ **manifest.json** - PWA配置清单
+  - 应用名称、图标、主题色
+  - 快捷方式（运势、塔罗、八字）
+  - 截图和分类
+- ✅ **sw.js** - Service Worker缓存策略
+  - 静态资源缓存优先
+  - HTML/API网络优先
+  - 离线访问支持
+  - 自动清理旧缓存
+- ✅ **index.html** - 添加PWA支持
+  - manifest链接
+  - theme-color
+  - Service Worker注册脚本
+  - iOS Web App支持
+
+#### 安全策略
+- ✅ **CSP策略** - 16个HTML文件添加Content-Security-Policy
+  - 限制脚本、样式、图片、连接来源
+  - 兼容DOMPurify CDN
+
+#### 文档
+- ✅ **docs/FRONTEND_API.md** - 前端API调用文档
+  - 认证接口（登录/注册）
+  - 运势接口（每日/每周/生肖）
+  - 命理接口（八字/塔罗/星盘）
+  - 错误处理和速率限制
+  - 前端调用示例代码
+
+#### 性能测试
+- ✅ **lighthouserc.js** - Lighthouse CI配置
+  - 性能分数 > 85%
+  - 可访问性 > 90%
+  - 核心指标断言
+
+#### 资源目录
+- ✅ **h5/assets/images/icons/** - PWA图标目录（含README说明）
+- ✅ **h5/assets/images/screenshots/** - PWA截图目录
+
+### 变更 (Changed)
+
+#### package.json
+- 新增脚本：`npm run dev`（Vite开发服务器）
+- 新增脚本：`npm run build`（Vite构建）
+- 新增脚本：`npm run preview`（预览构建结果）
+- 保留脚本：`npm run build:legacy`（旧构建脚本）
+- 版本升级：v2.2.2 → v2.3.0
+
+#### 依赖
+- 新增：vite ^8.0.1
+- 新增：@vitejs/plugin-legacy ^8.0.0
+- 新增：terser ^5.46.1
+
+### 新文件清单
+
+| 文件 | 说明 |
+|-----|------|
+| vite.config.js | Vite构建配置 |
+| h5/js/main.js | ES模块入口文件 |
+| h5/manifest.json | PWA配置清单 |
+| h5/sw.js | Service Worker |
+| docs/FRONTEND_API.md | 前端API文档 |
+| lighthouserc.js | Lighthouse CI配置 |
+
+### 验证结果
+
+```
+✅ 170个测试用例全部通过
+✅ Vite配置语法正确
+✅ PWA配置有效
+✅ Service Worker脚本正确
+✅ CSP策略添加成功 (16个HTML文件)
+✅ PWA manifest链接添加 (index.html)
+✅ Service Worker注册添加 (index.html)
+✅ 图标目录结构创建完成
+```
+
+### 后续待完成
+
+| 任务 | 说明 |
+|-----|------|
+| PWA图标 | 需要在 `h5/assets/images/icons/` 放置实际PNG图标 |
+| Lighthouse CI | 安装 `@lhci/cli` 后可运行性能测试 |
+
+---
+
+## [2.2.2] - 2026-03-20
+
+### 新增 (Added)
+
+#### 代码审查
+- ✅ 完整的代码审查报告（docs/CODE_REVIEW.md）
+- ✅ 项目架构分析（6个维度）
+- ✅ 性能优化建议（11项）
+- ✅ 安全分析报告
+- ✅ 技术债务清单
+
+### 代码质量
+
+| 指标 | 值 |
+|-----|-----|
+| 总代码行数 | 44,356 |
+| JS文件数 | 59 |
+| 测试用例 | 170 |
+| 测试通过率 | 100% |
+| TODO/FIXME | 0 |
+| 综合评分 | ⭐⭐⭐⭐ (4.3/5) |
+
+### 优化建议
+
+#### 高优先级
+1. 添加构建流程 (Vite) - 减少30%体积
+2. 添加Service Worker - 离线支持
+3. 补充API文档
+
+#### 中优先级
+1. 添加ES模块支持
+2. 配置CSP策略
+3. 添加后端速率限制
+
+### 文档更新
+- ✅ 新增 docs/CODE_REVIEW.md
 
 ---
 

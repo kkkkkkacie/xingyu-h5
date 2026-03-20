@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+
+    <!-- 安全策略：CSP -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https:; frame-src 'none'; object-src 'none'">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>VIP会员 - 星语H5</title>
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/mobile.css">
+    <style>
+        .vip-page { padding: var(--spacing-lg); }
+        .vip-header { text-align: center; margin-bottom: var(--spacing-xl); }
+        .vip-header h1 { font-size: 1.8rem; background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: var(--spacing-sm); }
+        .vip-header p { color: var(--text-secondary); }
+        .current-vip { background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: var(--radius-xl); padding: var(--spacing-lg); margin-bottom: var(--spacing-xl); display: flex; align-items: center; gap: var(--spacing-md); }
+        .vip-icon { font-size: 3rem; }
+        .vip-info { flex: 1; }
+        .vip-info h3 { font-size: 1.2rem; color: var(--text-primary); margin-bottom: var(--spacing-xs); }
+        .vip-info p { font-size: 0.9rem; color: var(--text-secondary); }
+        .products-grid { display: grid; gap: var(--spacing-md); margin-bottom: var(--spacing-xl); }
+        .product-card { background: var(--glass-bg); border: 2px solid var(--glass-border); border-radius: var(--radius-xl); padding: var(--spacing-lg); cursor: pointer; transition: all var(--transition-normal); position: relative; overflow: hidden; }
+        .product-card:hover { border-color: var(--primary-color); transform: translateY(-2px); }
+        .product-card.selected { border-color: var(--primary-color); background: rgba(99, 102, 241, 0.1); }
+        .product-badge { position: absolute; top: 12px; right: 12px; background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); color: white; font-size: 0.75rem; padding: 4px 10px; border-radius: var(--radius-full); }
+        .product-name { font-size: 1.1rem; font-weight: 700; color: var(--text-primary); margin-bottom: var(--spacing-xs); }
+        .product-desc { font-size: 0.85rem; color: var(--text-secondary); margin-bottom: var(--spacing-md); }
+        .product-price { display: flex; align-items: baseline; gap: var(--spacing-sm); }
+        .price-current { font-size: 1.5rem; font-weight: 700; color: var(--primary-color); }
+        .price-original { font-size: 0.9rem; color: var(--text-muted); text-decoration: line-through; }
+        .product-features { margin-top: var(--spacing-md); padding-top: var(--spacing-md); border-top: 1px solid var(--glass-border); }
+        .feature-item { display: flex; align-items: center; gap: var(--spacing-sm); font-size: 0.85rem; color: var(--text-secondary); margin-bottom: var(--spacing-xs); }
+        .feature-item::before { content: '✓'; color: var(--success-color); font-weight: bold; }
+        .payment-methods { margin-bottom: var(--spacing-xl); }
+        .payment-methods h3 { font-size: 1rem; color: var(--text-primary); margin-bottom: var(--spacing-md); }
+        .payment-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--spacing-md); }
+        .payment-option { background: var(--glass-bg); border: 2px solid var(--glass-border); border-radius: var(--radius-lg); padding: var(--spacing-md); text-align: center; cursor: pointer; transition: all var(--transition-fast); }
+        .payment-option:hover { border-color: var(--primary-color); }
+        .payment-option.selected { border-color: var(--primary-color); background: rgba(99, 102, 241, 0.1); }
+        .payment-option .icon { font-size: 2rem; margin-bottom: var(--spacing-xs); }
+        .payment-option .name { font-size: 0.9rem; color: var(--text-primary); }
+        .pay-btn { width: 100%; padding: var(--spacing-lg); background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); border: none; border-radius: var(--radius-xl); color: white; font-size: 1.1rem; font-weight: 700; cursor: pointer; transition: all var(--transition-normal); box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4); }
+        .pay-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5); }
+        .pay-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+        .benefits-section { margin-top: var(--spacing-2xl); }
+        .benefits-section h3 { font-size: 1.2rem; color: var(--text-primary); margin-bottom: var(--spacing-lg); text-align: center; }
+        .benefits-list { display: grid; gap: var(--spacing-md); }
+        .benefit-item { background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: var(--radius-lg); padding: var(--spacing-md); display: flex; align-items: center; gap: var(--spacing-md); }
+        .benefit-icon { font-size: 1.5rem; }
+        .benefit-text { font-size: 0.9rem; color: var(--text-secondary); }
+    </style>
+</head>
+<body>
+    <nav class="tool-nav">
+        <a href="index.html" class="back-btn">← 返回</a>
+        <h1>VIP会员</h1>
+        <button class="theme-btn" onclick="Xingyu.Theme.toggleSelector()">🎨</button>
+    </nav>
+
+    <div class="container vip-page">
+        <!-- 当前VIP状态 -->
+        <div class="current-vip">
+            <div class="vip-icon">👑</div>
+            <div class="vip-info">
+                <h3 id="vipStatus">普通用户</h3>
+                <p id="vipExpire">开通VIP享受更多特权</p>
+            </div>
+        </div>
+
+        <!-- VIP套餐 -->
+        <div class="products-grid">
+            <div class="product-card" data-type="vip_monthly" onclick="selectProduct(this)">
+                <span class="product-badge">首月特惠</span>
+                <div class="product-name">VIP月卡</div>
+                <div class="product-desc">30天会员特权</div>
+                <div class="product-price">
+                    <span class="price-current">¥18</span>
+                    <span class="price-original">¥25</span>
+                </div>
+                <div class="product-features">
+                    <div class="feature-item">每日3次免费测算</div>
+                    <div class="feature-item">历史记录保留7天</div>
+                    <div class="feature-item">专属客服支持</div>
+                </div>
+            </div>
+
+            <div class="product-card" data-type="vip_quarterly" onclick="selectProduct(this)">
+                <span class="product-badge">省¥27</span>
+                <div class="product-name">VIP季卡</div>
+                <div class="product-desc">90天会员特权</div>
+                <div class="product-price">
+                    <span class="price-current">¥48</span>
+                    <span class="price-original">¥75</span>
+                </div>
+                <div class="product-features">
+                    <div class="feature-item">每日5次免费测算</div>
+                    <div class="feature-item">高级功能解锁</div>
+                    <div class="feature-item">历史记录永久保留</div>
+                    <div class="feature-item">每月1次专家解读</div>
+                </div>
+            </div>
+
+            <div class="product-card selected" data-type="vip_yearly" onclick="selectProduct(this)">
+                <span class="product-badge">最划算</span>
+                <div class="product-name">VIP年卡</div>
+                <div class="product-desc">365天会员特权</div>
+                <div class="product-price">
+                    <span class="price-current">¥158</span>
+                    <span class="price-original">¥300</span>
+                </div>
+                <div class="product-features">
+                    <div class="feature-item">每日10次免费测算</div>
+                    <div class="feature-item">全部功能解锁</div>
+                    <div class="feature-item">VIP专属客服</div>
+                    <div class="feature-item">每月3次专家解读</div>
+                    <div class="feature-item">优先体验新功能</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 支付方式 -->
+        <div class="payment-methods">
+            <h3>选择支付方式</h3>
+            <div class="payment-options">
+                <div class="payment-option selected" data-method="wechat" onclick="selectPayment(this)">
+                    <div class="icon">💬</div>
+                    <div class="name">微信支付</div>
+                </div>
+                <div class="payment-option" data-method="alipay" onclick="selectPayment(this)">
+                    <div class="icon">💳</div>
+                    <div class="name">支付宝</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 支付按钮 -->
+        <button class="pay-btn" id="payBtn" onclick="handlePay()">立即开通 ¥158</button>
+
+        <!-- VIP权益说明 -->
+        <div class="benefits-section">
+            <h3>VIP专属权益</h3>
+            <div class="benefits-list">
+                <div class="benefit-item">
+                    <span class="benefit-icon">🔮</span>
+                    <span class="benefit-text">无限次数高级测算，解锁全部命理工具</span>
+                </div>
+                <div class="benefit-item">
+                    <span class="benefit-icon">📊</span>
+                    <span class="benefit-text">专业详细解读报告，深度分析运势走向</span>
+                </div>
+                <div class="benefit-item">
+                    <span class="benefit-icon">📚</span>
+                    <span class="benefit-text">历史记录永久保存，随时回顾查阅</span>
+                </div>
+                <div class="benefit-item">
+                    <span class="benefit-icon">🎧</span>
+                    <span class="benefit-text">VIP专属客服，优先响应解答</span>
+                </div>
+                <div class="benefit-item">
+                    <span class="benefit-icon">🎁</span>
+                    <span class="benefit-text">每月专家解读次数，一对一指导</span>
+                </div>
+                <div class="benefit-item">
+                    <span class="benefit-icon">🚀</span>
+                    <span class="benefit-text">优先体验新功能，抢先使用新工具</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/core/core.js"></script>
+    <script src="js/modules/theme-module.js"></script>
+    <script>
+        let selectedProduct = 'vip_yearly';
+        let selectedPayment = 'wechat';
+        const prices = {
+            vip_monthly: { price: 18, name: 'VIP月卡' },
+            vip_quarterly: { price: 48, name: 'VIP季卡' },
+            vip_yearly: { price: 158, name: 'VIP年卡' }
+        };
+
+        function selectProduct(el) {
+            document.querySelectorAll('.product-card').forEach(card => card.classList.remove('selected'));
+            el.classList.add('selected');
+            selectedProduct = el.dataset.type;
+            updatePayButton();
+        }
+
+        function selectPayment(el) {
+            document.querySelectorAll('.payment-option').forEach(opt => opt.classList.remove('selected'));
+            el.classList.add('selected');
+            selectedPayment = el.dataset.method;
+        }
+
+        function updatePayButton() {
+            const info = prices[selectedProduct];
+            document.getElementById('payBtn').textContent = `立即开通 ¥${info.price}`;
+        }
+
+        async function handlePay() {
+            const btn = document.getElementById('payBtn');
+            btn.disabled = true;
+            btn.textContent = '正在创建订单...';
+
+            try {
+                // 模拟API调用
+                await new Promise(resolve => setTimeout(resolve, 1000));
+
+                // 这里应该调用后端API创建订单
+                // const response = await fetch('/api/v1/payments/create', {
+                //     method: 'POST',
+                //     headers: { 'Content-Type': 'application/json' },
+                //     body: JSON.stringify({
+                //         product_type: selectedProduct,
+                //         payment_method: selectedPayment
+                //     })
+                // });
+
+                // 演示：显示支付中
+                alert(`即将跳转到${selectedPayment === 'wechat' ? '微信' : '支付宝'}支付\n\n商品: ${prices[selectedProduct].name}\n金额: ¥${prices[selectedProduct].price}`);
+
+            } catch (error) {
+                alert('支付失败，请重试');
+            } finally {
+                btn.disabled = false;
+                updatePayButton();
+            }
+        }
+
+        // 加载用户VIP信息
+        async function loadVipInfo() {
+            // 模拟加载
+            // const user = await Xingyu.Core.getUser();
+            // if (user.vip_level > 0) {
+            //     document.getElementById('vipStatus').textContent = 'VIP会员';
+            //     document.getElementById('vipExpire').textContent = `有效期至: ${user.vip_expires_at}`;
+            // }
+        }
+
+        // 初始化
+        loadVipInfo();
+    </script>
+</body>
+</html>

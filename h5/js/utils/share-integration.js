@@ -4,7 +4,7 @@
  * 使用方法：在HTML中引入此脚本，配置页面类型和结果获取函数
  */
 
-(function(window) {
+(function (window) {
     'use strict';
 
     // ========== 页面配置 ==========

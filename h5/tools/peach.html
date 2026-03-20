@@ -1,155 +1,167 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>桃花运势 - 星语</title>
-    <meta name="description" content="查看您的桃花运势，包括桃花方位、颜色、评分等分析">
+    <head>
+        <meta charset="UTF-8" />
 
-    <!-- 样式 -->
-    <link rel="stylesheet" href="../css/variables.css">
-    <link rel="stylesheet" href="../css/common.css">
-    <link rel="stylesheet" href="../css/peach.css">
-    <link rel="stylesheet" href="../css/mobile.css">
-</head>
-<body>
-    <!-- 头部导航 -->
-    <header class="tool-header">
-        <a href="/" class="back-btn">← 返回</a>
-        <h1 class="tool-title">🌸 桃花运势</h1>
-    </header>
+        <!-- 安全策略：CSP -->
+        <meta
+            http-equiv="Content-Security-Policy"
+            content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https:; frame-src 'none'; object-src 'none'"
+        />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+        <title>桃花运势 - 星语</title>
+        <meta name="description" content="查看您的桃花运势，包括桃花方位、颜色、评分等分析" />
 
-    <!-- 主内容 -->
-    <main class="tool-main">
-        <!-- 用户信息输入 -->
-        <section class="user-input-section">
-            <div class="input-card">
-                <h3 class="input-title">🌸 输入您的基本信息</h3>
+        <!-- 样式 -->
+        <link rel="stylesheet" href="../css/variables.css" />
+        <link rel="stylesheet" href="../css/common.css" />
+        <link rel="stylesheet" href="../css/peach.css" />
+        <link rel="stylesheet" href="../css/theme-selector.css" />
+        <link rel="stylesheet" href="../css/mobile.css" />
+    </head>
+    <body>
+        <nav class="tool-nav">
+            <button class="theme-nav-btn" onclick="Xingyu.Theme.toggleSelector()" title="切换主题">🎨</button>
+            <a href="/">← 返回首页</a>
+            <span>桃花运势</span>
+        </nav>
 
-                <div class="input-group">
-                    <label for="birth-date">生日</label>
-                    <input type="date" id="birth-date" class="input">
-                </div>
+        <!-- 主内容 -->
+        <main class="tool-main">
+            <!-- 用户信息输入 -->
+            <section class="user-input-section">
+                <div class="input-card">
+                    <h3 class="input-title">🌸 输入您的基本信息</h3>
 
-                <div class="input-group">
-                    <label>性别</label>
-                    <div class="gender-buttons">
-                        <button class="gender-btn active" data-gender="女">♀ 女性</button>
-                        <button class="gender-btn" data-gender="男">♂ 男性</button>
+                    <div class="input-group">
+                        <label for="birth-date">生日</label>
+                        <input type="date" id="birth-date" class="input" />
                     </div>
-                </div>
 
-                <button id="check-fortune-btn" class="btn button--primary button--large">
-                    🌸 查看桃花运势
-                </button>
-            </div>
-        </section>
-
-        <!-- 加载动画 -->
-        <section class="loading-section" style="display: none;">
-            <div class="peach-animation">
-                <div class="peach-blossom"></div>
-                <div class="petal petal-1"></div>
-                <div class="petal petal-2"></div>
-                <div class="petal petal-3"></div>
-                <div class="petal petal-4"></div>
-                <div class="petal petal-5"></div>
-                <div class="loading-text">正在分析桃花运势...</div>
-            </div>
-        </section>
-
-        <!-- 运势结果 -->
-        <section class="fortune-result-section" style="display: none;">
-            <div class="result-card">
-                <!-- 结果头部 -->
-                <div class="result-header">
-                    <div class="result-level-icon" id="result-level-icon">🌸🌸🌸</div>
-                    <div class="result-level-name" id="result-level-name">桃花盛开</div>
-                    <div class="result-score" id="result-score">95分</div>
-                </div>
-
-                <!-- 桃花诗句 -->
-                <div class="poem-box">
-                    <h3>📜 桃花诗句</h3>
-                    <p class="poem-text" id="poem-text"></p>
-                </div>
-
-                <!-- 运势详情 -->
-                <div class="fortune-details">
-                    <!-- 方位 -->
-                    <div class="detail-item direction">
-                        <div class="detail-icon">🧭</div>
-                        <div class="detail-content">
-                            <div class="detail-label">桃花方位</div>
-                            <div class="detail-value" id="detail-direction">正南方</div>
+                    <div class="input-group">
+                        <label>性别</label>
+                        <div class="gender-buttons">
+                            <button class="gender-btn active" data-gender="女">♀ 女性</button>
+                            <button class="gender-btn" data-gender="男">♂ 男性</button>
                         </div>
                     </div>
 
-                    <!-- 颜色 -->
-                    <div class="detail-item color">
-                        <div class="detail-icon">🎨</div>
-                        <div class="detail-content">
-                            <div class="detail-label">桃花颜色</div>
-                            <div class="detail-value" id="detail-color">粉色（温柔浪漫）</div>
+                    <button id="check-fortune-btn" class="btn button--primary button--large">🌸 查看桃花运势</button>
+                </div>
+            </section>
+
+            <!-- 加载动画 -->
+            <section class="loading-section" style="display: none">
+                <div class="peach-animation">
+                    <div class="peach-blossom"></div>
+                    <div class="petal petal-1"></div>
+                    <div class="petal petal-2"></div>
+                    <div class="petal petal-3"></div>
+                    <div class="petal petal-4"></div>
+                    <div class="petal petal-5"></div>
+                    <div class="loading-text">正在分析桃花运势...</div>
+                </div>
+            </section>
+
+            <!-- 运势结果 -->
+            <section class="fortune-result-section" style="display: none">
+                <div class="result-card">
+                    <!-- 结果头部 -->
+                    <div class="result-header">
+                        <div class="result-level-icon" id="result-level-icon">🌸🌸🌸</div>
+                        <div class="result-level-name" id="result-level-name">桃花盛开</div>
+                        <div class="result-score" id="result-score">95分</div>
+                    </div>
+
+                    <!-- 运势建议 -->
+                    <div class="advice-box">
+                        <h3>💡 运势建议</h3>
+                        <div class="advice-text" id="advice-text"></div>
+                    </div>
+
+                    <!-- 桃花诗句 -->
+                    <div class="poem-box">
+                        <h3>📜 桃花诗句</h3>
+                        <p class="poem-text" id="poem-text"></p>
+                    </div>
+
+                    <!-- 运势详情 -->
+                    <div class="fortune-details">
+                        <!-- 方位 -->
+                        <div class="detail-item direction">
+                            <div class="detail-icon">🧭</div>
+                            <div class="detail-content">
+                                <div class="detail-label">桃花方位</div>
+                                <div class="detail-value" id="detail-direction">正南方</div>
+                            </div>
+                        </div>
+
+                        <!-- 颜色 -->
+                        <div class="detail-item color">
+                            <div class="detail-icon">🎨</div>
+                            <div class="detail-content">
+                                <div class="detail-label">桃花颜色</div>
+                                <div class="detail-value" id="detail-color">粉色（温柔浪漫）</div>
+                            </div>
+                        </div>
+
+                        <!-- 星座 -->
+                        <div class="detail-item zodiac">
+                            <div class="detail-icon">⭐</div>
+                            <div class="detail-content">
+                                <div class="detail-label">您的星座</div>
+                                <div class="detail-value" id="detail-zodiac">天秤座</div>
+                            </div>
+                        </div>
+
+                        <!-- 生肖 -->
+                        <div class="detail-item chinese-zodiac">
+                            <div class="detail-icon">🐲</div>
+                            <div class="detail-content">
+                                <div class="detail-label">您的生肖</div>
+                                <div class="detail-value" id="detail-chinese-zodiac">龙年</div>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- 星座 -->
-                    <div class="detail-item zodiac">
-                        <div class="detail-icon">⭐</div>
-                        <div class="detail-content">
-                            <div class="detail-label">您的星座</div>
-                            <div class="detail-value" id="detail-zodiac">天秤座</div>
-                        </div>
-                    </div>
-
-                    <!-- 生肖 -->
-                    <div class="detail-item chinese-zodiac">
-                        <div class="detail-icon">🐲</div>
-                        <div class="detail-content">
-                            <div class="detail-label">您的生肖</div>
-                            <div class="detail-value" id="detail-chinese-zodiac">龙年</div>
-                        </div>
+                    <!-- 操作按钮 -->
+                    <div class="result-actions">
+                        <button id="share-result-btn" class="btn button--secondary">📤 分享运势</button>
+                        <button id="retry-btn" class="btn button--primary">🔄 重新测算</button>
                     </div>
                 </div>
+            </section>
 
-                <!-- 运势建议 -->
-                <div class="advice-box">
-                    <h3>💡 运势建议</h3>
-                    <p class="advice-text" id="advice-text"></p>
+            <!-- 桃花小贴士 -->
+            <section class="tips-section">
+                <div class="tips-card">
+                    <h3>🌸 桃花小贴士</h3>
+                    <ul class="tips-list">
+                        <li>桃花方位是指在哪个方向最容易遇到良缘或提升桃花运</li>
+                        <li>桃花颜色代表您当前的魅力特质和吸引类型</li>
+                        <li>保持自信和积极的心态是提升桃花的关键</li>
+                        <li>桃花运强时多参与社交，弱时注重自我提升</li>
+                    </ul>
                 </div>
+            </section>
+        </main>
 
-                <!-- 操作按钮 -->
-                <div class="result-actions">
-                    <button id="share-result-btn" class="btn button--secondary">
-                        📤 分享运势
-                    </button>
-                    <button id="retry-btn" class="btn button--primary">
-                        🔄 重新测算
-                    </button>
-                </div>
+        <footer class="footer">
+            <div class="footer-content">
+                <p>© 2026 星语 - 专业命理测算平台</p>
+                <p class="disclaimer">⚠️ 本工具仅供娱乐参考</p>
             </div>
-        </section>
+        </footer>
 
-        <!-- 桃花小贴士 -->
-        <section class="tips-section">
-            <div class="tips-card">
-                <h3>🌸 桃花小贴士</h3>
-                <ul class="tips-list">
-                    <li>桃花方位是指在哪个方向最容易遇到良缘或提升桃花运</li>
-                    <li>桃花颜色代表您当前的魅力特质和吸引类型</li>
-                    <li>保持自信和积极的心态是提升桃花的关键</li>
-                    <li>桃花运强时多参与社交，弱时注重自我提升</li>
-                </ul>
-            </div>
-        </section>
-    </main>
-
-    <!-- 脚本 -->
-    <script src="../js/utils/shared-metadata.js"></script>
-    <script src="../js/utils/ui-helpers.js"></script>
-    <script src="../js/utils/common.js"></script>
-    <script src="../js/data/peach-data.js"></script>
-    <script src="../js/modules/peach-module.js"></script>
-</body>
+        <!-- 脚本 -->
+        <!-- Theme module - load first for consistent theming -->
+        <script src="../js/modules/theme-module.js"></script>
+        <script src="../js/utils/shared-metadata.js"></script>
+        <script src="../js/utils/ui-components.js"></script>
+        <script src="../js/utils/ui-helpers.js"></script>
+        <script src="../js/utils/common.js"></script>
+        <script src="../js/data/peach-data.js"></script>
+        <script src="../js/modules/peach-module.js"></script>
+        <script src="../js/modules/history-module.js"></script>
+    </body>
 </html>

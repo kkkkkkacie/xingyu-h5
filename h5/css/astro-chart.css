@@ -33,7 +33,7 @@
 }
 
 .chart-type-btn::before {
-    content: '';
+    content: "";
     position: absolute;
     top: 0;
     left: 0;
@@ -137,7 +137,7 @@
 }
 
 .chart-result::before {
-    content: '';
+    content: "";
     position: absolute;
     top: 0;
     left: 0;
@@ -211,7 +211,7 @@
 }
 
 .big-three-card::before {
-    content: '';
+    content: "";
     position: absolute;
     top: 0;
     left: 0;
@@ -323,7 +323,7 @@
 }
 
 .chart-section h3::before {
-    content: '';
+    content: "";
     width: 4px;
     height: 24px;
     background: linear-gradient(180deg, var(--primary-color) 0%, var(--secondary-color) 100%);
@@ -662,7 +662,7 @@
 /* ========== 加载和空状态 ========== */
 
 .chart-result:empty::before {
-    content: '🌟';
+    content: "🌟";
     display: block;
     text-align: center;
     font-size: 3rem;
@@ -686,7 +686,7 @@
 }
 
 .chart-error::before {
-    content: '⚠️';
+    content: "⚠️";
     display: block;
     font-size: 3rem;
     margin-bottom: 1rem;
@@ -700,7 +700,7 @@
 }
 
 .chart-result__subtitle::after {
-    content: '';
+    content: "";
     position: absolute;
     bottom: 0;
     left: 50%;
@@ -713,16 +713,36 @@
 
 /* ========== 行星元素色系装饰 ========== */
 
-.planet-item:nth-child(1) { border-left: 3px solid #FF6B6B; }
-.planet-item:nth-child(2) { border-left: 3px solid #4ECDC4; }
-.planet-item:nth-child(3) { border-left: 3px solid #FFE66D; }
-.planet-item:nth-child(4) { border-left: 3px solid #95E1D3; }
-.planet-item:nth-child(5) { border-left: 3px solid #F38181; }
-.planet-item:nth-child(6) { border-left: 3px solid #AA96DA; }
-.planet-item:nth-child(7) { border-left: 3px solid #FCBAD3; }
-.planet-item:nth-child(8) { border-left: 3px solid #A8D8EA; }
-.planet-item:nth-child(9) { border-left: 3px solid #81C7D4; }
-.planet-item:nth-child(10) { border-left: 3px solid #C8B6FF; }
+.planet-item:nth-child(1) {
+    border-left: 3px solid #ff6b6b;
+}
+.planet-item:nth-child(2) {
+    border-left: 3px solid #4ecdc4;
+}
+.planet-item:nth-child(3) {
+    border-left: 3px solid #ffe66d;
+}
+.planet-item:nth-child(4) {
+    border-left: 3px solid #95e1d3;
+}
+.planet-item:nth-child(5) {
+    border-left: 3px solid #f38181;
+}
+.planet-item:nth-child(6) {
+    border-left: 3px solid #aa96da;
+}
+.planet-item:nth-child(7) {
+    border-left: 3px solid #fcbad3;
+}
+.planet-item:nth-child(8) {
+    border-left: 3px solid #a8d8ea;
+}
+.planet-item:nth-child(9) {
+    border-left: 3px solid #81c7d4;
+}
+.planet-item:nth-child(10) {
+    border-left: 3px solid #c8b6ff;
+}
 
 /* ========== 平滑滚动效果 ========== */
 
@@ -733,7 +753,8 @@
 /* ========== 动画画 ========== */
 
 @keyframes pulse {
-    0%, 100% {
+    0%,
+    100% {
         opacity: 1;
     }
     50% {

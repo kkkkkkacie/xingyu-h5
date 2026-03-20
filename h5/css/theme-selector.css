@@ -1,0 +1,402 @@
+/**
+ * 主题选择器样式 v2.0
+ * 优化视觉反馈与交互体验
+ */
+
+/* 导航栏主题切换按钮 */
+.theme-nav-btn {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    padding: 6px 12px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    color: var(--text-primary);
+    position: relative;
+    overflow: hidden;
+}
+
+.theme-nav-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.theme-nav-btn:hover {
+    transform: scale(1.05);
+    border-color: var(--primary-color);
+}
+
+.theme-nav-btn:hover::before {
+    opacity: 0.15;
+}
+
+.theme-nav-btn:active {
+    transform: scale(0.98);
+}
+
+/* 主题切换按钮（主页浮动） */
+.theme-toggle-btn {
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    box-shadow:
+        0 4px 20px var(--shadow-color),
+        0 0 40px rgba(139, 92, 246, 0.2);
+    z-index: 1000;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.theme-toggle-btn:hover {
+    transform: scale(1.1) rotate(15deg);
+    box-shadow:
+        0 6px 25px var(--shadow-color),
+        0 0 50px rgba(139, 92, 246, 0.3);
+}
+
+.theme-toggle-btn:active {
+    transform: scale(0.95);
+}
+
+/* 主题选择器覆盖层 */
+.theme-selector-overlay {
+    position: fixed;
+    inset: 0;
+    background: var(--overlay-bg);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.theme-selector-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* 主题选择面板 */
+.theme-selector-panel {
+    background: var(--card-bg-solid);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-2xl);
+    padding: var(--spacing-xl);
+    max-width: 420px;
+    width: 92%;
+    max-height: 85vh;
+    overflow-y: auto;
+    transform: scale(0.92) translateY(20px);
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow:
+        0 25px 80px var(--shadow-color),
+        0 0 0 1px var(--glass-border);
+}
+
+.theme-selector-overlay.show .theme-selector-panel {
+    transform: scale(1) translateY(0);
+}
+
+.theme-selector-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-lg);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.theme-selector-header h3 {
+    color: var(--text-primary);
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin: 0;
+    background: linear-gradient(135deg, var(--primary-light), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.theme-close-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--text-secondary);
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+}
+
+.theme-close-btn:hover {
+    background: var(--bg-card-hover);
+    color: var(--text-primary);
+    transform: rotate(90deg);
+}
+
+/* 主题网格 */
+.theme-selector-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-md);
+}
+
+/* 主题卡片 - 优化版 */
+.theme-card {
+    background: var(--bg-card);
+    border: 2px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-lg) var(--spacing-md);
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.theme-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.theme-card:hover {
+    border-color: var(--primary-color);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px var(--shadow-color);
+}
+
+.theme-card:hover::before {
+    opacity: 0.08;
+}
+
+.theme-card.active {
+    border-color: var(--primary-color);
+    background: var(--bg-card-hover);
+    box-shadow:
+        0 4px 20px var(--shadow-color),
+        inset 0 0 0 2px var(--primary-color);
+}
+
+.theme-card.active::before {
+    opacity: 0.12;
+}
+
+.theme-icon {
+    font-size: 2.8rem;
+    margin-bottom: var(--spacing-sm);
+    position: relative;
+    z-index: 1;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+    transition: transform 0.3s ease;
+}
+
+.theme-card:hover .theme-icon {
+    transform: scale(1.1);
+}
+
+.theme-name {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-xs);
+    position: relative;
+    z-index: 1;
+}
+
+.theme-desc {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+    position: relative;
+    z-index: 1;
+}
+
+.theme-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    font-size: 0.65rem;
+    padding: 3px 10px;
+    border-radius: var(--radius-full);
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(139, 92, 246, 0.3);
+    z-index: 2;
+}
+
+/* 响应式 */
+@media (max-width: 480px) {
+    .theme-selector-panel {
+        padding: var(--spacing-md);
+        max-width: 95%;
+        border-radius: var(--radius-xl);
+    }
+
+    .theme-selector-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-sm);
+    }
+
+    .theme-card {
+        padding: var(--spacing-md);
+    }
+
+    .theme-toggle-btn {
+        bottom: 70px;
+        right: 15px;
+        width: 48px;
+        height: 48px;
+        font-size: 1.4rem;
+    }
+}
+
+/* ============================================
+   主题特定样式优化
+   ============================================ */
+
+/* 深色主题通用样式 */
+.theme-cosmic,
+.theme-elegant,
+.theme-ocean,
+.theme-sakura,
+.theme-forest {
+    color-scheme: dark;
+}
+
+/* 浅色主题特殊调整 */
+.theme-light {
+    color-scheme: light;
+}
+
+.theme-light .glass-bg,
+.theme-light .tool-card,
+.theme-light .tool-input,
+.theme-light .tool-result {
+    background: rgba(139, 92, 246, 0.04);
+    border-color: rgba(139, 92, 246, 0.12);
+}
+
+/* 确保输入框在所有主题下可读 */
+.input,
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+    background: var(--input-bg) !important;
+    border: 1px solid var(--input-border) !important;
+    color: var(--text-primary) !important;
+    transition: all 0.25s ease;
+}
+
+.input:focus,
+input:focus:not([type="checkbox"]):not([type="radio"]),
+select:focus,
+textarea:focus {
+    border-color: var(--primary-color) !important;
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+}
+
+.input::placeholder,
+input::placeholder,
+textarea::placeholder {
+    color: var(--text-muted) !important;
+}
+
+/* 确保卡片背景足够 */
+.tool-card,
+.tool-input,
+.tool-result,
+.daily-quick,
+.user-info-card,
+.history-panel,
+.about-section,
+.related-tools {
+    background: var(--card-bg-solid) !important;
+    border: 1px solid var(--glass-border);
+}
+
+/* 玻璃效果增强 */
+.glass-bg,
+.glass-effect {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* 渐变背景 */
+body {
+    background: var(--body-gradient);
+    min-height: 100vh;
+    background-attachment: fixed;
+}
+
+/* 文字对比度保障 */
+.text-primary,
+.text-on-light {
+    color: var(--text-primary);
+}
+
+.text-secondary {
+    color: var(--text-secondary);
+}
+
+.text-muted {
+    color: var(--text-muted);
+}
+
+/* 链接颜色优化 */
+a {
+    color: var(--primary-light);
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: var(--primary-color);
+}
+
+/* 按钮渐变增强 */
+.button--primary,
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    border: none;
+    box-shadow: 0 4px 15px var(--shadow-color);
+    transition: all 0.3s ease;
+}
+
+.button--primary:hover,
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px var(--shadow-color);
+}
+
+/* 主题切换动画 */
+* {
+    transition-property: background-color, border-color, color, box-shadow;
+    transition-duration: 0.3s;
+    transition-timing-function: ease;
+}

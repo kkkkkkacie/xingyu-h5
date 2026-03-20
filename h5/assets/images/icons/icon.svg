@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#6366f1"/>
+      <stop offset="100%" style="stop-color:#8b5cf6"/>
+    </linearGradient>
+    <linearGradient id="star" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#fbbf24"/>
+      <stop offset="100%" style="stop-color:#f59e0b"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+
+  <!-- 装饰圆环 -->
+  <circle cx="256" cy="256" r="180" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2"/>
+  <circle cx="256" cy="256" r="140" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"/>
+
+  <!-- 主星星 - 中心 -->
+  <polygon points="256,100 276,200 380,200 296,260 326,360 256,300 186,360 216,260 132,200 236,200" fill="url(#star)"/>
+
+  <!-- 小星星装饰 -->
+  <circle cx="140" cy="140" r="8" fill="#fff" opacity="0.8"/>
+  <circle cx="372" cy="140" r="6" fill="#fff" opacity="0.6"/>
+  <circle cx="140" cy="372" r="5" fill="#fff" opacity="0.5"/>
+  <circle cx="372" cy="372" r="7" fill="#fff" opacity="0.7"/>
+
+  <!-- 闪烁效果 -->
+  <circle cx="180" cy="180" r="3" fill="#fff" opacity="0.4"/>
+  <circle cx="332" cy="180" r="2" fill="#fff" opacity="0.3"/>
+  <circle cx="180" cy="332" r="2" fill="#fff" opacity="0.3"/>
+  <circle cx="332" cy="332" r="3" fill="#fff" opacity="0.4"/>
+</svg>

@@ -4,7 +4,7 @@
  */
 var Xingyu = Xingyu || {};
 
-Xingyu.Prayer = (function() {
+Xingyu.Prayer = (function () {
     'use strict';
 
     // ============================================
@@ -21,7 +21,7 @@ Xingyu.Prayer = (function() {
     function initPrayerPage() {
         // 绑定祈福类型按钮
         document.querySelectorAll('.prayer-type-btn').forEach(btn => {
-            btn.addEventListener('click', function() {
+            btn.addEventListener('click', function () {
                 const type = this.dataset.type;
                 selectPrayerType(type);
             });
@@ -116,6 +116,44 @@ Xingyu.Prayer = (function() {
         document.getElementById('lot-interpretation').textContent = interpretation.interpretation;
         document.getElementById('lot-advice').textContent = interpretation.advice;
 
+        // 显示个性化解读（如果有用户问题）
+        const personalBox = document.getElementById('lot-personal-box');
+        const personalContent = document.getElementById('lot-personal-content');
+        if (personalBox && personalContent && interpretation.personalInterpretation) {
+            personalBox.style.display = 'block';
+            personalContent.innerHTML = interpretation.personalInterpretation.replace(/\n/g, '<br>');
+        } else if (personalBox) {
+            personalBox.style.display = 'none';
+        }
+
+        // 显示详细解读
+        const detailBox = document.getElementById('lot-detail-box');
+        const detailContent = document.getElementById('lot-detail-content');
+        if (interpretation.aspects && Object.keys(interpretation.aspects).length > 0) {
+            detailBox.style.display = 'block';
+            let aspectsHtml = '';
+            Object.values(interpretation.aspects).forEach(aspect => {
+                aspectsHtml += `<p class="lot-aspect-item">${aspect}</p>`;
+            });
+            detailContent.innerHTML = aspectsHtml;
+        } else {
+            detailBox.style.display = 'none';
+        }
+
+        // 显示行动指南
+        const actionsBox = document.getElementById('lot-actions-box');
+        const actionsList = document.getElementById('lot-actions-list');
+        if (interpretation.actions && interpretation.actions.length > 0) {
+            actionsBox.style.display = 'block';
+            let actionsHtml = '';
+            interpretation.actions.forEach((action, index) => {
+                actionsHtml += `<span class="lot-action-tag">${index + 1}. ${action}</span>`;
+            });
+            actionsList.innerHTML = actionsHtml;
+        } else {
+            actionsBox.style.display = 'none';
+        }
+
         // 切换到结果区域
         document.querySelector('.prayer-animation-section').style.display = 'none';
         document.querySelector('.prayer-result-section').style.display = 'block';
@@ -125,6 +163,22 @@ Xingyu.Prayer = (function() {
 
         // 保存记录
         savePrayerRecord(currentPrayerType, lotResult, question);
+
+        // 保存到统一历史记录
+        try {
+            if (window.Xingyu && window.Xingyu.History) {
+                const typeInfo = PRAYER_TYPES[currentPrayerType];
+                window.Xingyu.History.saveHistory('PRAYER', {
+                    type: currentPrayerType,
+                    lotNumber: lotResult.number,
+                    question: question,
+                    result: lotResult.result
+                }, `${typeInfo.name} | 第${chineseNumber(lotResult.number)}签`);
+                console.log('祈福历史记录已保存');
+            }
+        } catch (e) {
+            console.log('保存祈福历史记录失败:', e);
+        }
     }
 
     // 保存祈福记录
@@ -208,7 +262,7 @@ Xingyu.Prayer = (function() {
     // 页面初始化
     // ============================================
 
-    document.addEventListener('DOMContentLoaded', function() {
+    document.addEventListener('DOMContentLoaded', function () {
         initPrayerPage();
     });
 

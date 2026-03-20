@@ -1,129 +1,176 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>抽签占卜 - 星语</title>
-    <meta name="description" content="观音灵签100签，虔诚占卜，指点迷津">
-    <meta name="keywords" content="抽签,观音灵签,求签,占卜">
+    <head>
+        <meta charset="UTF-8" />
 
-    <link rel="stylesheet" href="../css/variables.css">
-    <link rel="stylesheet" href="../css/common.css">
-    <link rel="stylesheet" href="../css/draw.css">
-    <link rel="stylesheet" href="../css/mobile.css">
-</head>
-<body>
-    <nav class="tool-nav">
-        <a href="/">← 返回首页</a>
-        <span>抽签占卜</span>
-    </nav>
+        <!-- 安全策略：CSP -->
+        <meta
+            http-equiv="Content-Security-Policy"
+            content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https:; frame-src 'none'; object-src 'none'"
+        />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+        <title>抽签占卜 - 星语</title>
+        <meta name="description" content="观音灵签100签，虔诚占卜，指点迷津" />
+        <meta name="keywords" content="抽签,观音灵签,求签,占卜" />
 
-    <main class="tool-main">
-        <div class="tool-header">
-            <div class="tool-card__icon-large">🎲</div>
-            <h1 class="tool-title">观音灵签</h1>
-            <p class="tool-intro">虔诚求签，指点迷津</p>
-        </div>
+        <link rel="stylesheet" href="../css/variables.css" />
+        <link rel="stylesheet" href="../css/common.css" />
+        <link rel="stylesheet" href="../css/draw.css" />
+        <link rel="stylesheet" href="../css/theme-selector.css" />
+        <link rel="stylesheet" href="../css/mobile.css" />
+    </head>
+    <body>
+        <nav class="tool-nav">
+            <button class="theme-nav-btn" onclick="Xingyu.Theme.toggleSelector()" title="切换主题">🎨</button>
+            <a href="/">← 返回首页</a>
+            <span>抽签占卜</span>
+        </nav>
 
-        <div class="tool-input">
-            <h2 class="input-title">所求之事</h2>
-            <div class="input-row">
-                <div class="input-group">
-                    <label>请问何事</label>
-                    <select id="question-type" class="input">
-                        <option value="fortune">财运</option>
-                        <option value="career">事业</option>
-                        <option value="love">感情</option>
-                        <option value="health">健康</option>
-                        <option value="study">学业</option>
-                        <option value="family">家庭</option>
-                        <option value="travel">出行</option>
-                        <option value="other">其他</option>
-                    </select>
-                </div>
+        <main class="tool-main">
+            <div class="tool-header">
+                <div class="tool-card__icon-large">🎲</div>
+                <h1 class="tool-title">观音灵签</h1>
+                <p class="tool-intro">虔诚求签，指点迷津</p>
             </div>
 
-            <!-- 签筒动画 -->
-            <div class="lot-container" id="lot-container">
-                <div class="lot-pot">
-                    <div class="lot-cover">
-                        <div class="lot-cover-text">观音灵签</div>
-                    </div>
-                    <div class="lot-sticks">
-                        <div class="lot-stick"></div>
-                        <div class="lot-stick"></div>
-                        <div class="lot-stick"></div>
-                        <div class="lot-stick"></div>
-                        <div class="lot-stick"></div>
+            <div class="tool-input">
+                <h2 class="input-title">所求之事</h2>
+                <div class="input-row">
+                    <div class="input-group">
+                        <label>请问何事</label>
+                        <select id="question-type" class="input">
+                            <option value="fortune">财运</option>
+                            <option value="career">事业</option>
+                            <option value="love">感情</option>
+                            <option value="health">健康</option>
+                            <option value="study">学业</option>
+                            <option value="family">家庭</option>
+                            <option value="travel">出行</option>
+                            <option value="other">其他</option>
+                        </select>
                     </div>
                 </div>
+
+                <!-- 签筒动画 -->
+                <div class="lot-container" id="lot-container">
+                    <div class="lot-pot">
+                        <div class="lot-cover">
+                            <div class="lot-cover-text">观音灵签</div>
+                        </div>
+                        <div class="lot-sticks">
+                            <div class="lot-stick"></div>
+                            <div class="lot-stick"></div>
+                            <div class="lot-stick"></div>
+                            <div class="lot-stick"></div>
+                            <div class="lot-stick"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <button onclick="drawLottery()" class="btn button--primary button--large" id="draw-btn">🎲 摇签求签</button>
             </div>
 
-            <button onclick="drawLottery()" class="btn button--primary button--large" id="draw-btn">
-                🎲 摇签求签
-            </button>
-        </div>
-
-        <div id="result-container" class="draw-result" style="display: none;">
-            <!-- 签号和结果 -->
-            <section class="result-section">
-                <div class="lot-header">
-                    <div class="lot-number" id="lot-number">第1签</div>
-                    <div class="lot-result" id="lot-result">上上签</div>
-                </div>
-            </section>
-
-            <!-- 签文 -->
-            <section class="result-section">
-                <div class="lot-poem-box">
-                    <h3>📜 签文</h3>
-                    <p class="lot-poem" id="lot-poem">
-                        宇宙洋洋到处游，鲜花满地不知愁，运气逢时皆大吉，所作所为皆如意。
-                    </p>
-                </div>
-            </section>
-
-            <!-- 解签 -->
-            <section class="result-section">
-                <div class="interpretation-box">
-                    <h3>💡 解签</h3>
-                    <p class="interpretation" id="lot-interpretation">
-                        谋事大吉，贵人相助，婚姻美满，求职如意。
-                    </p>
-                </div>
-            </section>
-
-            <!-- 吉凶判断 -->
-            <section class="result-section">
-                <div class="verdict-banner" id="verdict-banner">
-                    <div class="verdict-icon" id="verdict-icon">✅</div>
-                    <div class="verdict-text">
-                        <div class="verdict-label">签文指示</div>
-                        <div class="verdict-result" id="verdict-result">大吉大利 - 放心去做</div>
+            <div id="result-container" class="draw-result" style="display: none">
+                <!-- 签号和结果 -->
+                <section class="result-section">
+                    <div class="lot-header">
+                        <div class="lot-number" id="lot-number">第1签</div>
+                        <div class="lot-result" id="lot-result">上上签</div>
                     </div>
+                </section>
+
+                <!-- 签文 -->
+                <section class="result-section">
+                    <div class="lot-poem-box">
+                        <h3>📜 签文</h3>
+                        <p class="lot-poem" id="lot-poem">宇宙洋洋到处游，鲜花满地不知愁，运气逢时皆大吉，所作所为皆如意。</p>
+                    </div>
+                </section>
+
+                <!-- 解签 - 增强版 -->
+                <section class="result-section">
+                    <div class="interpretation-box">
+                        <h3>💡 解签</h3>
+                        <div class="interpretation" id="lot-interpretation">
+                            <div class="main-interpretation">谋事大吉，贵人相助。</div>
+                            <div class="specific-meaning">婚姻美满，求职如意。</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 行动指南 -->
+                <section class="result-section" id="actions-section" style="display: none">
+                    <div class="actions-box">
+                        <h3>🎯 行动指南</h3>
+                        <ul class="actions-list" id="actions-list">
+                            <!-- 动态生成 -->
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- 幸运指南 -->
+                <section class="result-section" id="lucky-section" style="display: none">
+                    <div class="lucky-box">
+                        <h3>🍀 幸运指南</h3>
+                        <div class="lucky-grid">
+                            <div class="lucky-item">
+                                <span class="lucky-label">方位</span>
+                                <span class="lucky-value" id="lucky-direction">东南</span>
+                            </div>
+                            <div class="lucky-item">
+                                <span class="lucky-label">颜色</span>
+                                <span class="lucky-value" id="lucky-color">金色、红色</span>
+                            </div>
+                            <div class="lucky-item">
+                                <span class="lucky-label">数字</span>
+                                <span class="lucky-value" id="lucky-number">6, 8</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 警示 -->
+                <section class="result-section" id="warning-section" style="display: none">
+                    <div class="warning-box">
+                        <p class="warning-text" id="warning-text">大吉之时更需谦逊，好运来临时要懂得珍惜。</p>
+                    </div>
+                </section>
+
+                <!-- 吉凶判断 -->
+                <section class="result-section">
+                    <div class="verdict-banner" id="verdict-banner">
+                        <div class="verdict-icon" id="verdict-icon">✅</div>
+                        <div class="verdict-text">
+                            <div class="verdict-label">签文指示</div>
+                            <div class="verdict-result" id="verdict-result">大吉大利 - 放心去做</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 操作按钮 -->
+                <div class="result-actions">
+                    <button onclick="shareResult()" class="btn button--primary">📤 分享签文</button>
+                    <button onclick="drawLottery()" class="btn button--secondary">🎲 再抽一签</button>
+                    <button onclick="resetTool()" class="btn button--secondary">🔄 返回</button>
                 </div>
-            </section>
-
-            <!-- 操作按钮 -->
-            <div class="result-actions">
-                <button onclick="shareResult()" class="btn button--primary">📤 分享签文</button>
-                <button onclick="drawLottery()" class="btn button--secondary">🎲 再抽一签</button>
-                <button onclick="resetTool()" class="btn button--secondary">🔄 返回</button>
             </div>
-        </div>
-    </main>
+        </main>
 
-    <footer class="footer">
-        <div class="footer-content">
-            <p>© 2026 星语 - 专业命理测算平台</p>
-            <p class="disclaimer">⚠️ 本工具仅供娱乐参考，签文不可全信</p>
-        </div>
-    </footer>
+        <footer class="footer">
+            <div class="footer-content">
+                <p>© 2026 星语 - 专业命理测算平台</p>
+                <p class="disclaimer">⚠️ 本工具仅供娱乐参考，签文不可全信</p>
+            </div>
+        </footer>
 
-    <script src="../js/utils/shared-metadata.js"></script>
-    <script src="../js/utils/ui-helpers.js"></script>
-    <script src="../js/utils/common.js"></script>
-    <script src="../js/data/draw-data.js"></script>
-    <script src="../js/modules/draw-module.js"></script>
-</body>
+        <!-- Theme module - load first for consistent theming -->
+        <script src="../js/modules/theme-module.js"></script>
+        <script src="../js/utils/shared-metadata.js"></script>
+        <script src="../js/utils/ui-components.js"></script>
+        <script src="../js/utils/ui-helpers.js"></script>
+        <script src="../js/utils/common.js"></script>
+        <script src="../js/data/draw-data.js"></script>
+        <script src="../js/modules/draw-module.js"></script>
+        <script src="../js/modules/history-module.js"></script>
+    </body>
 </html>

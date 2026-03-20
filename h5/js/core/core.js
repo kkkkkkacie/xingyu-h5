@@ -7,7 +7,7 @@
  */
 var Xingyu = Xingyu || {};
 
-Xingyu.Core = (function() {
+Xingyu.Core = (function () {
     'use strict';
 
     // ============================================
