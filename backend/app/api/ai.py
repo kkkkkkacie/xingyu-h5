@@ -9,6 +9,7 @@ from app.core.database import get_db
 from app.core.deps import get_current_active_user
 from app.core.ai import ai_service
 from app.models import User, Astrolabe, AIInterpretation
+from app.services.zhipu_ai_service import zhipu_service
 from pydantic import BaseModel
 
 
@@ -294,3 +295,139 @@ def delete_interpretation(
     db.commit()
 
     return {"message": "删除成功"}
+
+
+# ============================================================================
+# 智谱 GLM-5 AI 端点
+# ============================================================================
+
+class ZhipuChatRequest(BaseModel):
+    """智谱聊天请求"""
+    messages: List[dict]
+    temperature: Optional[float] = 0.7
+    max_tokens: Optional[int] = None
+
+
+class ZhipuFortuneAnalysisRequest(BaseModel):
+    """命理分析请求"""
+    fortune_type: str  # bazi, tarot, astro等
+    user_info: dict
+
+
+@router.post("/zhipu/chat")
+async def zhipu_chat(
+    request: ZhipuChatRequest,
+    current_user: User = Depends(get_current_active_user)
+):
+    """
+    智谱 GLM-5 聊天接口
+    
+    用于与 AI 进行对话，可用于命理咨询、深度分析等
+    """
+    if not zhipu_service.is_available():
+        raise HTTPException(
+            status_code=503,
+            detail="智谱 AI 服务暂不可用"
+        )
+    
+    try:
+        result = await zhipu_service.chat_completion(
+            messages=request.messages,
+            temperature=request.temperature,
+            max_tokens=request.max_tokens
+        )
+        
+        if "error" in result:
+            raise HTTPException(
+                status_code=500,
+                detail=result["error"]
+            )
+        
+        return result
+    except Exception as e:
+        raise HTTPException(
+            status_code=500,
+            detail=f"调用智谱 API 失败: {str(e)}"
+        )
+
+
+@router.post("/zhipu/fortune-analysis")
+async def zhipu_fortune_analysis(
+    request: ZhipuFortuneAnalysisRequest,
+    current_user: User = Depends(get_current_active_user)
+):
+    """
+    智谱 GLM-5 命理深度分析
+    
+    使用 AI 进行命理分析，提供专业解读
+    """
+    if not zhipu_service.is_available():
+        raise HTTPException(
+            status_code=503,
+            detail="智谱 AI 服务暂不可用"
+        )
+    
+    try:
+        result = await zhipu_service.fortune_analysis(
+            fortune_type=request.fortune_type,
+            user_info=request.user_info
+        )
+        
+        if "error" in result:
+            raise HTTPException(
+                status_code=500,
+                detail=result["error"]
+            )
+        
+        return result
+    except Exception as e:
+        raise HTTPException(
+            status_code=500,
+            detail=f"命理分析失败: {str(e)}"
+        )
+
+
+@router.post("/zhipu/personality-insight")
+async def zhipu_personality_insight(
+    personality_data: dict,
+    current_user: User = Depends(get_current_active_user)
+):
+    """
+    智谱 GLM-5 性格洞察
+    
+    基于性格测试数据进行深度洞察分析
+    """
+    if not zhipu_service.is_available():
+        raise HTTPException(
+            status_code=503,
+            detail="智谱 AI 服务暂不可用"
+        )
+    
+    try:
+        result = await zhipu_service.personality_insight(
+            personality_data=personality_data
+        )
+        
+        if "error" in result:
+            raise HTTPException(
+                status_code=500,
+                detail=result["error"]
+            )
+        
+        return result
+    except Exception as e:
+        raise HTTPException(
+            status_code=500,
+            detail=f"性格分析失败: {str(e)}"
+        )
+
+
+@router.get("/zhipu/status")
+def zhipu_status():
+    """获取智谱 AI 服务状态"""
+    return {
+        "available": zhipu_service.is_available(),
+        "model": zhipu_service.model if zhipu_service.is_available() else None,
+        "service": "Zhipu GLM-5"
+    }
+
