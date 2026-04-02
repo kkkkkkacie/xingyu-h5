@@ -70,12 +70,12 @@ Xingyu.Calendar = (function () {
             // 宜忌
             const yiList = document.getElementById('yi-list');
             if (result.yiji?.yi) {
-                yiList.innerHTML = result.yiji.yi.map(item => `<span class="yiji-item">${window.XingYuSecurity ? window.XingYuSecurity.sanitizeHTML(item) : item}</span>`).join('');
+                setSafeHTML(yiList, result.yiji.yi.map(item => `<span class="yiji-item">${window.XingYuSecurity ? window.XingYuSecurity.sanitizeHTML(item) : item}</span>`).join(''));
             }
 
             const jiList = document.getElementById('ji-list');
             if (result.yiji?.ji) {
-                jiList.innerHTML = result.yiji.ji.map(item => `<span class="yiji-item">${window.XingYuSecurity ? window.XingYuSecurity.sanitizeHTML(item) : item}</span>`).join('');
+                setSafeHTML(jiList, result.yiji.ji.map(item => `<span class="yiji-item">${window.XingYuSecurity ? window.XingYuSecurity.sanitizeHTML(item) : item}</span>`).join(''));
             }
 
             // 冲煞
@@ -92,10 +92,10 @@ Xingyu.Calendar = (function () {
                 `${result.star?.name || ''}${starFortune}`;
 
             // 财神方位
-            document.getElementById('wealth-direction').innerHTML = `
+            setSafeHTML(document.getElementById('wealth-direction'), `
                 <div class="direction-icon">🧭</div>
                 <div class="direction-text">${result.wealth?.direction || '未知'}</div>
-            `;
+            `);
 
             // 增强版内容
             if (result.detailedAdvice) {
@@ -131,7 +131,7 @@ Xingyu.Calendar = (function () {
                 const interpretationContent = document.getElementById('interpretation-content');
                 if (interpretationSection && interpretationContent && advice.interpretation) {
                     interpretationSection.style.display = 'block';
-                    interpretationContent.innerHTML = `
+                    setSafeHTML(interpretationContent, `
                         <div class="interpretation-item overall">
                             <div class="interpretation-label">综合运势</div>
                             <div class="interpretation-text">${advice.interpretation.overall}</div>
@@ -154,7 +154,7 @@ Xingyu.Calendar = (function () {
                                 <div class="interpretation-text">${advice.interpretation.health}</div>
                             </div>
                         </div>
-                    `;
+                    `);
                 }
 
                 // 行动建议
@@ -162,9 +162,9 @@ Xingyu.Calendar = (function () {
                 const actionsList = document.getElementById('calendar-actions-list');
                 if (actionsSection && actionsList && advice.actions && advice.actions.length > 0) {
                     actionsSection.style.display = 'block';
-                    actionsList.innerHTML = advice.actions.map(action =>
+                    setSafeHTML(actionsList, advice.actions.map(action =>
                         `<li>${action}</li>`
-                    ).join('');
+                    ).join(''));
                 }
 
                 // 幸运指南
@@ -182,9 +182,9 @@ Xingyu.Calendar = (function () {
                 const cautionsList = document.getElementById('cautions-list');
                 if (cautionsSection && cautionsList && advice.cautions && advice.cautions.length > 0) {
                     cautionsSection.style.display = 'block';
-                    cautionsList.innerHTML = advice.cautions.map(caution =>
+                    setSafeHTML(cautionsList, advice.cautions.map(caution =>
                         `<li>${caution}</li>`
-                    ).join('');
+                    ).join(''));
                 }
             }
 

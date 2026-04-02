@@ -24,12 +24,17 @@ wheels/
 venv/
 env/
 ENV/
+.venv/
 
 # 数据库
 *.db
 *.sqlite
 *.sqlite3
-xingyu.db
+
+# 后端
+backend/logs/
+backend/env
+backend/.venv/
 
 # 环境变量
 .env

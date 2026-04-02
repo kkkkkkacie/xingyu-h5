@@ -37,7 +37,7 @@
             transition: opacity 0.3s ease;
         `;
 
-        overlay.innerHTML = `
+        setSafeHTML(overlay, `
             <div style="text-align: center;">
                 <div style="font-size: 4rem; margin-bottom: 1rem; animation: pulse 1.5s ease-in-out infinite;">
                     ${toolIcon || '🔮'}
@@ -65,7 +65,7 @@
                     75% { content: '...'; }
                 }
             </style>
-        `;
+        `);
 
         document.body.appendChild(overlay);
 

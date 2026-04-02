@@ -68,10 +68,10 @@ Xingyu.Draw = (function () {
 
         // 主要解读
         const interpretationEl = document.getElementById('lot-interpretation');
-        interpretationEl.innerHTML = `
+        setSafeHTML(interpretationEl, `
             <div class="main-interpretation">${result.mainInterpretation}</div>
             <div class="specific-meaning">${result.specificMeaning}</div>
-        `;
+        `);
 
         // 多维度解读
         const aspectsSection = document.getElementById('aspects-section');
@@ -86,9 +86,9 @@ Xingyu.Draw = (function () {
         if (actionsSection && result.actions && result.actions.length > 0) {
             actionsSection.style.display = 'block';
             const actionsList = document.getElementById('actions-list');
-            actionsList.innerHTML = result.actions.map((action, index) => `
+            setSafeHTML(actionsList, result.actions.map((action, index) => `
                 <li>${action}</li>
-            `).join('');
+            `).join(''));
         }
 
         // 幸运指南

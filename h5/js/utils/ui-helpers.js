@@ -50,7 +50,9 @@ function showToast(message, type = 'message--info', duration = 3000) {
     `;
 
     // 使用安全方法设置HTML
-    if (window.Xingyu && window.Xingyu.SecurityUtil) {
+    if (window.setSafeHTML) {
+        setSafeHTML(toast, toastHTML);
+    } else if (window.Xingyu && window.Xingyu.SecurityUtil) {
         window.Xingyu.SecurityUtil.setInnerHTML(toast, toastHTML);
     } else {
         toast.innerHTML = toastHTML;
@@ -103,7 +105,9 @@ function showLoading(message = '加载中...', container = null) {
 
     if (container) {
         // 使用安全方法设置HTML
-        if (window.Xingyu && window.Xingyu.SecurityUtil) {
+        if (window.setSafeHTML) {
+            setSafeHTML(container, loadingHtml);
+        } else if (window.Xingyu && window.Xingyu.SecurityUtil) {
             window.Xingyu.SecurityUtil.setInnerHTML(container, loadingHtml);
         } else {
             container.innerHTML = loadingHtml;
@@ -112,7 +116,9 @@ function showLoading(message = '加载中...', container = null) {
     } else {
         const loadingDiv = document.createElement('div');
         // 使用安全方法设置HTML
-        if (window.Xingyu && window.Xingyu.SecurityUtil) {
+        if (window.setSafeHTML) {
+            setSafeHTML(loadingDiv, loadingHtml);
+        } else if (window.Xingyu && window.Xingyu.SecurityUtil) {
             window.Xingyu.SecurityUtil.setInnerHTML(loadingDiv, loadingHtml);
         } else {
             loadingDiv.innerHTML = loadingHtml;

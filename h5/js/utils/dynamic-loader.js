@@ -30,11 +30,6 @@
 
     const moduleRegistry = {
         // 数据文件
-        'tarot-data': {
-            url: 'data/tarot-data.js',
-            size: 200, // KB
-            priority: 'low'
-        },
         'tarot-minor-arcana': {
             url: 'data/tarot-minor-arcana.js',
             size: 250,
@@ -395,7 +390,7 @@
     function smartPreload(toolName) {
         // 根据工具预加载相关模块
         const preloadMap = {
-            'tarot': ['tarot-data', 'tarot-minor-arcana'],
+            'tarot': ['tarot-minor-arcana'],
             'meihua': ['meihua-data'],
             'ziwei': ['ziwei-data'],
             'stardice': ['stardice-data'],

@@ -247,7 +247,7 @@
         countEl.textContent = history.length;
 
         if (history.length === 0) {
-            listEl.innerHTML = `
+            setSafeHTML(listEl, `
                 <div class="history-empty">
                     <div class="history-empty__icon">📭</div>
                     <div class="history-empty__text">暂无测算记录</div>
@@ -259,7 +259,7 @@
         // 只显示最近10条
         const recentHistory = history.slice(0, 10);
 
-        listEl.innerHTML = recentHistory.map(item => `
+        setSafeHTML(listEl, recentHistory.map(item => `
             <div class="history-item" onclick="viewHistory('${item.id}')">
                 <div class="history-item__icon">${item.typeIcon || TOOL_ICONS[item.type] || '🔮'}</div>
                 <div class="history-item__content">
@@ -316,7 +316,7 @@
             animation: fadeIn 0.3s ease;
         `;
 
-        modal.innerHTML = `
+        setSafeHTML(modal, `
             <div style="
                 background: var(--bg-card);
                 border: 1px solid var(--glass-border);

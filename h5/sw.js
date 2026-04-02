@@ -23,21 +23,35 @@ const STATIC_ASSETS = [
   // 核心CSS
   '/css/variables.css',
   '/css/common.css',
+  '/css/buttons.css',
   '/css/mobile.css',
   '/css/theme-selector.css',
 
   // 核心JS模块
+  '/js/modules/theme-module.js',
+  '/js/utils/debug.js',
   '/js/core/error-handler.js',
   '/js/core/resource-manager.js',
   '/js/utils/shared-metadata.js',
-  '/js/core/core.js',
   '/js/utils/ui-components.js',
   '/js/utils/ui-helpers.js',
+  '/js/utils/navigation-helper.js',
   '/js/utils/common.js',
+  '/js/data/lunar-converter.js',
+  '/js/modules/fortune-logic.js',
   '/js/utils/security.js',
+  '/js/utils/dom-cache.js',
+  '/js/utils/event-manager.js',
+  '/js/core/state-manager.js',
+  '/js/utils/dynamic-loader.js',
+  '/js/utils/data-optimizer.js',
+  '/js/components/virtual-list.js',
+  '/js/utils/ux-enhancements.js',
   '/js/utils/performance.js',
-  '/js/modules/theme-module.js',
-  '/js/modules/history-module.js'
+  '/js/modules/history-module.js',
+  '/js/utils/a11y.js',
+  '/js/utils/i18n.js',
+  '/js/core/core.js'
 ];
 
 // 工具页面（按需缓存）
@@ -84,6 +98,7 @@ self.addEventListener('activate', (event) => {
   console.log('[SW] Activating Service Worker v' + CACHE_VERSION);
 
   event.waitUntil(
+    // 1. 清理旧版本缓存
     caches.keys()
       .then((cacheNames) => {
         return Promise.all(
@@ -95,9 +110,19 @@ self.addEventListener('activate', (event) => {
             })
         );
       })
+      .then(() => self.clients.claim())
       .then(() => {
+        // 2. 通知所有客户端有新版本
+        return self.clients.matchAll({ includeUncontrolled: true });
+      })
+      .then((clients) => {
+        clients.forEach(client => {
+          client.postMessage({
+            type: 'SW_UPDATED',
+            version: CACHE_VERSION
+          });
+        });
         console.log('[SW] Activation complete');
-        return self.clients.claim();
       })
   );
 });
@@ -235,21 +260,5 @@ async function checkForUpdate() {
     console.error('[SW] Update check failed:', error);
   }
 }
-
-// ============================================
-// 更新通知 - 通知客户端有新版本
-// ============================================
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    self.clients.matchAll({ includeUncontrolled: true }).then(clients => {
-      clients.forEach(client => {
-        client.postMessage({
-          type: 'SW_UPDATED',
-          version: CACHE_VERSION
-        });
-      });
-    })
-  );
-});
 
 console.log('[SW] Service Worker loaded successfully');

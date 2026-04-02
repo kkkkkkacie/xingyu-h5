@@ -81,11 +81,7 @@
                 <div class="share-loading__text">${message || '生成中...'}</div>
             `;
             // 使用安全方法设置HTML
-            if (window.Xingyu && window.Xingyu.SecurityUtil) {
-                window.Xingyu.SecurityUtil.setInnerHTML(loading, loadingHTML);
-            } else {
-                loading.innerHTML = loadingHTML;
-            }
+            setSafeHTML(loading, loadingHTML);
             document.body.appendChild(loading);
         }
     }
@@ -290,11 +286,7 @@
         `;
 
         // 使用安全方法设置HTML
-        if (window.Xingyu && window.Xingyu.SecurityUtil) {
-            window.Xingyu.SecurityUtil.setInnerHTML(container, posterHTML);
-        } else {
-            container.innerHTML = posterHTML;
-        }
+        setSafeHTML(container, posterHTML);
 
         return container;
     }
@@ -588,11 +580,7 @@
             </div>
         `;
 
-        if (window.Xingyu && window.Xingyu.SecurityUtil) {
-            window.Xingyu.SecurityUtil.setInnerHTML(container, elementHTML);
-        } else {
-            container.innerHTML = elementHTML;
-        }
+        setSafeHTML(container, elementHTML);
 
         return container;
     }
@@ -852,11 +840,7 @@
         `;
 
         // 使用安全方法设置HTML
-        if (window.Xingyu && window.Xingyu.SecurityUtil) {
-            window.Xingyu.SecurityUtil.setInnerHTML(panel, panelHTML);
-        } else {
-            panel.innerHTML = panelHTML;
-        }
+        setSafeHTML(panel, panelHTML);
 
         // 添加样式
         const style = document.createElement('style');
@@ -1068,11 +1052,7 @@
         `;
 
         // 使用安全方法设置HTML
-        if (window.Xingyu && window.Xingyu.SecurityUtil) {
-            window.Xingyu.SecurityUtil.setInnerHTML(preview, previewHTML);
-        } else {
-            preview.innerHTML = previewHTML;
-        }
+        setSafeHTML(preview, previewHTML);
 
         // 添加样式
         const style = document.createElement('style');
