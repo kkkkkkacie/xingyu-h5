@@ -53,7 +53,7 @@ const TOOL_PAGES = [
   '/tools/draw.html',
   '/tools/calendar.html',
   '/tools/coin.html',
-  '/tools/fortune.html'
+  '/fortune/index.html'
 ];
 // ============================================
 // 安装事件 - 预缓存核心资源

@@ -35,6 +35,7 @@ xingyu.db
 .env
 .env.local
 .env.*.local
+backend/env
 
 # 日志
 logs/
@@ -56,6 +57,7 @@ yarn-error.log*
 # 前端构建
 frontend/dist/
 frontend/build/
+dist/
 
 # 测试
 .pytest_cache/

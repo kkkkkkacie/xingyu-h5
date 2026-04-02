@@ -321,6 +321,5 @@
         module.exports = CONSTANTS;
     }
 
-    console.log('[Constants] 配置加载完成');
 
 })(window);

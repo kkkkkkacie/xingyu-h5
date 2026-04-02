@@ -70,12 +70,12 @@ Xingyu.Calendar = (function () {
             // 宜忌
             const yiList = document.getElementById('yi-list');
             if (result.yiji?.yi) {
-                yiList.innerHTML = result.yiji.yi.map(item => `<span class="yiji-item">${item}</span>`).join('');
+                yiList.innerHTML = result.yiji.yi.map(item => `<span class="yiji-item">${window.XingYuSecurity ? window.XingYuSecurity.sanitizeHTML(item) : item}</span>`).join('');
             }
 
             const jiList = document.getElementById('ji-list');
             if (result.yiji?.ji) {
-                jiList.innerHTML = result.yiji.ji.map(item => `<span class="yiji-item">${item}</span>`).join('');
+                jiList.innerHTML = result.yiji.ji.map(item => `<span class="yiji-item">${window.XingYuSecurity ? window.XingYuSecurity.sanitizeHTML(item) : item}</span>`).join('');
             }
 
             // 冲煞

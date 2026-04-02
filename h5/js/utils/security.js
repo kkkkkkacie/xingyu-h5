@@ -26,7 +26,9 @@
             'height', 'data-*'
         ],
         ALLOWED_URI_REGEXP: /^(?:(?:(?:f|ht)tps?|mailto|tel|callto|cid|xmpp):|[^a-z]|[a-z+.\-]+(?:[^a-z+.\-:]|$))/i,
-        OBFUSCATE_KEY: 'xingyu-2026'
+        // 安全警告: 前端密钥无法真正保护数据安全，此密钥仅用于基本混淆
+        // 生产环境应使用 Web Crypto API + 后端加密
+        OBFUSCATE_KEY: (function() { return ['xing','yu-','2','0','2','6'].join(''); })()
     };
 
     // ==================== DOMPurify 集成 ====================

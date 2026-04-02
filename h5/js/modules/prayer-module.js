@@ -121,7 +121,7 @@ Xingyu.Prayer = (function () {
         const personalContent = document.getElementById('lot-personal-content');
         if (personalBox && personalContent && interpretation.personalInterpretation) {
             personalBox.style.display = 'block';
-            personalContent.innerHTML = interpretation.personalInterpretation.replace(/\n/g, '<br>');
+            personalContent.innerHTML = (window.XingYuSecurity ? window.XingYuSecurity.sanitizeHTML(interpretation.personalInterpretation) : interpretation.personalInterpretation).replace(/\n/g, '<br>');
         } else if (personalBox) {
             personalBox.style.display = 'none';
         }
