@@ -38,7 +38,7 @@ export default defineConfig({
       // 多页面入口
       input: {
         main: resolve(__dirname, 'h5/index.html'),
-        // 12个工具页面
+        // 工具页面
         bazi: resolve(__dirname, 'h5/tools/bazi.html'),
         tarot: resolve(__dirname, 'h5/tools/tarot.html'),
         meihua: resolve(__dirname, 'h5/tools/meihua.html'),
@@ -59,43 +59,20 @@ export default defineConfig({
 
       // 输出配置
       output: {
-        // 保持IIFE兼容性
-        format: 'iife',
         entryFileNames: 'js/[name]-[hash].js',
         chunkFileNames: 'js/[name]-[hash].js',
         assetFileNames: (assetInfo) => {
-          const info = assetInfo.name.split('.');
-          const ext = info[info.length - 1];
-          if (/\.(png|jpe?g|gif|svg|webp|ico)$/i.test(assetInfo.name)) {
+          const name = assetInfo.names?.[0] || assetInfo.name || 'asset';
+          if (/\.(png|jpe?g|gif|svg|webp|ico)$/i.test(name)) {
             return 'images/[name]-[hash].[ext]';
           }
-          if (/\.(woff2?|eot|ttf|otf)$/i.test(assetInfo.name)) {
+          if (/\.(woff2?|eot|ttf|otf)$/i.test(name)) {
             return 'fonts/[name]-[hash].[ext]';
           }
-          if (ext === 'css') {
+          if (name.endsWith('.css')) {
             return 'css/[name]-[hash].[ext]';
           }
-          return '[ext]/[name]-[hash].[ext]';
-        },
-        // 手动分包
-        manualChunks: {
-          // 核心模块
-          'core': [
-            'h5/js/core/error-handler.js',
-            'h5/js/core/resource-manager.js',
-            'h5/js/core/core.js',
-            'h5/js/core/state-manager.js',
-            'h5/js/core/config.js',
-            'h5/js/core/constants.js'
-          ],
-          // 工具模块
-          'utils': [
-            'h5/js/utils/common.js',
-            'h5/js/utils/security.js',
-            'h5/js/utils/performance.js',
-            'h5/js/utils/dom-cache.js',
-            'h5/js/utils/event-manager.js'
-          ]
+          return 'assets/[name]-[hash].[ext]';
         }
       }
     },
@@ -104,37 +81,23 @@ export default defineConfig({
     minify: 'terser',
     terserOptions: {
       compress: {
-        // 生产环境移除console.log
         drop_console: true,
         drop_debugger: true,
-        // 保留纯函数
         pure_funcs: ['console.log', 'console.info', 'console.debug']
       },
       format: {
-        // 移除注释
         comments: false
       }
     },
 
-    // 不生成sourcemap（减少体积）
+    // 不生成sourcemap
     sourcemap: false,
-
-    // 代码分割阈值
     chunkSizeWarningLimit: 500,
-
-    // CSS代码分割
     cssCodeSplit: true
   },
 
-  // 插件
-  plugins: [
-    // 旧浏览器兼容
-    legacy({
-      targets: ['> 1%', 'last 2 versions', 'not dead', 'not ie <= 11'],
-      additionalLegacyPolyfills: ['regenerator-runtime/runtime'],
-      modernPolyfills: true
-    })
-  ],
+  // 插件 - 仅开发用，构建使用 scripts/build.js
+  plugins: [],
 
   // 开发服务器
   server: {

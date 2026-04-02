@@ -2,28 +2,9 @@
  * Xingyu.History 历史记录模块单元测试
  */
 
-// 模拟Xingyu.History模块
-var Xingyu = global.Xingyu || {};
-
-// 加载history-module.js（如果尚未加载）
-if (!Xingyu.History) {
-    const fs = require('fs');
-    const path = require('path');
-    const vm = require('vm');
-
-    const historyJsPath = path.resolve(__dirname, '../../h5/js/modules/history-module.js');
-    const historyJsContent = fs.readFileSync(historyJsPath, 'utf8');
-
-    const script = new vm.Script(historyJsContent, {
-        filename: 'history-module.js'
-    });
-    script.runInNewContext({
-        window: global.window,
-        console: console,
-        Xingyu: Xingyu,
-        localStorage: global.localStorage
-    });
-}
+// 通过 require 加载，走自定义 transform 实现 Istanbul 插桩
+require('../../h5/js/modules/history-module.js');
+var Xingyu = global.Xingyu;
 
 describe('Xingyu.History - 历史记录模块', () => {
 

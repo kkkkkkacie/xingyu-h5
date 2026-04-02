@@ -1,86 +1,53 @@
 /**
  * Jest测试环境设置
- * 在所有测试之前运行
  */
 
 // 模拟localStorage
 class LocalStorageMock {
-    constructor() {
-        this.store = {};
-    }
+    constructor() { this.store = {}; }
+    clear() { this.store = {}; }
+    getItem(key) { return this.store[key] || null; }
+    setItem(key, value) { this.store[key] = value.toString(); }
+    removeItem(key) { delete this.store[key]; }
+    get length() { return Object.keys(this.store).length; }
+    key(index) { return Object.keys(this.store)[index] || null; }
+}
 
-    clear() {
-        this.store = {};
-    }
-
-    getItem(key) {
-        return this.store[key] || null;
-    }
-
-    setItem(key, value) {
-        this.store[key] = value.toString();
-    }
-
-    removeItem(key) {
-        delete this.store[key];
-    }
-
-    get length() {
-        return Object.keys(this.store).length;
-    }
-
-    key(index) {
-        const keys = Object.keys(this.store);
-        return this.store[index] || null;
-    }
-};
-
-// 设置全局localStorage
 global.localStorage = new LocalStorageMock();
 global.sessionStorage = new LocalStorageMock();
 
-// 模拟window.location
-global.window = {
-    location: {
-        hostname: 'localhost',
-        href: 'http://localhost:8888',
-        protocol: 'http:'
-    }
+// 模拟 DOMPurify - 基础清理：移除 script/事件处理器/javascript:协议
+global.DOMPurify = {
+    sanitize: (str) => {
+        if (typeof str !== 'string') return '';
+        return str
+            .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
+            .replace(/\s*on\w+\s*=\s*["'][^"']*["']/gi, '')
+            .replace(/javascript:/gi, '');
+    },
+    addHook: () => {},
+    removeHook: () => {},
+    isSupported: true
 };
 
-// 模拟navigator
+// 模拟 navigator
 global.navigator = {
-    userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36'
+    userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)'
 };
 
-// 设置测试超时
 jest.setTimeout(10000);
 
 // ========== 加载Xingyu全局对象 ==========
 
-// 创建Xingyu全局对象
-global.Xingyu = {};
+// 创建全局Xingyu对象（必须在require源文件之前）
+global.Xingyu = global.Xingyu || {};
 
-// 加载core.js模块（使用fs读取并执行）
-const fs = require('fs');
-const path = require('path');
+// 加载公共元数据（提供天干地支、五行等基础常量和工具函数）
+// 自定义 transform 会自动将顶层声明桥接到 global
+require('../h5/js/utils/shared-metadata.js');
 
-// 读取core.js内容（从项目根目录计算）
-const coreJsPath = path.resolve(__dirname, '../h5/js/core/core.js');
-const coreJsContent = fs.readFileSync(coreJsPath, 'utf8');
-
-// 在全局上下文中执行core.js
-const vm = require('vm');
-const script = new vm.Script(coreJsContent, {
-    filename: 'core.js'
-});
-script.runInNewContext({
-    window: global.window,
-    console: console,
-    Xingyu: global.Xingyu
-});
+// 加载核心模块（babel transform 会处理）
+require('../h5/js/core/core.js');
 
 // 导出到全局供测试使用
 global.XingyuCore = global.Xingyu.Core;
-
-console.log('✅ 测试环境初始化完成');
