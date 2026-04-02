@@ -197,14 +197,22 @@
         if (level > 0) {
             const vipNames = ['', '月卡会员', '季卡会员', '年卡会员'];
             vipEl.textContent = '';
-            vipEl.appendChild(Object.assign(document.createElement('span')).textContent = '👑';
-            vipEl.appendChild(Object.assign(document.createElement('span')).textContent = vipNames[level] || 'VIP会员');
+            const vipIcon = document.createElement('span');
+            vipIcon.textContent = '👑';
+            vipEl.appendChild(vipIcon);
+            const vipName = document.createElement('span');
+            vipName.textContent = vipNames[level] || 'VIP会员';
+            vipEl.appendChild(vipName);
             vipEl.classList.remove('free');
             bannerEl.style.display = 'none';
         } else {
             vipEl.textContent = '';
-            vipEl.appendChild(Object.assign(document.createElement('span')).textContent = '🌟';
-            vipEl.appendChild(Object.assign(document.createElement('span')).textContent = '普通用户';
+            const freeIcon = document.createElement('span');
+            freeIcon.textContent = '🌟';
+            vipEl.appendChild(freeIcon);
+            const freeName = document.createElement('span');
+            freeName.textContent = '普通用户';
+            vipEl.appendChild(freeName);
             vipEl.classList.add('free');
             bannerEl.style.display = 'flex';
         }
@@ -252,7 +260,7 @@
                     <div class="history-empty__icon">📭</div>
                     <div class="history-empty__text">暂无测算记录</div>
                 </div>
-            `;
+            `);
             return;
         }
 
@@ -289,7 +297,26 @@
 
     // 查看历史详情
     window.viewHistory = function(id) {
-        // 跳转到对应的工具页面并显示结果
+        const history = JSON.parse(localStorage.getItem('xingyu:fortuneHistory') || '[]');
+        const item = history.find(h => h.id === id);
+        if (!item) {
+            showToast('记录不存在');
+            return;
+        }
+        // 根据类型跳转到对应的工具页面
+        const toolPages = {
+            'bazi': 'bazi.html', 'tarot': 'tarot.html', 'meihua': 'meihua.html',
+            'ziwei': 'ziwei.html', 'peach': 'peach.html', 'prayer': 'prayer.html',
+            'draw': 'draw.html', 'coin': 'coin.html', 'calendar': 'calendar.html',
+            'stardice': 'stardice.html', 'astrolabe': 'astrolabe.html',
+            'daily': '../index.html', 'weekly': '../index.html'
+        };
+        const page = toolPages[item.type];
+        if (page) {
+            window.location.href = page;
+        } else {
+            showToast('该工具暂不支持查看详情');
+        }
     };
 
     // 显示用户设置弹窗

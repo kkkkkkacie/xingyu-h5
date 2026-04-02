@@ -35,6 +35,9 @@ async def get_vip_products():
     return success_response(data=products)
 
 
+VALID_FEATURES = {"daily_fortune", "detailed_analysis", "expert_reading", "history_export", "advanced_chart", "unlimited_calc"}
+
+
 @router.get("/check-feature/{feature_name}")
 async def check_vip_feature(
     feature_name: str,
@@ -44,13 +47,16 @@ async def check_vip_feature(
     """
     检查VIP功能权限
 
-    - basic_fortune: 基础测算
-    - advanced_fortune: 高级测算
-    - expert_interpretation: 专家解读
-    - unlimited_history: 无限历史记录
-    - priority_support: 优先客服
-    - beta_features: 体验新功能
+    - daily_fortune: 每日运势
+    - detailed_analysis: 详细分析
+    - expert_reading: 专家解读
+    - history_export: 历史导出
+    - advanced_chart: 高级排盘
+    - unlimited_calc: 无限测算
     """
+    if feature_name not in VALID_FEATURES:
+        raise HTTPException(status_code=400, detail=f"Unknown feature: {feature_name}")
+
     service = VIPService(db)
     result = service.check_vip_feature(current_user, feature_name)
 

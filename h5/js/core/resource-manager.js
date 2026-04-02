@@ -108,12 +108,12 @@
         addEventListener(target, event, handler, options = {}) {
             target.addEventListener(event, handler, options);
 
-            // 存储监听器引用
+            // 存储监听器引用（包含target）
             const key = this._getListenerKey(target, event);
             if (!this.eventListeners.has(key)) {
                 this.eventListeners.set(key, []);
             }
-            this.eventListeners.get(key).push({ handler, options });
+            this.eventListeners.get(key).push({ target, handler, options });
 
             // 返回移除函数
             return () => this.removeEventListener(target, event, handler);
@@ -244,11 +244,11 @@
             this.animations.clear();
 
             // 清理事件监听器
-            this.eventListeners.forEach((listeners, key) => {
-                const [targetId, event] = key.split('_');
-                // 注意：这里需要保存target的引用，实际使用时需要调整
-                listeners.forEach(({ handler }) => {
-                    // target.removeEventListener(event, handler);
+            this.eventListeners.forEach((listeners) => {
+                listeners.forEach(({ target, event: evt, handler }) => {
+                    if (target && typeof target.removeEventListener === 'function') {
+                        target.removeEventListener(evt, handler);
+                    }
                 });
             });
             this.eventListeners.clear();

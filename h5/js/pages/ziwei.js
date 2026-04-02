@@ -76,7 +76,6 @@ document.addEventListener('DOMContentLoaded', function () {
     const form = document.getElementById('ziwei-form');
     if (form) {
         form.addEventListener('submit', handleFormSubmit);
-    }
     } else {
         console.error('找不到ziwei-form表单！');
     }
@@ -85,13 +84,15 @@ document.addEventListener('DOMContentLoaded', function () {
 
 // 检查iztro库是否正确加载
 function checkIztroLibrary() {
-    }
-
     if (typeof iztro !== 'undefined') {
         if (iztro.astro) {
+            console.log('iztro.astro 已加载');
         }
         if (iztro.default) {
+            console.log('iztro.default 已加载');
         }
+    } else {
+        console.warn('iztro库未加载，将使用备用排盘引擎');
     }
 
     // 清除加载检查定时器

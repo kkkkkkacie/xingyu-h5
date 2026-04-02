@@ -371,6 +371,36 @@ onReady(initCommon);
 // 导出（供模块化使用）
 // ============================================
 
+/**
+ * 安全设置 innerHTML - 自动消毒防止 XSS
+ * @param {HTMLElement} element - 目标元素
+ * @param {string} html - 要设置的 HTML 内容
+ */
+function safeHTML(element, html) {
+    if (!element) return;
+    if (typeof window.Xingyu !== 'undefined' && window.Xingyu.Security && window.Xingyu.Security.sanitizeHTML) {
+        element.innerHTML = window.Xingyu.Security.sanitizeHTML(html);
+    } else {
+        // 降级：基本消毒
+        var temp = document.createElement('div');
+        temp.textContent = html;
+        element.innerHTML = temp.innerHTML;
+    }
+}
+
+/**
+ * 安全设置 innerHTML（别名函数，供 setHTML 调用）
+ * @param {HTMLElement} element - 目标元素
+ * @param {string} html - 要设置的 HTML 内容
+ */
+function setSafeHTML(element, html) {
+    safeHTML(element, html);
+}
+
+// ============================================
+// 导出（供模块化使用）
+// ============================================
+
 if (typeof module !== 'undefined' && module.exports) {
     module.exports = {
         formatDate,
@@ -383,41 +413,6 @@ if (typeof module !== 'undefined' && module.exports) {
         setText,
         getQueryParam,
         setQueryParam,
-        removeQueryParam,
-        get,
-        post,
-        isValidDate,
-        isValidPhone,
-        isValidEmail,
-        isValidName,
-        shareToWeChat,
-        copyLink,
-        onReady
-    };
-
-    /**
-     * 安全设置 innerHTML - 自动消毒防止 XSS
-     * @param {HTMLElement} element - 目标元素
-     * @param {string} html - 要设置的 HTML 内容
-     */
-    function safeHTML(element, html) {
-        if (!element) return;
-        if (typeof window.XingYuSecurity !== 'undefined' && window.XingYuSecurity.sanitizeHTML) {
-            element.innerHTML = window.XingYuSecurity.sanitizeHTML(html);
-        } else {
-            // 降级：基本消毒
-            var temp = document.createElement('div');
-            temp.textContent = html;
-            element.innerHTML = temp.innerHTML;
-        }
-    }
-
-    return {
-        formatDate,
-        formatTime,
-        debounce,
-        throttle,
-        getQueryParam,
         removeQueryParam,
         get,
         post,
