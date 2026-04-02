@@ -114,10 +114,8 @@ function performStardiceReading(question = '') {
                 house: rollResult.house,
                 verdict: interpretation.verdict
             }, `${planet.name}${sign.name}${rollResult.house}宫 | ${interpretation.advice?.substring(0, 30) || ''}`);
-            console.log('星骰历史记录已保存');
         }
     } catch (e) {
-        console.log('保存星骰历史记录失败:', e);
     }
 
     return result;

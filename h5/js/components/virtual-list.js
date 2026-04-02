@@ -98,7 +98,7 @@
 
         wrapper.appendChild(content);
         wrapper.appendChild(viewport);
-        container.innerHTML = '';
+        setSafeHTML(container, '');
         container.appendChild(wrapper);
 
         // 实例方法
@@ -125,7 +125,7 @@
                 state.visibleEnd = endIndex;
 
                 // 清空视口
-                viewport.innerHTML = '';
+                setSafeHTML(viewport, '');
 
                 // 渲染可见项
                 const fragment = document.createDocumentFragment();
@@ -145,11 +145,7 @@
 
                     // 使用安全方法设置HTML
                     const html = config.renderItem(item, i);
-                    if (window.Xingyu && window.Xingyu.SecurityUtil) {
-                        window.Xingyu.SecurityUtil.setInnerHTML(itemEl, html);
-                    } else {
-                        itemEl.innerHTML = html;
-                    }
+                    setSafeHTML(itemEl, html);
 
                     fragment.appendChild(itemEl);
                 }

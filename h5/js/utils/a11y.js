@@ -30,7 +30,6 @@
         setupFocusIndicator();
         loadAccessibilityPreferences();
 
-        console.log('[A11Y] 无障碍模块已初始化');
     }
 
     // ============================================

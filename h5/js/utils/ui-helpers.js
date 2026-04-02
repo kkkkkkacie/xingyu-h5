@@ -50,13 +50,7 @@ function showToast(message, type = 'message--info', duration = 3000) {
     `;
 
     // 使用安全方法设置HTML
-    if (window.setSafeHTML) {
-        setSafeHTML(toast, toastHTML);
-    } else if (window.Xingyu && window.Xingyu.SecurityUtil) {
-        window.Xingyu.SecurityUtil.setInnerHTML(toast, toastHTML);
-    } else {
-        toast.innerHTML = toastHTML;
-    }
+    setSafeHTML(toast, toastHTML);
 
     // 添加到页面
     document.body.appendChild(toast);
@@ -105,24 +99,12 @@ function showLoading(message = '加载中...', container = null) {
 
     if (container) {
         // 使用安全方法设置HTML
-        if (window.setSafeHTML) {
-            setSafeHTML(container, loadingHtml);
-        } else if (window.Xingyu && window.Xingyu.SecurityUtil) {
-            window.Xingyu.SecurityUtil.setInnerHTML(container, loadingHtml);
-        } else {
-            container.innerHTML = loadingHtml;
-        }
+        setSafeHTML(container, loadingHtml);
         UIState.loadingElement = container.querySelector('.xingyu-loading-overlay');
     } else {
         const loadingDiv = document.createElement('div');
         // 使用安全方法设置HTML
-        if (window.setSafeHTML) {
-            setSafeHTML(loadingDiv, loadingHtml);
-        } else if (window.Xingyu && window.Xingyu.SecurityUtil) {
-            window.Xingyu.SecurityUtil.setInnerHTML(loadingDiv, loadingHtml);
-        } else {
-            loadingDiv.innerHTML = loadingHtml;
-        }
+        setSafeHTML(loadingDiv, loadingHtml);
         document.body.appendChild(loadingDiv.firstElementChild);
         UIState.loadingElement = document.body.querySelector('.xingyu-loading-overlay');
     }

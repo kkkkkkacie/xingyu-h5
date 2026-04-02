@@ -290,7 +290,6 @@
             detail: { themeId, theme: THEMES[themeId] }
         }));
 
-        console.log(`主题已切换为: ${theme.name}`);
     }
 
     /**

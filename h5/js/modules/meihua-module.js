@@ -633,4 +633,3 @@ ${movingLineDetail.advice}
     };
 })();
 
-console.log('✅ Xingyu.Meihua 模块已加载');

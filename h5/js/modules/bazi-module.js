@@ -832,4 +832,3 @@ Xingyu.Bazi = (function () {
     };
 })();
 
-console.log('✅ Xingyu.Bazi 模块已加载');

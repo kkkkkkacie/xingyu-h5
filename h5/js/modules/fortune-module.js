@@ -580,4 +580,3 @@ Xingyu.Fortune = (function () {
     };
 })();
 
-console.log('✅ Xingyu.Fortune 模块已加载');

@@ -1,4 +1,5 @@
 """应用配置模块"""
+import os
 from pydantic_settings import BaseSettings
 from typing import Optional
 import socket
@@ -32,7 +33,7 @@ class Settings(BaseSettings):
     CACHE_TTL: int = 3600  # 默认缓存1小时
 
     # JWT配置
-    SECRET_KEY: str = "your-secret-key-change-in-production"
+    SECRET_KEY: str = os.environ.get("SECRET_KEY", "dev-only-insecure-key-change-in-production")
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24 * 7  # 7天
 

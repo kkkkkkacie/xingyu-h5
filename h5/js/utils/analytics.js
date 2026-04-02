@@ -52,7 +52,6 @@ function shouldTrack() {
     if (ANALYTICS_CONFIG.options.respectDNT) {
         const dnt = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
         if (dnt === '1' || dnt === 'yes') {
-            console.log('Analytics disabled: Do Not Track is enabled');
             return false;
         }
     }
@@ -68,7 +67,6 @@ function debugLog(source, ...args) {
         (ANALYTICS_CONFIG.baidu.enabled && ANALYTICS_CONFIG.baidu.debug);
 
     if (debugEnabled) {
-        console.log(`[Analytics:${source}]`, ...args);
     }
 }
 
@@ -356,7 +354,6 @@ function initAnalytics(config = {}) {
     Object.assign(ANALYTICS_CONFIG, config);
 
     if (!shouldTrack()) {
-        console.log('Analytics tracking disabled');
         return;
     }
 
@@ -426,7 +423,6 @@ function initAnalytics(config = {}) {
 function disableAnalytics() {
     ANALYTICS_CONFIG.ga4.enabled = false;
     ANALYTICS_CONFIG.baidu.enabled = false;
-    console.log('Analytics tracking disabled');
 }
 
 // ========== 自动初始化（可选） ==========

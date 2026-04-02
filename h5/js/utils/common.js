@@ -134,13 +134,7 @@ function setHTML(element, content) {
     if (!el) return;
 
     // 使用安全方法设置HTML
-    if (window.setSafeHTML) {
-        setSafeHTML(el, content);
-    } else if (window.Xingyu && window.Xingyu.SecurityUtil) {
-        window.Xingyu.SecurityUtil.setInnerHTML(el, content);
-    } else {
-        el.innerHTML = content;
-    }
+    setSafeHTML(el, content);
 }
 
 /**

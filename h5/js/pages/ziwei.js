@@ -49,7 +49,6 @@ document.addEventListener('DOMContentLoaded', function () {
                 hourIndex: hourIndex
             };
 
-            console.log('自动排盘数据:', formData);
 
             if (validateInput(formData)) {
                 showLoadingAstrolabe();
@@ -58,7 +57,6 @@ document.addEventListener('DOMContentLoaded', function () {
         }, 800);
     } else {
         // 尝试从localStorage读取用户信息填充表单
-        console.log('手动模式，尝试读取localStorage');
         try {
             const stored = localStorage.getItem('xingyu:userInfo');
             if (stored) {
@@ -83,22 +81,16 @@ document.addEventListener('DOMContentLoaded', function () {
         console.error('找不到ziwei-form表单！');
     }
 
-    console.log('=== 紫微斗数页面初始化完成 ===');
 });
 
 // 检查iztro库是否正确加载
 function checkIztroLibrary() {
     }
-    console.log('window.iztro:', typeof window.iztro);
-    console.log('iztro:', typeof iztro);
 
     if (typeof iztro !== 'undefined') {
-        console.log('iztro对象键:', Object.keys(iztro));
         if (iztro.astro) {
-            console.log('iztro.astro键:', Object.keys(iztro.astro));
         }
         if (iztro.default) {
-            console.log('iztro.default键:', Object.keys(iztro.default));
         }
     }
 
@@ -198,19 +190,13 @@ function generateAstrolabe(data) {
         // 时辰索引直接使用（0-11），iztro期望时辰索引而非小时数
         const hourIndex = data.hourIndex;
 
-        console.log('格式化日期:', formattedDate);
-        console.log('时辰索引:', hourIndex);
-        console.log('性别:', data.gender);
 
         // 方式1: iztro.astro.bySolar (正确API)
         if (iztro.astro && typeof iztro.astro.bySolar === 'function') {
-            console.log('使用 iztro.astro.bySolar...');
             try {
                 // 正确的参数格式：日期、时辰索引、性别（只用3个参数）
                 astrolabe = iztro.astro.bySolar(formattedDate, hourIndex, data.gender);
-                console.log('排盘成功！');
             } catch (e) {
-                console.log('方式1失败:', e.message);
                 astrolabe = null;
             }
         }
@@ -255,10 +241,8 @@ function generateAstrolabe(data) {
                     hour: formData.hourIndex,
                     majorStars: majorStars
                 }, `紫微斗数 | ${majorStars}`);
-                console.log('紫微斗数历史记录已保存');
             }
         } catch (e) {
-            console.log('保存紫微斗数历史记录失败:', e);
         }
 
 
@@ -267,7 +251,6 @@ function generateAstrolabe(data) {
         console.error('错误堆栈:', error.stack);
 
         // 使用备用方案
-        console.log('尝试使用备用方案...');
         const mockAstrolabe = generateMockAstrolabe(data);
         if (mockAstrolabe) {
             currentAstrolabe = mockAstrolabe;
@@ -447,11 +430,7 @@ function renderOverallInterpretation(astrolabe, formData, mingPalace, majorStars
     const interpretation = generateOverallReading(astrolabe, formData, mainStar, majorStarsText);
 
     // 使用安全方法设置HTML
-    if (window.setSafeHTML) {
-        setSafeHTML(container, interpretation);
-    } else {
-        container.innerHTML = interpretation;
-    }
+    setSafeHTML(container, interpretation);
 }
 
 // 生成整体批语
@@ -687,11 +666,7 @@ function createPalaceCard(palace, index) {
     `;
 
     // 使用安全方法设置HTML
-    if (window.setSafeHTML) {
-        setSafeHTML(card, cardHTML);
-    } else {
-        card.innerHTML = cardHTML;
-    }
+    setSafeHTML(card, cardHTML);
 
     return card;
 }
@@ -778,11 +753,7 @@ function createFortuneItem(fortune, palace) {
     `;
 
     // 使用安全方法设置HTML
-    if (window.setSafeHTML) {
-        setSafeHTML(div, divHTML);
-    } else {
-        div.innerHTML = divHTML;
-    }
+    setSafeHTML(div, divHTML);
 
     return div;
 }
@@ -943,11 +914,7 @@ function showLoadingAstrolabe() {
             <div class="loading-spinner"></div>
             <p style="margin-top: 1rem; color: var(--text-primary);">🔮 正在排盘中...</p>
         `;
-        if (window.setSafeHTML) {
-            setSafeHTML(loadingOverlay, loadingContentHTML);
-        } else {
-            loadingOverlay.innerHTML = loadingContentHTML;
-        }
+        setSafeHTML(loadingOverlay, loadingContentHTML);
         container.style.position = 'relative';
         container.appendChild(loadingOverlay);
     }

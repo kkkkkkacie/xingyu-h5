@@ -225,7 +225,7 @@ Xingyu.UI = (function () {
             btn.dataset.originalText = btn.textContent;
             btn.disabled = true;
             btn.classList.add('btn--loading');
-            btn.innerHTML = `<span class="btn__spinner"></span> ${loadingText}`;
+            setSafeHTML(btn, `<span class="btn__spinner"></span> ${loadingText}`);
         } else {
             btn.disabled = false;
             btn.classList.remove('btn--loading');
@@ -317,13 +317,13 @@ Xingyu.UI = (function () {
 
         const { icon = '📭', title = '暂无数据', description = '' } = options;
 
-        el.innerHTML = `
+        setSafeHTML(el, `
             <div class="xingyu-empty">
                 <div class="xingyu-empty__icon">${icon}</div>
                 <h4 class="xingyu-empty__title">${escapeHTML(title)}</h4>
                 ${description ? `<p class="xingyu-empty__desc">${escapeHTML(description)}</p>` : ''}
             </div>
-        `;
+        `);
     }
 
     // ============================================
@@ -723,4 +723,3 @@ window.toastWarning = Xingyu.UI.toastWarning;
 window.toastError = Xingyu.UI.toastError;
 window.toastInfo = Xingyu.UI.toastInfo;
 
-console.log('✅ Xingyu.UI 模块 v1.0 已加载 - 统一UI组件');

@@ -98,7 +98,6 @@
         const shareButton = createShareButton();
         actionsContainer.appendChild(shareButton);
 
-        console.log('[ShareIntegration] 分享按钮已添加');
     }
 
     /**
@@ -107,7 +106,7 @@
     function createShareButton() {
         const button = document.createElement('button');
         button.className = 'share-button btn button--primary';
-        button.innerHTML = '📤 分享结果';
+        setSafeHTML(button, '📤 分享结果');
         button.style.cssText = `
             padding: 12px 24px;
             font-size: 16px;
@@ -326,6 +325,5 @@
      */
     window.setupShareButton = setupShareButton;
 
-    console.log('[ShareIntegration] 分享集成模块已加载');
 
 })(window);

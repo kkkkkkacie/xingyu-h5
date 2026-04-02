@@ -1041,4 +1041,3 @@ Xingyu.Tarot = (function () {
     };
 })();
 
-console.log('✅ Xingyu.Tarot 模块已加载');
