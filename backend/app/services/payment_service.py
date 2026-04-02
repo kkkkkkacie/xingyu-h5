@@ -3,7 +3,7 @@
 统一支付逻辑，支持微信和支付宝
 """
 from typing import Optional, Dict, Any
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from sqlalchemy.orm import Session
 from app.models.order import Order, OrderStatus, PaymentMethod, ProductType
 from app.models.user import User
@@ -87,7 +87,7 @@ class PaymentService:
             actual_amount=product_info["price"],
             payment_method=payment_method,
             status=OrderStatus.PENDING,
-            expired_at=datetime.now() + timedelta(minutes=30),  # 30分钟过期
+            expired_at=datetime.now(timezone.utc) + timedelta(minutes=30),  # 30分钟过期
         )
 
         self.db.add(order)
@@ -195,7 +195,7 @@ class PaymentService:
 
         if self._is_payment_success(payment_method, trade_state):
             order.status = OrderStatus.PAID
-            order.paid_at = datetime.now()
+            order.paid_at = datetime.now(timezone.utc)
 
             # 完成订单（开通服务）
             self._complete_order(order)
@@ -225,7 +225,7 @@ class PaymentService:
                 result = wechat_pay.query_order(order_no)
                 if result.get("trade_state") == "SUCCESS":
                     order.status = OrderStatus.PAID
-                    order.paid_at = datetime.now()
+                    order.paid_at = datetime.now(timezone.utc)
                     order.transaction_id = result.get("transaction_id")
                     self._complete_order(order)
                     self.db.commit()
@@ -234,7 +234,7 @@ class PaymentService:
                 result = alipay.query_order(order_no)
                 if result.get("trade_status") in ("TRADE_SUCCESS", "TRADE_FINISHED"):
                     order.status = OrderStatus.PAID
-                    order.paid_at = datetime.now()
+                    order.paid_at = datetime.now(timezone.utc)
                     order.transaction_id = result.get("trade_no")
                     self._complete_order(order)
                     self.db.commit()
@@ -258,20 +258,11 @@ class PaymentService:
         if not user:
             return
 
-        # 处理VIP
+        # 处理VIP - 委托给VIPService
         if order.product_type in self.VIP_LEVEL_MAP:
-            vip_level = self.VIP_LEVEL_MAP[order.product_type]
-            vip_days = self.VIP_DAYS_MAP[order.product_type]
-
-            # 计算过期时间
-            if user.vip_expires_at and user.vip_expires_at > datetime.now():
-                # 续费
-                user.vip_expires_at += timedelta(days=vip_days)
-            else:
-                # 新购买
-                user.vip_expires_at = datetime.now() + timedelta(days=vip_days)
-
-            user.vip_level = max(user.vip_level, vip_level)
+            from app.services.vip_service import VIPService
+            vip_service = VIPService(self.db)
+            vip_service.activate_vip(user.id, order.product_type)
 
         # 处理积分
         if order.product_type in self.POINTS_MAP:
@@ -279,7 +270,7 @@ class PaymentService:
             user.points += points
 
         order.status = OrderStatus.COMPLETED
-        order.completed_at = datetime.now()
+        order.completed_at = datetime.now(timezone.utc)
 
     def _generate_order_no(self) -> str:
         """生成订单号"""
@@ -367,6 +358,18 @@ class PaymentService:
             raise ValueError(f"不支持的支付方式: {order.payment_method}")
 
         order.status = OrderStatus.REFUNDED
+
+        # Revoke VIP if this was a VIP order
+        user = self.db.query(User).filter(User.id == order.user_id).first()
+        if user:
+            if order.product_type in self.VIP_LEVEL_MAP:
+                user.vip_level = 0
+                user.vip_expires_at = None
+            # Deduct points if this was a points order
+            if order.product_type in self.POINTS_MAP:
+                points_to_deduct = self.POINTS_MAP[order.product_type]
+                user.points = max(0, (user.points or 0) - points_to_deduct)
+
         self.db.commit()
 
         return result

@@ -278,6 +278,9 @@ def get_check_in_calendar(
 
     返回该月每日的签到状态
     """
+    if not (2000 <= year <= 2100 and 1 <= month <= 12):
+        raise HTTPException(status_code=400, detail="Invalid year or month")
+
     # 获取该月所有签到记录
     start_date = date(year, month, 1)
     if month == 12:

@@ -1,28 +1,71 @@
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, EmailStr, field_validator
 from datetime import datetime
+from typing import Optional
+import re
 
 
 class UserBase(BaseModel):
     email: EmailStr
     username: str
 
+    @field_validator("username")
+    @classmethod
+    def validate_username(cls, v: str) -> str:
+        if not re.match(r"^[a-zA-Z0-9_]+$", v):
+            raise ValueError("用户名只能包含字母、数字和下划线")
+        if len(v) < 3 or len(v) > 20:
+            raise ValueError("用户名长度需要在3到20个字符之间")
+        return v
+
 
 class UserCreate(UserBase):
     password: str
 
-
-class UserLogin(BaseModel):
-    username: str
-    password: str
+    @field_validator("password")
+    @classmethod
+    def validate_password(cls, v: str) -> str:
+        if len(v) < 6:
+            raise ValueError("密码长度不能少于6个字符")
+        return v
 
 
 class UserResponse(UserBase):
     id: int
     is_active: bool
     created_at: datetime
+    nickname: Optional[str] = None
+    avatar_url: Optional[str] = None
+    bio: Optional[str] = None
+    gender: Optional[str] = None
+    birthday: Optional[str] = None
+    points: int = 0
+    vip_level: int = 0
+    vip_expires_at: Optional[datetime] = None
 
     class Config:
         from_attributes = True
+
+
+class ProfileUpdate(BaseModel):
+    """用户资料更新请求"""
+    nickname: Optional[str] = None
+    avatar_url: Optional[str] = None
+    bio: Optional[str] = None
+    gender: Optional[str] = None
+    birthday: Optional[str] = None
+
+
+class ChangePasswordRequest(BaseModel):
+    """修改密码请求"""
+    old_password: str
+    new_password: str
+
+    @field_validator("new_password")
+    @classmethod
+    def validate_new_password(cls, v: str) -> str:
+        if len(v) < 6:
+            raise ValueError("新密码长度不能少于6个字符")
+        return v
 
 
 class Token(BaseModel):

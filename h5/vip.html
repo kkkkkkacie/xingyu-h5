@@ -201,28 +201,38 @@
 
         async function handlePay() {
             const btn = document.getElementById('payBtn');
+            const token = localStorage.getItem('xingyu:token');
+            if (!token) {
+                alert('请先登录后再开通会员');
+                return;
+            }
+
             btn.disabled = true;
             btn.textContent = '正在创建订单...';
 
             try {
-                // 模拟API调用
-                await new Promise(resolve => setTimeout(resolve, 1000));
+                const response = await fetch('/api/v1/payments/create', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': 'Bearer ' + token
+                    },
+                    body: JSON.stringify({
+                        product_type: selectedProduct,
+                        payment_method: selectedPayment
+                    })
+                });
 
-                // 这里应该调用后端API创建订单
-                // const response = await fetch('/api/v1/payments/create', {
-                //     method: 'POST',
-                //     headers: { 'Content-Type': 'application/json' },
-                //     body: JSON.stringify({
-                //         product_type: selectedProduct,
-                //         payment_method: selectedPayment
-                //     })
-                // });
-
-                // 演示：显示支付中
-                alert(`即将跳转到${selectedPayment === 'wechat' ? '微信' : '支付宝'}支付\n\n商品: ${prices[selectedProduct].name}\n金额: ¥${prices[selectedProduct].price}`);
-
+                const data = await response.json();
+                if (response.ok && data.pay_url) {
+                    window.location.href = data.pay_url;
+                } else if (response.ok && data.order_no) {
+                    alert('订单创建成功: ' + data.order_no + '\n请完成支付');
+                } else {
+                    alert(data.detail || '创建订单失败，请重试');
+                }
             } catch (error) {
-                alert('支付失败，请重试');
+                alert('网络错误，请稍后重试');
             } finally {
                 btn.disabled = false;
                 updatePayButton();
@@ -230,13 +240,25 @@
         }
 
         // 加载用户VIP信息
-        async function loadVipInfo() {
-            // 模拟加载
-            // const user = await Xingyu.Core.getUser();
-            // if (user.vip_level > 0) {
-            //     document.getElementById('vipStatus').textContent = 'VIP会员';
-            //     document.getElementById('vipExpire').textContent = `有效期至: ${user.vip_expires_at}`;
-            // }
+        function loadVipInfo() {
+            try {
+                const userData = JSON.parse(localStorage.getItem('xingyu:user') || '{}');
+                const vipLevel = userData.vip_level || 0;
+                const vipNames = ['普通用户', '月卡会员', '季卡会员', '年卡会员'];
+
+                if (vipLevel > 0) {
+                    document.getElementById('vipStatus').textContent = vipNames[vipLevel] || 'VIP会员';
+                    if (userData.vip_expires_at) {
+                        const expDate = new Date(userData.vip_expires_at);
+                        document.getElementById('vipExpire').textContent =
+                            '有效期至: ' + (expDate.getFullYear()) + '-' +
+                            String(expDate.getMonth() + 1).padStart(2, '0') + '-' +
+                            String(expDate.getDate()).padStart(2, '0');
+                    }
+                }
+            } catch (e) {
+                // 忽略解析错误
+            }
         }
 
         // 初始化

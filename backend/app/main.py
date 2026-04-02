@@ -8,7 +8,7 @@ from app.core.logging import setup_logging
 from app.core.monitoring import PerformanceMonitorMiddleware, RequestLoggingMiddleware
 from app.core.security import SecurityHeadersMiddleware, RateLimitMiddleware
 from app.middleware.validation import InputValidationMiddleware
-from app.api import auth, astrolabe, daily, explanation, ai, marriage, weekly, share, checkin, level, tarot, zodiac, chinese_zodiac, blood_type, health
+from app.api import auth, astrolabe, daily, explanation, ai, marriage, weekly, share, checkin, level, tarot, zodiac, chinese_zodiac, blood_type, health, user
 from app.api import settings as user_settings
 
 # 导入新增的API模块
@@ -68,6 +68,12 @@ app.include_router(
     auth.router,
     prefix=f"{settings.API_V1_STR}/auth",
     tags=["认证"]
+)
+
+app.include_router(
+    user.router,
+    prefix=f"{settings.API_V1_STR}/user",
+    tags=["用户"]
 )
 
 app.include_router(

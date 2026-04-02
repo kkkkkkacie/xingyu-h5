@@ -261,17 +261,19 @@ function trackEvent(category, action, label, value) {
 function trackError(message, context) {
     if (!shouldTrack() || !ANALYTICS_CONFIG.options.trackError) return;
 
-    trackEvent('Error', error.message || message, context || 'Unknown', 0);
+    const errorMsg = (message instanceof Error) ? message.message : String(message);
+
+    trackEvent('Error', errorMsg, context || 'Unknown', 0);
 
     // 发送详细错误到 GA4
     if (ANALYTICS_CONFIG.ga4.enabled && window.gtag) {
         window.gtag('event', 'exception', {
-            description: error.message || String(error),
+            description: errorMsg,
             fatal: false
         });
     }
 
-    debugLog('Track', 'Error:', error);
+    debugLog('Track', 'Error:', message);
 }
 
 /**
