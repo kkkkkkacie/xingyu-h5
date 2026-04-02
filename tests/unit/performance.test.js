@@ -2,16 +2,9 @@
  * Xingyu.Performance 性能优化模块单元测试
  */
 
-var Xingyu = global.Xingyu || {};
-
-// 加载 performance.js（使用 eval 避免上下文隔离，让 jest fake timers 生效）
-if (!Xingyu.Performance) {
-    const fs = require('fs');
-    const path = require('path');
-    const perfJsPath = path.resolve(__dirname, '../../h5/js/utils/performance.js');
-    const code = fs.readFileSync(perfJsPath, 'utf8');
-    eval(code);
-}
+// 通过 require 加载，走自定义 transform 实现 Istanbul 插桩
+require('../../h5/js/utils/performance.js');
+var Xingyu = global.Xingyu;
 
 describe('Xingyu.Performance', () => {
 

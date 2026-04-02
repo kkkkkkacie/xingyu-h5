@@ -2,17 +2,9 @@
  * 安全模块单元测试
  */
 
-var Xingyu = global.Xingyu || {};
-
-if (!Xingyu.Security) {
-    const fs = require('fs');
-    const path = require('path');
-    const secJsPath = path.resolve(__dirname, '../../h5/js/utils/security.js');
-    const code = fs.readFileSync(secJsPath, 'utf8');
-    eval(code);
-}
-
-const Security = Xingyu.Security;
+// 通过 require 加载，走自定义 transform 实现 Istanbul 插桩
+require('../../h5/js/utils/security.js');
+const Security = global.Xingyu.Security;
 
 describe('Xingyu.Security - 安全模块', () => {
 
