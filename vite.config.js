@@ -6,7 +6,6 @@
 
 import { defineConfig } from 'vite';
 import { resolve } from 'path';
-import legacy from '@vitejs/plugin-legacy';
 
 export default defineConfig({
   // 根目录设置为h5

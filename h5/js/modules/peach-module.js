@@ -94,7 +94,7 @@ Xingyu.Peach = (function () {
 
         // 格式化建议内容（保留换行）
         const adviceElement = document.getElementById('advice-text');
-        adviceElement.innerHTML = formatAdviceContent(peachFortune.advice);
+        setSafeHTML(adviceElement, formatAdviceContent(peachFortune.advice));
 
         // 保存记录
         saveFortuneRecord();

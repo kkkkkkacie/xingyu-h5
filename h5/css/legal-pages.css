@@ -1,0 +1,322 @@
+/* ============================================================
+   Legal Pages Shared Styles (terms.html, privacy.html, about.html)
+   Extracted from inline styles for maintainability.
+   ============================================================ */
+
+/* --- Page Layout --- */
+.legal-page-main {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+.legal-page-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.legal-page-icon {
+    font-size: 4rem;
+}
+
+.legal-page-title {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+/* --- Sections --- */
+.legal-section {
+    margin-bottom: 2rem;
+}
+
+.legal-section-lg {
+    margin-bottom: 3rem;
+}
+
+.legal-section-title {
+    margin-bottom: 1.5rem;
+}
+
+/* --- Content Cards --- */
+.legal-content-card {
+    background: var(--glass-bg);
+    padding: 1.5rem;
+    border-radius: var(--radius-md);
+    line-height: 1.8;
+}
+
+.legal-content-card-plain {
+    background: var(--glass-bg);
+    padding: 1.5rem;
+    border-radius: var(--radius-md);
+}
+
+/* --- Alert Boxes --- */
+.legal-alert-warning {
+    background: #fff3cd;
+    border-left: 4px solid #ffc107;
+    padding: 1.5rem;
+    border-radius: var(--radius-md);
+}
+
+.legal-alert-danger {
+    background: #f8d7da;
+    border-left: 4px solid #dc3545;
+    padding: 1.5rem;
+    border-radius: var(--radius-md);
+    line-height: 1.8;
+}
+
+.legal-alert-info {
+    background: #e3f2fd;
+    padding: 1rem;
+    border-radius: var(--radius-md);
+    margin-top: 1.5rem;
+}
+
+/* --- Policy Summary (privacy.html hero) --- */
+.legal-policy-summary {
+    background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+    padding: 2rem;
+    border-radius: var(--radius-md);
+    border-left: 4px solid var(--primary-color);
+}
+
+/* --- Agreement / CTA Box --- */
+.legal-agreement-box {
+    background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+    padding: 2rem;
+    border-radius: var(--radius-md);
+    text-align: center;
+}
+
+.legal-agreement-text {
+    margin: 0 0 1rem 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.legal-button-row {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.legal-link-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+/* --- Headings inside content cards --- */
+.legal-h2 {
+    margin: 0 0 1rem 0;
+}
+
+.legal-h2-warning {
+    margin: 0 0 1rem 0;
+    color: #856404;
+}
+
+.legal-h2-danger {
+    margin: 0 0 1rem 0;
+    color: #721c24;
+}
+
+.legal-h2-primary {
+    margin: 0 0 1rem 0;
+    color: var(--primary-color);
+}
+
+.legal-h3 {
+    margin: 0 0 0.75rem 0;
+    color: var(--text-primary);
+}
+
+/* --- Paragraphs --- */
+.legal-p {
+    margin-bottom: 1rem;
+}
+
+.legal-p-lg {
+    margin-bottom: 1.5rem;
+}
+
+.legal-p-sm {
+    margin-bottom: 0.5rem;
+}
+
+.legal-p-0 {
+    margin: 0;
+}
+
+.legal-p-line-height {
+    margin: 0;
+    line-height: 1.8;
+}
+
+.legal-p-muted {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* --- Lists --- */
+.legal-list {
+    margin-bottom: 1.5rem;
+    padding-left: 1.5rem;
+}
+
+.legal-list-0 {
+    margin: 0;
+    padding-left: 1.5rem;
+}
+
+.legal-list-indented {
+    margin: 1.5rem 0 1.5rem 1.5rem;
+}
+
+.legal-list-line-height {
+    margin: 0;
+    padding-left: 1.5rem;
+    line-height: 1.8;
+}
+
+.legal-list-padding-only {
+    padding-left: 1.5rem;
+}
+
+/* --- Ordered List Items --- */
+.legal-ol-clean {
+    margin: 0.5rem 0 0 1.5rem;
+    padding: 0;
+}
+
+.legal-li-spaced {
+    margin-bottom: 0.5rem;
+}
+
+.legal-li-block {
+    margin-bottom: 1rem;
+}
+
+.legal-li-0 {
+    margin-bottom: 0;
+}
+
+/* --- Links --- */
+.legal-link {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+
+.legal-link-plain {
+    color: var(--primary-color);
+}
+
+/* --- Code --- */
+.legal-code {
+    background: var(--glass-border);
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+}
+
+/* --- Feature Grid (about.html) --- */
+.legal-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+}
+
+.legal-feature-card-1 {
+    background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+    padding: 1.5rem;
+    border-radius: var(--radius-md);
+}
+
+.legal-feature-card-2 {
+    background: linear-gradient(135deg, #f093fb15 0%, #f5576c15 100%);
+    padding: 1.5rem;
+    border-radius: var(--radius-md);
+}
+
+.legal-feature-card-3 {
+    background: linear-gradient(135deg, #4facfe15 0%, #00f2fe15 100%);
+    padding: 1.5rem;
+    border-radius: var(--radius-md);
+}
+
+.legal-feature-card-4 {
+    background: linear-gradient(135deg, #43e97b15 0%, #38f9d715 100%);
+    padding: 1.5rem;
+    border-radius: var(--radius-md);
+}
+
+.legal-feature-icon {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.legal-feature-title {
+    margin: 0 0 0.5rem 0;
+    color: var(--text-primary);
+}
+
+.legal-feature-desc {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+/* --- Tool List Grid (about.html) --- */
+.legal-tool-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.75rem;
+}
+
+.legal-tool-item-primary {
+    padding: 0.75rem;
+    border-left: 3px solid var(--primary-color);
+}
+
+.legal-tool-item-accent {
+    padding: 0.75rem;
+    border-left: 3px solid var(--accent-color);
+}
+
+.legal-tool-item-pink {
+    padding: 0.75rem;
+    border-left: 3px solid #FF69B4;
+}
+
+.legal-tool-item-amber {
+    padding: 0.75rem;
+    border-left: 3px solid #FFB300;
+}
+
+.legal-tool-item-purple {
+    padding: 0.75rem;
+    border-left: 3px solid #9C27B0;
+}
+
+.legal-tool-item-green {
+    padding: 0.75rem;
+    border-left: 3px solid #4CAF50;
+}
+
+.legal-tool-desc {
+    margin: 0.25rem 0 0 0;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+/* --- Tech Stack Card (about.html) --- */
+.legal-tech-card {
+    background: var(--glass-bg);
+    padding: 1.5rem;
+    border-radius: var(--radius-md);
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+}

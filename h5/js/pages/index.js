@@ -152,7 +152,7 @@ function showDailyFortune(userInfo) {
     const lunarDisplay = userInfo.lunarInfo ? formatLunarDisplay(userInfo.lunarInfo) : '';
     const hourDisplay = userInfo.birthHour !== '' ? ['子时','丑时','寅时','卯时','辰时','巳时','午时','未时','申时','酉时','戌时','亥时'][parseInt(userInfo.birthHour)] : '';
 
-    resultDiv.innerHTML = `
+    setSafeHTML(resultDiv, `
         <div class="fortune-result" style="text-align:center;">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.8rem;">
                 <h3 style="margin:0;color:var(--text-primary);font-size:1rem;">📅 ${fortuneDate}</h3>
@@ -185,7 +185,7 @@ function showDailyFortune(userInfo) {
                 ${hourDisplay ? ` · <span>${hourDisplay}生</span>` : ''}
             </div>
         </div>
-    `;
+    `);
 
     resultDiv.scrollIntoView({ behavior: 'smooth' });
 }

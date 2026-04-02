@@ -149,7 +149,7 @@ Xingyu.Coin = (function () {
 
             // 构建增强的结果HTML
             const suggestionEl = document.getElementById('result-suggestion');
-            suggestionEl.innerHTML = `
+            setSafeHTML(suggestionEl, `
                 <div class="interpretation-card">
                     <div class="interpretation-header">
                         <span class="interpretation-icon">${currentInterpretation.symbol}</span>
@@ -190,7 +190,7 @@ Xingyu.Coin = (function () {
                 <div class="tip-section">
                     <p class="tip-text">${currentInterpretation.tip}</p>
                 </div>
-            `;
+            `);
 
         } else {
             // 多次结果 - 增强版
@@ -207,13 +207,13 @@ Xingyu.Coin = (function () {
 
             // 更新结果列表
             const resultsList = document.getElementById('results-list');
-            resultsList.innerHTML = flipResults.results.map((r, i) => `
+            setSafeHTML(resultsList, flipResults.results.map((r, i) => `
                 <div class="result-item ${r.result}">
                     <span class="result-index">${i + 1}</span>
                     <span class="result-label">${r.label}</span>
                     ${r.symbol ? `<span class="result-symbol">${r.symbol}</span>` : ''}
                 </div>
-            `).join('');
+            `).join(''));
 
             // 获取综合解读
             const multipleInterpretation = getMultipleFlipInterpretation(flipResults.summary, question);
@@ -239,7 +239,7 @@ Xingyu.Coin = (function () {
                     </div>
                 </div>
             `;
-            resultsList.innerHTML = interpretationHtml;
+            setSafeHTML(resultsList, interpretationHtml);
         }
 
         // 保存到历史记录
@@ -316,11 +316,11 @@ Xingyu.Coin = (function () {
         const historyList = document.getElementById('history-list');
 
         if (history.length === 0) {
-            historyList.innerHTML = '<p class="empty-history">暂无历史记录</p>';
+            setSafeHTML(historyList, '<p class="empty-history">暂无历史记录</p>');
             return;
         }
 
-        historyList.innerHTML = history.map((record, index) => {
+        setSafeHTML(historyList, history.map((record, index) => {
             const date = new Date(record.timestamp);
             const timeAgo = getTimeAgo(date);
             const coinType = COIN_TYPES[record.type];

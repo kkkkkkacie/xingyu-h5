@@ -204,7 +204,7 @@ function displayNatalChart(chart) {
 
     if (!ASTRO_SIGNS || !ASTRO_PLANETS || !ASTRO_HOUSES) {
         console.error('ASTRO_SIGNS, ASTRO_PLANETS 或 ASTRO_HOUSES 未定义');
-        resultDiv.innerHTML = '<div class="error">数据加载错误，请刷新页面重试</div>';
+        setSafeHTML(resultDiv, '<div class="error">数据加载错误，请刷新页面重试</div>');
         resultDiv.style.display = 'block';
         return;
     }
@@ -279,7 +279,7 @@ function displayNatalChart(chart) {
         `;
     }).join('');
 
-    resultDiv.innerHTML = `
+    setSafeHTML(resultDiv, `
         <h2 class="result-title">✨ 你的星盘解读</h2>
         <p class="result-subtitle">
             📅 ${chart.birthData.year}年${chart.birthData.month}月${chart.birthData.day}日
@@ -315,7 +315,7 @@ function displayNatalChart(chart) {
             <button onclick="switchChartType('transit'); generateTransitUI()" class="btn button--primary">🔄 查看行运盘</button>
             <button onclick="shareChartResult()" class="btn button--secondary">📤 分享结果</button>
         </div>
-    `;
+    `);
 
     resultDiv.style.display = 'block';
     resultDiv.scrollIntoView({ behavior: 'smooth' });
@@ -338,7 +338,7 @@ function displayTransitChart(chart) {
 
     if (!ASTRO_PLANETS) {
         console.error('ASTRO_PLANETS 未定义');
-        resultDiv.innerHTML = '<div class="message--error">数据加载错误，请刷新页面重试</div>';
+        setSafeHTML(resultDiv, '<div class="message--error">数据加载错误，请刷新页面重试</div>');
         resultDiv.style.display = 'block';
         return;
     }
@@ -358,7 +358,7 @@ function displayTransitChart(chart) {
         `;
     }).join('');
 
-    resultDiv.innerHTML = `
+    setSafeHTML(resultDiv, `
         <h2 class="result-title">🌠 当前行运解读</h2>
         <p class="result-subtitle">
             📅 ${chart.date.year}年${chart.date.month}月${chart.date.day}日
@@ -376,7 +376,7 @@ function displayTransitChart(chart) {
             <button onclick="switchChartType('natal'); if(currentNatalChart) displayNatalChart(currentNatalChart)" class="btn button--secondary">← 返回本命盘</button>
             <button onclick="shareChartResult()" class="btn button--secondary">📤 分享结果</button>
         </div>
-    `;
+    `);
 
     resultDiv.style.display = 'block';
     resultDiv.scrollIntoView({ behavior: 'smooth' });

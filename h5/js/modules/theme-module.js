@@ -359,7 +359,7 @@
 
         const container = document.createElement('div');
         container.id = 'theme-selector-container';
-        container.innerHTML = html;
+        setSafeHTML(container, html);
         document.body.appendChild(container);
 
         requestAnimationFrame(() => {

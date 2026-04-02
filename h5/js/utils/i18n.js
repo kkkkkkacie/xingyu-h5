@@ -304,7 +304,7 @@
         const locales = getSupportedLocales();
         const current = getLocale();
 
-        container.innerHTML = `
+        setSafeHTML(container, `
             <select class="locale-selector" aria-label="选择语言">
                 ${locales.map(locale => `
                     <option value="${locale.code}" ${locale.code === current ? 'selected' : ''}>
@@ -312,7 +312,7 @@
                     </option>
                 `).join('')}
             </select>
-        `;
+        `);
 
         const select = container.querySelector('select');
         select.addEventListener('change', (e) => {

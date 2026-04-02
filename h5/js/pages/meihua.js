@@ -227,8 +227,12 @@
         const comprehensive = interpretation.comprehensiveVerdict || { icon: '⚖️', text: interpretation.verdict, color: '#607D8B' };
 
         luckIcon.textContent = comprehensive.icon;
-        // 使用innerHTML来正确显示换行
-        luckResult.innerHTML = comprehensive.text.replace(/\n/g, '<br>');
+        // 使用安全方法设置HTML来正确显示换行
+        if (window.setSafeHTML) {
+            setSafeHTML(luckResult, comprehensive.text.replace(/\n/g, '<br>'));
+        } else {
+            luckResult.innerHTML = comprehensive.text.replace(/\n/g, '<br>');
+        }
 
         // 设置横幅颜色
         if (comprehensive.color === '#4CAF50' || interpretation.verdict.includes('✅')) {
@@ -274,21 +278,31 @@
         if (interpretationContent && interpretation.detailedInterpretation) {
             const di = interpretation.detailedInterpretation;
             // 简化版：只显示最实用的建议部分
-            interpretationContent.innerHTML = `
+            const interpretationHTML = `
             <div class="interpretation-section advice-highlight" style="background: linear-gradient(135deg, rgba(76, 175, 80, 0.1), rgba(139, 195, 74, 0.1)); padding: 1rem; border-radius: var(--radius-md); border-left: 4px solid #4CAF50;">
                 ${di.advice.replace(/\n/g, '<br>')}
             </div>
         `;
+            if (window.setSafeHTML) {
+                setSafeHTML(interpretationContent, interpretationHTML);
+            } else {
+                interpretationContent.innerHTML = interpretationHTML;
+            }
         }
 
         // 显示变卦信息（简化）
         if (interpretation.biangua) {
             const bianguaContainer = document.getElementById('biangua-container');
             if (bianguaContainer) {
-                bianguaContainer.innerHTML = `
+                const bianguaHTML = `
                 <h4 style="color: var(--primary-color); margin-bottom: 0.5rem;">🔄 变卦：${interpretation.bianguaInfo.name}</h4>
                 <p style="color: var(--text-secondary);">${interpretation.biangua.upperGua}（上）${interpretation.biangua.lowerGua}（下）</p>
             `;
+                if (window.setSafeHTML) {
+                    setSafeHTML(bianguaContainer, bianguaHTML);
+                } else {
+                    bianguaContainer.innerHTML = bianguaHTML;
+                }
                 bianguaContainer.style.display = 'block';
             }
         }

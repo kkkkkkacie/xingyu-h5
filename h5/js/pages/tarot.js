@@ -79,8 +79,8 @@ function startReading() {
     resultContainer.style.display = 'block';
     const loadingHTML = '<div class="loading-cards"><div class="loading-spinner"></div><p style="margin-top: 1rem;">正在洗牌...</p></div>';
     // 使用安全方法设置HTML
-    if (window.Xingyu && window.Xingyu.SecurityUtil) {
-        window.Xingyu.SecurityUtil.setInnerHTML(resultContainer, loadingHTML);
+    if (window.setSafeHTML) {
+        setSafeHTML(resultContainer, loadingHTML);
     } else {
         resultContainer.innerHTML = loadingHTML;
     }
@@ -774,8 +774,8 @@ function renderReading(reading) {
     `;
 
     // 使用安全方法设置HTML
-    if (window.Xingyu && window.Xingyu.SecurityUtil) {
-        window.Xingyu.SecurityUtil.setInnerHTML(resultContainer, resultHTML);
+    if (window.setSafeHTML) {
+        setSafeHTML(resultContainer, resultHTML);
     } else {
         resultContainer.innerHTML = resultHTML;
     }

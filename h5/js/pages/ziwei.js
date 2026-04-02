@@ -446,7 +446,12 @@ function renderOverallInterpretation(astrolabe, formData, mingPalace, majorStars
     // 生成批语
     const interpretation = generateOverallReading(astrolabe, formData, mainStar, majorStarsText);
 
-    container.innerHTML = interpretation;
+    // 使用安全方法设置HTML
+    if (window.setSafeHTML) {
+        setSafeHTML(container, interpretation);
+    } else {
+        container.innerHTML = interpretation;
+    }
 }
 
 // 生成整体批语
@@ -682,8 +687,8 @@ function createPalaceCard(palace, index) {
     `;
 
     // 使用安全方法设置HTML
-    if (window.Xingyu && window.Xingyu.SecurityUtil) {
-        window.Xingyu.SecurityUtil.setInnerHTML(card, cardHTML);
+    if (window.setSafeHTML) {
+        setSafeHTML(card, cardHTML);
     } else {
         card.innerHTML = cardHTML;
     }
@@ -773,8 +778,8 @@ function createFortuneItem(fortune, palace) {
     `;
 
     // 使用安全方法设置HTML
-    if (window.Xingyu && window.Xingyu.SecurityUtil) {
-        window.Xingyu.SecurityUtil.setInnerHTML(div, divHTML);
+    if (window.setSafeHTML) {
+        setSafeHTML(div, divHTML);
     } else {
         div.innerHTML = divHTML;
     }
@@ -934,10 +939,15 @@ function showLoadingAstrolabe() {
             z-index: 100;
             border-radius: var(--radius-md);
         `;
-        loadingOverlay.innerHTML = `
+        const loadingContentHTML = `
             <div class="loading-spinner"></div>
             <p style="margin-top: 1rem; color: var(--text-primary);">🔮 正在排盘中...</p>
         `;
+        if (window.setSafeHTML) {
+            setSafeHTML(loadingOverlay, loadingContentHTML);
+        } else {
+            loadingOverlay.innerHTML = loadingContentHTML;
+        }
         container.style.position = 'relative';
         container.appendChild(loadingOverlay);
     }
