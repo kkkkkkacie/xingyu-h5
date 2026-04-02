@@ -73,7 +73,6 @@ Xingyu.History = (function () {
             // 保存到LocalStorage
             localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(history));
 
-            console.log('✅ 历史记录已保存:', record.typeName);
             return record;
         } catch (error) {
             console.error('❌ 保存历史记录失败:', error);
@@ -114,7 +113,6 @@ Xingyu.History = (function () {
             const history = getHistory();
             const filtered = history.filter(record => record.id !== id);
             localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(filtered));
-            console.log('✅ 历史记录已删除');
         } catch (error) {
             console.error('❌ 删除历史记录失败:', error);
         }
@@ -126,7 +124,6 @@ Xingyu.History = (function () {
     function clearHistory() {
         try {
             localStorage.removeItem(CONFIG.STORAGE_KEY);
-            console.log('✅ 历史记录已清空');
         } catch (error) {
             console.error('❌ 清空历史记录失败:', error);
         }
@@ -408,4 +405,3 @@ Xingyu.History = (function () {
     });
 })();
 
-console.log('✅ Xingyu.History 历史记录模块已加载');

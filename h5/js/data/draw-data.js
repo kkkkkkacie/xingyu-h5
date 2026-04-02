@@ -670,4 +670,3 @@ function getDetailedLotInterpretation(questionType, lotResult) {
     };
 }
 
-console.log('✅ draw-data.js v2.0 已加载 - 增强解读版');

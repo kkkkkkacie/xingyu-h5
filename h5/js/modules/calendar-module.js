@@ -34,10 +34,8 @@ Xingyu.Calendar = (function () {
             }
 
             const date = new Date(dateInput);
-            console.log('开始查询黄历，日期:', date);
 
             currentResult = queryCalendar(date);
-            console.log('查询结果:', currentResult);
 
             if (!currentResult) {
                 showToast('查询失败，请重试', 'message--error');
@@ -295,4 +293,3 @@ window.setToday = Xingyu.Calendar.setToday;
 window.shareResult = Xingyu.Calendar.shareResult;
 window.resetTool = Xingyu.Calendar.resetTool;
 
-console.log('✅ Xingyu.Calendar 模块 v2.0 已加载 - 增强解读版');

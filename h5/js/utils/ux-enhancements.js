@@ -254,13 +254,7 @@ function showSkeleton(containerId, template = 'card', count = 3) {
 
     const skeletonHTML = generateSkeletonHTML(template, count);
     // 使用安全方法设置HTML
-    if (window.setSafeHTML) {
-        setSafeHTML(container, skeletonHTML);
-    } else if (window.Xingyu && window.Xingyu.SecurityUtil) {
-        window.Xingyu.SecurityUtil.setInnerHTML(container, skeletonHTML);
-    } else {
-        container.innerHTML = skeletonHTML;
-    }
+    setSafeHTML(container, skeletonHTML);
     container.classList.add('skeleton-loading');
 }
 
@@ -330,13 +324,7 @@ function hideSkeleton(containerId, content) {
 
     if (content !== undefined) {
         // 使用安全方法设置HTML
-        if (window.setSafeHTML) {
-            setSafeHTML(container, content);
-        } else if (window.Xingyu && window.Xingyu.SecurityUtil) {
-            window.Xingyu.SecurityUtil.setInnerHTML(container, content);
-        } else {
-            container.innerHTML = content;
-        }
+        setSafeHTML(container, content);
     }
 }
 

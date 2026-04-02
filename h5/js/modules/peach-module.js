@@ -108,10 +108,8 @@ Xingyu.Peach = (function () {
                     score: peachFortune.score,
                     level: peachFortune.level.name
                 }, `${peachFortune.level.name} | ${peachFortune.score}分`);
-                console.log('桃花运势历史记录已保存');
             }
         } catch (e) {
-            console.log('保存桃花运势历史记录失败:', e);
         }
     }
 
@@ -219,4 +217,3 @@ window.checkFortune = Xingyu.Peach.checkFortune;
 window.shareResult = Xingyu.Peach.shareResult;
 window.resetFortune = Xingyu.Peach.resetFortune;
 
-console.log('✅ Xingyu.Peach 模块已加载');

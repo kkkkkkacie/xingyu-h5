@@ -294,7 +294,7 @@ Xingyu.Performance = (function () {
             content.style.position = 'relative';
 
             viewport.appendChild(content);
-            containerEl.innerHTML = '';
+            setSafeHTML(containerEl, '');
             containerEl.appendChild(viewport);
 
             // 状态
@@ -322,7 +322,7 @@ Xingyu.Performance = (function () {
              */
             const render = () => {
                 // 清空内容
-                content.innerHTML = '';
+                setSafeHTML(content, '');
 
                 // 只渲染可见项
                 for (let i = visibleStart; i < visibleEnd; i++) {
@@ -336,7 +336,7 @@ Xingyu.Performance = (function () {
                     `;
 
                     if (typeof renderItem === 'function') {
-                        itemEl.innerHTML = renderItem(items[i], i);
+                        setSafeHTML(itemEl, renderItem(items[i], i));
                     }
 
                     content.appendChild(itemEl);
@@ -379,7 +379,7 @@ Xingyu.Performance = (function () {
                  */
                 destroy() {
                     viewport.removeEventListener('scroll', handleScroll);
-                    containerEl.innerHTML = '';
+                    setSafeHTML(containerEl, '');
                 }
             };
         }
@@ -476,7 +476,5 @@ Xingyu.Performance = (function () {
 // 自动初始化懒加载
 document.addEventListener('DOMContentLoaded', () => {
     Xingyu.Performance.LazyLoader.init();
-    console.log('✅ 性能优化模块已加载，懒加载已启用');
 });
 
-console.log('✅ Xingyu.Performance 性能优化模块已加载');

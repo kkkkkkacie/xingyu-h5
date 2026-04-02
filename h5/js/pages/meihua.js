@@ -228,11 +228,7 @@
 
         luckIcon.textContent = comprehensive.icon;
         // 使用安全方法设置HTML来正确显示换行
-        if (window.setSafeHTML) {
-            setSafeHTML(luckResult, comprehensive.text.replace(/\n/g, '<br>'));
-        } else {
-            luckResult.innerHTML = comprehensive.text.replace(/\n/g, '<br>');
-        }
+        setSafeHTML(luckResult, comprehensive.text.replace(/\n/g, '<br>'));
 
         // 设置横幅颜色
         if (comprehensive.color === '#4CAF50' || interpretation.verdict.includes('✅')) {
@@ -283,11 +279,7 @@
                 ${di.advice.replace(/\n/g, '<br>')}
             </div>
         `;
-            if (window.setSafeHTML) {
-                setSafeHTML(interpretationContent, interpretationHTML);
-            } else {
-                interpretationContent.innerHTML = interpretationHTML;
-            }
+            setSafeHTML(interpretationContent, interpretationHTML);
         }
 
         // 显示变卦信息（简化）
@@ -298,11 +290,7 @@
                 <h4 style="color: var(--primary-color); margin-bottom: 0.5rem;">🔄 变卦：${interpretation.bianguaInfo.name}</h4>
                 <p style="color: var(--text-secondary);">${interpretation.biangua.upperGua}（上）${interpretation.biangua.lowerGua}（下）</p>
             `;
-                if (window.setSafeHTML) {
-                    setSafeHTML(bianguaContainer, bianguaHTML);
-                } else {
-                    bianguaContainer.innerHTML = bianguaHTML;
-                }
+                setSafeHTML(bianguaContainer, bianguaHTML);
                 bianguaContainer.style.display = 'block';
             }
         }
@@ -359,10 +347,8 @@
                         name: window.currentResult.name,
                         luck: window.currentResult.luck
                     }, `${window.currentResult.name} | ${window.currentResult.luck}`);
-                    console.log('梅花易数历史记录已保存');
                 }
             } catch (e) {
-                console.log('保存梅花易数历史记录失败:', e);
             }
         } catch (error) {
             console.error('梅花易数占卜出错:', error);
@@ -408,7 +394,6 @@
 
     // 初始化
     document.addEventListener('DOMContentLoaded', () => {
-        console.log('梅花易数页面初始化...');
 
         // 设置起卦方式按钮
         document.querySelectorAll('.method-btn').forEach(btn => {
@@ -431,7 +416,6 @@
             };
         });
 
-        console.log('梅花易数页面初始化完成');
     });
 
 })();

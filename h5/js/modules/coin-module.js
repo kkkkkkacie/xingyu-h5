@@ -303,10 +303,8 @@ Xingyu.Coin = (function () {
                     results: flipResults,
                     question: question
                 }, `${coinType.name} | ${summary}`);
-                console.log('抛硬币历史记录已保存');
             }
         } catch (e) {
-            console.log('保存抛硬币历史记录失败:', e);
         }
     }
 
@@ -447,4 +445,3 @@ window.resetFlip = Xingyu.Coin.resetFlip;
 window.clearHistory = Xingyu.Coin.clearHistory;
 window.getTimeAgo = Xingyu.Coin.getTimeAgo;
 
-console.log('✅ Xingyu.Coin 模块 v2.0 已加载 - 增强解读版');

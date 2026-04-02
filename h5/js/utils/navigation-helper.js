@@ -177,7 +177,6 @@
         const config = TOOL_CONFIG[toolId] || { name: '工具', icon: '🔮', needsUserInfo: false };
         const userInfo = getUserInfo();
 
-        console.log('跳转工具:', toolId, '需要用户信息:', config.needsUserInfo, '已有信息:', !!userInfo);
 
         // 显示加载动画
         showLoadingAnimation(config.name, config.icon);
@@ -237,6 +236,5 @@
         TOOL_CONFIG
     };
 
-    console.log('✅ Xingyu.Navigation 模块已加载');
 
 })();

@@ -79,11 +79,7 @@ function startReading() {
     resultContainer.style.display = 'block';
     const loadingHTML = '<div class="loading-cards"><div class="loading-spinner"></div><p style="margin-top: 1rem;">正在洗牌...</p></div>';
     // 使用安全方法设置HTML
-    if (window.setSafeHTML) {
-        setSafeHTML(resultContainer, loadingHTML);
-    } else {
-        resultContainer.innerHTML = loadingHTML;
-    }
+    setSafeHTML(resultContainer, loadingHTML);
 
     // 模拟延迟
     setTimeout(() => {
@@ -774,11 +770,7 @@ function renderReading(reading) {
     `;
 
     // 使用安全方法设置HTML
-    if (window.setSafeHTML) {
-        setSafeHTML(resultContainer, resultHTML);
-    } else {
-        resultContainer.innerHTML = resultHTML;
-    }
+    setSafeHTML(resultContainer, resultHTML);
 
     // 滚动到结果
     resultContainer.scrollIntoView({ behavior: 'smooth' });

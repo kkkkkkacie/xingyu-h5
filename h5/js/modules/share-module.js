@@ -695,7 +695,6 @@
      */
     function initWeChatShare(config) {
         if (!isWeChat()) {
-            console.log('非微信环境，跳过微信分享初始化');
             return;
         }
 
@@ -719,7 +718,6 @@
         });
 
         wx.ready(() => {
-            console.log('微信JSSDK初始化成功');
         });
 
         wx.error((res) => {
@@ -744,13 +742,11 @@
                 link: shareData.link || window.location.href,
                 imgUrl: shareData.imageUrl || '',
                 success: () => {
-                    console.log('分享给朋友成功');
                     if (shareData.onSuccess) {
                         shareData.onSuccess();
                     }
                 },
                 cancel: () => {
-                    console.log('取消分享');
                     if (shareData.onCancel) {
                         shareData.onCancel();
                     }
@@ -763,13 +759,11 @@
                 link: shareData.link || window.location.href,
                 imgUrl: shareData.imageUrl || '',
                 success: () => {
-                    console.log('分享到朋友圈成功');
                     if (shareData.onSuccess) {
                         shareData.onSuccess();
                     }
                 },
                 cancel: () => {
-                    console.log('取消分享');
                     if (shareData.onCancel) {
                         shareData.onCancel();
                     }
@@ -1203,6 +1197,5 @@
     // 导出到全局
     window.ShareModule = ShareModule;
 
-    console.log('[ShareModule] 分享模块已加载');
 
 })(window);

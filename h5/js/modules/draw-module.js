@@ -132,10 +132,8 @@ Xingyu.Draw = (function () {
                     fortune: result.fortune,
                     poem: result.poem
                 }, `观音灵签 | 第${result.number}签 ${result.fortune}`);
-                console.log('抽签历史记录已保存');
             }
         } catch (e) {
-            console.log('保存抽签历史记录失败:', e);
         }
     }
 
@@ -219,4 +217,3 @@ window.drawLottery = Xingyu.Draw.drawLottery;
 window.shareResult = Xingyu.Draw.shareResult;
 window.resetTool = Xingyu.Draw.resetTool;
 
-console.log('✅ Xingyu.Draw 模块 v2.0 已加载 - 增强解读版');

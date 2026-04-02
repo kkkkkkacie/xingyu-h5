@@ -121,7 +121,7 @@ Xingyu.Prayer = (function () {
         const personalContent = document.getElementById('lot-personal-content');
         if (personalBox && personalContent && interpretation.personalInterpretation) {
             personalBox.style.display = 'block';
-            personalContent.innerHTML = (window.XingYuSecurity ? window.XingYuSecurity.sanitizeHTML(interpretation.personalInterpretation) : interpretation.personalInterpretation).replace(/\n/g, '<br>');
+            setSafeHTML(personalContent, interpretation.personalInterpretation.replace(/\n/g, '<br>'));
         } else if (personalBox) {
             personalBox.style.display = 'none';
         }
@@ -135,7 +135,7 @@ Xingyu.Prayer = (function () {
             Object.values(interpretation.aspects).forEach(aspect => {
                 aspectsHtml += `<p class="lot-aspect-item">${aspect}</p>`;
             });
-            detailContent.innerHTML = aspectsHtml;
+            setSafeHTML(detailContent, aspectsHtml);
         } else {
             detailBox.style.display = 'none';
         }
@@ -149,7 +149,7 @@ Xingyu.Prayer = (function () {
             interpretation.actions.forEach((action, index) => {
                 actionsHtml += `<span class="lot-action-tag">${index + 1}. ${action}</span>`;
             });
-            actionsList.innerHTML = actionsHtml;
+            setSafeHTML(actionsList, actionsHtml);
         } else {
             actionsBox.style.display = 'none';
         }
@@ -174,10 +174,8 @@ Xingyu.Prayer = (function () {
                     question: question,
                     result: lotResult.result
                 }, `${typeInfo.name} | 第${chineseNumber(lotResult.number)}签`);
-                console.log('祈福历史记录已保存');
             }
         } catch (e) {
-            console.log('保存祈福历史记录失败:', e);
         }
     }
 
@@ -289,4 +287,3 @@ window.resetPrayer = Xingyu.Prayer.resetPrayer;
 window.backToTypeSelection = Xingyu.Prayer.backToTypeSelection;
 window.chineseNumber = Xingyu.Prayer.chineseNumber;
 
-console.log('✅ Xingyu.Prayer 模块已加载');

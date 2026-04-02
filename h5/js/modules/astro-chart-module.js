@@ -85,7 +85,6 @@ function generateNatalChartUI() {
         setTimeout(() => {
             try {
                 // 生成本命盘（调用calc.js中的函数）
-                console.log('准备调用 generateNatalChart，参数：', birthData);
 
                 if (!window.generateNatalChart) {
                     console.error('window.generateNatalChart 未定义！');
@@ -93,7 +92,6 @@ function generateNatalChartUI() {
                 }
 
                 const chart = window.generateNatalChart(birthData);
-                console.log('星盘生成结果：', chart);
 
                 if (!chart) {
                     throw new Error('星盘计算返回 null');
@@ -118,10 +116,8 @@ function generateNatalChartUI() {
                             moon: chart.planets.moon,
                             ascendant: chart.ascendant
                         }, `星盘 | ${sunSign.name}太阳 ${moonSign.name}月亮 ${ascSign.name}上升`);
-                        console.log('星盘历史记录已保存');
                     }
                 } catch (e) {
-                    console.log('保存星盘历史记录失败:', e);
                 }
 
                 hideLoading();
@@ -188,7 +184,6 @@ function generateTransitUI() {
  * 显示本命盘结果
  */
 function displayNatalChart(chart) {
-    console.log('displayNatalChart 被调用，chart:', chart);
 
     const resultDiv = document.getElementById('chart-result');
     if (!resultDiv) {
@@ -325,7 +320,6 @@ function displayNatalChart(chart) {
  * 显示行运盘结果
  */
 function displayTransitChart(chart) {
-    console.log('displayTransitChart 被调用，chart:', chart);
 
     const resultDiv = document.getElementById('chart-result');
     if (!resultDiv) {
@@ -546,7 +540,6 @@ document.addEventListener('DOMContentLoaded', function () {
             birthDateInput.value = userInfo.birthDate;
         }
     } catch (e) {
-        console.log('无法恢复用户信息', e);
     }
 });
 
