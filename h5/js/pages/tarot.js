@@ -148,11 +148,9 @@ function performReading(question) {
                 })),
                 score: interpretation.score
             }, `${interpretation.verdict.text} | ${cardNames}`);
-            console.log('塔罗历史记录已保存');
-        }
+        }        }
     } catch (e) {
-        console.log('保存历史记录失败:', e);
-    }
+        }    }
 
     // 重置按钮
     const startBtn = document.getElementById('start-btn');

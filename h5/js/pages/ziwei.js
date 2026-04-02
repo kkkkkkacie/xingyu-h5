@@ -10,7 +10,6 @@ let currentAstrolabe = null;
 // 初始化
 // ============================================
 document.addEventListener('DOMContentLoaded', function () {
-    console.log('=== 紫微斗数页面初始化 ===');
 
     // 设置默认日期为今天
     try {
@@ -30,11 +29,9 @@ document.addEventListener('DOMContentLoaded', function () {
     const gender = urlParams.get('gender');
     const birthHour = urlParams.get('birthHour');
 
-    console.log('URL参数:', { autoStart, birthDate, gender, birthHour });
 
     if (autoStart === 'true' && birthDate) {
         // 从URL参数获取信息并自动排盘
-        console.log('自动排盘模式');
 
         document.getElementById('gender').value = gender || '女';
         document.getElementById('birth-date').value = birthDate;
@@ -66,7 +63,6 @@ document.addEventListener('DOMContentLoaded', function () {
             const stored = localStorage.getItem('xingyu:userInfo');
             if (stored) {
                 const userInfo = JSON.parse(stored);
-                console.log('读取到用户信息:', userInfo);
                 if (userInfo.birthDate) {
                     document.getElementById('gender').value = userInfo.gender || '女';
                     document.getElementById('birth-date').value = userInfo.birthDate;
@@ -82,7 +78,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const form = document.getElementById('ziwei-form');
     if (form) {
         form.addEventListener('submit', handleFormSubmit);
-        console.log('表单提交监听已绑定');
+    }
     } else {
         console.error('找不到ziwei-form表单！');
     }
@@ -92,7 +88,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 // 检查iztro库是否正确加载
 function checkIztroLibrary() {
-    console.log('=== 检查iztro库 ===');
+    }
     console.log('window.iztro:', typeof window.iztro);
     console.log('iztro:', typeof iztro);
 
@@ -172,8 +168,6 @@ function validateInput(data) {
 // 排盘逻辑
 // ============================================
 function generateAstrolabe(data) {
-    console.log('=== 紫微排盘开始 ===');
-    console.log('输入数据:', data);
 
     // 检查iztro库是否加载
     if (typeof iztro === 'undefined') {
@@ -227,7 +221,6 @@ function generateAstrolabe(data) {
             showToast('使用备用排盘引擎', 'message--info');
         }
 
-        console.log('排盘结果:', astrolabe);
 
         if (!astrolabe) {
             hideLoadingOverlay();
@@ -268,7 +261,6 @@ function generateAstrolabe(data) {
             console.log('保存紫微斗数历史记录失败:', e);
         }
 
-        console.log('=== 紫微排盘完成 ===');
 
     } catch (error) {
         console.error('排盘出错:', error);
@@ -293,7 +285,6 @@ function generateAstrolabe(data) {
 
 // 备用排盘方案 - 基于日期生成模拟命盘
 function generateMockAstrolabe(data) {
-    console.log('使用备用排盘方案');
 
     const birthDate = new Date(data.date);
     const seed = birthDate.getFullYear() + birthDate.getMonth() + birthDate.getDate() + data.hour;

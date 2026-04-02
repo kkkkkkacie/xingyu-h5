@@ -1,15 +1,15 @@
 {
   "name": "xingyu-h5",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "星语H5 - 专业命理测算工具平台",
   "main": "h5/index.html",
   "homepage": "https://xingyu.app",
   "repository": {
     "type": "git",
-    "url": "https://github.com/yourusername/xingyu-h5.git"
+    "url": "https://github.com/kkkkkkacie/xingyu-h5.git"
   },
   "bugs": {
-    "url": "https://github.com/yourusername/xingyu-h5/issues"
+    "url": "https://github.com/kkkkkkacie/xingyu-h5/issues"
   },
   "scripts": {
     "start": "cd h5 && python3 -m http.server 8888 --bind 0.0.0.0",
@@ -46,10 +46,14 @@
   "devDependencies": {
     "@babel/core": "^7.24.0",
     "@babel/preset-env": "^7.24.0",
+    "@vitejs/plugin-legacy": "^8.0.0",
     "eslint": "^8.57.0",
     "jest": "^29.7.0",
     "jest-environment-jsdom": "^29.7.0",
-    "prettier": "^3.2.5"
+    "prettier": "^3.2.5",
+    "terser": "^5.36.0",
+    "clean-css": "^5.3.3",
+    "vite": "^8.0.1"
   },
 
   "engines": {

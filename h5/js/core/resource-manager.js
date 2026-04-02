@@ -261,7 +261,6 @@
             });
             this.observers.clear();
 
-            console.log(`[ResourceManager] Manager #${this.id} cleaned up`);
         }
 
         // ========== 资源状态查询 ==========
@@ -362,6 +361,5 @@
         }
     };
 
-    console.log('[ResourceManager] Resource management initialized');
 
 })(window);

@@ -565,4 +565,3 @@ Xingyu.Core = (function () {
     });
 })();
 
-console.log('✅ Xingyu.Core 模块已加载');

@@ -12,7 +12,7 @@
     // ============================================
     const CONFIG = {
         PREFIX: 'xingyu:',
-        ENCRYPTION_KEY: 'xingyu-secure-key-v1',
+        ENCRYPTION_KEY: 'xingyu-secure-key-v1', // TODO: 前端密钥仅用于基本混淆，非真正加密。敏感数据不应仅依赖前端存储
         SALT_LENGTH: 16
     };
 

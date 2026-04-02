@@ -238,7 +238,6 @@
         // Promise未捕获错误
         window.addEventListener('unhandledrejection', handleUnhandledRejection);
 
-        console.log('[ErrorHandler] Error tracking initialized');
     }
 
     // ========== 公共API ==========

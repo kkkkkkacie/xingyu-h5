@@ -215,11 +215,6 @@ Xingyu.Config = (function () {
             Object.assign(CONFIG, userConfig);
         }
 
-        console.log('✅ 配置已加载:', {
-            environment: env,
-            version: CONFIG.app.version,
-            debug: CONFIG.debug.enabled
-        });
     }
 
     /**
@@ -280,4 +275,3 @@ document.addEventListener('DOMContentLoaded', () => {
     Xingyu.Config.init();
 });
 
-console.log('✅ Xingyu.Config 配置模块已加载');
