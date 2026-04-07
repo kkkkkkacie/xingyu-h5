@@ -26,7 +26,9 @@ class AIService:
             model: 模型名称，如果不提供则从配置读取
         """
         self.api_key = api_key or getattr(settings, 'ZHIPUAI_API_KEY', None)
-        self.model = model or getattr(settings, 'ZHIPUAI_MODEL', 'glm-4-flash')
+        # GLM-5系列: glm-5, glm-5.1, glm-5-turbo, glm-5v-turbo
+        # GLM-4系列: glm-4-plus, glm-4-flash, glm-4-air, glm-4-flashx-250414
+        self.model = model or getattr(settings, 'ZHIPUAI_MODEL', 'glm-5-turbo')
         self.max_tokens = getattr(settings, 'ZHIPUAI_MAX_TOKENS', 2000)
         self.temperature = getattr(settings, 'ZHIPUAI_TEMPERATURE', 0.7)
 
