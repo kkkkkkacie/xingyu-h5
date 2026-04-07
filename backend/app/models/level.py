@@ -1,5 +1,5 @@
 """用户等级系统"""
-from sqlalchemy import Column, Integer, String, DateTime
+from sqlalchemy import Column, Integer, String, DateTime, ForeignKey
 from sqlalchemy.orm import relationship
 from app.core.database import Base
 
@@ -35,7 +35,7 @@ class UserExperience(Base):
     __tablename__ = "user_experience"
 
     id = Column(Integer, primary_key=True, index=True)
-    user_id = Column(Integer, index=True, nullable=False, comment="用户ID")
+    user_id = Column(Integer, ForeignKey("users.id"), index=True, nullable=False, comment="用户ID")
     points = Column(Integer, default=0, comment="当前积分")
     level = Column(Integer, default=1, comment="当前等级")
     experience = Column(Integer, default=0, comment="当前经验值")
@@ -45,5 +45,5 @@ class UserExperience(Base):
     fortune_count = Column(Integer, default=0, comment="运势查询次数")
     marriage_count = Column(Integer, default=0, comment="合婚次数")
     ai_count = Column(Integer, default=0, comment="AI解读次数")
-    last_checkin_date = Column(DateTime, comment="最后签到日期")
-    updated_at = Column(DateTime, comment="更新时间")
+    last_checkin_date = Column(DateTime(timezone=True), comment="最后签到日期")
+    updated_at = Column(DateTime(timezone=True), comment="更新时间")

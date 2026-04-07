@@ -2,10 +2,9 @@
 微信OAuth2登录集成
 支持网页授权和扫码登录
 """
-import hashlib
 import time
 import uuid
-from typing import Optional, Dict, Any
+from typing import Dict, Any
 from urllib.parse import urlencode, quote_plus
 import httpx
 from app.core.config import settings
@@ -15,8 +14,8 @@ class WechatOAuth:
     """微信OAuth2客户端"""
 
     def __init__(self):
-        self.app_id = settings.WECHAT_APP_ID
-        self.app_secret = settings.WECHAT_APP_SECRET
+        self.app_id = settings.WECHAT_OAUTH_APP_ID
+        self.app_secret = settings.WECHAT_OAUTH_APP_SECRET
         self.api_base = "https://api.weixin.qq.com"
 
     def get_authorize_url(

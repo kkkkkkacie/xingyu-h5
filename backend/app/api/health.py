@@ -1,11 +1,14 @@
 """
 健康检查和监控API
 """
-from fastapi import APIRouter, Response
+import json
+from fastapi import APIRouter, Response, Depends
 from typing import Dict, Any
 
 from app.core.monitoring import health_check, metrics
 from app.core.database import db_health
+from app.core.deps import get_current_admin_user
+from app.models.user import User
 
 router = APIRouter(prefix="", tags=["监控"])
 
@@ -20,7 +23,7 @@ async def get_health():
 
     if result["status"] == "unhealthy":
         return Response(
-            content=__import__('json').dumps(result, ensure_ascii=False),
+            content=json.dumps(result, ensure_ascii=False),
             status_code=503,
             media_type="application/json"
         )
@@ -40,7 +43,7 @@ async def get_ready():
         return {"status": "ready"}
     else:
         return Response(
-            content=__import__('json').dumps({"status": "not_ready", "details": result}),
+            content=json.dumps({"status": "not_ready", "details": result}),
             status_code=503,
             media_type="application/json"
         )
@@ -56,19 +59,23 @@ async def get_live():
 
 
 @router.get("/metrics")
-async def get_metrics():
+async def get_metrics(
+    current_user: User = Depends(get_current_admin_user)
+):
     """
-    获取性能指标
-    用于监控和分析
+    获取性能指标（需要管理员认证）
     """
     stats = metrics.get_stats()
     return stats
 
 
 @router.get("/metrics/slow-requests")
-async def get_slow_requests(limit: int = 20):
+async def get_slow_requests(
+    limit: int = 20,
+    current_user: User = Depends(get_current_admin_user)
+):
     """
-    获取慢请求列表
+    获取慢请求列表（需要管理员认证）
     """
     slow_requests = metrics.get_slow_requests(limit)
     return {
@@ -78,9 +85,11 @@ async def get_slow_requests(limit: int = 20):
 
 
 @router.get("/metrics/database")
-async def get_database_status():
+async def get_database_status(
+    current_user: User = Depends(get_current_admin_user)
+):
     """
-    获取数据库状态
+    获取数据库状态（需要管理员认证）
     """
     return {
         "connection": db_health.check_connection(),
@@ -89,9 +98,11 @@ async def get_database_status():
 
 
 @router.post("/metrics/reset")
-async def reset_metrics():
+async def reset_metrics(
+    current_user: User = Depends(get_current_admin_user)
+):
     """
-    重置性能指标
+    重置性能指标（需要管理员认证）
     """
     metrics.reset()
     return {"status": "ok", "message": "指标已重置"}

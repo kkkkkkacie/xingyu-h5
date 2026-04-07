@@ -11,10 +11,10 @@ class UserBase(BaseModel):
     @field_validator("username")
     @classmethod
     def validate_username(cls, v: str) -> str:
-        if not re.match(r"^[a-zA-Z0-9_]+$", v):
-            raise ValueError("用户名只能包含字母、数字和下划线")
         if len(v) < 3 or len(v) > 20:
-            raise ValueError("用户名长度需要在3到20个字符之间")
+            raise ValueError("用户名需要3-20个字符")
+        if not re.match(r'^[a-zA-Z0-9_\u4e00-\u9fff]+$', v):
+            raise ValueError("用户名只能包含字母、数字、下划线和中文")
         return v
 
 
@@ -25,7 +25,9 @@ class UserCreate(UserBase):
     @classmethod
     def validate_password(cls, v: str) -> str:
         if len(v) < 6:
-            raise ValueError("密码长度不能少于6个字符")
+            raise ValueError("密码至少6个字符")
+        if len(v) > 128:
+            raise ValueError("密码最多128个字符")
         return v
 
 

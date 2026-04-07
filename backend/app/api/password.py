@@ -5,15 +5,17 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 from sqlalchemy.orm import Session
 from pydantic import BaseModel, EmailStr
 from typing import Optional
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 import secrets
 
 from app.core.database import get_db
 from app.core.security import get_password_hash, verify_password
+from app.core.deps import get_current_user
 from app.models.user import User
 from app.services.email_service import email_service
 from app.core.responses import success_response, error_response
 from app.core.cache import cache
+from app.core.config import settings
 
 router = APIRouter(prefix="/password", tags=["密码管理"])
 
@@ -104,7 +106,7 @@ async def verify_code(
     cache.set(
         f"password_reset_token:{request.email}",
         temp_token,
-        300,  # 5分钟有效
+        settings.PASSWORD_RESET_TOKEN_TTL,
     )
 
     return success_response(
@@ -136,14 +138,14 @@ async def reset_password(
     if not is_valid:
         raise HTTPException(status_code=400, detail="验证码错误或已过期")
 
-    # 查找用户
+    # 查找用户（无论是否存在都返回成功，防止用户枚举）
     user = db.query(User).filter(User.email == request.email).first()
     if not user:
-        raise HTTPException(status_code=404, detail="用户不存在")
+        return success_response(message="如果该邮箱已注册，密码将已重置")
 
     # 更新密码
     user.hashed_password = get_password_hash(request.new_password)
-    user.updated_at = datetime.now()
+    user.updated_at = datetime.now(timezone.utc)
     db.commit()
 
     # 清除所有相关缓存
@@ -174,11 +176,8 @@ async def change_password(
 
     # 更新密码
     current_user.hashed_password = get_password_hash(request.new_password)
-    current_user.updated_at = datetime.now()
+    current_user.updated_at = datetime.now(timezone.utc)
     db.commit()
 
     return success_response(message="密码修改成功")
 
-
-# 导入依赖
-from app.core.deps import get_current_user

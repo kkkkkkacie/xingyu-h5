@@ -10,6 +10,7 @@ from app.core.security import SecurityHeadersMiddleware, RateLimitMiddleware
 from app.middleware.validation import InputValidationMiddleware
 from app.api import auth, astrolabe, daily, explanation, ai, marriage, weekly, share, checkin, level, tarot, zodiac, chinese_zodiac, blood_type, health, user
 from app.api import settings as user_settings
+import sys
 
 # 导入新增的API模块
 try:
@@ -21,8 +22,17 @@ except ImportError:
 # 初始化日志系统
 setup_logging()
 
-# 创建数据库表
-Base.metadata.create_all(bind=engine)
+# 生产环境安全检查
+if settings.ENVIRONMENT == "production" and not settings.SECRET_KEY:
+    print("❌ 错误: 生产环境必须设置 SECRET_KEY 环境变量")
+    sys.exit(1)
+if not settings.SECRET_KEY:
+    print("⚠️  警告: SECRET_KEY 未设置，仅限开发环境使用")
+
+# 数据库表通过 Alembic 迁移管理
+# 开发环境首次启动时自动创建（生产环境应使用 alembic upgrade head）
+if settings.ENVIRONMENT == "development":
+    Base.metadata.create_all(bind=engine)
 
 # 创建FastAPI应用
 app = FastAPI(
@@ -38,7 +48,7 @@ setup_error_handlers(app)
 
 # 添加安全中间件（最外层）
 app.add_middleware(SecurityHeadersMiddleware)
-app.add_middleware(RateLimitMiddleware, max_requests=100, window_seconds=60)
+app.add_middleware(RateLimitMiddleware, max_requests=settings.RATE_LIMIT_MAX_REQUESTS, window_seconds=settings.RATE_LIMIT_WINDOW_SECONDS)
 
 # 添加输入验证中间件
 app.add_middleware(InputValidationMiddleware)

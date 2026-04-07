@@ -32,7 +32,7 @@ class AIInterpretation(Base):
     status = Column(String(20), default="completed")  # completed, failed, pending
 
     # 时间戳
-    created_at = Column(DateTime, default=datetime.utcnow)
+    created_at = Column(DateTime(timezone=True), default=lambda: datetime.now())
 
     # 关系
     user = relationship("User", back_populates="ai_interpretations")

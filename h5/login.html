@@ -93,6 +93,9 @@
     <script src="js/core/core.js"></script>
     <script src="js/modules/theme-module.js"></script>
     <script>
+        // API基础路径
+        const API_BASE = '/api/v1';
+
         function showToast(message) {
             const toast = document.getElementById('toast');
             toast.textContent = message;
@@ -100,54 +103,138 @@
             setTimeout(() => toast.classList.remove('show'), 2000);
         }
 
+        // 切换登录/注册表单
+        const mode = location.hash === '#register' ? 'register' : 'login';
+        if (mode === 'register') switchToRegister();
+
+        function switchToRegister() {
+            document.querySelector('.login-header h1').textContent = '创建星语账号';
+            document.querySelector('.login-header p').textContent = '注册后开始你的星座之旅';
+            document.querySelector('.login-form').setAttribute('onsubmit', 'handleRegister(event)');
+            // 插入邮箱输入框
+            const usernameGroup = document.querySelector('.form-group');
+            const emailGroup = document.createElement('div');
+            emailGroup.className = 'form-group';
+            emailGroup.innerHTML = '<label>邮箱</label><input type="email" id="email" placeholder="请输入邮箱" required>';
+            usernameGroup.parentNode.insertBefore(emailGroup, usernameGroup.nextSibling);
+            // 修改按钮文字
+            document.getElementById('loginBtn').textContent = '注 册';
+            // 修改底部链接
+            document.querySelector('.register-link').innerHTML = '已有账号? <a href="login.html">立即登录</a>';
+            // 隐藏记住我、忘记密码、社交登录
+            document.querySelector('.form-options').style.display = 'none';
+            document.querySelector('.divider').style.display = 'none';
+            document.querySelector('.social-login').style.display = 'none';
+        }
+
+        // 登录
         async function handleLogin(e) {
             e.preventDefault();
             const btn = document.getElementById('loginBtn');
             btn.disabled = true;
             btn.textContent = '登录中...';
 
-            const username = document.getElementById('username').value;
+            const username = document.getElementById('username').value.trim();
             const password = document.getElementById('password').value;
 
             try {
-                // 模拟API调用
-                await new Promise(resolve => setTimeout(resolve, 1000));
+                const formData = new URLSearchParams();
+                formData.append('username', username);
+                formData.append('password', password);
 
-                // 演示：直接跳转
+                const response = await fetch(API_BASE + '/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: formData.toString()
+                });
+
+                if (!response.ok) {
+                    const data = await response.json().catch(() => ({}));
+                    throw new Error(data.detail || '登录失败');
+                }
+
+                const data = await response.json();
+                // 保存token和用户信息
+                localStorage.setItem('xingyu:token', data.access_token);
+                localStorage.setItem('xingyu:user', JSON.stringify({
+                    username: username,
+                    loggedIn: true
+                }));
+
                 showToast('登录成功');
                 setTimeout(() => {
                     window.location.href = 'index.html';
                 }, 1000);
 
             } catch (error) {
-                showToast('登录失败，请检查账号密码');
+                showToast(error.message || '登录失败，请检查账号密码');
                 btn.disabled = false;
                 btn.textContent = '登 录';
             }
         }
 
-        function wechatLogin() {
-            // 获取微信授权URL
-            const appId = 'YOUR_WECHAT_APP_ID';
-            const redirectUri = encodeURIComponent(window.location.origin + '/callback.html?type=wechat');
-            const state = Math.random().toString(36).substring(7);
+        // 注册
+        async function handleRegister(e) {
+            e.preventDefault();
+            const btn = document.getElementById('loginBtn');
+            btn.disabled = true;
+            btn.textContent = '注册中...';
 
-            // 保存state用于验证
+            const username = document.getElementById('username').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+
+            if (password.length < 6) {
+                showToast('密码至少6个字符');
+                btn.disabled = false;
+                btn.textContent = '注 册';
+                return;
+            }
+
+            try {
+                const response = await fetch(API_BASE + '/auth/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, email, password })
+                });
+
+                if (!response.ok) {
+                    const data = await response.json().catch(() => ({}));
+                    throw new Error(data.detail || '注册失败');
+                }
+
+                showToast('注册成功，请登录');
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 1500);
+
+            } catch (error) {
+                showToast(error.message || '注册失败，请稍后重试');
+                btn.disabled = false;
+                btn.textContent = '注 册';
+            }
+        }
+
+        // 微信登录
+        function wechatLogin() {
+            const state = Math.random().toString(36).substring(7);
             localStorage.setItem('oauth_state', state);
 
-            // 跳转到微信授权页面
-            const authUrl = `https://open.weixin.qq.com/connect/oauth2/authorize?appid=${appId}&redirect_uri=${redirectUri}&response_type=code&scope=snsapi_userinfo&state=${state}#wechat_redirect`;
-
-            showToast('正在跳转到微信授权...');
-            // window.location.href = authUrl;
-
-            // 演示：模拟登录成功
-            setTimeout(() => {
-                showToast('微信登录成功');
-                setTimeout(() => {
-                    window.location.href = 'index.html';
-                }, 1000);
-            }, 1500);
+            // 通过后端获取微信授权URL
+            fetch(API_BASE + '/oauth/wechat/authorize-url?redirect_uri=' +
+                encodeURIComponent(window.location.origin + '/callback.html?type=wechat') +
+                '&state=' + state)
+                .then(res => res.json())
+                .then(data => {
+                    if (data.authorize_url) {
+                        window.location.href = data.authorize_url;
+                    } else {
+                        showToast('微信登录配置未完成');
+                    }
+                })
+                .catch(() => {
+                    showToast('微信登录暂不可用');
+                });
         }
 
         function qqLogin() {
@@ -155,7 +242,6 @@
         }
 
         function showResetPassword() {
-            // 跳转到密码重置页面
             window.location.href = 'reset-password.html';
         }
     </script>

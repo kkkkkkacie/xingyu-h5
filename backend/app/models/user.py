@@ -13,6 +13,7 @@ class User(Base):
     hashed_password = Column(String, nullable=True)  # 改为可空，支持第三方登录
     phone = Column(String(20), unique=True, index=True, nullable=True, comment="手机号")
     is_active = Column(Boolean, default=True)
+    role = Column(String(20), default="user", comment="角色: user/admin")
     created_at = Column(DateTime(timezone=True), server_default=func.now())
     updated_at = Column(DateTime(timezone=True), onupdate=func.now())
 

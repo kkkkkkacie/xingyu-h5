@@ -175,11 +175,28 @@
     <script>
         let selectedProduct = 'vip_yearly';
         let selectedPayment = 'wechat';
-        const prices = {
-            vip_monthly: { price: 18, name: 'VIP月卡' },
-            vip_quarterly: { price: 48, name: 'VIP季卡' },
-            vip_yearly: { price: 158, name: 'VIP年卡' }
-        };
+        const prices = {};
+
+        // 从API获取最新价格
+        async function loadPrices() {
+            try {
+                const res = await fetch('/api/v1/payments/products');
+                const data = await res.json();
+                if (data.data) {
+                    data.data.forEach(p => {
+                        prices[p.type] = { price: p.price, name: p.name };
+                    });
+                    updatePayButton();
+                }
+            } catch (e) {
+                // 降级：使用HTML中的默认价格
+                prices.vip_monthly = { price: 18, name: 'VIP月卡' };
+                prices.vip_quarterly = { price: 48, name: 'VIP季卡' };
+                prices.vip_yearly = { price: 158, name: 'VIP年卡' };
+                updatePayButton();
+            }
+        }
+        loadPrices();
 
         function selectProduct(el) {
             document.querySelectorAll('.product-card').forEach(card => card.classList.remove('selected'));
@@ -225,7 +242,16 @@
 
                 const data = await response.json();
                 if (response.ok && data.pay_url) {
-                    window.location.href = data.pay_url;
+                    // 验证URL合法性，仅允许http/https协议
+                    try {
+                        const payUrl = new URL(data.pay_url);
+                        if (payUrl.protocol !== 'http:' && payUrl.protocol !== 'https:') {
+                            throw new Error('非法支付链接');
+                        }
+                        window.location.href = data.pay_url;
+                    } catch (e) {
+                        alert('支付链接无效，请联系客服');
+                    }
                 } else if (response.ok && data.order_no) {
                     alert('订单创建成功: ' + data.order_no + '\n请完成支付');
                 } else {

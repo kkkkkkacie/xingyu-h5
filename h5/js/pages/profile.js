@@ -96,8 +96,8 @@
 
         if (userData.avatar) {
             const avatarEl = document.getElementById('userAvatar');
-            const sanitizedUrl = (window.XingYuSecurity && window.XingYuSecurity.sanitizeURL)
-                ? window.XingYuSecurity.sanitizeURL(userData.avatar)
+            const sanitizedUrl = (window.Xingyu && window.Xingyu.Security && window.Xingyu.Security.sanitizeURL)
+                ? window.Xingyu.Security.sanitizeURL(userData.avatar)
                 : userData.avatar;
             // 安全创建 img 元素，避免 innerHTML XSS
             const imgEl = document.createElement('img');
@@ -305,11 +305,11 @@
         }
         // 根据类型跳转到对应的工具页面
         const toolPages = {
-            'bazi': 'bazi.html', 'tarot': 'tarot.html', 'meihua': 'meihua.html',
-            'ziwei': 'ziwei.html', 'peach': 'peach.html', 'prayer': 'prayer.html',
-            'draw': 'draw.html', 'coin': 'coin.html', 'calendar': 'calendar.html',
-            'stardice': 'stardice.html', 'astrolabe': 'astrolabe.html',
-            'daily': '../index.html', 'weekly': '../index.html'
+            'bazi': 'tools/bazi.html', 'tarot': 'tools/tarot.html', 'meihua': 'tools/meihua.html',
+            'ziwei': 'tools/ziwei.html', 'peach': 'tools/peach.html', 'prayer': 'tools/prayer.html',
+            'draw': 'tools/draw.html', 'coin': 'tools/coin.html', 'calendar': 'tools/calendar.html',
+            'stardice': 'tools/stardice.html', 'astrolabe': 'tools/astro-chart.html',
+            'daily': 'index.html', 'weekly': 'index.html'
         };
         const page = toolPages[item.type];
         if (page) {
@@ -559,6 +559,7 @@
         if (confirm('确定要退出登录吗？')) {
             localStorage.removeItem('xingyu:user');
             localStorage.removeItem('xingyu:token');
+            localStorage.removeItem('xingyu:userInfo');
             location.href = 'index.html';
         }
     });

@@ -2,7 +2,7 @@
 数据库配置模块
 支持连接池、连接健康检查、会话管理
 """
-from sqlalchemy import create_engine, event
+from sqlalchemy import create_engine, event, text
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker, Session
 from sqlalchemy.pool import QueuePool, StaticPool
@@ -99,7 +99,7 @@ class DatabaseHealthCheck:
         """检查数据库连接"""
         try:
             with engine.connect() as conn:
-                conn.execute("SELECT 1")
+                conn.execute(text("SELECT 1"))
             return True
         except Exception as e:
             logger.error(f"数据库连接检查失败: {e}")

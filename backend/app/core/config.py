@@ -1,7 +1,6 @@
 """应用配置模块"""
 import os
 from pydantic_settings import BaseSettings
-from typing import Optional
 import socket
 
 
@@ -33,9 +32,10 @@ class Settings(BaseSettings):
     CACHE_TTL: int = 3600  # 默认缓存1小时
 
     # JWT配置
-    SECRET_KEY: str = os.environ.get("SECRET_KEY", "dev-only-insecure-key-change-in-production")
+    SECRET_KEY: str = os.environ.get("SECRET_KEY", "")
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24 * 7  # 7天
+    REFRESH_TOKEN_EXPIRE_DAYS: int = 30  # 30天
 
     # 获取本地IP用于CORS配置
     LOCAL_IP: str = get_local_ip()
@@ -55,6 +55,7 @@ class Settings(BaseSettings):
 
     # 应用配置
     ENVIRONMENT: str = "development"
+    DEBUG: bool = False
     LOG_LEVEL: str = "info"
 
     # ========== 微信支付配置 ==========
@@ -79,15 +80,6 @@ class Settings(BaseSettings):
     WECHAT_MINI_APP_ID: str = ""  # 小程序AppID
     WECHAT_MINI_APP_SECRET: str = ""
 
-    # 为了兼容，设置别名
-    @property
-    def WECHAT_APP_ID(self) -> str:
-        return self.WECHAT_OAUTH_APP_ID
-
-    @property
-    def WECHAT_APP_SECRET(self) -> str:
-        return self.WECHAT_OAUTH_APP_SECRET
-
     # ========== 邮件服务配置 ==========
     SMTP_HOST: str = "smtp.exmail.qq.com"
     SMTP_PORT: int = 465
@@ -101,6 +93,33 @@ class Settings(BaseSettings):
     SMS_SECRET_KEY: str = ""
     SMS_SIGN_NAME: str = "星语H5"
     SMS_TEMPLATE_CODE: str = ""
+
+    # ========== VIP价格配置（单位：元） ==========
+    VIP_MONTHLY_PRICE: float = 18.00
+    VIP_MONTHLY_ORIGINAL: float = 25.00
+    VIP_MONTHLY_DAYS: int = 30
+    VIP_QUARTERLY_PRICE: float = 48.00
+    VIP_QUARTERLY_ORIGINAL: float = 75.00
+    VIP_QUARTERLY_DAYS: int = 90
+    VIP_YEARLY_PRICE: float = 158.00
+    VIP_YEARLY_ORIGINAL: float = 300.00
+    VIP_YEARLY_DAYS: int = 365
+
+    # ========== 积分商品价格（单位：元） ==========
+    POINTS_100_PRICE: float = 6.00
+    POINTS_500_PRICE: float = 25.00
+    POINTS_1000_PRICE: float = 45.00
+
+    # ========== 业务常量 ==========
+    RATE_LIMIT_MAX_REQUESTS: int = 100
+    RATE_LIMIT_WINDOW_SECONDS: int = 60
+    ORDER_EXPIRE_MINUTES: int = 30
+    AI_DAILY_FREE_LIMIT: int = 3
+    AI_VIP_DAILY_LIMIT: int = 999
+    DEFAULT_PAGE_SIZE: int = 10
+    MAX_PAGE_SIZE: int = 100
+    AVATAR_MAX_SIZE_BYTES: int = 5 * 1024 * 1024  # 5MB
+    PASSWORD_RESET_TOKEN_TTL: int = 300  # 5分钟
 
     class Config:
         env_file = ".env"

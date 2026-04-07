@@ -151,7 +151,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 飘泰资源使用缓存优先策略
+  // 静态资源使用缓存优先策略
   if (isStaticAsset(url.pathname)) {
     event.respondWith(cacheFirst(request));
     return;
@@ -194,8 +194,8 @@ async function networkFirst(request) {
     if (request.mode === 'navigate') {
       return caches.match('/offline.html');
     }
-    // 其他请求返回首页
-    return caches.match('/index.html');
+    // 其他请求返回网络错误
+    return new Response('Offline', { status: 503, statusText: 'Service Unavailable' });
   }
 }
 
@@ -206,7 +206,7 @@ async function fetchAndCache(request) {
   const response = await fetch(request);
   if (response.ok) {
     const cache = await caches.open(RUNTIME_CACHE);
-      cache.put(request, response.clone());
+    cache.put(request, response.clone());
   }
   return response;
 }
@@ -222,7 +222,12 @@ function isStaticAsset(pathname) {
 // 消息处理 - 预缓存工具页面 & 更新检查
 // ============================================
 self.addEventListener('message', (event) => {
-  if (event.data === 'cache-tools') {
+  const data = event.data;
+
+  // 兼容字符串和对象格式消息
+  const msgType = typeof data === 'string' ? data : data?.type;
+
+  if (msgType === 'cache-tools') {
     event.waitUntil(
       caches.open(RUNTIME_CACHE)
         .then((cache) => cache.addAll(TOOL_PAGES))
@@ -230,12 +235,12 @@ self.addEventListener('message', (event) => {
   }
 
   // 跳过等待，立即激活新版本
-  if (event.data === 'skip-waiting') {
+  if (msgType === 'skip-waiting') {
     self.skipWaiting();
   }
 
   // 检查更新
-  if (event.data === 'check-update') {
+  if (msgType === 'check-update') {
     checkForUpdate();
   }
 });

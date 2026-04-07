@@ -476,7 +476,7 @@
                 </div>
             `;
 
-                container.innerHTML = html;
+                setSafeHTML(container, html);
                 container.style.display = 'block';
                 container.scrollIntoView({ behavior: 'smooth' });
             }

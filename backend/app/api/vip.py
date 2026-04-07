@@ -3,7 +3,6 @@ VIP会员API
 """
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
-from typing import Optional
 
 from app.core.database import get_db
 from app.core.deps import get_current_user
@@ -90,8 +89,6 @@ async def get_vip_discount(
 @router.get("/benefits")
 async def get_vip_benefits():
     """获取VIP权益说明"""
-    from app.services.vip_service import VIPService
-
     benefits = {}
     for level, level_benefits in VIPService.VIP_BENEFITS.items():
         level_info = VIPService.VIP_LEVELS.get(level, {})

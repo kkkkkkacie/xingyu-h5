@@ -136,6 +136,11 @@ async function withLoading(promise, loadingMessage = '处理中...') {
  * @returns {string} Toast ID
  */
 function showToast(message, type = 'message--info', duration = 3000) {
+    // 委托给统一的 Xingyu.UI.toast
+    if (window.Xingyu && window.Xingyu.UI && window.Xingyu.UI.toast) {
+        return window.Xingyu.UI.toast(message, type, duration);
+    }
+    // 回退实现（Xingyu.UI 尚未加载时）
     const toastId = 'toast-' + Date.now();
     const iconMap = {
         success: '✓',
