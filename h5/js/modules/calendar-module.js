@@ -68,12 +68,12 @@ Xingyu.Calendar = (function () {
             // 宜忌
             const yiList = document.getElementById('yi-list');
             if (result.yiji?.yi) {
-                setSafeHTML(yiList, result.yiji.yi.map(item => `<span class="yiji-item">${window.XingYuSecurity ? window.XingYuSecurity.sanitizeHTML(item) : item}</span>`).join(''));
+                setSafeHTML(yiList, result.yiji.yi.map(item => `<span class="yiji-item">${window.Xingyu && window.Xingyu.Security ? window.Xingyu.Security.sanitizeHTML(item) : item}</span>`).join(''));
             }
 
             const jiList = document.getElementById('ji-list');
             if (result.yiji?.ji) {
-                setSafeHTML(jiList, result.yiji.ji.map(item => `<span class="yiji-item">${window.XingYuSecurity ? window.XingYuSecurity.sanitizeHTML(item) : item}</span>`).join(''));
+                setSafeHTML(jiList, result.yiji.ji.map(item => `<span class="yiji-item">${window.Xingyu && window.Xingyu.Security ? window.Xingyu.Security.sanitizeHTML(item) : item}</span>`).join(''));
             }
 
             // 冲煞

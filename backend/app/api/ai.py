@@ -1,13 +1,15 @@
 """AI命理解读API"""
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
-from sqlalchemy import or_, and_
+from sqlalchemy import and_, func
 from typing import List, Optional
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 
 from app.core.database import get_db
 from app.core.deps import get_current_active_user
+from app.core.config import settings
 from app.core.ai import ai_service
+from app.core.responses import success_response
 from app.models import User, Astrolabe, AIInterpretation
 from pydantic import BaseModel
 
@@ -48,7 +50,7 @@ def generate_interpretation(
     """
 
     # 检查今日解读次数（免费用户限制）
-    today_start = datetime.utcnow().replace(hour=0, minute=0, second=0, microsecond=0)
+    today_start = datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
     today_count = db.query(AIInterpretation).filter(
         AIInterpretation.user_id == current_user.id,
         AIInterpretation.created_at >= today_start
@@ -56,19 +58,16 @@ def generate_interpretation(
 
     # 免费用户每天限制3次
     is_vip = getattr(current_user, 'is_vip', False)
-    if not is_vip and today_count >= 3:
+    if not is_vip and today_count >= settings.AI_DAILY_FREE_LIMIT:
         raise HTTPException(
             status_code=429,
             detail="今日免费解读次数已用完，请明天再来或升级VIP会员"
         )
 
-    # 获取命盘数据
+    # 获取命盘数据（仅允许访问自己的命盘）
     astrolabe = db.query(Astrolabe).filter(
         Astrolabe.id == request.astrolabe_id,
-        or_(
-            Astrolabe.user_id == current_user.id,  # 自己的命盘
-            Astrolabe.id == request.astrolabe_id   # 临时允许访问（待优化）
-        )
+        Astrolabe.user_id == current_user.id
     ).first()
 
     if not astrolabe:
@@ -130,7 +129,7 @@ def generate_interpretation(
         db.rollback()
         raise HTTPException(
             status_code=500,
-            detail=f"生成解读失败: {str(e)}"
+            detail="生成解读失败，请稍后重试"
         )
 
 
@@ -223,7 +222,7 @@ def rate_interpretation(
     interpretation.feedback = request.feedback
     db.commit()
 
-    return {"message": "评分成功"}
+    return success_response(message="评分成功")
 
 
 @router.get("/stats/summary")
@@ -233,7 +232,7 @@ def get_interpretation_stats(
 ):
     """获取解读统计信息"""
 
-    today_start = datetime.utcnow().replace(hour=0, minute=0, second=0, microsecond=0)
+    today_start = datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
 
     # 今日解读次数
     today_count = db.query(AIInterpretation).filter(
@@ -248,18 +247,16 @@ def get_interpretation_stats(
 
     # 免费用户剩余次数
     is_vip = getattr(current_user, 'is_vip', False)
-    daily_limit = 999 if is_vip else 3
+    daily_limit = settings.AI_VIP_DAILY_LIMIT if is_vip else settings.AI_DAILY_FREE_LIMIT
     remaining = max(0, daily_limit - today_count)
 
-    # 平均评分
-    avg_rating = db.query(AIInterpretation).filter(
+    # 平均评分（使用数据库聚合，    avg_result = db.query(
+        func.avg(AIInterpretation.rating)
+    ).filter(
         AIInterpretation.user_id == current_user.id,
         AIInterpretation.rating.isnot(None)
-    ).all()
-
-    avg_score = 0
-    if avg_rating:
-        avg_score = sum(item.rating for item in avg_rating) / len(avg_rating)
+    ).scalar()
+    avg_score = round(avg_result, 1) if avg_result else 0
 
     return {
         "today_count": today_count,
@@ -293,4 +290,4 @@ def delete_interpretation(
     db.delete(interpretation)
     db.commit()
 
-    return {"message": "删除成功"}
+    return success_response(message="删除成功")

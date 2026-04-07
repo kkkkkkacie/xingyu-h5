@@ -8,10 +8,11 @@ from pydantic import BaseModel
 from typing import Optional
 from datetime import datetime
 import secrets
+import time
 
 from app.core.database import get_db
 from app.core.deps import get_current_user
-from app.core.security import create_access_token, verify_password, get_password_hash
+from app.core.security import create_access_token, get_password_hash
 from app.models.user import User
 from app.auth.wechat import wechat_oauth, wechat_mp
 from app.core.config import settings
@@ -105,7 +106,7 @@ async def wechat_login(
             user_info = {"openid": openid, "unionid": unionid}
 
     except Exception as e:
-        raise HTTPException(status_code=400, detail=f"微信授权失败: {e}")
+        raise HTTPException(status_code=400, detail="微信授权失败，请重试")
 
     # 查找或创建用户
     user = _find_or_create_user(
@@ -146,7 +147,7 @@ async def miniapp_login(
         session_key = session_info["session_key"]
 
     except Exception as e:
-        raise HTTPException(status_code=400, detail=f"小程序登录失败: {e}")
+        raise HTTPException(status_code=400, detail="小程序登录失败，请重试")
 
     # 如果有手机号code，获取手机号
     phone_number = None
@@ -173,7 +174,6 @@ async def miniapp_login(
         "access_token": jwt_token,
         "token_type": "bearer",
         "openid": openid,
-        "session_key": session_key,
         "user": {
             "id": user.id,
             "username": user.username,
@@ -197,7 +197,7 @@ async def bind_oauth_account(
             openid = token_info["openid"]
             unionid = token_info.get("unionid")
         except Exception as e:
-            raise HTTPException(status_code=400, detail=f"绑定失败: {e}")
+            raise HTTPException(status_code=400, detail="绑定失败，请重试")
 
         # 检查是否已被其他用户绑定
         existing_user = db.query(User).filter(
@@ -268,7 +268,6 @@ def _find_or_create_user(
     user_info = user_info or {}
 
     # 生成唯一用户名
-    import time
     timestamp = int(time.time() * 1000)
     username = f"wx_{timestamp}_{openid[:8]}"
 

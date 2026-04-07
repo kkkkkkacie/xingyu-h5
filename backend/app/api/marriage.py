@@ -1,5 +1,5 @@
 """八字合婚测算API"""
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 from typing import Optional
 
@@ -49,12 +49,10 @@ def calculate_marriage(data: MarriageRequest):
 
         return compatibility
 
-    except ValueError as e:
-        from fastapi import HTTPException
-        raise HTTPException(status_code=400, detail=f"输入格式错误: {str(e)}")
-    except Exception as e:
-        from fastapi import HTTPException
-        raise HTTPException(status_code=500, detail=f"计算失败: {str(e)}")
+    except ValueError:
+        raise HTTPException(status_code=400, detail="输入格式错误")
+    except Exception:
+        raise HTTPException(status_code=500, detail="计算失败，请稍后重试")
 
 
 @router.post("/bazi")
@@ -67,9 +65,7 @@ def calculate_single_bazi(birthday: str, hour: int, gender: str):
     try:
         bazi = calculate_bazi(birthday, hour, gender)
         return bazi
-    except ValueError as e:
-        from fastapi import HTTPException
-        raise HTTPException(status_code=400, detail=f"输入格式错误: {str(e)}")
-    except Exception as e:
-        from fastapi import HTTPException
-        raise HTTPException(status_code=500, detail=f"计算失败: {str(e)}")
+    except ValueError:
+        raise HTTPException(status_code=400, detail="输入格式错误")
+    except Exception:
+        raise HTTPException(status_code=500, detail="计算失败，请稍后重试")

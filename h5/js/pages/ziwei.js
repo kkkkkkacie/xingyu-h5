@@ -86,10 +86,10 @@ document.addEventListener('DOMContentLoaded', function () {
 function checkIztroLibrary() {
     if (typeof iztro !== 'undefined') {
         if (iztro.astro) {
-            console.log('iztro.astro 已加载');
+            /* iztro.astro loaded */
         }
         if (iztro.default) {
-            console.log('iztro.default 已加载');
+            /* iztro.default loaded */
         }
     } else {
         console.warn('iztro库未加载，将使用备用排盘引擎');
@@ -237,9 +237,9 @@ function generateAstrolabe(data) {
                     ? mingPalace.majorStars.map(s => s.name || s).join('、')
                     : '无主星';
                 window.Xingyu.History.saveHistory('ZIWEI', {
-                    gender: formData.gender,
-                    date: formData.date,
-                    hour: formData.hourIndex,
+                    gender: data.gender,
+                    date: data.date,
+                    hour: data.hourIndex,
                     majorStars: majorStars
                 }, `紫微斗数 | ${majorStars}`);
             }

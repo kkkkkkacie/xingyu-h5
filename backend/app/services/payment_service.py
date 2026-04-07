@@ -5,6 +5,7 @@
 from typing import Optional, Dict, Any
 from datetime import datetime, timedelta, timezone
 from sqlalchemy.orm import Session
+import uuid
 from app.models.order import Order, OrderStatus, PaymentMethod, ProductType
 from app.models.user import User
 from app.payments.wechat import wechat_pay
@@ -15,14 +16,14 @@ from app.core.config import settings
 class PaymentService:
     """支付服务"""
 
-    # 商品价格配置（单位：分）
+    # 商品价格配置（单位：分）— VIP价格引用config统一配置
     PRODUCT_PRICES = {
-        ProductType.VIP_MONTHLY: {"price": 1800, "name": "VIP月卡", "desc": "30天会员特权"},
-        ProductType.VIP_QUARTERLY: {"price": 4800, "name": "VIP季卡", "desc": "90天会员特权"},
-        ProductType.VIP_YEARLY: {"price": 15800, "name": "VIP年卡", "desc": "365天会员特权"},
-        ProductType.POINTS_100: {"price": 600, "name": "100积分", "desc": "100积分充值"},
-        ProductType.POINTS_500: {"price": 2500, "name": "500积分", "desc": "500积分充值"},
-        ProductType.POINTS_1000: {"price": 4500, "name": "1000积分", "desc": "1000积分充值"},
+        ProductType.VIP_MONTHLY: {"price": int(settings.VIP_MONTHLY_PRICE * 100), "name": "VIP月卡", "desc": f"{settings.VIP_MONTHLY_DAYS}天会员特权"},
+        ProductType.VIP_QUARTERLY: {"price": int(settings.VIP_QUARTERLY_PRICE * 100), "name": "VIP季卡", "desc": f"{settings.VIP_QUARTERLY_DAYS}天会员特权"},
+        ProductType.VIP_YEARLY: {"price": int(settings.VIP_YEARLY_PRICE * 100), "name": "VIP年卡", "desc": f"{settings.VIP_YEARLY_DAYS}天会员特权"},
+        ProductType.POINTS_100: {"price": int(settings.POINTS_100_PRICE * 100), "name": "100积分", "desc": "100积分充值"},
+        ProductType.POINTS_500: {"price": int(settings.POINTS_500_PRICE * 100), "name": "500积分", "desc": "500积分充值"},
+        ProductType.POINTS_1000: {"price": int(settings.POINTS_1000_PRICE * 100), "name": "1000积分", "desc": "1000积分充值"},
     }
 
     # VIP等级映射
@@ -34,9 +35,9 @@ class PaymentService:
 
     # VIP天数映射
     VIP_DAYS_MAP = {
-        ProductType.VIP_MONTHLY: 30,
-        ProductType.VIP_QUARTERLY: 90,
-        ProductType.VIP_YEARLY: 365,
+        ProductType.VIP_MONTHLY: settings.VIP_MONTHLY_DAYS,
+        ProductType.VIP_QUARTERLY: settings.VIP_QUARTERLY_DAYS,
+        ProductType.VIP_YEARLY: settings.VIP_YEARLY_DAYS,
     }
 
     # 积分数量映射
@@ -87,7 +88,7 @@ class PaymentService:
             actual_amount=product_info["price"],
             payment_method=payment_method,
             status=OrderStatus.PENDING,
-            expired_at=datetime.now(timezone.utc) + timedelta(minutes=30),  # 30分钟过期
+            expired_at=datetime.now(timezone.utc) + timedelta(minutes=settings.ORDER_EXPIRE_MINUTES),
         )
 
         self.db.add(order)
@@ -373,6 +374,3 @@ class PaymentService:
         self.db.commit()
 
         return result
-
-
-import uuid

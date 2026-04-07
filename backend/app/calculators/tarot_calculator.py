@@ -5,7 +5,7 @@
 
 import random
 from typing import List, Dict, Optional, Tuple
-from datetime import datetime
+from datetime import datetime, timezone
 from app.models.tarot import (
     TarotCard,
     CardOrientation,
@@ -96,7 +96,7 @@ class TarotCalculator:
                 }
             ],
             "interpretation": interpretation,
-            "timestamp": datetime.now().isoformat(),
+            "timestamp": datetime.now(timezone.utc).isoformat(),
         }
 
     def three_card_spread(
@@ -142,7 +142,7 @@ class TarotCalculator:
                 for i in range(3)
             ],
             "interpretation": interpretation,
-            "timestamp": datetime.now().isoformat(),
+            "timestamp": datetime.now(timezone.utc).isoformat(),
         }
 
     def celtic_cross_spread(self, question: str = "") -> Dict:
@@ -191,7 +191,7 @@ class TarotCalculator:
                 for i in range(10)
             ],
             "interpretation": interpretation,
-            "timestamp": datetime.now().isoformat(),
+            "timestamp": datetime.now(timezone.utc).isoformat(),
         }
 
     def _generate_single_card_interpretation(

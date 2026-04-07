@@ -1,6 +1,6 @@
 """用户签到模型"""
 from datetime import date, datetime
-from sqlalchemy import Column, Integer, String, Date, Boolean
+from sqlalchemy import Column, Integer, String, Date, Boolean, DateTime, ForeignKey, UniqueConstraint
 from app.core.database import Base
 
 
@@ -9,12 +9,16 @@ class CheckIn(Base):
     __tablename__ = "check_ins"
 
     id = Column(Integer, primary_key=True, index=True)
-    user_id = Column(Integer, index=True, nullable=False, comment="用户ID")
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False, comment="用户ID")
     check_in_date = Column(Date, nullable=False, comment="签到日期")
     consecutive_days = Column(Integer, default=0, comment="连续签到天数")
     reward_points = Column(Integer, default=0, comment="奖励积分")
     has_signed = Column(Boolean, default=False, comment="今日是否已签到")
-    created_at = Column(Date, default=date.today, comment="创建时间")
+    created_at = Column(DateTime, default=lambda: datetime.now(), comment="创建时间")
+
+    __table_args__ = (
+        UniqueConstraint('user_id', 'check_in_date', name='unique_user_checkin_date'),
+    )
 
     class Config:
         from_attributes = True

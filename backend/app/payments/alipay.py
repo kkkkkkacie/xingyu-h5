@@ -3,6 +3,7 @@
 支持手机网站支付
 """
 import hashlib
+import json
 import time
 import uuid
 from typing import Optional, Dict, Any
@@ -299,8 +300,6 @@ class Alipay:
         Returns:
             响应数据
         """
-        import json
-
         query_string = urlencode(params, doseq=True)
         url = f"{self.api_base}?{query_string}"
 
@@ -313,5 +312,3 @@ class Alipay:
 # 单例
 alipay = Alipay()
 
-# 需要导入json
-import json

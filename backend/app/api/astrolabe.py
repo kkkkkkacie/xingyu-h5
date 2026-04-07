@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException, status, Query
 from sqlalchemy.orm import Session
 from typing import List, Optional
+from datetime import datetime
 
 from app.core.database import get_db
 from app.core.deps import get_current_user, get_current_active_user
@@ -44,7 +45,6 @@ def calculate_fortune_scores(birthday: str, hour: int, gender: str) -> dict:
                 base_scores[key] += 2
 
     # 根据生日数字添加一些随机性（基于日期和时辰）
-    from datetime import datetime
     birth_date = datetime.strptime(birthday, "%Y-%m-%d")
     date_factor = (birth_date.day + hour) % 20 - 10  # -10到10之间
 
@@ -291,10 +291,14 @@ def get_astrolabes_count(
 @router.get("/{astrolabe_id}/", response_model=AstrolabeResponse)
 def get_astrolabe(
     astrolabe_id: int,
+    current_user: User = Depends(get_current_active_user),
     db: Session = Depends(get_db)
 ):
-    """获取单个命盘"""
-    astrolabe = db.query(Astrolabe).filter(Astrolabe.id == astrolabe_id).first()
+    """获取单个命盘（仅允许访问自己的命盘）"""
+    astrolabe = db.query(Astrolabe).filter(
+        Astrolabe.id == astrolabe_id,
+        Astrolabe.user_id == current_user.id
+    ).first()
     if not astrolabe:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,

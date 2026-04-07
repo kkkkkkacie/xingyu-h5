@@ -1,7 +1,7 @@
 """每日运势数据模型"""
 from sqlalchemy import Column, Integer, String, Date, DateTime, JSON, ForeignKey, UniqueConstraint
 from sqlalchemy.orm import relationship
-from datetime import datetime
+from datetime import datetime, timezone
 from app.core.database import Base
 
 
@@ -14,7 +14,7 @@ class DailyFortune(Base):
     astrolabe_id = Column(Integer, ForeignKey("astrolabes.id"), nullable=False)
     date = Column(Date, nullable=False)  # 运势日期
     data = Column(JSON, nullable=False)  # 运势数据（JSON格式）
-    created_at = Column(DateTime, default=datetime.utcnow)
+    created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
 
     # 唯一约束：每个用户每天只能有一条运势记录
     __table_args__ = (

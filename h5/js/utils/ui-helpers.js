@@ -22,45 +22,19 @@ const UIState = {
  * @param {number} duration - 持续时间（毫秒）
  */
 function showToast(message, type = 'message--info', duration = 3000) {
-    // 移除已存在的 toast
-    const existingToast = document.querySelector('.xingyu-toast');
-    if (existingToast) {
-        existingToast.remove();
+    // 委托给统一的 Xingyu.UI.toast
+    if (window.Xingyu && window.Xingyu.UI && window.Xingyu.UI.toast) {
+        return window.Xingyu.UI.toast(message, type, duration);
     }
-
-    // 创建 toast 元素
+    // 回退：Xingyu.UI 尚未加载时的简易实现
+    const normalizedType = (type || '').replace('message--', '') || 'info';
+    const existingToast = document.querySelector('.xingyu-toast');
+    if (existingToast) existingToast.remove();
     const toast = document.createElement('div');
-    toast.className = `xingyu-toast xingyu-toast-${type}`;
-
-    // 图标映射 - 支持带 message-- 前缀的类型
-    const icons = {
-        'message--success': '✅',
-        'message--warning': '⚠️',
-        'message--error': '❌',
-        'message--info': 'ℹ️',
-        'success': '✅',
-        'warning': '⚠️',
-        'error': '❌',
-        'info': 'ℹ️'
-    };
-
-    const toastHTML = `
-        <span class="toast-icon">${icons[type] || icons['message--info']}</span>
-        <span class="toast-message">${escapeHtml(message)}</span>
-    `;
-
-    // 使用安全方法设置HTML
-    setSafeHTML(toast, toastHTML);
-
-    // 添加到页面
+    toast.className = `xingyu-toast xingyu-toast-${normalizedType}`;
+    toast.textContent = message;
     document.body.appendChild(toast);
-
-    // 触发动画
-    requestAnimationFrame(() => {
-        toast.classList.add('xingyu-toast-show');
-    });
-
-    // 自动移除
+    requestAnimationFrame(() => toast.classList.add('xingyu-toast-show'));
     setTimeout(() => {
         toast.classList.remove('xingyu-toast-show');
         setTimeout(() => toast.remove(), 300);
@@ -136,7 +110,7 @@ function handleError(error, context = '操作', show = true) {
 
     let message = '操作失败，请稍后重试';
 
-    if (error.message) {
+    if (error && error.message) {
         // 网络错误
         if (error.message.includes('fetch') || error.message.includes('network')) {
             message = '网络连接失败，请检查网络';
@@ -145,9 +119,9 @@ function handleError(error, context = '操作', show = true) {
         else if (error.message.includes('API') || error.message.includes('401') || error.message.includes('403')) {
             message = 'API调用失败，请检查配置';
         }
-        // 其他错误
+        // 其他错误 - 不直接暴露技术性错误信息给用户
         else {
-            message = error.message;
+            message = '操作失败，请稍后重试';
         }
     }
 

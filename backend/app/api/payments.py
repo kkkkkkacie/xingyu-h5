@@ -10,6 +10,7 @@ from enum import Enum
 
 from app.core.database import get_db
 from app.core.deps import get_current_user
+from app.core.config import settings
 from app.models.user import User
 from app.models.order import Order, OrderStatus, PaymentMethod, ProductType
 from app.services.payment_service import PaymentService
@@ -45,50 +46,50 @@ async def get_products():
         {
             "type": "vip_monthly",
             "name": "VIP月卡",
-            "description": "30天会员特权",
-            "price": 18.00,
-            "price_display": "¥18.00",
-            "original_price": 25.00,
+            "description": f"{settings.VIP_MONTHLY_DAYS}天会员特权",
+            "price": settings.VIP_MONTHLY_PRICE,
+            "price_display": f"¥{settings.VIP_MONTHLY_PRICE:.2f}",
+            "original_price": settings.VIP_MONTHLY_ORIGINAL,
             "discount": "首月特惠",
         },
         {
             "type": "vip_quarterly",
             "name": "VIP季卡",
-            "description": "90天会员特权",
-            "price": 48.00,
-            "price_display": "¥48.00",
-            "original_price": 75.00,
-            "discount": "省¥27",
+            "description": f"{settings.VIP_QUARTERLY_DAYS}天会员特权",
+            "price": settings.VIP_QUARTERLY_PRICE,
+            "price_display": f"¥{settings.VIP_QUARTERLY_PRICE:.2f}",
+            "original_price": settings.VIP_QUARTERLY_ORIGINAL,
+            "discount": f"省¥{settings.VIP_QUARTERLY_ORIGINAL - settings.VIP_QUARTERLY_PRICE:.0f}",
         },
         {
             "type": "vip_yearly",
             "name": "VIP年卡",
-            "description": "365天会员特权",
-            "price": 158.00,
-            "price_display": "¥158.00",
-            "original_price": 300.00,
+            "description": f"{settings.VIP_YEARLY_DAYS}天会员特权",
+            "price": settings.VIP_YEARLY_PRICE,
+            "price_display": f"¥{settings.VIP_YEARLY_PRICE:.2f}",
+            "original_price": settings.VIP_YEARLY_ORIGINAL,
             "discount": "最划算",
         },
         {
             "type": "points_100",
             "name": "100积分",
             "description": "100积分充值",
-            "price": 6.00,
-            "price_display": "¥6.00",
+            "price": settings.POINTS_100_PRICE,
+            "price_display": f"¥{settings.POINTS_100_PRICE:.2f}",
         },
         {
             "type": "points_500",
             "name": "500积分",
             "description": "500积分充值",
-            "price": 25.00,
-            "price_display": "¥25.00",
+            "price": settings.POINTS_500_PRICE,
+            "price_display": f"¥{settings.POINTS_500_PRICE:.2f}",
         },
         {
             "type": "points_1000",
             "name": "1000积分",
             "description": "1000积分充值",
-            "price": 45.00,
-            "price_display": "¥45.00",
+            "price": settings.POINTS_1000_PRICE,
+            "price_display": f"¥{settings.POINTS_1000_PRICE:.2f}",
         },
     ]
 
@@ -130,7 +131,7 @@ async def create_order(
             openid=request.openid,
         )
     except Exception as e:
-        raise HTTPException(status_code=500, detail=f"获取支付参数失败: {e}")
+        raise HTTPException(status_code=500, detail="获取支付参数失败，请稍后重试")
 
     # 构建响应
     response = {
@@ -262,7 +263,7 @@ async def wechat_callback(
         return """<xml><return_code><![CDATA[SUCCESS]]></return_code><return_msg><![CDATA[OK]]></return_msg></xml>"""
 
     except Exception as e:
-        return f"""<xml><return_code><![CDATA[FAIL]]></return_code><return_msg><![CDATA[{str(e)}]]></return_msg></xml>"""
+        return """<xml><return_code><![CDATA[FAIL]]></return_code><return_msg><![CDATA[处理失败]]></return_msg></xml>"""
 
 
 @router.post("/callback/alipay")
@@ -284,4 +285,4 @@ async def alipay_callback(
         return "success"
 
     except Exception as e:
-        return f"fail: {str(e)}"
+        return "fail"

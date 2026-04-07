@@ -2,10 +2,10 @@
 用户等级系统API
 """
 from fastapi import APIRouter, HTTPException, Depends
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, joinedload
 from pydantic import BaseModel
 from typing import List, Optional
-from datetime import datetime, date
+from datetime import datetime, date, timezone
 
 from app.core.database import get_db
 from app.core.deps import get_current_user
@@ -178,7 +178,7 @@ def add_experience(db: Session, user_id: int, points: int, action_type: str):
     if action_type == "checkin":
         exp.checkin_streak += 1
         exp.total_checkin += 1
-        exp.last_checkin_date = datetime.now()
+        exp.last_checkin_date = datetime.now(timezone.utc)
     elif action_type == "astrolabe":
         exp.astrolabe_count += 1
     elif action_type == "fortune":
@@ -191,7 +191,7 @@ def add_experience(db: Session, user_id: int, points: int, action_type: str):
     # 计算新等级
     new_level = calculate_level(exp.points, db)
     exp.level = new_level
-    exp.updated_at = datetime.now()
+    exp.updated_at = datetime.now(timezone.utc)
 
     db.commit()
     db.refresh(exp)
@@ -302,14 +302,16 @@ def get_leaderboard(
     """
     init_default_levels(db)
 
-    # 积分排行榜
-    exp_records = db.query(UserExperience).order_by(
+    # 积分排行榜（使用joinedload避免N+1查询）
+    exp_records = db.query(UserExperience).options(
+        joinedload(UserExperience.user)
+    ).order_by(
         UserExperience.points.desc()
     ).limit(limit).all()
 
     leaderboard = []
     for rank, exp in enumerate(exp_records, 1):
-        user = db.query(User).filter(User.id == exp.user_id).first()
+        user = exp.user
         level_info = db.query(UserLevel).filter(
             UserLevel.level == exp.level
         ).first()
@@ -330,7 +332,7 @@ def get_leaderboard(
     return {
         "leaderboard": leaderboard,
         "total": len(leaderboard),
-        "update_time": datetime.now().isoformat()
+        "update_time": datetime.now(timezone.utc).isoformat()
     }
 
 
@@ -376,7 +378,6 @@ def get_user_ranking(
 @router.post("/add-experience")
 def add_user_experience(
     action: str,
-    points: int = 0,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user)
 ):
@@ -384,11 +385,12 @@ def add_user_experience(
     添加用户经验
 
     用于签到、测算等操作后增加积分
+    积分由系统预定义，用户不可自定义
     """
     if action not in ["checkin", "astrolabe", "fortune", "marriage", "ai"]:
         raise HTTPException(status_code=400, detail="无效的动作类型")
 
-    # 根据动作类型给予积分
+    # 根据动作类型给予积分（仅使用系统预定义值）
     action_points = {
         "checkin": 5,
         "astrolabe": 10,
@@ -397,14 +399,16 @@ def add_user_experience(
         "ai": 8
     }
 
-    points_to_add = points or action_points.get(action, 0)
+    points_to_add = action_points.get(action, 0)
+
+    # 在添加经验前记录当前等级
+    old_exp = get_user_level(db, current_user.id)
+    old_level = old_exp.level
 
     exp = add_experience(db, current_user.id, points_to_add, action)
 
     # 检查是否升级
-    old_level = exp.level - points_to_add // 100  # 简化计算
     new_level = exp.level
-
     level_up = old_level < new_level
 
     return {

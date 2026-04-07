@@ -218,6 +218,9 @@ async function get(url, params = {}) {
     });
 
     const response = await fetch(urlObj.toString());
+    if (!response.ok) {
+        throw new Error(`请求失败: ${response.status}`);
+    }
     return await response.json();
 }
 
@@ -235,6 +238,9 @@ async function post(url, data = {}) {
         },
         body: JSON.stringify(data)
     });
+    if (!response.ok) {
+        throw new Error(`请求失败: ${response.status}`);
+    }
     return await response.json();
 }
 
@@ -351,16 +357,22 @@ function initCommon() {
     });
 
     // 添加动画类
-    const observer = new IntersectionObserver((entries) => {
+    const fadeObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('fade-in');
             }
         });
+    }, { threshold: 0.1 });
+
+    const animatedElements = document.querySelectorAll('.tool-card, .section');
+    animatedElements.forEach(el => {
+        fadeObserver.observe(el);
     });
 
-    document.querySelectorAll('.tool-card, .section').forEach(el => {
-        observer.observe(el);
+    // 页面卸载时清理观察者
+    window.addEventListener('beforeunload', () => {
+        fadeObserver.disconnect();
     });
 }
 
@@ -373,23 +385,30 @@ onReady(initCommon);
 
 /**
  * 安全设置 innerHTML - 自动消毒防止 XSS
+ * 嶈用 security.js 中的 setSafeHTML 宽数
  * @param {HTMLElement} element - 目标元素
  * @param {string} html - 要设置的 HTML 内容
  */
 function safeHTML(element, html) {
     if (!element) return;
-    if (typeof window.Xingyu !== 'undefined' && window.Xingyu.Security && window.Xingyu.Security.sanitizeHTML) {
-        element.innerHTML = window.Xingyu.Security.sanitizeHTML(html);
-    } else {
-        // 降级：基本消毒
-        var temp = document.createElement('div');
-        temp.textContent = html;
-        element.innerHTML = temp.innerHTML;
+    // 优先使用 security.js 中的 setSafeHTML
+    if (typeof window.Xingyu !== 'undefined' && window.Xingyu.Security && window.Xingyu.Security.setSafeHTML) {
+        window.Xingyu.Security.setSafeHTML(element, html);
+        return;
     }
+    // 降级：使用 security.js 中的 escapeHTML（如果可用）
+    if (typeof window.Xingyu !== 'undefined' && window.Xingyu.Security && window.Xingyu.Security.escapeHTML) {
+        element.innerHTML = window.Xingyu.Security.escapeHTML(html);
+        return;
+    }
+    // 最终降级：基本消毒
+    var temp = document.createElement('div');
+    temp.textContent = html;
+    element.innerHTML = temp.innerHTML;
 }
 
 /**
- * 安全设置 innerHTML（别名函数，供 setHTML 调用）
+ * setSafeHTML 别名 - 指向 security.js
  * @param {HTMLElement} element - 目标元素
  * @param {string} html - 要设置的 HTML 内容
  */

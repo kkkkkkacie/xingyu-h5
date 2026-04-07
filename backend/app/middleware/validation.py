@@ -109,8 +109,7 @@ class InputValidationMiddleware(BaseHTTPMiddleware):
         text_lower = text.lower()
         for word in self.SENSITIVE_WORDS:
             if word in text_lower:
-                # 允许在正常语境中使用（如描述性的文本）
-                pass
+                return True
         return False
 
     def _check_sql_injection(self, text: str) -> bool:

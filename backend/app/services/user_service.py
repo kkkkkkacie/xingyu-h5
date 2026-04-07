@@ -2,14 +2,13 @@
 用户服务
 处理用户资料查询、更新、密码修改和账号删除
 """
-from typing import Optional, Dict, Any
+from typing import Optional
 from datetime import date
 from sqlalchemy.orm import Session
-from passlib.context import CryptContext
 
 from app.models.user import User
-
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+from app.core.security import verify_password, get_password_hash
+from app.core.cache import cache_manager
 
 
 class UserService:
@@ -28,7 +27,16 @@ class UserService:
         Returns:
             用户对象，不存在返回None
         """
+        # 尝试从缓存获取
+        cache_key = f"user_profile:{user_id}"
+        cached = cache_manager.get(cache_key)
+        if cached:
+            return cached
+
         user = self.db.query(User).filter(User.id == user_id).first()
+        if user:
+            # 缓存5分钟
+            cache_manager.set(cache_key, user, ttl=300)
         return user
 
     def update_profile(self, user_id: int, **kwargs) -> Optional[User]:
@@ -62,6 +70,11 @@ class UserService:
 
         self.db.commit()
         self.db.refresh(user)
+
+        # 清除缓存
+        cache_manager.delete(f"user_profile:{user_id}")
+        cache_manager.delete(f"vip_info:{user_id}")
+
         return user
 
     def change_password(
@@ -93,11 +106,11 @@ class UserService:
             raise ValueError("当前账号使用第三方登录，无法修改密码")
 
         # 验证旧密码
-        if not pwd_context.verify(old_password, user.hashed_password):
+        if not verify_password(old_password, user.hashed_password):
             raise ValueError("旧密码错误")
 
         # 设置新密码
-        user.hashed_password = pwd_context.hash(new_password)
+        user.hashed_password = get_password_hash(new_password)
         self.db.commit()
 
         return True

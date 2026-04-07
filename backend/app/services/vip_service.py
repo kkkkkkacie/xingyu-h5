@@ -2,10 +2,12 @@
 VIP会员服务
 """
 from typing import Dict, Any, Optional, List
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from sqlalchemy.orm import Session
 from app.models.user import User
-from app.models.order import Order, ProductType
+from app.models.order import ProductType
+from app.core.config import settings
+from app.core.cache import cache_manager
 
 
 class VIPService:
@@ -50,28 +52,28 @@ class VIPService:
         ],
     }
 
-    # VIP价格配置
+    # VIP价格配置 — 引用config统一配置
     VIP_PRICES = {
         ProductType.VIP_MONTHLY: {
             "name": "VIP月卡",
-            "price": 18.00,
-            "days": 30,
+            "price": settings.VIP_MONTHLY_PRICE,
+            "days": settings.VIP_MONTHLY_DAYS,
             "level": 1,
-            "original_price": 25.00,
+            "original_price": settings.VIP_MONTHLY_ORIGINAL,
         },
         ProductType.VIP_QUARTERLY: {
             "name": "VIP季卡",
-            "price": 48.00,
-            "days": 90,
+            "price": settings.VIP_QUARTERLY_PRICE,
+            "days": settings.VIP_QUARTERLY_DAYS,
             "level": 2,
-            "original_price": 75.00,
+            "original_price": settings.VIP_QUARTERLY_ORIGINAL,
         },
         ProductType.VIP_YEARLY: {
             "name": "VIP年卡",
-            "price": 158.00,
-            "days": 365,
+            "price": settings.VIP_YEARLY_PRICE,
+            "days": settings.VIP_YEARLY_DAYS,
             "level": 3,
-            "original_price": 300.00,
+            "original_price": settings.VIP_YEARLY_ORIGINAL,
         },
     }
 
@@ -88,11 +90,17 @@ class VIPService:
         Returns:
             VIP信息
         """
+        # 尝试从缓存获取（5分钟有效期）
+        cache_key = f"vip_info:{user.id}"
+        cached = cache_manager.get(cache_key)
+        if cached:
+            return cached
+
         is_vip = self._is_vip_valid(user)
         vip_level = user.vip_level if is_vip else 0
         level_info = self.VIP_LEVELS.get(vip_level, self.VIP_LEVELS[0])
 
-        return {
+        result = {
             "is_vip": is_vip,
             "vip_level": vip_level,
             "vip_name": level_info["name"],
@@ -102,6 +110,10 @@ class VIPService:
             "discount": level_info["discount"],
             "daily_free": level_info["daily_free"],
         }
+
+        # 缓存结果
+        cache_manager.set(cache_key, result, ttl=300)
+        return result
 
     def get_vip_products(self) -> List[Dict[str, Any]]:
         """
@@ -153,7 +165,7 @@ class VIPService:
         level = info["level"]
 
         # 计算过期时间
-        now = datetime.now()
+        now = datetime.now(timezone.utc)
         if user.vip_expires_at and user.vip_expires_at > now:
             # 续费
             user.vip_expires_at += timedelta(days=days)
@@ -258,7 +270,7 @@ class VIPService:
         if not user.vip_expires_at:
             return False
 
-        if user.vip_expires_at < datetime.now():
+        if user.vip_expires_at < datetime.now(timezone.utc):
             # VIP已过期
             user.vip_level = 0
             self.db.commit()
@@ -274,14 +286,14 @@ class VIPService:
         if not user.vip_expires_at:
             return False
 
-        return user.vip_expires_at > datetime.now()
+        return user.vip_expires_at > datetime.now(timezone.utc)
 
     def _get_days_remaining(self, user: User) -> Optional[int]:
         """获取剩余天数"""
         if not user.vip_expires_at:
             return None
 
-        delta = user.vip_expires_at - datetime.now()
+        delta = user.vip_expires_at - datetime.now(timezone.utc)
         if delta.total_seconds() <= 0:
             return 0
 

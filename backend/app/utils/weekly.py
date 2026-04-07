@@ -2,7 +2,7 @@
 每周运势测算算法
 基于八字命理，结合流年流月流日计算周运势
 """
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from typing import Dict, List, Tuple
 from .bazi import calculate_bazi
 import calendar
@@ -40,7 +40,7 @@ def calculate_weekly_fortune(
     """
     # 默认计算本周
     if target_date is None:
-        target_date = datetime.now().strftime("%Y-%m-%d")
+        target_date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
     target_dt = datetime.strptime(target_date, "%Y-%m-%d")
     week_start, week_end = get_week_start_end(target_dt)

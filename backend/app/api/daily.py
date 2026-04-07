@@ -285,7 +285,7 @@ def get_daily_fortune_internal(user_id: int, target_date: date, db: Session) -> 
     # 尝试从数据库获取
     existing = db.query(DailyFortune).filter(
         DailyFortune.user_id == user_id,
-        DailyFortune.date == target_date.isoformat()
+        DailyFortune.date == target_date
     ).first()
 
     if existing:

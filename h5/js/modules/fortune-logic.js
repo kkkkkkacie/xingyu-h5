@@ -1,73 +1,12 @@
 /**
  * 星语运势计算系统
  * 基于传统天文历法的运势计算逻辑
- *
- * 注意：以下常量已在 shared-metadata.js 中定义
- * TIAN_GAN, DI_ZHI, ZODIAC_ANIMALS, WUXING_SHENG, WUXING_KE, SAN_HE, LIU_CHONG
+ * 注意：基础常量和辅助函数定义在 shared-metadata.js 中
  */
-
-// ============================================
-// 专用数据（仅在本模块使用）
-// ============================================
-
-// 天干五行 (使用 GAN_ELEMENT 的别名以保持一致性)
-const GAN_WUXING = {
-    '甲': '木', '乙': '木', '丙': '火', '丁': '火', '戊': '土',
-    '己': '土', '庚': '金', '辛': '金', '壬': '水', '癸': '水'
-};
-
-// 地支五行 (使用 ZHI_ELEMENT 的别名以保持一致性)
-const ZHI_WUXING = {
-    '子': '水', '丑': '土', '寅': '木', '卯': '木', '辰': '土', '巳': '火',
-    '午': '火', '未': '土', '申': '金', '酉': '金', '戌': '土', '亥': '水'
-};
-
-// ============================================
-// 历法计算函数
-// ============================================
-// 注意：ZODIAC_RULERS 已在 shared-metadata.js 中定义
-
-/**
- * 获取日期的天干地支
- * @param {Date} date - 日期
- * @returns {object} {gan: 天干, zhi: 地支, ganzhi: 干支}
- */
-function getGanZhi(date) {
-    const year = date.getFullYear();
-    const month = date.getMonth() + 1;
-    const day = date.getDate();
-
-    // 简化计算：以2024年甲辰年为基准
-    const baseYear = 2024;
-    const offset = year - baseYear;
-
-    // 年干支
-    const yearGanIndex = ((offset % 10) + 10) % 10; // 甲=0
-    const yearZhiIndex = ((offset % 12) + 12) % 12; // 子=0
-    const yearGan = TIAN_GAN[yearGanIndex];
-    const yearZhi = DI_ZHI[yearZhiIndex];
-
-    // 月干支（简化）
-    const monthZhiIndex = (month + 1) % 12; // 正月=寅(2)
-    const monthZhi = DI_ZHI[(monthZhiIndex + 2) % 12];
-    const monthGan = TIAN_GAN[(yearGanIndex * 2 + month) % 10];
-
-    // 日干支（简化计算）
-    const days = Math.floor(date.getTime() / 86400000);
-    const dayGan = TIAN_GAN[days % 10];
-    const dayZhi = DI_ZHI[days % 12];
-
-    return {
-        year: { gan: yearGan, zhi: yearZhi, ganzhi: yearGan + yearZhi },
-        month: { gan: monthGan, zhi: monthZhi, ganzhi: monthGan + monthZhi },
-        day: { gan: dayGan, zhi: dayZhi, ganzhi: dayGan + dayZhi }
-    };
-}
 
 // ============================================
 // 星座运势计算
 // ============================================
-// 注意：五行分析函数 (isSheng, isKe, calcWuxingScore) 已移至 shared-metadata.js
 
 /**
  * 计算星座运势
@@ -80,7 +19,7 @@ function calcZodiacFortune(zodiac, birthDate, targetDate) {
     const ganzhi = getGanZhi(targetDate);
 
     // 基础分：日干支
-    const dayGanWuxing = GAN_WUXING[ganzhi.day.gan];
+    const dayGanWuxing = GAN_ELEMENT[ganzhi.day.gan];
     const zodiacElement = getElementByZodiac(zodiac);
 
     // 星座与当前日干五行的关系
@@ -181,7 +120,7 @@ function calcChineseZodiacFortune(chineseZodiac, birthDate, targetDate) {
     }
 
     // 天干五行影响
-    const yearGanWuxing = GAN_WUXING[ganzhi.year.gan];
+    const yearGanWuxing = GAN_ELEMENT[ganzhi.year.gan];
     const animalWuxing = getAnimalWuxing(animal);
     baseScore += calcWuxingScore(animalWuxing, yearGanWuxing) - 50;
 
@@ -257,7 +196,7 @@ function calcDailyFortune(birthDate, targetDate) {
     const animalWuxing = getAnimalWuxing(chineseZodiac);
 
     // 日干五行
-    const dayGanWuxing = GAN_WUXING[ganzhi.day.gan];
+    const dayGanWuxing = GAN_ELEMENT[ganzhi.day.gan];
 
     // 计算综合得分
     let baseScore = 60;
@@ -298,10 +237,8 @@ function calcDailyFortune(birthDate, targetDate) {
 }
 
 // ============================================
-// 辅助函数
+// 建议函数
 // ============================================
-// 注意：以下函数已移至 shared-metadata.js
-// normalizeScore, randomRange, getLuckyColor, getLuckyNumber, getLuckyDirection, getOverallAdvice
 
 /**
  * 获取星座建议
@@ -329,4 +266,3 @@ function getZodiacAdvice(category, score) {
 function getChineseZodiacAdvice(category, score) {
     return getZodiacAdvice(category, score);
 }
-// 注意：ZODIAC_SYMBOLS 和 CHINESE_ZODIAC_SYMBOLS 已在 shared-metadata.js 中定义

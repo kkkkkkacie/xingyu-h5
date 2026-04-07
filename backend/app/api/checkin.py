@@ -3,6 +3,8 @@
 """
 from fastapi import APIRouter, HTTPException, Depends
 from sqlalchemy.orm import Session
+from sqlalchemy import func
+from sqlalchemy.exc import IntegrityError
 from pydantic import BaseModel
 from typing import List, Optional
 from datetime import date, datetime, timedelta
@@ -119,11 +121,11 @@ def get_user_check_in_status(db: Session, user_id: int) -> dict:
         if latest_checkin.check_in_date != yesterday:
             consecutive_days = 0
 
-    # 计算总积分
-    all_checkins = db.query(CheckIn).filter(
+    # 计算总积分（使用SQL聚合避免N+1查询）
+    total_points_result = db.query(func.sum(CheckIn.reward_points)).filter(
         CheckIn.user_id == user_id
-    ).all()
-    total_points = sum(c.reward_points for c in all_checkins)
+    ).scalar()
+    total_points = total_points_result or 0
 
     # 计算本月签到天数
     this_month_start = today.replace(day=1)
@@ -197,16 +199,20 @@ def check_in(
     # 计算奖励
     total_points, rewards_list = calculate_check_in_rewards(db, consecutive_days)
 
-    # 创建签到记录
-    check_in = CheckIn(
-        user_id=user_id,
-        check_in_date=today,
-        consecutive_days=consecutive_days,
-        reward_points=total_points,
-        has_signed=True
-    )
-    db.add(check_in)
-    db.commit()
+    # 创建签到记录（处理并发竞态条件）
+    try:
+        checkin_record = CheckIn(
+            user_id=user_id,
+            check_in_date=today,
+            consecutive_days=consecutive_days,
+            reward_points=total_points,
+            has_signed=True
+        )
+        db.add(checkin_record)
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(status_code=400, detail="今日已签到")
 
     # 获取总积分
     status = get_user_check_in_status(db, user_id)

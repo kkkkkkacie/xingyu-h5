@@ -7,10 +7,13 @@ import hmac
 import time
 import uuid
 import json
+import logging
 from typing import Optional, Dict, Any
 from datetime import datetime
 import httpx
 from app.core.config import settings
+
+logger = logging.getLogger(__name__)
 
 
 class WechatPay:
@@ -288,7 +291,12 @@ class WechatPay:
         """
         import xml.etree.ElementTree as ET
 
-        root = ET.fromstring(xml_data)
+        # 禁用外部实体引用，防止XXE攻击
+        parser = ET.XMLParser(
+            resolve_entities=False,
+            no_network=True
+        )
+        root = ET.fromstring(xml_data, parser=parser)
         data = {child.tag: child.text for child in root}
 
         # 验证签名
@@ -325,9 +333,12 @@ class WechatPay:
         # 发送请求
         with httpx.Client(timeout=30) as client:
             if need_cert:
-                # TODO: 添加证书配置
-                # cert = (settings.WECHAT_CERT_PATH, settings.WECHAT_KEY_PATH)
-                response = client.post(url, data=xml_data)
+                # 使用证书进行请求（退款等敏感操作需要证书）
+                if settings.WECHAT_CERT_PATH and settings.WECHAT_KEY_PATH:
+                    cert = (settings.WECHAT_CERT_PATH, settings.WECHAT_KEY_PATH)
+                    response = client.post(url, data=xml_data,                else:
+                    # 没有配置证书，                    response = client.post(url, data=xml_data)
+                    logger.warning("微信支付证书未配置，退款功能可能无法使用")
             else:
                 response = client.post(url, data=xml_data)
 

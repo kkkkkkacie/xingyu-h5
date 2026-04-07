@@ -3,6 +3,7 @@
 提供各种牌阵的占卜服务
 """
 
+import random
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 from typing import Optional, List
@@ -10,6 +11,7 @@ from datetime import datetime
 
 from app.core.deps import get_current_user
 from app.models.user import User
+from app.models.tarot import get_all_cards as _get_all_cards, get_card_by_id as _get_card_by_id
 from app.calculators.tarot_calculator import (
     calculate_tarot_reading,
     SpreadType,
@@ -152,7 +154,7 @@ async def single_card_reading(
         )
         return result
     except Exception as e:
-        raise HTTPException(status_code=500, detail=f"占卜失败: {str(e)}")
+        raise HTTPException(status_code=500, detail="占卜失败，请稍后重试")
 
 
 @router.post("/three", response_model=TarotReadingResponse)
@@ -185,7 +187,7 @@ async def three_card_reading(
     except HTTPException:
         raise
     except Exception as e:
-        raise HTTPException(status_code=500, detail=f"占卜失败: {str(e)}")
+        raise HTTPException(status_code=500, detail="占卜失败，请稍后重试")
 
 
 @router.post("/celtic-cross", response_model=TarotReadingResponse)
@@ -206,17 +208,16 @@ async def celtic_cross_reading(
         )
         return result
     except Exception as e:
-        raise HTTPException(status_code=500, detail=f"占卜失败: {str(e)}")
+        raise HTTPException(status_code=500, detail="占卜失败，请稍后重试")
 
 
 @router.get("/cards", response_model=List[TarotCardResponse])
 async def get_all_cards():
     """
     获取所有塔罗牌信息
-
     返回22张大阿尔卡纳牌的基本信息
     """
-    from app.models.tarot import get_all_cards
+    return get_all_cards()
 
     cards = get_all_cards()
     return [card.to_dict() for card in cards]
@@ -229,12 +230,11 @@ async def get_card_info(card_id: int):
 
     - **card_id**: 塔罗牌ID (0-21)
     """
-    from app.models.tarot import get_card_by_id
-
-    card = get_card_by_id(card_id)
+    card = _get_card_by_id(card_id)
     if not card:
         raise HTTPException(status_code=404, detail=f"未找到ID为{card_id}的塔罗牌")
 
+    return card
     return card.to_dict()
 
 
@@ -249,7 +249,7 @@ async def random_daily_card(
     适合日常冥想和反思
     """
     try:
-        import random
+    # random imported at module level
         questions = [
             "今天需要注意什么？",
             "今天的能量如何？",
@@ -264,4 +264,4 @@ async def random_daily_card(
         )
         return result
     except Exception as e:
-        raise HTTPException(status_code=500, detail=f"占卜失败: {str(e)}")
+        raise HTTPException(status_code=500, detail="占卜失败，请稍后重试")

@@ -2,7 +2,7 @@
 订单数据模型
 支持VIP购买、积分充值等交易
 """
-from sqlalchemy import Column, Integer, String, Boolean, DateTime, Numeric, Text, Enum
+from sqlalchemy import Column, Integer, String, Boolean, DateTime, Numeric, Text, Enum, ForeignKey
 from sqlalchemy.sql import func
 from app.core.database import Base
 import enum
@@ -41,7 +41,7 @@ class Order(Base):
 
     id = Column(Integer, primary_key=True, index=True)
     order_no = Column(String(32), unique=True, index=True, nullable=False, comment="订单号")
-    user_id = Column(Integer, index=True, nullable=False, comment="用户ID")
+    user_id = Column(Integer, ForeignKey("users.id"), index=True, nullable=False, comment="用户ID")
 
     # 商品信息
     product_type = Column(Enum(ProductType), nullable=False, comment="商品类型")

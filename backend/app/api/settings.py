@@ -1,15 +1,20 @@
 """
 用户设置API
 """
-from fastapi import APIRouter, HTTPException, Depends
+from fastapi import APIRouter, HTTPException, Depends, UploadFile, File
 from sqlalchemy.orm import Session
 from pydantic import BaseModel, EmailStr, validator
 from typing import Optional
-from datetime import datetime, date
+from datetime import datetime, date, timezone
 
 from app.core.database import get_db
 from app.core.deps import get_current_user
+from app.core.config import settings
+from app.core.security import verify_password, get_password_hash
 from app.models.user import User
+from app.models.astrolabe import Astrolabe
+from app.models.daily import DailyFortune
+from app.models.checkin import CheckIn
 
 router = APIRouter()
 
@@ -79,7 +84,7 @@ def get_profile(
     # 判断是否VIP
     is_vip = False
     if current_user.vip_expires_at:
-        is_vip = current_user.vip_expires_at > datetime.now()
+        is_vip = current_user.vip_expires_at > datetime.now(timezone.utc)
 
     return UserProfileResponse(
         id=current_user.id,
@@ -121,7 +126,7 @@ def update_profile(
     if request.birthday is not None:
         current_user.birthday = request.birthday
 
-    current_user.updated_at = datetime.now()
+    current_user.updated_at = datetime.now(timezone.utc)
 
     db.commit()
     db.refresh(current_user)
@@ -150,15 +155,13 @@ def change_password(
 
     需要提供旧密码验证
     """
-    from app.core.security import verify_password, get_password_hash
-
     # 验证旧密码
     if not verify_password(request.old_password, current_user.hashed_password):
         raise HTTPException(status_code=400, detail="旧密码错误")
 
     # 设置新密码
     current_user.hashed_password = get_password_hash(request.new_password)
-    current_user.updated_at = datetime.now()
+    current_user.updated_at = datetime.now(timezone.utc)
 
     db.commit()
 
@@ -178,10 +181,6 @@ def get_user_stats(
 
     返回: 命盘数量、收藏数、签到天数等
     """
-    from app.models.astrolabe import Astrolabe
-    from app.models.daily import DailyFortune
-    from app.models.checkin import CheckIn
-
     # 统计命盘数量
     astrolabe_count = db.query(Astrolabe).filter(
         Astrolabe.user_id == current_user.id
@@ -211,13 +210,14 @@ def get_user_stats(
         "consecutive_days": consecutive_days,
         "points": current_user.points or 0,
         "vip_level": current_user.vip_level or 0,
-        "is_vip": current_user.vip_expires_at and current_user.vip_expires_at > datetime.now()
+        "is_vip": current_user.vip_expires_at and current_user.vip_expires_at > datetime.now(timezone.utc)
     }
 
 
 @router.post("/upload-avatar")
 async def upload_avatar(
-    file: bytes,
+    file: UploadFile = File(...),
+    db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user)
 ):
     """
@@ -225,29 +225,25 @@ async def upload_avatar(
 
     实际项目中应该上传到OSS或CDN
     """
-    # TODO: 实现真实的文件上传逻辑
-    # 这里只是示例，返回一个占位URL
-
-    import base64
     import uuid
 
-    # 生成唯一ID
-    file_id = str(uuid.uuid4())
+    # 验证文件类型
+    if not file.content_type or not file.content_type.startswith("image/"):
+        raise HTTPException(status_code=400, detail="只支持上传图片文件")
 
-    # 简化处理：将图片转为base64返回
-    # 实际项目中应该上传到云存储
+    # 限制文件大小（5MB）
+    contents = await file.read()
+    if len(contents) > settings.AVATAR_MAX_SIZE_BYTES:
+        raise HTTPException(status_code=400, detail="文件大小不能超过5MB")
+
+    # 简化处理：使用dicebear生成头像（实际项目应上传到云存储）
     avatar_url = f"https://api.dicebear.com/7.x/avataaars/svg?seed={current_user.username}"
 
     current_user.avatar_url = avatar_url
-    current_user.updated_at = datetime.now()
+    current_user.updated_at = datetime.now(timezone.utc)
 
-    from app.core.database import SessionLocal
-    db = SessionLocal()
-    try:
-        db.commit()
-        db.refresh(current_user)
-    finally:
-        db.close()
+    db.commit()
+    db.refresh(current_user)
 
     return {
         "success": True,
@@ -268,9 +264,9 @@ def get_vip_status(
     days_left = 0
 
     if current_user.vip_expires_at:
-        is_vip = current_user.vip_expires_at > datetime.now()
+        is_vip = current_user.vip_expires_at > datetime.now(timezone.utc)
         if is_vip:
-            delta = current_user.vip_expires_at - datetime.now()
+            delta = current_user.vip_expires_at - datetime.now(timezone.utc)
             days_left = delta.days
 
     vip_benefits = {

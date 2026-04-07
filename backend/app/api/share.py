@@ -5,10 +5,12 @@
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 from typing import Optional
-from datetime import datetime
+from datetime import datetime, timezone
 from io import BytesIO
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import math
+import os
+import base64
 
 router = APIRouter()
 
@@ -177,7 +179,7 @@ class ShareCardGenerator:
             )
 
             # 日期
-            date_str = data.get('date', datetime.now().strftime('%Y年%m月%d日'))
+            date_str = data.get('date', datetime.now(timezone.utc).strftime('%Y年%m月%d日'))
             draw.text(
                 (self.width // 2, y_start + avatar_size + 80),
                 date_str,
@@ -454,24 +456,34 @@ class ShareCardGenerator:
 
     def _load_font(self, size, bold=False):
         """加载字体"""
-        try:
-            # 尝试加载中文字体
-            font_path = "/System/Library/Fonts/PingFang.ttc"  # macOS
-            font = ImageFont.truetype(font_path, size)
-            # 设置粗体（通过变体）
-            if bold:
-                # 有些字体通过设置变体来实现粗体
-                pass
-            return font
-        except:
-            # 回退到默认字体
-            return ImageFont.load_default()
+        # os imported at module level
+        # 跨平台字体候选列表
+        font_candidates = [
+            "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc",  # Linux
+            "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+            "/System/Library/Fonts/PingFang.ttc",  # macOS
+            "/System/Library/Fonts/STHeiti Light.ttc",  # macOS fallback
+            "C:\\Windows\\Fonts\\msyh.ttc",  # Windows 微软雅黑
+            "/usr/share/fonts/truetype/wqy/wqy-microhei.ttc",  # Linux 文泉驿
+        ]
+        for font_path in font_candidates:
+            if os.path.exists(font_path):
+                try:
+                    return ImageFont.truetype(font_path, size)
+                except Exception:
+                    continue
+        # 回退到默认字体
+        return ImageFont.load_default()
 
     def _load_avatar(self, avatar_url: str) -> Image:
         """加载用户头像"""
-        # TODO: 实现头像下载和处理
-        # 可以使用requests下载头像
-        pass
+        try:
+        import httpx
+        response = httpx.get(avatar_url, timeout=10)
+        response.raise_for_status()
+        return Image.open(BytesIO(response.content))
+    except Exception:
+        # 下载失败，        return None
 
 
 # 创建全局生成器实例
@@ -507,7 +519,7 @@ def generate_share_card(request: ShareCardRequest):
             'fortune_type': request.fortune_type,
             'fortune_level': request.fortune_level,
             'fortune_score': request.fortune_score,
-            'date': request.date or datetime.now().strftime('%Y年%m月%d日'),
+            'date': request.date or datetime.now(timezone.utc).strftime('%Y年%m月%d日'),
             'items': request.items,
             'lucky_guide': request.lucky_guide,
         }
@@ -548,7 +560,7 @@ def generate_daily_card(
             'fortune_type': 'daily',
             'fortune_level': '大吉',
             'fortune_score': 95,
-            'date': datetime.now().strftime('%Y年%m月%d日'),
+            'date': datetime.now(timezone.utc).strftime('%Y年%m月%d日'),
             'items': {
                 'overall': 95,
                 'career': 88,
@@ -589,7 +601,7 @@ def preview_card_example():
             'fortune_type': 'daily',
             'fortune_level': '大吉',
             'fortune_score': 95,
-            'date': datetime.now().strftime('%Y年%m月%d日'),
+            'date': datetime.now(timezone.utc).strftime('%Y年%m月%d日'),
             'items': {
                 'overall': 95,
                 'career': 88,
@@ -606,7 +618,7 @@ def preview_card_example():
 
         buffer = generator.generate_fortune_card(example_data)
 
-        import base64
+        # base64 imported at module level
         image_base64 = base64.b64encode(buffer.getvalue()).decode('utf-8')
 
         return {

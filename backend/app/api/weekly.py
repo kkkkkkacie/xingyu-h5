@@ -4,6 +4,7 @@
 from fastapi import APIRouter, HTTPException, Depends
 from pydantic import BaseModel
 from typing import List, Optional
+import random
 from datetime import datetime
 from app.utils.weekly import (
     calculate_weekly_fortune,

@@ -242,4 +242,4 @@ async def calculate_fortune_internal(sign: str, period: str) -> dict:
         result = calculate_zodiac_fortune(zodiac_sign, fortune_period)
         return result
     except Exception as e:
-        raise HTTPException(status_code=500, detail=f"运势计算失败: {str(e)}")
+        raise HTTPException(status_code=500, detail="运势计算失败，请稍后重试")

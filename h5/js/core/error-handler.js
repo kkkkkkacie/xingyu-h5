@@ -144,11 +144,11 @@
             [ErrorLevel.FATAL]: '系统出现严重错误，请刷新页面重试',
             [ErrorLevel.ERROR]: '操作失败，请稍后重试',
             [ErrorLevel.WARN]: '操作可能存在问题，请谨慎使用',
-            [ErrorLevel.INFO]: '提示：' + errorInfo.message,
-            [ErrorLevel.DEBUG]: errorInfo.message
+            [ErrorLevel.INFO]: '提示：' + (errorInfo.message || ''),
+            [ErrorLevel.DEBUG]: errorInfo.message || ''
         };
 
-        const message = messages[errorInfo.level] || errorInfo.message;
+        const message = messages[errorInfo.level] || '操作失败，请稍后重试';
 
         // 使用已有的toast系统（如果有）
         if (window.toastError) {
