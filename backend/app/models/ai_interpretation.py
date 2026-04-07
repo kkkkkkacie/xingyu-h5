@@ -19,7 +19,7 @@ class AIInterpretation(Base):
     interpretation = Column(Text, nullable=False)
 
     # 元数据
-    model_version = Column(String(50), default="glm-4-flash")  # AI模型版本（支持 glm-4-flash / glm-4-plus / glm-4-air 等）
+    model_version = Column(String(50), default="glm-5-turbo")  # AI模型版本（GLM-5系列: glm-5/glm-5.1/glm-5-turbo, GLM-4系列: glm-4-plus/glm-4-flash等）
     prompt_tokens = Column(Integer, default=0)  # 提示词token数
     completion_tokens = Column(Integer, default=0)  # 完成token数
     total_tokens = Column(Integer, default=0)  # 总token数

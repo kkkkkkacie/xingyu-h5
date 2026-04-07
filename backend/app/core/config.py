@@ -112,7 +112,9 @@ class Settings(BaseSettings):
 
     # ========== AI服务配置 ==========
     ZHIPUAI_API_KEY: str = ""  # 智谱AI API密钥
-    ZHIPUAI_MODEL: str = "glm-4-flash"  # 默认模型（可切换为 glm-4-plus / glm-4-air / glm-4.7v-flash）
+    # 可用模型: glm-5 (旗舰), glm-5.1 (增强), glm-5-turbo (龙虾优化), glm-5v-turbo (多模态)
+    #          glm-4-plus, glm-4-flash, glm-4-air, glm-4-flashx-250414
+    ZHIPUAI_MODEL: str = "glm-5-turbo"  # 默认使用GLM-5-Turbo (龙虾场景优化)
     ZHIPUAI_MAX_TOKENS: int = 2000  # 最大输出token数
     ZHIPUAI_TEMPERATURE: float = 0.7  # 生成温度
 

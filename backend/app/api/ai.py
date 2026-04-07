@@ -110,7 +110,7 @@ def generate_interpretation(
             user_id=current_user.id,
             astrolabe_id=request.astrolabe_id,
             interpretation=interpretation_text,
-            model_version=getattr(settings, 'ZHIPUAI_MODEL', 'glm-4-flash'),
+            model_version=getattr(settings, 'ZHIPUAI_MODEL', 'glm-5-turbo'),
             prompt_tokens=token_info.get("prompt_tokens", 0),
             completion_tokens=token_info.get("completion_tokens", 0),
             total_tokens=token_info.get("total_tokens", 0),
