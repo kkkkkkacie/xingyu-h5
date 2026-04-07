@@ -12,6 +12,9 @@ from app.core.ai import ai_service
 from app.core.responses import success_response
 from app.models import User, Astrolabe, AIInterpretation
 from pydantic import BaseModel
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 # 请求/响应模型
@@ -96,9 +99,9 @@ def generate_interpretation(
         )
 
     try:
-        # 生成AI解读
-        interpretation_text = ai_service.generate_interpretation(
-            astrolabe.data,
+        # 生成AI解读（返回文本和token信息）
+        interpretation_text, token_info = ai_service.generate_interpretation(
+            astrolabe.data if hasattr(astrolabe, 'data') else {},
             current_user.username
         )
 
@@ -107,7 +110,10 @@ def generate_interpretation(
             user_id=current_user.id,
             astrolabe_id=request.astrolabe_id,
             interpretation=interpretation_text,
-            model_version="glm-4-flash",
+            model_version=getattr(settings, 'ZHIPUAI_MODEL', 'glm-4-flash'),
+            prompt_tokens=token_info.get("prompt_tokens", 0),
+            completion_tokens=token_info.get("completion_tokens", 0),
+            total_tokens=token_info.get("total_tokens", 0),
             status="completed"
         )
 
@@ -127,6 +133,7 @@ def generate_interpretation(
 
     except Exception as e:
         db.rollback()
+        logger.error(f"生成AI解读失败: {e}")
         raise HTTPException(
             status_code=500,
             detail="生成解读失败，请稍后重试"

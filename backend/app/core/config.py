@@ -110,6 +110,12 @@ class Settings(BaseSettings):
     POINTS_500_PRICE: float = 25.00
     POINTS_1000_PRICE: float = 45.00
 
+    # ========== AI服务配置 ==========
+    ZHIPUAI_API_KEY: str = ""  # 智谱AI API密钥
+    ZHIPUAI_MODEL: str = "glm-4-flash"  # 默认模型（可切换为 glm-4-plus / glm-4-air / glm-4.7v-flash）
+    ZHIPUAI_MAX_TOKENS: int = 2000  # 最大输出token数
+    ZHIPUAI_TEMPERATURE: float = 0.7  # 生成温度
+
     # ========== 业务常量 ==========
     RATE_LIMIT_MAX_REQUESTS: int = 100
     RATE_LIMIT_WINDOW_SECONDS: int = 60

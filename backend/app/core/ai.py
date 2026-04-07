@@ -1,5 +1,6 @@
 """AI服务模块 - 紫微斗数命盘解读"""
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, Tuple
+import logging
 
 # 条件导入zhipuai，如果没有安装则使用测试模式
 try:
@@ -10,33 +11,41 @@ except ImportError:
 
 from app.core.config import settings
 
+logger = logging.getLogger(__name__)
+
 
 class AIService:
     """AI命理解读服务"""
 
-    def __init__(self, api_key: Optional[str] = None):
+    def __init__(self, api_key: Optional[str] = None, model: Optional[str] = None):
         """
         初始化AI服务
 
         Args:
-            api_key: 智谱AI API密钥，如果不提供则从环境变量读取
+            api_key: 智谱AI API密钥，如果不提供则从配置读取
+            model: 模型名称，如果不提供则从配置读取
         """
         self.api_key = api_key or getattr(settings, 'ZHIPUAI_API_KEY', None)
+        self.model = model or getattr(settings, 'ZHIPUAI_MODEL', 'glm-4-flash')
+        self.max_tokens = getattr(settings, 'ZHIPUAI_MAX_TOKENS', 2000)
+        self.temperature = getattr(settings, 'ZHIPUAI_TEMPERATURE', 0.7)
 
         # 检查zhipuai是否可用
         if not ZHIPUAI_AVAILABLE or not self.api_key:
             # 使用测试模式，返回模拟数据
             self.client = None
             self.test_mode = True
+            logger.warning("智谱AI SDK不可用或API密钥未配置，使用测试模式")
         else:
             self.client = ZhipuAI(api_key=self.api_key)
             self.test_mode = False
+            logger.info(f"智谱AI服务已初始化，模型: {self.model}")
 
     def generate_interpretation(
         self,
         astrolabe_data: dict,
         user_name: str = "福主"
-    ) -> str:
+    ) -> Tuple[str, Dict[str, int]]:
         """
         生成命盘解读
 
@@ -45,18 +54,22 @@ class AIService:
             user_name: 用户名称
 
         Returns:
-            解读文本
+            (解读文本, token使用量信息)
         """
         # 测试模式返回模拟数据
         if self.test_mode or not self.client:
-            return self._generate_mock_interpretation(astrolabe_data, user_name)
+            return self._generate_mock_interpretation(astrolabe_data, user_name), {
+                "prompt_tokens": 0,
+                "completion_tokens": 0,
+                "total_tokens": 0
+            }
 
         # 构建提示词
         prompt = self._build_prompt(astrolabe_data, user_name)
 
         try:
             response = self.client.chat.completions.create(
-                model="glm-4-flash",  # 使用快速模型
+                model=self.model,  # 使用配置的模型
                 messages=[
                     {
                         "role": "system",
@@ -67,15 +80,30 @@ class AIService:
                         "content": prompt
                     }
                 ],
-                temperature=0.7,
-                max_tokens=2000
+                temperature=self.temperature,
+                max_tokens=self.max_tokens
             )
 
-            return response.choices[0].message.content
+            # 提取token使用量
+            usage = getattr(response, 'usage', None)
+            token_info = {
+                "prompt_tokens": usage.prompt_tokens if usage else 0,
+                "completion_tokens": usage.completion_tokens if usage else 0,
+                "total_tokens": usage.total_tokens if usage else 0
+            }
+
+            logger.info(f"AI解读生成成功，token使用: {token_info}")
+
+            return response.choices[0].message.content, token_info
 
         except Exception as e:
+            logger.error(f"AI服务调用失败: {e}")
             # AI服务失败时返回模拟数据
-            return self._generate_mock_interpretation(astrolabe_data, user_name)
+            return self._generate_mock_interpretation(astrolabe_data, user_name), {
+                "prompt_tokens": 0,
+                "completion_tokens": 0,
+                "total_tokens": 0
+            }
 
     def _build_prompt(self, astrolabe_data: dict, user_name: str) -> str:
         """构建AI提示词"""
