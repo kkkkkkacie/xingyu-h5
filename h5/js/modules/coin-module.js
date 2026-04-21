@@ -340,7 +340,7 @@ Xingyu.Coin = (function () {
                     </div>
                 </div>
             `;
-        }).join('');
+        }).join(''));
     }
 
     // 清空历史记录

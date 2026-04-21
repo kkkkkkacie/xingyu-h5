@@ -15,6 +15,59 @@ const stardiceState = {
 // ========== 工具函数 ==========
 
 /**
+ * 将建议文本格式化为 HTML
+ * @param {string} advice - 原始建议文本
+ * @returns {string} 格式化后的 HTML
+ */
+function formatAdviceToHTML(advice) {
+    if (!advice) return '<p>保持平常心，顺势而为。</p>';
+
+    // 分割成段落
+    const lines = advice.split('\n').filter(line => line.trim());
+    let html = '';
+
+    lines.forEach(line => {
+        line = line.trim();
+        if (!line) return;
+
+        // 处理标题行 (如 **标题**)
+        if (line.startsWith('**') && line.endsWith('**')) {
+            const title = line.slice(2, -2);
+            html += `<div class="advice-section-title">${title}</div>`;
+        }
+        // 处理带标题的行 (如 **标题**：内容)
+        else if (line.startsWith('**') && line.includes('**：')) {
+            const parts = line.split('**：');
+            const title = parts[0].slice(2);
+            const content = parts[1] || '';
+            html += `<div class="advice-item"><strong>${title}</strong>${content}</div>`;
+        }
+        // 处理列表项
+        else if (line.startsWith('• ') || line.startsWith('- ')) {
+            html += `<div class="advice-list-item">${line.slice(2)}</div>`;
+        }
+        // 处理 🎯 **关于你的问题**： 格式
+        else if (line.includes('**关于') || line.includes('**具体') || line.includes('**需要') || line.includes('**时机')) {
+            const cleanLine = line.replace(/\*\*/g, '');
+            html += `<div class="advice-highlight">${cleanLine}</div>`;
+        }
+        // 处理 💡 **行动建议**： 格式
+        else if (line.startsWith('💡')) {
+            const cleanLine = line.replace(/\*\*/g, '').replace('💡', '').trim();
+            html += `<div class="advice-action">${cleanLine}</div>`;
+        }
+        // 普通文本
+        else {
+            // 移除 markdown 格式
+            const cleanLine = line.replace(/\*\*/g, '');
+            html += `<p>${cleanLine}</p>`;
+        }
+    });
+
+    return html || '<p>保持平常心，顺势而为。</p>';
+}
+
+/**
  * 随机获取一个元素
  */
 function randomChoice(array) {
@@ -141,18 +194,6 @@ function getStardiceResultHTML(result) {
         <div class="stardice-result">
             ${question ? `<div class="stardice-question"><strong>📝 你问：</strong>${escapeHTML(question)}</div>` : ''}
 
-            <!-- 核心答案横幅 -->
-            <div class="stardice-verdict-banner" style="--verdict-color: ${verdict.color};">
-                <div class="verdict-header">
-                    <div class="verdict-icon">${verdict.icon}</div>
-                    <div class="verdict-text">
-                        <div class="verdict-label">🌟 星骰给出的答案</div>
-                        <div class="verdict-result">${verdict.text}</div>
-                    </div>
-                </div>
-                <div class="verdict-advice">${verdict.advice}</div>
-            </div>
-
             <!-- 骰子展示 -->
             <div class="stardice-dice">
                 <div class="dice-item">
@@ -174,14 +215,61 @@ function getStardiceResultHTML(result) {
                 </div>
             </div>
 
-            <!-- 组合解读 -->
+            <!-- 命运组合 -->
+            <div class="stardice-combination">
+                <div class="combination-badge">${planet.name} · ${sign.name} · ${house.aka}</div>
+            </div>
+
+            <!-- 核心答案卡片 -->
+            <div class="stardice-verdict-card" style="--verdict-color: ${verdict.color};">
+                <div class="verdict-top">
+                    <div class="verdict-icon-wrapper">
+                        <span class="verdict-icon">${verdict.icon}</span>
+                    </div>
+                    <div class="verdict-main">
+                        <div class="verdict-label">星骰给出的答案</div>
+                        <div class="verdict-result">${verdict.text}</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 详细解读卡片 -->
+            <div class="stardice-detail-cards">
+                <div class="detail-card detail-card--question">
+                    <div class="detail-card-header">
+                        <span class="detail-card-icon">🎯</span>
+                        <span class="detail-card-title">关于你的问题</span>
+                    </div>
+                    <div class="detail-card-body">
+                        <p>${planet.question || '专注当下，顺势而为。'}</p>
+                    </div>
+                </div>
+
+                <div class="detail-card detail-card--example">
+                    <div class="detail-card-header">
+                        <span class="detail-card-icon">💡</span>
+                        <span class="detail-card-title">具体场景举例</span>
+                    </div>
+                    <div class="detail-card-body">
+                        ${formatAdviceToHTML(verdict.advice)}
+                    </div>
+                </div>
+
+                <div class="detail-card detail-card--action">
+                    <div class="detail-card-header">
+                        <span class="detail-card-icon">✨</span>
+                        <span class="detail-card-title">行动建议</span>
+                    </div>
+                    <div class="detail-card-body">
+                        <p>${interpretation.advice}</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 深度解读 -->
             <div class="stardice-interpretation">
                 <h3>📖 深度解读</h3>
                 <div class="interpretation-content">${interpretation.detailed}</div>
-                <div class="interpretation-advice">
-                    <strong>🎯 具体行动建议</strong>
-                    <p>${interpretation.advice}</p>
-                </div>
             </div>
 
             <!-- 关键词 -->

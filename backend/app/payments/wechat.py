@@ -336,8 +336,10 @@ class WechatPay:
                 # 使用证书进行请求（退款等敏感操作需要证书）
                 if settings.WECHAT_CERT_PATH and settings.WECHAT_KEY_PATH:
                     cert = (settings.WECHAT_CERT_PATH, settings.WECHAT_KEY_PATH)
-                    response = client.post(url, data=xml_data,                else:
-                    # 没有配置证书，                    response = client.post(url, data=xml_data)
+                    response = client.post(url, data=xml_data, cert=cert)
+                else:
+                    # 没有配置证书
+                    response = client.post(url, data=xml_data)
                     logger.warning("微信支付证书未配置，退款功能可能无法使用")
             else:
                 response = client.post(url, data=xml_data)

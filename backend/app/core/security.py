@@ -122,5 +122,3 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
         ]
         for client_id in expired_clients:
             del self.requests[client_id]
-
-        return await call_next(request)

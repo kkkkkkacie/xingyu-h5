@@ -478,12 +478,12 @@ class ShareCardGenerator:
     def _load_avatar(self, avatar_url: str) -> Image:
         """加载用户头像"""
         try:
-        import httpx
-        response = httpx.get(avatar_url, timeout=10)
-        response.raise_for_status()
-        return Image.open(BytesIO(response.content))
-    except Exception:
-        # 下载失败，        return None
+            import httpx
+            response = httpx.get(avatar_url, timeout=10)
+            response.raise_for_status()
+            return Image.open(BytesIO(response.content))
+        except Exception:
+            return None
 
 
 # 创建全局生成器实例

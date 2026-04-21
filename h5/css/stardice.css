@@ -272,47 +272,192 @@
 
 /* ========== 答案横幅 ========== */
 
-.stardice-verdict-banner {
+/* 命运组合徽章 */
+.combination-badge {
+    display: inline-block;
+    padding: 0.5rem 1.5rem;
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+    color: white;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+}
+
+/* 核心答案卡片 */
+.stardice-verdict-card {
     background: linear-gradient(
         135deg,
-        color-mix(in srgb, var(--verdict-color) 15%, transparent),
+        color-mix(in srgb, var(--verdict-color) 12%, transparent),
         color-mix(in srgb, var(--verdict-color) 5%, transparent)
     );
     border: 2px solid var(--verdict-color);
     border-radius: var(--radius-xl);
     padding: 1.5rem;
-    margin-bottom: 1.5rem;
+    margin: 1.5rem 0;
+    position: relative;
+    overflow: hidden;
 }
 
-.verdict-header {
+.stardice-verdict-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--verdict-color);
+}
+
+.verdict-top {
     display: flex;
     align-items: center;
-    gap: 1rem;
-    margin-bottom: 1rem;
+    gap: 1.25rem;
 }
 
-.verdict-icon {
-    font-size: 3rem;
-    line-height: 1;
+.verdict-icon-wrapper {
+    width: 60px;
+    height: 60px;
+    background: var(--verdict-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 15px color-mix(in srgb, var(--verdict-color) 40%, transparent);
 }
 
-.verdict-label {
+.verdict-icon-wrapper .verdict-icon {
+    font-size: 2rem;
+    filter: brightness(0) invert(1);
+}
+
+.verdict-main {
+    flex: 1;
+}
+
+.verdict-main .verdict-label {
     color: var(--text-muted);
-    font-size: 0.9rem;
-    margin-bottom: 0.25rem;
+    font-size: 0.85rem;
+    margin-bottom: 0.35rem;
 }
 
-.verdict-result {
+.verdict-main .verdict-result {
     color: var(--verdict-color);
-    font-size: 1.4rem;
+    font-size: 1.35rem;
     font-weight: 700;
+    line-height: 1.3;
 }
 
-.verdict-advice {
+/* 详细解读卡片组 */
+.stardice-detail-cards {
+    display: grid;
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+
+.detail-card {
+    background: var(--glass-bg);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--glass-border);
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.detail-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.detail-card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.08), rgba(236, 72, 153, 0.08));
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.detail-card-icon {
+    font-size: 1.1rem;
+}
+
+.detail-card-title {
+    font-weight: 600;
     color: var(--text-primary);
-    line-height: 1.9;
     font-size: 0.95rem;
-    white-space: pre-line;
+}
+
+.detail-card-body {
+    padding: 1rem;
+    line-height: 1.8;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+.detail-card-body p {
+    margin: 0 0 0.75rem;
+}
+
+.detail-card-body p:last-child {
+    margin-bottom: 0;
+}
+
+/* 建议格式化样式 */
+.advice-section-title {
+    font-weight: 600;
+    color: var(--primary-color);
+    margin: 1rem 0 0.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px dashed var(--glass-border);
+}
+
+.advice-section-title:first-child {
+    margin-top: 0;
+}
+
+.advice-item {
+    margin: 0.5rem 0;
+    padding-left: 0.5rem;
+    border-left: 2px solid var(--primary-light);
+}
+
+.advice-item strong {
+    color: var(--primary-color);
+    margin-right: 0.25rem;
+}
+
+.advice-list-item {
+    position: relative;
+    padding-left: 1rem;
+    margin: 0.4rem 0;
+}
+
+.advice-list-item::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: var(--primary-color);
+}
+
+.advice-highlight {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(236, 72, 153, 0.1));
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    margin: 0.75rem 0;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.advice-action {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(52, 211, 153, 0.1));
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    margin: 0.75rem 0;
+    color: #059669;
+    font-weight: 500;
+    border-left: 3px solid #10b981;
 }
 
 /* ========== 骰子子标签 ========== */
