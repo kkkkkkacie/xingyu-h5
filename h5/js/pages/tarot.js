@@ -132,6 +132,7 @@ function performReading(question) {
     renderReading(currentReading);
 
     // 保存历史记录
+    // 保存历史记录
     try {
         if (window.Xingyu && window.Xingyu.History) {
             const cardNames = cardsDrawn.map(d => d.card.name).join('、');
@@ -144,9 +145,10 @@ function performReading(question) {
                 })),
                 score: interpretation.score
             }, `${interpretation.verdict.text} | ${cardNames}`);
-        }        }
+        }
     } catch (e) {
-        }    }
+        console.log('保存历史记录失败:', e);
+    }
 
     // 重置按钮
     const startBtn = document.getElementById('start-btn');
@@ -926,3 +928,8 @@ function resetTool() {
     document.querySelector('.tool-input').scrollIntoView({ behavior: 'smooth' });
     currentReading = null;
 }
+
+// 暴露到全局作用域（供 HTML onclick 调用）
+window.startReading = startReading;
+window.shareResult = shareResult;
+window.resetTool = resetTool;

@@ -3,74 +3,7 @@
  * 优化视觉反馈与交互体验
  */
 
-/* 导航栏主题切换按钮 */
-.theme-nav-btn {
-    background: var(--glass-bg);
-    border: 1px solid var(--glass-border);
-    border-radius: var(--radius-md);
-    padding: 6px 12px;
-    font-size: 1.2rem;
-    cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    color: var(--text-primary);
-    position: relative;
-    overflow: hidden;
-}
-
-.theme-nav-btn::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-    opacity: 0;
-    transition: opacity 0.3s ease;
-}
-
-.theme-nav-btn:hover {
-    transform: scale(1.05);
-    border-color: var(--primary-color);
-}
-
-.theme-nav-btn:hover::before {
-    opacity: 0.15;
-}
-
-.theme-nav-btn:active {
-    transform: scale(0.98);
-}
-
-/* 主题切换按钮（主页浮动） */
-.theme-toggle-btn {
-    position: fixed;
-    bottom: 80px;
-    right: 20px;
-    width: 52px;
-    height: 52px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-    border: none;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.5rem;
-    box-shadow:
-        0 4px 20px var(--shadow-color),
-        0 0 40px rgba(139, 92, 246, 0.2);
-    z-index: 1000;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.theme-toggle-btn:hover {
-    transform: scale(1.1) rotate(15deg);
-    box-shadow:
-        0 6px 25px var(--shadow-color),
-        0 0 50px rgba(139, 92, 246, 0.3);
-}
-
-.theme-toggle-btn:active {
-    transform: scale(0.95);
-}
+/* 按钮样式统一在 buttons.css 中定义，此处仅保留布局/定位样式 */
 
 /* 主题选择器覆盖层 */
 .theme-selector-overlay {
@@ -134,26 +67,7 @@
     background-clip: text;
 }
 
-.theme-close-btn {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background: var(--glass-bg);
-    border: 1px solid var(--glass-border);
-    color: var(--text-secondary);
-    font-size: 1.2rem;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.25s ease;
-}
-
-.theme-close-btn:hover {
-    background: var(--bg-card-hover);
-    color: var(--text-primary);
-    transform: rotate(90deg);
-}
+/* 关闭按钮样式统一在 buttons.css 的 .theme-close-btn 中定义 */
 
 /* 主题网格 */
 .theme-selector-grid {
@@ -379,20 +293,7 @@ a:hover {
     color: var(--primary-color);
 }
 
-/* 按钮渐变增强 */
-.button--primary,
-.btn-primary {
-    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
-    border: none;
-    box-shadow: 0 4px 15px var(--shadow-color);
-    transition: all 0.3s ease;
-}
-
-.button--primary:hover,
-.btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px var(--shadow-color);
-}
+/* 按钮样式统一在 buttons.css 中定义 */
 
 /* 主题切换动画 */
 * {

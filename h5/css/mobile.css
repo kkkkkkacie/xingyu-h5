@@ -219,16 +219,12 @@
         width: 100%;
     }
 
-    /* 按钮全宽且优化 */
+    /* 按钮 - 移动端覆盖（基础样式在 buttons.css） */
     .button--large,
     .button--primary,
     .button--secondary {
         width: 100%;
         margin: var(--spacing-xs) 0;
-        padding: 0.875rem 1.5rem;
-        font-size: 1rem;
-        font-weight: 600;
-        letter-spacing: 0.025em;
     }
 
     /* 横幅调整 - 使用主题变量 */
@@ -320,13 +316,15 @@
         transition: width 0.5s ease;
     }
 
-    /* 结果操作按钮 */
+    /* 结果操作按钮 - 移动端垂直排列 */
     .result-actions {
         flex-direction: column;
         gap: 0.5rem;
     }
 
-    .result-actions .button {
+    .result-actions .button,
+    .result-actions .btn,
+    .result-actions button {
         width: 100%;
         margin: 0;
     }
@@ -590,8 +588,10 @@
    ============================================ */
 
 @media (prefers-contrast: high) {
-    .button--primary,
-    .button--secondary {
+    /* 按钮边框增强 - 无障碍优化 */
+    .btn,
+    .button,
+    button {
         border-width: 2px;
     }
 
@@ -678,27 +678,9 @@
         outline: none;
     }
 
-    /* 按钮优化 - 使用主题变量 */
-    .button--primary {
-        background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
-        border: none;
-        color: white;
-        font-weight: 700;
-        box-shadow: 0 4px 15px rgba(var(--primary-rgb, 139, 92, 246), 0.4);
-        transition: all 0.3s ease;
-    }
-
+    /* 按钮优化 - 移动端增强点击区域 */
     .button--primary:active {
         transform: scale(0.98);
-        box-shadow: 0 2px 8px rgba(var(--primary-rgb, 139, 92, 246), 0.3);
-    }
-
-    .button--secondary {
-        background: var(--bg-card);
-        border: 2px solid var(--glass-border);
-        color: var(--text-primary);
-        font-weight: 600;
-        box-shadow: 0 2px 8px var(--shadow-color);
     }
 
     /* 结果区域优化 - 跟随主题 */

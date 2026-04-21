@@ -472,41 +472,9 @@ img.error {
 }
 
 /* ============================================
-   按钮
+   按钮（样式已移至 buttons.css）
    ============================================ */
-.button {
-    display: inline-block;
-    padding: var(--spacing-sm) var(--spacing-lg);
-    border-radius: var(--radius-md);
-    text-decoration: none;
-    font-size: 0.95rem;
-    font-weight: 500;
-    transition: all var(--transition-normal);
-    border: none;
-    cursor: pointer;
-}
-
-.button--primary {
-    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
-    color: white;
-    box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
-}
-
-.button--primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4);
-}
-
-.button--secondary {
-    background: var(--glass-bg);
-    color: var(--text-primary);
-    border: 1px solid var(--glass-border);
-}
-
-.button--secondary:hover {
-    background: var(--bg-card-hover);
-    border-color: var(--primary-color);
-}
+/* 按钮样式统一在 buttons.css 中定义，此处仅保留必要的覆盖 */
 
 /* ============================================
    今日运势
@@ -1123,6 +1091,7 @@ img.error {
 }
 
 /* 输入表单动画 */
+/* 输入表单动画 */
 .tool-input {
     animation: inputAppear 0.5s ease-out;
 }
@@ -1150,13 +1119,6 @@ img.error {
     transition:
         opacity 0.3s ease-out,
         transform 0.3s ease-out;
-}
-
-/* 按钮点击反馈 */
-.btn:active,
-button:active {
-    transform: scale(0.98);
-    transition: transform 0.1s ease;
 }
 
 /* ============================================

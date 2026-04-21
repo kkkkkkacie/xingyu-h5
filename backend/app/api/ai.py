@@ -257,7 +257,8 @@ def get_interpretation_stats(
     daily_limit = settings.AI_VIP_DAILY_LIMIT if is_vip else settings.AI_DAILY_FREE_LIMIT
     remaining = max(0, daily_limit - today_count)
 
-    # 平均评分（使用数据库聚合，    avg_result = db.query(
+    # 平均评分（使用数据库聚合）
+    avg_result = db.query(
         func.avg(AIInterpretation.rating)
     ).filter(
         AIInterpretation.user_id == current_user.id,

@@ -508,38 +508,10 @@
     z-index: 1;
 }
 
+/* 操作按钮 - 布局样式（视觉样式在 buttons.css 中定义） */
 .chart-actions .button {
     flex: 1;
     min-width: 160px;
-    padding: 1rem 1.5rem;
-    font-size: 1rem;
-    font-weight: 600;
-    border-radius: 12px;
-    transition: all 0.3s ease;
-}
-
-.chart-actions .button--primary {
-    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
-    border: none;
-    color: white;
-    box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
-}
-
-.chart-actions .button--primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4);
-}
-
-.chart-actions .button--secondary {
-    background: var(--glass-bg);
-    border: 2px solid var(--primary-color);
-    color: var(--primary-light);
-}
-
-.chart-actions .button--secondary:hover {
-    background: rgba(139, 92, 246, 0.2);
-    color: var(--text-primary);
-    transform: translateY(-2px);
 }
 
 /* ========== 星盘说明 ========== */

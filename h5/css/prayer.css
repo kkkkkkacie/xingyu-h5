@@ -118,16 +118,13 @@
     border-color: var(--primary-color);
 }
 
+/* 按钮布局覆盖（视觉样式在 buttons.css 中定义） */
 .button--large {
     width: 100%;
-    padding: var(--spacing-md);
-    font-size: 1.1rem;
 }
 
 .button--secondary {
     margin-top: var(--spacing-md);
-    background: transparent;
-    border: 2px solid var(--glass-border);
 }
 
 /* 祈福动画区域 */
