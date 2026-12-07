@@ -176,7 +176,8 @@ Xingyu.Prayer = (function () {
                 }, `${typeInfo.name} | 第${chineseNumber(lotResult.number)}签`);
             }
         } catch (e) {
-        }
+        // 忽略非关键异常，不影响主流程
+}
     }
 
     // 保存祈福记录

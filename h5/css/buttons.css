@@ -115,8 +115,7 @@ button:active {
 .btn-action:active,
 .start-btn:active {
     transform: translateY(0) scale(0.98);
-    box-shadow:
-        0 2px 8px color-mix(in srgb, var(--primary-color) 25%, transparent);
+    box-shadow: 0 2px 8px color-mix(in srgb, var(--primary-color) 25%, transparent);
 }
 
 /* 主按钮光泽效果 */
@@ -526,7 +525,8 @@ button:active {
 }
 
 @keyframes btnGlow {
-    0%, 100% {
+    0%,
+    100% {
         box-shadow:
             0 0 5px var(--primary-color),
             0 0 10px color-mix(in srgb, var(--primary-color) 50%, transparent),
@@ -541,7 +541,8 @@ button:active {
 }
 
 @keyframes btnGlowIntense {
-    0%, 100% {
+    0%,
+    100% {
         box-shadow:
             0 0 10px var(--primary-color),
             0 0 25px color-mix(in srgb, var(--primary-color) 40%, transparent),
@@ -589,7 +590,9 @@ button:disabled,
 }
 
 @keyframes btnSpin {
-    to { transform: rotate(360deg); }
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 /* ============================================

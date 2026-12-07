@@ -78,9 +78,19 @@ const FESTIVALS = {
     '1225': '圣诞节',
     '1224': '平安夜',
     '0100': '除夕',
-    '0101': '春节',
     '0115': '元宵节',
     '0202': '龙抬头',
+    '0505': '端午节',
+    '0815': '中秋节',
+    '0909': '重阳节',
+    '1208': '腊八节',
+    '1223': '小年'
+};
+
+// 农历节日（按农历月日索引，与公历节日区分，避免 key 冲突）
+const LUNAR_FESTIVALS = {
+    '0101': '春节',
+    '0115': '元宵节',
     '0505': '端午节',
     '0815': '中秋节',
     '0909': '重阳节',
@@ -182,9 +192,9 @@ function getLunarInfo(date) {
     const zodiacIndex = (year - 4) % 12;
     const zodiac = ZODIAC_ANIMALS[ZHI_ZHI[zodiacIndex >= 0 ? zodiacIndex : zodiacIndex + 12]];
 
-    // 简化的节日判断
+    // 简化的节日判断：公历节日优先，其次农历节日
     const monthDay = String(month).padStart(2, '0') + String(day).padStart(2, '0');
-    const festival = FESTIVALS[monthDay] || null;
+    const festival = FESTIVALS[monthDay] || LUNAR_FESTIVALS[monthDay] || null;
 
     return {
         year,
@@ -192,6 +202,7 @@ function getLunarInfo(date) {
         day,
         zodiac,
         festival,
+        lunarFestival: LUNAR_FESTIVALS[monthDay] || null,
         ganzhiYear: GAN_ZHI[(year - 4) % 10] + ZHI_ZHI[(year - 4) % 12] + '年'
     };
 }

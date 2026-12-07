@@ -4,7 +4,7 @@
  */
 
 // 页面加载时恢复用户信息
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     try {
         loadUserInfo();
     } catch (error) {
@@ -56,7 +56,7 @@ function navigateToTool(event, url) {
 // 设置生日日期监听器
 function setupBirthDateListener() {
     const birthDateInput = document.getElementById('birth-date');
-    birthDateInput.addEventListener('change', function() {
+    birthDateInput.addEventListener('change', function () {
         updateLunarDisplay();
     });
 }

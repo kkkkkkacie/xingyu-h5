@@ -11,6 +11,12 @@ var Xingyu = Xingyu || {};
 Xingyu.Performance = (function () {
     'use strict';
 
+    // 安全 HTML 写入：优先复用全局安全函数，缺失时回退到 textContent
+    // 避免在非浏览器环境（如 Jest）中因未加载 security.js 而报错
+    const setSafeHTML = (typeof window !== 'undefined' && typeof window.setSafeHTML === 'function')
+        ? window.setSafeHTML
+        : function (element, html) { element.textContent = html; };
+
     // ============================================
     // 1. 图片懒加载 (Lazy Loading)
     // ============================================

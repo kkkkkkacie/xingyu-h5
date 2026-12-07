@@ -134,7 +134,8 @@ Xingyu.Draw = (function () {
                 }, `观音灵签 | 第${result.number}签 ${result.fortune}`);
             }
         } catch (e) {
-        }
+        // 忽略非关键异常，不影响主流程
+}
     }
 
     // 颜色转换辅助函数

@@ -631,9 +631,9 @@ Xingyu.StateManager.reset()              // 重置状态
 
 ## 链接
 
-- **源代码**: [GitHub](https://github.com/yourusername/xingyu-h5)（待创建）
+- **源代码**: [GitHub](https://github.com/kkkkkkacie/xingyu-h5)（已开源）
 - **在线演示**: [https://xingyu.app](https://xingyu.app)（待部署）
-- **问题反馈**: [Issues](https://github.com/yourusername/xingyu-h5/issues)（待创建）
+- **问题反馈**: [Issues](https://github.com/kkkkkkacie/xingyu-h5/issues)（已开源）
 
 ---
 

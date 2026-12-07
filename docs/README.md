@@ -233,7 +233,7 @@ DEPLOYMENT.md → PERFORMANCE.md → 监控维护
 
 如果你发现文档问题或有改进建议：
 
-1. 创建Issue: [GitHub Issues](https://github.com/yourusername/xingyu-h5/issues)
+1. 创建Issue: [GitHub Issues](https://github.com/kkkkkkacie/xingyu-h5/issues)
 2. 提交PR: 直接修改文档并提交PR
 3. 联系维护者: rourou@xingyu.app
 

@@ -288,22 +288,22 @@
 
 .legal-tool-item-pink {
     padding: 0.75rem;
-    border-left: 3px solid #FF69B4;
+    border-left: 3px solid #ff69b4;
 }
 
 .legal-tool-item-amber {
     padding: 0.75rem;
-    border-left: 3px solid #FFB300;
+    border-left: 3px solid #ffb300;
 }
 
 .legal-tool-item-purple {
     padding: 0.75rem;
-    border-left: 3px solid #9C27B0;
+    border-left: 3px solid #9c27b0;
 }
 
 .legal-tool-item-green {
     padding: 0.75rem;
-    border-left: 3px solid #4CAF50;
+    border-left: 3px solid #4caf50;
 }
 
 .legal-tool-desc {
@@ -317,6 +317,6 @@
     background: var(--glass-bg);
     padding: 1.5rem;
     border-radius: var(--radius-md);
-    font-family: 'Courier New', monospace;
+    font-family: "Courier New", monospace;
     font-size: 0.9rem;
 }

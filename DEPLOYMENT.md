@@ -6,6 +6,8 @@
 
 ---
 
+> ⚠️ **生产环境必读**：`BACKEND_CORS_ORIGINS` 默认仅允许 localhost。部署到生产环境时，必须在 `.env` 中设置为实际域名，例如 `BACKEND_CORS_ORIGINS=["https://xingyu.app","https://www.xingyu.app"]`，否则前端跨域请求会被拒绝。
+
 ## 📋 目录
 
 - [本地开发](#本地开发)
@@ -31,7 +33,7 @@
 
 ```bash
 # 1. 克隆项目
-git clone https://github.com/yourusername/xingyu-h5.git
+git clone https://github.com/kkkkkkacie/xingyu-h5.git
 cd xingyu-h5
 
 # 2. 启动本地服务器
@@ -514,7 +516,7 @@ jobs:
 如有问题，请联系：
 
 - **Email**: rourou@xingyu.app
-- **GitHub Issues**: [提交问题](https://github.com/yourusername/xingyu-h5/issues)
+- **GitHub Issues**: [提交问题](https://github.com/kkkkkkacie/xingyu-h5/issues)
 
 ---
 

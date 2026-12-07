@@ -31,7 +31,7 @@
 
 ```bash
 # 1. 克隆项目
-git clone https://github.com/yourusername/xingyu-h5.git
+git clone https://github.com/kkkkkkacie/xingyu-h5.git
 cd xingyu-h5
 
 # 2. 安装依赖（可选）

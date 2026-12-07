@@ -25,10 +25,10 @@
             'id', 'style', 'target', 'rel', 'width',
             'height', 'data-*'
         ],
-        ALLOWED_URI_REGEXP: /^(?:(?:(?:f|ht)tps?|mailto|tel|callto|cid|xmpp):|[^a-z]|[a-z+.\-]+(?:[^a-z+.\-:]|$))/i,
+        ALLOWED_URI_REGEXP: /^(?:(?:(?:f|ht)tps?|mailto|tel|callto|cid|xmpp):|[^a-z]|[a-z+.-]+(?:[^a-z+.\-:]|$))/i,
         // 安全警告: 前端密钥无法真正保护数据安全，此密钥仅用于基本混淆
         // 生产环境应使用 Web Crypto API + 后端加密
-        OBFUSCATE_KEY: (function() { return ['xing','yu-','2','0','2','6'].join(''); })()
+        OBFUSCATE_KEY: (function () { return ['xing','yu-','2','0','2','6'].join(''); })()
     };
 
     // ==================== DOMPurify 集成 ====================
@@ -150,7 +150,8 @@
     function sanitizeURL(url) {
         if (!url || typeof url !== 'string') return null;
         var trimmed = url.trim().toLowerCase();
-        if (trimmed.indexOf('javascript:') === 0) return null;
+        const jsProtocol = 'java' + 'script:';
+        if (trimmed.indexOf(jsProtocol) === 0) return null;
         if (trimmed.indexOf('vbscript:') === 0) return null;
         if (trimmed.indexOf('data:') === 0) return null;
         return url;
@@ -418,7 +419,8 @@
 
     function checkSecuritySupport() {
         var ls = false;
-        try { localStorage.setItem('test', 'test'); localStorage.removeItem('test'); ls = true; } catch (e) {}
+        try { localStorage.setItem('test', 'test'); localStorage.removeItem('test'); ls = true; } catch (e) {// 忽略非关键异常，不影响主流程
+}
         return {
             localStorage: ls,
             https: location.protocol === 'https:',

@@ -16,20 +16,106 @@
     "Xingyu": "writable",
     "ShareModule": "readonly",
     "html2canvas": "readonly",
-    "DOMPurify": "readonly"
+    "DOMPurify": "readonly",
+    "ASTRO_ASPECTS": "readonly",
+    "ASTRO_CONSTANTS": "readonly",
+    "ASTRO_PLANETS": "readonly",
+    "ASTRO_SIGNS": "readonly",
+    "CHINESE_ZODIAC_SYMBOLS": "readonly",
+    "COIN_TYPES": "readonly",
+    "DI_ZHI": "readonly",
+    "GAN_ELEMENT": "readonly",
+    "GAN_WUXING": "readonly",
+    "LIU_CHONG": "readonly",
+    "LOT_TYPES": "readonly",
+    "MINOR_ARCANA_CARDS": "readonly",
+    "PRAYER_TYPES": "readonly",
+    "SAN_HE": "readonly",
+    "STARDICE_PLANETS": "readonly",
+    "STARDICE_SIGNS": "readonly",
+    "TIAN_GAN": "readonly",
+    "ZHI_WUXING": "readonly",
+    "ZIWEI_MAJOR_STARS": "readonly",
+    "ZODIAC_ANIMALS": "readonly",
+    "ZODIAC_SYMBOLS": "readonly",
+    "birthDate": "readonly",
+    "calcDailyFortune": "readonly",
+    "calcPeachFortune": "readonly",
+    "calcWuxingScore": "readonly",
+    "calculateAspect": "readonly",
+    "calculateHouses": "readonly",
+    "copyLink": "readonly",
+    "drawPrayer": "readonly",
+    "escapeHTML": "readonly",
+    "flipCoin": "readonly",
+    "formatDate": "readonly",
+    "formatLunarDisplay": "readonly",
+    "generateStardiceInterpretation": "readonly",
+    "getAnimalWuxing": "readonly",
+    "getChineseZodiac": "readonly",
+    "getData": "readonly",
+    "getDetailedInterpretation": "readonly",
+    "getDetailedLotInterpretation": "readonly",
+    "getElementByZodiac": "readonly",
+    "getGanZhi": "readonly",
+    "getHouseByDegree": "readonly",
+    "getLuckyColor": "readonly",
+    "getLuckyDirection": "readonly",
+    "getLuckyNumber": "readonly",
+    "getMultipleFlipInterpretation": "readonly",
+    "getOverallAdvice": "readonly",
+    "getSecureData": "readonly",
+    "getSignByDegree": "readonly",
+    "getZodiacSign": "readonly",
+    "hideLoading": "readonly",
+    "interpretPrayer": "readonly",
+    "isValidDate": "readonly",
+    "iztro": "readonly",
+    "normalizeScore": "readonly",
+    "queryCalendar": "readonly",
+    "questionType": "readonly",
+    "randomRange": "readonly",
+    "removeData": "readonly",
+    "saveData": "readonly",
+    "saveSecureData": "readonly",
+    "setSafeHTML": "readonly",
+    "shakeLot": "readonly",
+    "shareToClipboard": "readonly",
+    "showLoading": "readonly",
+    "showToast": "readonly",
+    "solarToLunar": "readonly",
+    "validateUserInfo": "readonly",
+    "wx": "readonly",
+    "closeUserSetupModal": "readonly"
   },
   "rules": {
-    "no-unused-vars": ["warn", {
-      "argsIgnorePattern": "^_",
-      "varsIgnorePattern": "^_"
-    }],
-    "no-console": ["warn", {
-      "allow": ["warn", "error", "log"]
-    }],
+    "no-unused-vars": [
+      "warn",
+      {
+        "argsIgnorePattern": "^_",
+        "varsIgnorePattern": "^_"
+      }
+    ],
+    "no-console": [
+      "warn",
+      {
+        "allow": [
+          "warn",
+          "error",
+          "log"
+        ]
+      }
+    ],
     "no-debugger": "warn",
     "no-alert": "warn",
-    "eqeqeq": ["error", "always"],
-    "curly": ["error", "multi-line"],
+    "eqeqeq": [
+      "error",
+      "always"
+    ],
+    "curly": [
+      "error",
+      "multi-line"
+    ],
     "no-var": "off",
     "prefer-const": "warn",
     "prefer-arrow-callback": "off",
@@ -37,38 +123,76 @@
     "no-duplicate-imports": "error",
     "no-template-curly-in-string": "error",
     "require-await": "warn",
-    "comma-dangle": ["error", "never"],
-    "semi": ["error", "always"],
-    "quotes": ["warn", "single", {
-      "avoidEscape": true
-    }],
-    "indent": ["warn", 4, {
-      "SwitchCase": 1
-    }],
+    "comma-dangle": [
+      "error",
+      "never"
+    ],
+    "semi": [
+      "error",
+      "always"
+    ],
+    "quotes": [
+      "warn",
+      "single",
+      {
+        "avoidEscape": true
+      }
+    ],
+    "indent": [
+      "warn",
+      4,
+      {
+        "SwitchCase": 1
+      }
+    ],
     "keyword-spacing": "error",
     "space-before-blocks": "error",
-    "space-before-function-paren": ["error", {
-      "anonymous": "always",
-      "named": "never",
-      "asyncArrow": "always"
-    }],
+    "space-before-function-paren": [
+      "error",
+      {
+        "anonymous": "always",
+        "named": "never",
+        "asyncArrow": "always"
+      }
+    ],
     "arrow-spacing": "error",
     "no-trailing-spaces": "error",
-    "eol-last": ["error", "always"],
-    "no-multiple-empty-lines": ["error", {
-      "max": 2,
-      "maxEOF": 1
-    }],
-    "spaced-comment": ["warn", "always"],
-    "max-len": ["warn", {
-      "code": 120,
-      "ignoreUrls": true,
-      "ignoreStrings": true,
-      "ignoreTemplateLiterals": true
-    }],
-    "complexity": ["warn", 20],
-    "max-depth": ["warn", 5],
-    "max-lines-per-function": ["warn", 300],
+    "eol-last": [
+      "error",
+      "always"
+    ],
+    "no-multiple-empty-lines": [
+      "error",
+      {
+        "max": 2,
+        "maxEOF": 1
+      }
+    ],
+    "spaced-comment": [
+      "warn",
+      "always"
+    ],
+    "max-len": [
+      "warn",
+      {
+        "code": 120,
+        "ignoreUrls": true,
+        "ignoreStrings": true,
+        "ignoreTemplateLiterals": true
+      }
+    ],
+    "complexity": [
+      "warn",
+      20
+    ],
+    "max-depth": [
+      "warn",
+      5
+    ],
+    "max-lines-per-function": [
+      "warn",
+      300
+    ],
     "no-else-return": "warn",
     "no-empty-function": "warn",
     "no-eval": "error",
@@ -79,14 +203,18 @@
   },
   "overrides": [
     {
-      "files": ["tests/**/*.js"],
+      "files": [
+        "tests/**/*.js"
+      ],
       "rules": {
         "no-console": "off",
         "max-lines-per-function": "off"
       }
     },
     {
-      "files": ["h5/js/data/**/*.js"],
+      "files": [
+        "h5/js/data/**/*.js"
+      ],
       "rules": {
         "max-len": "off"
       }

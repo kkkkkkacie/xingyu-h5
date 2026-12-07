@@ -625,11 +625,8 @@ function interpretLot(questionType, lotResult) {
         // 警示
         warning: warning,
 
-        // 原始解读（兼容旧版）
-        question: typeConfig.name,
-        fortune: result,
-        advice: aspects.reading,
-        meaning: meaning
+        // 原始解读（兼容旧版，字段已在上方定义，此处去重）
+        questionText: typeConfig.name
     };
 }
 
