@@ -62,7 +62,32 @@ function initLunarData() {
 }
 
 /**
- * 阳历转农历（简化算法）
+ * 获取 lunar-javascript 库（浏览器全局 / Node require / 自定义 transform 桥接）
+ * @returns {Object|null} 包含 Solar 等类的库对象
+ */
+function getLunarLibrary() {
+    // 浏览器：UMD 脚本将 Solar 挂载到全局
+    if (typeof window !== 'undefined' && window.Solar) {
+        return { Solar: window.Solar };
+    }
+    // Jest 自定义 transform 会把 require 的模块桥接到 global
+    if (typeof global !== 'undefined' && global.Solar) {
+        return { Solar: global.Solar };
+    }
+    // Node 环境
+    if (typeof require === 'function') {
+        try {
+            return require('lunar-javascript');
+        } catch (e) {
+            return null;
+        }
+    }
+    return null;
+}
+
+/**
+ * 阳历转农历
+ * 优先使用 lunar-javascript 精确算法；库不可用时降级到内置估算算法
  * @param {Date} solarDate - 阳历日期
  * @returns {Object} 农历信息
  */
@@ -71,7 +96,40 @@ function solarToLunar(solarDate) {
     const month = solarDate.getMonth() + 1;
     const day = solarDate.getDate();
 
-    // 初始化数据（首次调用时）
+    // 精确算法：lunar-javascript
+    const lib = getLunarLibrary();
+    if (lib && lib.Solar) {
+        try {
+            const solar = lib.Solar.fromYmd(year, month, day);
+            const lunar = solar.getLunar();
+            const lunarMonthNum = Math.abs(lunar.getMonth());
+            const lunarDayNum = lunar.getDay();
+            const isLeap = lunar.getMonth() < 0;
+            const lunarMonthStr = (isLeap ? '闰' : '') + LUNAR_MONTHS[lunarMonthNum - 1] + '月';
+            const lunarDayStr = LUNAR_DAYS[lunarDayNum - 1] || '初一';
+            const ganzhiYear = lunar.getYearInGanZhi() + '年';
+            const zhi = lunar.getYearZhi();
+            const solarTerm = getSolarTerm(solarDate);
+            return {
+                lunarYear: ganzhiYear,
+                lunarYearSimple: lunar.getYear(),
+                lunarMonth: lunarMonthStr,
+                lunarDay: lunarDayStr,
+                lunarMonthNum: lunarMonthNum,
+                lunarDayNum: lunarDayNum,
+                isLeap: isLeap,
+                zodiac: ZODIAC_ANIMALS[zhi] || lunar.getYearShengXiao(),
+                zodiacAnimal: zhi,
+                ganzhiYear: ganzhiYear,
+                solarTerm: solarTerm,
+                formatted: `${ganzhiYear} ${lunarMonthStr}${lunarDayStr}`
+            };
+        } catch (e) {
+            // 库调用失败，降级到内置算法
+        }
+    }
+
+    // 降级：内置估算算法（库不可用时）
     if (Object.keys(LUNAR_DATA).length === 0) {
         initLunarData();
     }
