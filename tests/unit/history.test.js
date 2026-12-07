@@ -16,13 +16,13 @@ describe('Xingyu.History - 历史记录模块', () => {
 
         test('应该成功保存历史记录', () => {
             const data = { cards: [{ id: 1, name: '测试牌' }], score: 85 };
-            const record = Xingyu.History.saveHistory('TAROT', data, '塔罗占卜测试');
+            const record = Xingyu.History.saveHistory('TAROT', data, '塔罗测算测试');
 
             expect(record).toBeDefined();
             expect(record.type).toBe('TAROT');
-            expect(record.typeName).toBe('塔罗占卜');
+            expect(record.typeName).toBe('塔罗测算');
             expect(record.data).toEqual(data);
-            expect(record.summary).toBe('塔罗占卜测试');
+            expect(record.summary).toBe('塔罗测算测试');
             expect(record.id).toBeDefined();
             expect(record.timestamp).toBeDefined();
         });
@@ -87,7 +87,7 @@ describe('Xingyu.History - 历史记录模块', () => {
             Xingyu.History.saveHistory('TAROT', {}, '测试');
             const history = Xingyu.History.getHistory();
             expect(history[0].typeIcon).toBe('🃏');
-            expect(history[0].typeName).toBe('塔罗占卜');
+            expect(history[0].typeName).toBe('塔罗测算');
         });
     });
 
@@ -153,7 +153,7 @@ describe('Xingyu.History - 历史记录模块', () => {
 
         test('应该有正确的图标和名称', () => {
             const types = Xingyu.History.CONFIG.HISTORY_TYPES;
-            expect(types.TAROT.name).toBe('塔罗占卜');
+            expect(types.TAROT.name).toBe('塔罗测算');
             expect(types.TAROT.icon).toBe('🃏');
             expect(types.BAZI.name).toBe('生辰八字');
             expect(types.BAZI.icon).toBe('📜');

@@ -113,8 +113,8 @@ class ShareCardGenerator:
         # 底部幸运指南区
         self._draw_lucky_section(draw, data)
 
-        # 底部品牌区
-        self._draw_footer(draw)
+        # 底部品牌区（含真实二维码）
+        self._draw_footer(draw, img, data.get('share_url'))
 
         # 添加装饰性光晕
         img = img.filter(ImageFilter.GaussianBlur(radius=1))
@@ -415,8 +415,8 @@ class ShareCardGenerator:
                 )
                 y_pos += 40
 
-    def _draw_footer(self, draw):
-        """绘制底部品牌区"""
+    def _draw_footer(self, draw, img, share_url=None):
+        """绘制底部品牌区，含真实可扫码二维码"""
         y_start = self.height - 120
 
         # 品牌标语
@@ -428,31 +428,28 @@ class ShareCardGenerator:
             anchor='mm'
         )
 
-        # 二维码占位（实际使用时可以生成真实二维码）
-        qr_size = 100
-        qr_x = self.width // 2 - qr_size // 2
-        qr_y = y_start + 50
+        if not share_url:
+            return
 
-        # 二维码边框
-        self.draw_rounded_rectangle(
-            draw,
-            (qr_x - 5, qr_y - 5),
-            qr_size + 10,
-            qr_size + 10,
-            10,
-            fill=None,
-            outline=COLORS['white'] + (100,),
-            width_outline=2
-        )
-
-        # 二维码中心
-        draw.text(
-            (self.width // 2, qr_y + qr_size // 2),
-            "二维码",
-            font=self._load_font(20),
-            fill=COLORS['text_secondary'],
-            anchor='mm'
-        )
+        try:
+            import qrcode
+            qr = qrcode.QRCode(
+                version=1,
+                error_correction=qrcode.constants.ERROR_CORRECT_M,
+                box_size=3,
+                border=1
+            )
+            qr.add_data(share_url)
+            qr.make(fit=True)
+            qr_img = qr.make_image(fill_color='black', back_color='white').convert('RGB')
+            qr_size = 100
+            qr_img = qr_img.resize((qr_size, qr_size), Image.Resampling.LANCZOS)
+            qr_x = self.width // 2 - qr_size // 2
+            qr_y = y_start + 50
+            img.paste(qr_img, (qr_x, qr_y))
+        except Exception:
+            # 二维码生成失败时不影响主卡片
+            pass
 
     def _load_font(self, size, bold=False):
         """加载字体"""
@@ -542,40 +539,53 @@ def generate_daily_card(
     username: str,
     birthday: str,
     hour: int,
-    gender: str
+    gender: str,
+    share_url: Optional[str] = None
 ):
     """
-    快速生成每日运势分享卡片（简化版）
+    生成每日运势分享卡片
 
-    直接从数据库获取今日运势生成分享卡片
+    基于传入的生辰信息，调用真实运势算法计算结果，不再使用固定 mock 数据。
     """
     try:
-        # TODO: 从数据库获取今日运势
-        # daily_fortune = get_daily_fortune(user_id, birthday)
+        from app.api.daily import calculate_daily_fortune
+        from app.models.astrolabe import Astrolabe
 
-        # 临时使用模拟数据
-        mock_data = {
+        # 构造临时命盘对象用于真实计算（不入库）
+        temp_astrolabe = Astrolabe(
+            birthday=birthday,
+            hour=hour,
+            gender=gender
+        )
+        today = datetime.now(timezone.utc).date()
+        fortune = calculate_daily_fortune(temp_astrolabe, today)
+
+        # 从真实结果映射到卡片数据
+        palaces = fortune.get('palace_fortunes', {})
+        items = {
+            'overall': fortune.get('overall_score', 70),
+            'career': palaces.get('官禄', {}).get('score', 70),
+            'wealth': palaces.get('财帛', {}).get('score', 70),
+            'love': palaces.get('夫妻', {}).get('score', 70),
+            'health': palaces.get('疾厄', {}).get('score', 70)
+        }
+        card_data = {
             'username': username,
             'nickname': username,
             'fortune_type': 'daily',
-            'fortune_level': '大吉',
-            'fortune_score': 95,
-            'date': datetime.now(timezone.utc).strftime('%Y年%m月%d日'),
-            'items': {
-                'overall': 95,
-                'career': 88,
-                'wealth': 92,
-                'love': 90,
-                'health': 85
-            },
+            'fortune_level': fortune.get('overall_level', '平'),
+            'fortune_score': fortune.get('overall_score', 70),
+            'date': today.strftime('%Y年%m月%d日'),
+            'items': items,
             'lucky_guide': {
-                'color': '金色',
-                'number': [3, 8, 9],
-                'direction': '西方'
-            }
+                'color': fortune.get('lucky_color', '金色'),
+                'number': [fortune.get('lucky_number', 3)],
+                'direction': fortune.get('fortune_direction', '东方')
+            },
+            'share_url': share_url
         }
 
-        buffer = generator.generate_fortune_card(mock_data)
+        buffer = generator.generate_fortune_card(card_data)
 
         return {
             "success": True,

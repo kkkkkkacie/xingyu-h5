@@ -1,5 +1,5 @@
 /**
- * 抽签占卜模块 (Xingyu.Draw) v2.0
+ * 传统抽签模块 (Xingyu.Draw) v2.0
  * 观音灵签 UI 交互模块 - 增强版
  */
 var Xingyu = Xingyu || {};

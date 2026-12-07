@@ -49,14 +49,14 @@
 
             // 工具
             'tool.bazi': '生辰八字',
-            'tool.tarot': '塔罗占卜',
+            'tool.tarot': '塔罗测算',
             'tool.meihua': '梅花易数',
-            'tool.stardice': '星骰占卜',
+            'tool.stardice': '星骰测算',
             'tool.astro': '星盘分析',
             'tool.ziwei': '紫微斗数',
             'tool.peach': '桃花运势',
             'tool.prayer': '求签祈福',
-            'tool.draw': '抽签占卜',
+            'tool.draw': '传统抽签',
             'tool.calendar': '黄历查询',
             'tool.coin': '抛硬币',
 

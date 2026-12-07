@@ -20,14 +20,14 @@ Xingyu.History = (function () {
         MAX_HISTORY: 50, // 最多保存50条历史记录
         HISTORY_TYPES: {
             BAZI: { name: '生辰八字', icon: '📜' },
-            TAROT: { name: '塔罗占卜', icon: '🃏' },
+            TAROT: { name: '塔罗测算', icon: '🃏' },
             MEIHUA: { name: '梅花易数', icon: '🌸' },
             ZIWEI: { name: '紫微斗数', icon: '🌟' },
             ASTRO: { name: '星盘分析', icon: '🌌' },
-            STARDICE: { name: '星骰占卜', icon: '🎲' },
+            STARDICE: { name: '星骰测算', icon: '🎲' },
             PEACH: { name: '桃花运势', icon: '💕' },
             PRAYER: { name: '求签祈福', icon: '🙏' },
-            DRAW: { name: '抽签占卜', icon: '🎋' },
+            DRAW: { name: '传统抽签', icon: '🎋' },
             CALENDAR: { name: '黄历查询', icon: '📅' },
             COIN: { name: '抛硬币', icon: '🪙' },
             FORTUNE: { name: '综合运势', icon: '🌟' },

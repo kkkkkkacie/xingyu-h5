@@ -26,9 +26,9 @@
     // 工具名称映射
     const TOOL_NAMES = {
         'bazi': '八字命理',
-        'tarot': '塔罗占卜',
+        'tarot': '塔罗测算',
         'meihua': '梅花易数',
-        'stardice': '星骰占卜',
+        'stardice': '星骰测算',
         'astrolabe': '星盘分析',
         'ziwei': '紫微斗数',
         'peach': '桃花运势',

@@ -175,9 +175,9 @@
     function prepareShareData(pageType, result, options) {
         const typeNames = {
             'bazi': '八字命盘',
-            'tarot': '塔罗占卜',
+            'tarot': '塔罗测算',
             'meihua': '梅花易数',
-            'stardice': '星骰占卜',
+            'stardice': '星骰测算',
             'ziwei': '紫微斗数',
             'astro-chart': '星盘分析'
         };
@@ -238,7 +238,7 @@
                 break;
 
             case 'tarot':
-                resultTitle = result.cardName || result.card || '塔罗占卜';
+                resultTitle = result.cardName || result.card || '塔罗测算';
                 description = `抽中：${result.cardName || result.card || '-'} | 牌义：${result.meaning || result.cardMeaning || '-'}`;
                 resultData = {
                     card: result.cardName || result.card,
@@ -258,7 +258,7 @@
                 break;
 
             case 'stardice':
-                resultTitle = '星骰占卜';
+                resultTitle = '星骰测算';
                 description = `骰子组合：${result.combination || result.diceCombo || '-'} | 解读：${result.interpretation || result.reading || '-'}`;
                 resultData = {
                     combination: result.combination || result.diceCombo,

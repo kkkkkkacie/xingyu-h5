@@ -143,10 +143,10 @@
      * 不需要用户信息的工具（或需要其他选择的）
      */
     const TOOLS_NO_USER_INFO = [
-        'tarot',     // 塔罗占卜（需要选牌）
+        'tarot',     // 塔罗测算（需要选牌）
         'meihua',    // 梅花易数（需要起卦）
-        'stardice',  // 星骰占卜（需要投掷）
-        'draw',      // 抽签占卜（需要抽签）
+        'stardice',  // 星骰测算（需要投掷）
+        'draw',      // 传统抽签（需要抽签）
         'prayer',    // 求签祈福（需要选择）
         'coin'       // 抛硬币（不需要信息）
     ];
@@ -159,10 +159,10 @@
         'ziwei': { name: '紫微斗数', icon: '🔮', needsUserInfo: true },
         'astro-chart': { name: '星盘分析', icon: '🔭', needsUserInfo: true },
         'peach': { name: '桃花运势', icon: '💕', needsUserInfo: true },
-        'tarot': { name: '塔罗占卜', icon: '🃏', needsUserInfo: false },
+        'tarot': { name: '塔罗测算', icon: '🃏', needsUserInfo: false },
         'meihua': { name: '梅花易数', icon: '🌸', needsUserInfo: false },
-        'stardice': { name: '星骰占卜', icon: '🎲', needsUserInfo: false },
-        'draw': { name: '抽签占卜', icon: '🎋', needsUserInfo: false },
+        'stardice': { name: '星骰测算', icon: '🎲', needsUserInfo: false },
+        'draw': { name: '传统抽签', icon: '🎋', needsUserInfo: false },
         'prayer': { name: '求签祈福', icon: '🙏', needsUserInfo: false },
         'coin': { name: '抛硬币', icon: '🪙', needsUserInfo: false },
         'calendar': { name: '黄历查询', icon: '📅', needsUserInfo: false }

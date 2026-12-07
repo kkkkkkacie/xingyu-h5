@@ -1,5 +1,5 @@
 /**
- * 塔罗占卜 - JavaScript逻辑（增强版）
+ * 塔罗测算 - JavaScript逻辑（增强版）
  */
 
 // 全局状态
@@ -62,7 +62,7 @@ function seededRandom(seed) {
     };
 }
 
-// 开始占卜
+// 开始测算
 function startReading() {
     if (isDrawing) return;
 
@@ -153,7 +153,7 @@ function performReading(question) {
     // 重置按钮
     const startBtn = document.getElementById('start-btn');
     startBtn.disabled = false;
-    startBtn.textContent = '✨ 开始占卜';
+    startBtn.textContent = '✨ 开始测算';
     isDrawing = false;
 }
 
@@ -676,7 +676,7 @@ function getAffirmation(cardsDrawn) {
     return affirmations[index];
 }
 
-// 渲染占卜结果（增强版）
+// 渲染测算结果（增强版）
 function renderReading(reading) {
     const resultContainer = document.getElementById('result-container');
 
@@ -767,7 +767,7 @@ function renderReading(reading) {
         </div>
         <div class="result-actions">
             <button onclick="shareResult()" class="btn button--primary">📤 分享结果</button>
-            <button onclick="resetTool()" class="btn button--secondary">🔄 重新占卜</button>
+            <button onclick="resetTool()" class="btn button--secondary">🔄 重新测算</button>
         </div>
     `;
 
@@ -901,13 +901,13 @@ function shareResult() {
 
     const cardNames = currentReading.cardsDrawn.map(d => d.card.name).join('、');
     const verdictText = `${currentReading.interpretation.verdict.text}`;
-    const text = `🔮 我的塔罗占卜结果\n\n${verdictText}\n抽中牌：${cardNames}\n总结：${currentReading.interpretation.summary}`;
+    const text = `🔮 我的塔罗测算结果\n\n${verdictText}\n抽中牌：${cardNames}\n总结：${currentReading.interpretation.summary}`;
 
     const url = window.location.href;
 
     if (navigator.share) {
         navigator.share({
-            title: '塔罗占卜 - 星语',
+            title: '塔罗测算 - 星语',
             text: text,
             url: url
         });
