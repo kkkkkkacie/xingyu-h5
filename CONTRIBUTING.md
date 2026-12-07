@@ -10,7 +10,7 @@
 
 如果你发现了bug，请：
 
-1. 检查 [Issues](https://github.com/yourusername/xingyu-h5/issues) 是否已有相同问题
+1. 检查 [Issues](https://github.com/kkkkkkacie/xingyu-h5/issues) 是否已有相同问题
 2. 如果没有，创建新Issue，包含：
    - 清晰的标题
    - 详细的问题描述
@@ -28,7 +28,7 @@
 #### 2. 克隆仓库
 
 ```bash
-git clone https://github.com/yourusername/xingyu-h5.git
+git clone https://github.com/kkkkkkacie/xingyu-h5.git
 cd xingyu-h5
 ```
 
@@ -193,7 +193,7 @@ npm run test:watch
 
 如有问题，请：
 
-- 创建 [Issue](https://github.com/yourusername/xingyu-h5/issues)
+- 创建 [Issue](https://github.com/kkkkkkacie/xingyu-h5/issues)
 - 发送邮件：rourou@xingyu.app
 
 ---

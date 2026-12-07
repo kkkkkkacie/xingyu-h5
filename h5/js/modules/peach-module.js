@@ -110,7 +110,8 @@ Xingyu.Peach = (function () {
                 }, `${peachFortune.level.name} | ${peachFortune.score}分`);
             }
         } catch (e) {
-        }
+        // 忽略非关键异常，不影响主流程
+}
     }
 
     // 格式化建议内容
@@ -120,9 +121,9 @@ Xingyu.Peach = (function () {
         // 将建议按段落分割并格式化
         let formatted = advice
             // 先处理方位提示（🧭）
-            .replace(/🧭 桃花方位提示：([^🧭\n]+)/g, '<div class="advice-direction"><strong>🧭 桃花方位提示</strong><br>$1</div>')
+            .replace(/🧭 桃花方位提示：([^🧭\n]+)/gu, '<div class="advice-direction"><strong>🧭 桃花方位提示</strong><br>$1</div>')
             // 处理五行提示（💚/❤️/💛/🤍/💙）
-            .replace(/(💚|❤️|💛|🤍|💙) 桃花五行属([^，。]+)，([^。]+)/g, '<div class="advice-wuxing"><strong>$1 桃花五行$2</strong><br>$3</div>')
+            .replace(/(💚|❤️|💛|🤍|💙) 桃花五行属([^，。]+)，([^。]+)/gu, '<div class="advice-wuxing"><strong>$1 桃花五行$2</strong><br>$3</div>')
             // 将双换行转换为段落分隔
             .replace(/\n\n/g, '</p><p>')
             // 将单换行转换为br

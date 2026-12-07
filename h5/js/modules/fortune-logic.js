@@ -102,7 +102,7 @@ function calcZodiacFortune(zodiac, birthDate, targetDate) {
  */
 function calcChineseZodiacFortune(chineseZodiac, birthDate, targetDate) {
     const ganzhi = getGanZhi(targetDate);
-    const animal = chineseZodiac.replace(/[🐭🐮🐯🐰🐲🐍🐴🐑🐵🐔🐶🐷]/g, '');
+    const animal = chineseZodiac.replace(/[🐭🐮🐯🐰🐲🐍🐴🐑🐵🐔🐶🐷]/gu, '');
 
     // 获取年份地支
     const yearZhi = ganzhi.year.zhi;

@@ -3,7 +3,7 @@
 > 纯H5实现 | 轻量快速 | 12个命理工具 | 开源免费
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![GitHub release](https://img.shields.io/github/v/release/yourusername/xingyu-h5)](https://github.com/yourusername/xingyu-h5/releases)
+[![GitHub release](https://img.shields.io/github/v/release/kkkkkkacie/xingyu-h5)](https://github.com/kkkkkkacie/xingyu-h5/releases)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](http://makeapullrequest.com)
 
 ---
@@ -23,13 +23,13 @@
 
 ### 在线访问
 
-[https://xingyu.app](https://xingyu.app)（待部署）
+[https://xingyu.app](https://xingyu.app)（站点部署中；源码已开源）
 
 ### 本地运行
 
 ```bash
 # 克隆项目
-git clone https://github.com/yourusername/xingyu-h5.git
+git clone https://github.com/kkkkkkacie/xingyu-h5.git
 cd xingyu-h5
 
 # 安装依赖（可选）
@@ -48,13 +48,13 @@ npm start
 ### 通过Git
 
 ```bash
-git clone https://github.com/yourusername/xingyu-h5.git
+git clone https://github.com/kkkkkkacie/xingyu-h5.git
 cd xingyu-h5
 ```
 
 ### 下载发布版本
 
-访问 [Releases](https://github.com/yourusername/xingyu-h5/releases) 下载最新版本。
+访问 [Releases](https://github.com/kkkkkkacie/xingyu-h5/releases) 下载最新版本。
 
 ---
 
@@ -218,7 +218,7 @@ npm run format     # 代码格式化
 ## 📮 联系方式
 
 - **邮箱**：rourou@xingyu.app
-- **Issues**：[GitHub Issues](https://github.com/yourusername/xingyu-h5/issues)
+- **Issues**：[GitHub Issues](https://github.com/kkkkkkacie/xingyu-h5/issues)
 
 ---
 

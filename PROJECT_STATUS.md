@@ -1,6 +1,6 @@
 # 星语H5 - 项目状态
 
-> 最后更新: 2026-03-18
+> 最后更新: 2026-12-07
 
 ## 当前架构
 
@@ -53,6 +53,7 @@ npm start
 | 黄历 | tools/calendar.html | ✅ |
 | 抛硬币 | tools/coin.html | ✅ |
 | 星骰 | tools/stardice.html | ✅ |
+| 每日运势 | fortune/index.html | ✅ |
 
 ## 注意事项
 
@@ -61,4 +62,4 @@ npm start
 3. 后端服务是可选的，核心功能可离线运行
 
 ---
-**版本**: v2.0.0
+**版本**: v2.3.0

@@ -118,7 +118,8 @@ function generateNatalChartUI() {
                         }, `星盘 | ${sunSign.name}太阳 ${moonSign.name}月亮 ${ascSign.name}上升`);
                     }
                 } catch (e) {
-                }
+                // 忽略非关键异常，不影响主流程
+}
 
                 hideLoading();
             } catch (innerError) {
@@ -540,7 +541,8 @@ document.addEventListener('DOMContentLoaded', function () {
             birthDateInput.value = userInfo.birthDate;
         }
     } catch (e) {
-    }
+    // 忽略非关键异常，不影响主流程
+}
 });
 
 // 导出函数到 window 对象

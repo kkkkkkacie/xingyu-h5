@@ -1,5 +1,5 @@
 // 用户中心页面逻辑
-(function() {
+(function () {
     'use strict';
 
     // 工具图标映射
@@ -103,7 +103,7 @@
             const imgEl = document.createElement('img');
             imgEl.src = sanitizedUrl;
             imgEl.alt = '头像';
-            imgEl.onerror = function() { this.remove(); };
+            imgEl.onerror = function () { this.remove(); };
             avatarEl.textContent = '';
             avatarEl.appendChild(imgEl);
         }
@@ -278,7 +278,7 @@
                     <div class="history-item__summary">${item.summary || '查看详细结果'}</div>
                 </div>
             </div>
-        `).join('');
+        `).join(''));
     }
 
     // 格式化日期
@@ -296,7 +296,7 @@
     }
 
     // 查看历史详情
-    window.viewHistory = function(id) {
+    window.viewHistory = function (id) {
         const history = JSON.parse(localStorage.getItem('xingyu:fortuneHistory') || '[]');
         const item = history.find(h => h.id === id);
         if (!item) {
@@ -405,7 +405,7 @@
                         box-sizing: border-box;
                     ">
                         <option value="" ${userInfo.birthHour === '' || userInfo.birthHour === undefined ? 'selected' : ''}>不知道</option>
-                        ${HOUR_NAMES.map((name, i) => `<option value="${i}" ${userInfo.birthHour == i ? 'selected' : ''}>${name}</option>`).join('')}
+                        ${HOUR_NAMES.map((name, i) => `<option value="${i}" ${userInfo.birthHour === i ? 'selected' : ''}>${name}</option>`).join('')}
                     </select>
                 </div>
                 <div style="display: flex; gap: 12px;">
@@ -432,22 +432,22 @@
                     ">保存</button>
                 </div>
             </div>
-        `;
+        `);
 
         document.body.appendChild(modal);
-        modal.addEventListener('click', function(e) {
+        modal.addEventListener('click', function (e) {
             if (e.target === modal) closeUserSetupModal();
         });
     }
 
     // 关闭用户设置弹窗
-    window.closeUserSetupModal = function() {
+    window.closeUserSetupModal = function () {
         const modal = document.getElementById('userSetupModal');
         if (modal) modal.remove();
     };
 
     // 从弹窗保存用户信息
-    window.saveUserInfoFromModal = function() {
+    window.saveUserInfoFromModal = function () {
         const birthDate = document.getElementById('modalBirthDate').value;
         const gender = document.getElementById('modalGender').value;
         const birthHour = document.getElementById('modalBirthHour').value;
@@ -530,7 +530,7 @@
     document.head.appendChild(style);
 
     // 清空历史
-    document.getElementById('clearHistory').addEventListener('click', function(e) {
+    document.getElementById('clearHistory').addEventListener('click', function (e) {
         e.preventDefault();
         if (confirm('确定要清空所有测算记录吗？')) {
             localStorage.removeItem('xingyu:fortuneHistory');
@@ -554,7 +554,7 @@
     window.addEventListener('themeChanged', updateThemeName);
 
     // 退出登录
-    document.getElementById('logoutBtn').addEventListener('click', function(e) {
+    document.getElementById('logoutBtn').addEventListener('click', function (e) {
         e.preventDefault();
         if (confirm('确定要退出登录吗？')) {
             localStorage.removeItem('xingyu:user');
@@ -565,24 +565,24 @@
     });
 
     // 点击用户卡片 - 弹出设置/登录
-    document.getElementById('userCard').addEventListener('click', function() {
+    document.getElementById('userCard').addEventListener('click', function () {
         showUserSetupModal();
     });
 
     // 点击命理信息卡片 - 也可以设置
-    document.querySelector('.destiny-card').addEventListener('click', function() {
+    document.querySelector('.destiny-card').addEventListener('click', function () {
         showUserSetupModal();
     });
 
     // 监听 storage 变化，自动刷新历史记录
-    window.addEventListener('storage', function(e) {
+    window.addEventListener('storage', function (e) {
         if (e.key === 'xingyu:fortuneHistory' || e.key === 'xingyu:userInfo') {
             loadUserData();
         }
     });
 
     // 页面获得焦点时刷新数据
-    window.addEventListener('focus', function() {
+    window.addEventListener('focus', function () {
         loadUserData();
     });
 

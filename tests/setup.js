@@ -35,6 +35,17 @@ global.navigator = {
     userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)'
 };
 
+// 模拟 setSafeHTML - 浏览器由 security.js/common.js 提供，测试中提供等价实现
+global.setSafeHTML = (element, html) => {
+    if (!element) return;
+    // 基础清理：移除 script 标签与内联事件，模拟 security.js 的安全行为
+    const sanitized = typeof html === 'string'
+        ? html.replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
+               .replace(/\s*on\w+\s*=\s*["'][^"']*["']/gi, '')
+        : html;
+    element.innerHTML = sanitized;
+};
+
 jest.setTimeout(10000);
 
 // ========== 加载Xingyu全局对象 ==========

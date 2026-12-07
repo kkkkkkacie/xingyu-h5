@@ -305,7 +305,8 @@ Xingyu.Coin = (function () {
                 }, `${coinType.name} | ${summary}`);
             }
         } catch (e) {
-        }
+        // 忽略非关键异常，不影响主流程
+}
     }
 
     // 加载历史记录

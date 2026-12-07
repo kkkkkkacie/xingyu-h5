@@ -169,7 +169,8 @@ function performStardiceReading(question = '') {
             }, `${planet.name}${sign.name}${rollResult.house}宫 | ${interpretation.advice?.substring(0, 30) || ''}`);
         }
     } catch (e) {
-    }
+    // 忽略非关键异常，不影响主流程
+}
 
     return result;
 }

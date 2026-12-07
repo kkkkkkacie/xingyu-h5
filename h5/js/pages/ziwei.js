@@ -244,7 +244,8 @@ function generateAstrolabe(data) {
                 }, `紫微斗数 | ${majorStars}`);
             }
         } catch (e) {
-        }
+        // 忽略非关键异常，不影响主流程
+}
 
 
     } catch (error) {

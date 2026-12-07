@@ -502,7 +502,7 @@ Xingyu.Fortune = (function () {
     function calcChineseZodiacFortune(chineseZodiac, birthDate, targetDate) {
         const Core = Xingyu.Core;
         const ganzhi = getGanZhi(targetDate);
-        const animal = chineseZodiac.replace(/[🐭🐮🐯🐰🐲🐍🐴🐑🐵🐔🐶🐷]/g, '');
+        const animal = chineseZodiac.replace(/[🐭🐮🐯🐰🐲🐍🐴🐑🐵🐔🐶🐷]/gu, '');
         const yearZhi = ganzhi.year.zhi;
 
         let baseScore = 70;

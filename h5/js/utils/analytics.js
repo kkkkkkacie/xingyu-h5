@@ -67,6 +67,7 @@ function debugLog(source, ...args) {
         (ANALYTICS_CONFIG.baidu.enabled && ANALYTICS_CONFIG.baidu.debug);
 
     if (debugEnabled) {
+        // 预留调试钩子，当前无需额外初始化
     }
 }
 

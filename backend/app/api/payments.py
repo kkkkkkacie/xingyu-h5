@@ -1,6 +1,8 @@
 """
 支付相关API
 """
+import logging
+
 from fastapi import APIRouter, Depends, HTTPException, Request, BackgroundTasks
 from fastapi.security import HTTPBearer
 from sqlalchemy.orm import Session
@@ -15,6 +17,8 @@ from app.models.user import User
 from app.models.order import Order, OrderStatus, PaymentMethod, ProductType
 from app.services.payment_service import PaymentService
 from app.core.responses import success_response, error_response
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/payments", tags=["支付"])
 security = HTTPBearer()
@@ -263,6 +267,7 @@ async def wechat_callback(
         return """<xml><return_code><![CDATA[SUCCESS]]></return_code><return_msg><![CDATA[OK]]></return_msg></xml>"""
 
     except Exception as e:
+        logger.exception("微信支付回调处理失败: %s", e)
         return """<xml><return_code><![CDATA[FAIL]]></return_code><return_msg><![CDATA[处理失败]]></return_msg></xml>"""
 
 
@@ -285,4 +290,5 @@ async def alipay_callback(
         return "success"
 
     except Exception as e:
+        logger.exception("支付宝回调处理失败: %s", e)
         return "fail"

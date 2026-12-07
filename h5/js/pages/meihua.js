@@ -349,7 +349,8 @@
                     }, `${window.currentResult.name} | ${window.currentResult.luck}`);
                 }
             } catch (e) {
-            }
+            // 忽略非关键异常，不影响主流程
+}
         } catch (error) {
             console.error('梅花易数占卜出错:', error);
             showToast('占卜过程出错：' + error.message, 'message--error');
