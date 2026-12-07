@@ -106,3 +106,21 @@ describe('LunarConverter - 农历转换模块', () => {
         });
     });
 });
+
+// ============================================
+// 准确性回归测试（已知农历日期）
+// 当前实现为估算算法，这些测试会失败——保留以暴露问题
+// ============================================
+describe('农历准确性回归（接入 lunar-javascript 精确算法）', () => {
+    test('2024-06-10 应返回农历五月初五（端午）', () => {
+        const r = LunarConverter.solarToLunar(new Date(2024, 5, 10));
+        expect(r.lunarMonthNum).toBe(5);
+        expect(r.lunarDayNum).toBe(5);
+    });
+
+    test('2024-01-01 应返回农历冬月二十', () => {
+        const r = LunarConverter.solarToLunar(new Date(2024, 0, 1));
+        expect(r.lunarMonthNum).toBe(11);
+        expect(r.lunarDayNum).toBe(20);
+    });
+});

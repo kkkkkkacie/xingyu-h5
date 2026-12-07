@@ -53,7 +53,13 @@ export default defineConfig({
         fortune: resolve(__dirname, 'h5/fortune/index.html'),
         about: resolve(__dirname, 'h5/about.html'),
         privacy: resolve(__dirname, 'h5/privacy.html'),
-        terms: resolve(__dirname, 'h5/terms.html')
+        terms: resolve(__dirname, 'h5/terms.html'),
+        // 用户与付费核心页面
+        profile: resolve(__dirname, 'h5/profile.html'),
+        login: resolve(__dirname, 'h5/login.html'),
+        vip: resolve(__dirname, 'h5/vip.html'),
+        'reset-password': resolve(__dirname, 'h5/reset-password.html'),
+        offline: resolve(__dirname, 'h5/offline.html')
       },
 
       // 输出配置
