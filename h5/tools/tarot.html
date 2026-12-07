@@ -9,9 +9,9 @@
             content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https:; frame-src 'none'; object-src 'none'"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-        <title>塔罗占卜 - 星语</title>
-        <meta name="description" content="78张塔罗牌占卜，2种专业牌阵选择" />
-        <meta name="keywords" content="塔罗占卜,塔罗牌,大阿尔卡纳,占卜" />
+        <title>塔罗测算 - 星语</title>
+        <meta name="description" content="78张塔罗牌测算，2种专业牌阵选择" />
+        <meta name="keywords" content="塔罗测算,塔罗牌,大阿尔卡纳,测算" />
 
         <link rel="stylesheet" href="../css/variables.css" />
         <link rel="stylesheet" href="../css/buttons.css" />
@@ -21,16 +21,31 @@
         <link rel="stylesheet" href="../css/mobile.css" />
     </head>
     <body>
+        <!-- 合规声明：命理类内容必须显著标注娱乐性质 -->
+        <div
+            class="legal-notice"
+            style="
+                background: rgba(245, 158, 11, 0.12);
+                border-bottom: 1px solid rgba(245, 158, 11, 0.3);
+                color: var(--text-secondary, #a3a3aa);
+                text-align: center;
+                padding: 8px 16px;
+                font-size: 13px;
+                line-height: 1.5;
+            "
+        >
+            ⚠️ 本平台测算结果仅供娱乐参考，不构成人生、医疗、投资、婚姻等决策建议
+        </div>
         <nav class="tool-nav">
             <a href="/">← 返回首页</a>
-            <span>塔罗占卜</span>
+            <span>塔罗测算</span>
             <button class="theme-nav-btn" onclick="Xingyu.Theme.toggleSelector()" title="切换主题">🎨</button>
         </nav>
 
         <main class="tool-main">
             <div class="tool-header">
                 <div class="tool-card__icon-large">🃏</div>
-                <h1 class="tool-title">塔罗占卜</h1>
+                <h1 class="tool-title">塔罗测算</h1>
                 <p class="tool-intro">78张塔罗牌（大阿尔卡纳22张 + 小阿尔卡纳56张），为你揭示命运的奥秘</p>
             </div>
 
@@ -54,18 +69,18 @@
             <!-- 问题输入 -->
             <div class="question-input">
                 <h2 class="input-title">你的问题</h2>
-                <textarea id="question" placeholder="在心里默念你想要占卜的问题，或者在这里输入...（可选）"></textarea>
+                <textarea id="question" placeholder="在心里默念你想要测算的问题，或者在这里输入...（可选）"></textarea>
             </div>
 
-            <!-- 开始占卜按钮 -->
-            <button onclick="startReading()" id="start-btn" class="start-btn">✨ 开始占卜</button>
+            <!-- 开始测算按钮 -->
+            <button onclick="startReading()" id="start-btn" class="start-btn">✨ 开始测算</button>
 
-            <!-- 占卜结果 -->
+            <!-- 测算结果 -->
             <div id="result-container" class="tool-result" style="display: none">
                 <!-- 结果头部 -->
                 <div class="result-header">
                     <div class="result-icon">🎴</div>
-                    <h2 id="chart-result__title">占卜结果</h2>
+                    <h2 id="chart-result__title">测算结果</h2>
                 </div>
 
                 <!-- 抽中的牌 -->
@@ -81,7 +96,7 @@
                 <!-- 操作按钮 -->
                 <div class="result-actions">
                     <button onclick="shareResult()" class="btn button--primary">📤 分享结果</button>
-                    <button onclick="resetTool()" class="btn button--secondary">🔄 重新占卜</button>
+                    <button onclick="resetTool()" class="btn button--secondary">🔄 重新测算</button>
                 </div>
             </div>
         </main>

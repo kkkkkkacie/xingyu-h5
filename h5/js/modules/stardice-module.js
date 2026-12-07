@@ -1,5 +1,5 @@
 /**
- * 星语App - 星骰占卜模块
+ * 星语App - 星骰测算模块
  * 完整的星骰投掷和解读功能
  * 版本: 1.0.0
  * 更新: 2026-03-17
@@ -117,9 +117,9 @@ function rollStardice() {
 // ========== 主要功能 ==========
 
 /**
- * 执行星骰占卜
- * @param {string} question - 占卜问题（可选）
- * @returns {object} 占卜结果
+ * 执行星骰测算
+ * @param {string} question - 测算问题（可选）
+ * @returns {object} 测算结果
  */
 function performStardiceReading(question = '') {
     if (stardiceState.isRolling) {
@@ -588,7 +588,7 @@ function shareStardiceResult() {
     const house = result.interpretation.house;
 
     const shareText = `
-🌟 星语星骰占卜
+🌟 星语星骰测算
 
 ${result.question ? `问题：${result.question}\n` : ''}命运组合：${planet.name}${sign.name}${house.name}
 

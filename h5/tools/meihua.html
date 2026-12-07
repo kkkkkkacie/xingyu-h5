@@ -10,8 +10,8 @@
         />
         <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
         <title>梅花易数 - 星语</title>
-        <meta name="description" content="梅花易数占卜，传统易经预测方法" />
-        <meta name="keywords" content="梅花易数,易经占卜,卦象,六十四卦" />
+        <meta name="description" content="梅花易数参考，传统易经预测方法" />
+        <meta name="keywords" content="梅花易数,易经参考,卦象,六十四卦" />
 
         <link rel="stylesheet" href="../css/variables.css" />
         <link rel="stylesheet" href="../css/buttons.css" />
@@ -21,6 +21,21 @@
         <link rel="stylesheet" href="../css/mobile.css" />
     </head>
     <body>
+        <!-- 合规声明：命理类内容必须显著标注娱乐性质 -->
+        <div
+            class="legal-notice"
+            style="
+                background: rgba(245, 158, 11, 0.12);
+                border-bottom: 1px solid rgba(245, 158, 11, 0.3);
+                color: var(--text-secondary, #a3a3aa);
+                text-align: center;
+                padding: 8px 16px;
+                font-size: 13px;
+                line-height: 1.5;
+            "
+        >
+            ⚠️ 本平台测算结果仅供娱乐参考，不构成人生、医疗、投资、婚姻等决策建议
+        </div>
         <nav class="tool-nav">
             <button class="theme-nav-btn" onclick="Xingyu.Theme.toggleSelector()" title="切换主题">🎨</button>
             <a href="/">← 返回首页</a>
@@ -31,7 +46,7 @@
             <div class="tool-header">
                 <div class="tool-card__icon-large">🌸</div>
                 <h1 class="tool-title">梅花易数</h1>
-                <p class="tool-intro">传统易经占卜，洞察天机</p>
+                <p class="tool-intro">传统易经参考，洞察天机</p>
             </div>
 
             <div class="tool-input">
@@ -68,7 +83,7 @@
                     </div>
                 </div>
 
-                <button onclick="startDivination()" class="btn button--primary button--large">开始占卜</button>
+                <button onclick="startDivination()" class="btn button--primary button--large">开始测算</button>
             </div>
 
             <div id="result-container" class="tool-result" style="display: none">
@@ -177,7 +192,7 @@
 
                 <div class="result-actions">
                     <button onclick="shareResult()" class="btn button--primary">📤 分享结果</button>
-                    <button onclick="resetTool()" class="btn button--secondary">🔄 重新占卜</button>
+                    <button onclick="resetTool()" class="btn button--secondary">🔄 重新测算</button>
                 </div>
             </div>
         </main>

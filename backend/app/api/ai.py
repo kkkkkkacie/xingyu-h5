@@ -266,13 +266,25 @@ def get_interpretation_stats(
     ).scalar()
     avg_score = round(avg_result, 1) if avg_result else 0
 
+    # Token 用量汇总（成本监控）
+    token_totals = db.query(
+        func.coalesce(func.sum(AIInterpretation.prompt_tokens), 0),
+        func.coalesce(func.sum(AIInterpretation.completion_tokens), 0),
+        func.coalesce(func.sum(AIInterpretation.total_tokens), 0)
+    ).filter(AIInterpretation.user_id == current_user.id).one()
+
     return {
         "today_count": today_count,
         "total_count": total_count,
         "daily_limit": daily_limit,
         "remaining": remaining,
         "is_vip": is_vip,
-        "average_rating": round(avg_score, 1)
+        "average_rating": round(avg_score, 1),
+        "token_usage": {
+            "prompt_tokens": int(token_totals[0]),
+            "completion_tokens": int(token_totals[1]),
+            "total_tokens": int(token_totals[2])
+        }
     }
 
 

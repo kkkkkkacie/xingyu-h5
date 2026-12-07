@@ -1,6 +1,6 @@
 /**
  * 梅花易数核心算法
- * 传统易经占卜方法
+ * 传统易经参考方法
  */
 
 (function () {
@@ -125,7 +125,7 @@
 
     /**
  * 时间起卦
- * @returns {object} 占卜结果
+ * @returns {object} 测算结果
  */
     function timeDivination() {
         const now = new Date();
@@ -159,7 +159,7 @@
  * @param {number} upperNum - 上卦数
  * @param {number} lowerNum - 下卦数
  * @param {number} movingNum - 动异数
- * @returns {object} 占卜结果
+ * @returns {object} 测算结果
  */
     function numberDivination(upperNum, lowerNum, movingNum) {
         const seed = upperNum + lowerNum * 1000 + movingNum * 1000000;
@@ -179,8 +179,8 @@
     }
 
     /**
- * 解释占卜结果（使用增强版模块）
- * @param {object} result - 占卜结果
+ * 解释测算结果（使用增强版模块）
+ * @param {object} result - 测算结果
  * @returns {object} 解释结果
  */
     function interpretResult(result) {
@@ -214,7 +214,7 @@
     }
 
     /**
- * 渲染占卜结果（白话版，明确指向）
+ * 渲染测算结果（白话版，明确指向）
  * @param {object} interpretation - 解释结果
  */
     function renderResult(interpretation) {
@@ -305,7 +305,7 @@
     }
 
     /**
- * 开始占卜（全局函数）
+ * 开始测算（全局函数）
  */
     window.startDivination = function () {
         try {
@@ -352,7 +352,7 @@
             // 忽略非关键异常，不影响主流程
 }
         } catch (error) {
-            console.error('梅花易数占卜出错:', error);
+            console.error('梅花易数参考出错:', error);
             showToast('占卜过程出错：' + error.message, 'message--error');
         }
     };
@@ -363,7 +363,7 @@
     window.shareResult = function () {
         if (!window.currentResult) return;
 
-        const text = `【梅花易数占卜结果】\n卦象：${window.currentResult.name} ${window.currentResult.symbol}\n上卦：${window.currentResult.upperGua}（${window.currentResult.upperWuxing}）\n下卦：${window.currentResult.lowerGua}（${window.currentResult.lowerWuxing}）\n动爻：${window.currentResult.movingLineName}\n五行关系：${window.currentResult.wuxingRelation}\n吉凶：${window.currentResult.luck}\n卦意：${window.currentResult.nature}`;
+        const text = `【梅花易数参考结果】\n卦象：${window.currentResult.name} ${window.currentResult.symbol}\n上卦：${window.currentResult.upperGua}（${window.currentResult.upperWuxing}）\n下卦：${window.currentResult.lowerGua}（${window.currentResult.lowerWuxing}）\n动爻：${window.currentResult.movingLineName}\n五行关系：${window.currentResult.wuxingRelation}\n吉凶：${window.currentResult.luck}\n卦意：${window.currentResult.nature}`;
 
         if (navigator.clipboard) {
             navigator.clipboard.writeText(text).then(() => {

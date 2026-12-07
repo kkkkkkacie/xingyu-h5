@@ -447,3 +447,23 @@ if (typeof module !== 'undefined' && module.exports) {
         trackFortuneQuery
     };
 }
+
+// 浏览器环境：挂载到 window 供页面直接调用
+if (typeof window !== 'undefined') {
+    window.Xingyu = window.Xingyu || {};
+    window.Xingyu.Analytics = {
+        initAnalytics,
+        disableAnalytics,
+        trackPageView,
+        trackEvent,
+        trackError,
+        trackPerformance,
+        trackToolUsage,
+        trackFortuneQuery,
+        // VIP 转化漏斗专用
+        trackVIPFunnel(step, plan) {
+            trackEvent('VIPFunnel', step, plan || '', 1);
+            debugLog('VIPFunnel', step + ':' + (plan || ''));
+        }
+    };
+}

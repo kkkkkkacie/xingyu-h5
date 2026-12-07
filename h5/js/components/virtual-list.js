@@ -287,10 +287,10 @@
                 const icon = typeIcons[item.type] || '🔮';
                 const typeNames = {
                     'BAZI': '生辰八字',
-                    'TAROT': '塔罗占卜',
+                    'TAROT': '塔罗测算',
                     'MEIHUA': '梅花易数',
                     'ZIWEI': '紫微斗数',
-                    'STARDICE': '星骰占卜',
+                    'STARDICE': '星骰测算',
                     'ASTRO': '西洋星盘'
                 };
 

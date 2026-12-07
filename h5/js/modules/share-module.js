@@ -297,9 +297,9 @@
     function generatePosterContent(type, result, options) {
         const typeNames = {
             'bazi': '八字命盘分析',
-            'tarot': '塔罗占卜结果',
+            'tarot': '塔罗测算结果',
             'meihua': '梅花易数卦象',
-            'stardice': '星骰占卜结果',
+            'stardice': '星骰测算结果',
             'ziwei': '紫微斗数命盘',
             'astro-chart': '星盘分析报告'
         };
@@ -450,15 +450,15 @@
         // 根据类型获取图标和颜色
         const typeConfig = {
             'bazi': { icon: '📜', name: '生辰八字', color: '#8B5CF6' },
-            'tarot': { icon: '🃏', name: '塔罗占卜', color: '#EC4899' },
+            'tarot': { icon: '🃏', name: '塔罗测算', color: '#EC4899' },
             'meihua': { icon: '🌸', name: '梅花易数', color: '#10B981' },
-            'stardice': { icon: '🎲', name: '星骰占卜', color: '#9C27B0' },
+            'stardice': { icon: '🎲', name: '星骰测算', color: '#9C27B0' },
             'ziwei': { icon: '🔮', name: '紫微斗数', color: '#7B1FA2' },
             'astro-chart': { icon: '🔭', name: '星盘分析', color: '#4FC3F7' },
             'fortune': { icon: '🌟', name: '综合运势', color: '#F59E0B' },
             'peach': { icon: '💕', name: '桃花运势', color: '#FF69B4' },
             'prayer': { icon: '🙏', name: '求签祈福', color: '#E91E63' },
-            'draw': { icon: '🎋', name: '抽签占卜', color: '#FFB300' },
+            'draw': { icon: '🎋', name: '传统抽签', color: '#FFB300' },
             'calendar': { icon: '📅', name: '黄历查询', color: '#FF5722' },
             'coin': { icon: '🪙', name: '抛硬币', color: '#FFD700' }
         };
