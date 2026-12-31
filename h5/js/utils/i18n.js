@@ -130,7 +130,7 @@
             'fortune.lucky.color': 'Lucky Color',
             'fortune.lucky.number': 'Lucky Number',
             'fortune.lucky.direction': 'Lucky Direction',
-            'fortune.advice': 'Today\'s Advice',
+            'fortune.advice': "Today's Advice",
 
             // Messages
             'msg.success': 'Success',
@@ -166,7 +166,6 @@
 
         // 应用翻译
         applyTranslations();
-
     }
 
     // ============================================
@@ -205,10 +204,11 @@
         applyTranslations();
 
         // 触发事件
-        window.dispatchEvent(new CustomEvent('localeChanged', {
-            detail: { locale }
-        }));
-
+        window.dispatchEvent(
+            new CustomEvent('localeChanged', {
+                detail: { locale }
+            })
+        );
     }
 
     // ============================================
@@ -302,18 +302,25 @@
         const locales = getSupportedLocales();
         const current = getLocale();
 
-        setSafeHTML(container, `
+        setSafeHTML(
+            container,
+            `
             <select class="locale-selector" aria-label="选择语言">
-                ${locales.map(locale => `
+                ${locales
+                    .map(
+                        locale => `
                     <option value="${locale.code}" ${locale.code === current ? 'selected' : ''}>
                         ${locale.nativeName}
                     </option>
-                `).join('')}
+                `
+                    )
+                    .join('')}
             </select>
-        `);
+        `
+        );
 
         const select = container.querySelector('select');
-        select.addEventListener('change', (e) => {
+        select.addEventListener('change', e => {
             setLocale(e.target.value);
         });
     }
@@ -340,5 +347,4 @@
     } else {
         init();
     }
-
 })();

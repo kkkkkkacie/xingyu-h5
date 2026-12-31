@@ -35,7 +35,7 @@
 
         // 微信配置（需要后端提供签名）
         wechat: {
-            appId: '',  // 需要替换
+            appId: '', // 需要替换
             apiBaseUrl: '/api/wechat'
         }
     };
@@ -132,8 +132,8 @@
 
             // 使用html2canvas转换
             const canvas = await html2canvas(posterElement, {
-                scale: 2,  // 提高清晰度
-                useCORS: true,  // 允许跨域图片
+                scale: 2, // 提高清晰度
+                useCORS: true, // 允许跨域图片
                 allowTaint: true,
                 backgroundColor: null,
                 width: SHARE_CONFIG.poster.width,
@@ -149,7 +149,6 @@
 
             hideLoading();
             return dataUrl;
-
         } catch (error) {
             hideLoading();
             console.error('生成海报失败:', error);
@@ -296,11 +295,11 @@
      */
     function generatePosterContent(type, result, options) {
         const typeNames = {
-            'bazi': '八字命盘分析',
-            'tarot': '塔罗测算结果',
-            'meihua': '梅花易数卦象',
-            'stardice': '星骰测算结果',
-            'ziwei': '紫微斗数命盘',
+            bazi: '八字命盘分析',
+            tarot: '塔罗测算结果',
+            meihua: '梅花易数卦象',
+            stardice: '星骰测算结果',
+            ziwei: '紫微斗数命盘',
             'astro-chart': '星盘分析报告'
         };
 
@@ -431,7 +430,6 @@
 
             hideLoading();
             return dataUrl;
-
         } catch (error) {
             hideLoading();
             console.error('生成分享图失败:', error);
@@ -449,18 +447,18 @@
 
         // 根据类型获取图标和颜色
         const typeConfig = {
-            'bazi': { icon: '📜', name: '生辰八字', color: '#8B5CF6' },
-            'tarot': { icon: '🃏', name: '塔罗测算', color: '#EC4899' },
-            'meihua': { icon: '🌸', name: '梅花易数', color: '#10B981' },
-            'stardice': { icon: '🎲', name: '星骰测算', color: '#9C27B0' },
-            'ziwei': { icon: '🔮', name: '紫微斗数', color: '#7B1FA2' },
+            bazi: { icon: '📜', name: '生辰八字', color: '#8B5CF6' },
+            tarot: { icon: '🃏', name: '塔罗测算', color: '#EC4899' },
+            meihua: { icon: '🌸', name: '梅花易数', color: '#10B981' },
+            stardice: { icon: '🎲', name: '星骰测算', color: '#9C27B0' },
+            ziwei: { icon: '🔮', name: '紫微斗数', color: '#7B1FA2' },
             'astro-chart': { icon: '🔭', name: '星盘分析', color: '#4FC3F7' },
-            'fortune': { icon: '🌟', name: '综合运势', color: '#F59E0B' },
-            'peach': { icon: '💕', name: '桃花运势', color: '#FF69B4' },
-            'prayer': { icon: '🙏', name: '求签祈福', color: '#E91E63' },
-            'draw': { icon: '🎋', name: '传统抽签', color: '#FFB300' },
-            'calendar': { icon: '📅', name: '黄历查询', color: '#FF5722' },
-            'coin': { icon: '🪙', name: '抛硬币', color: '#FFD700' }
+            fortune: { icon: '🌟', name: '综合运势', color: '#F59E0B' },
+            peach: { icon: '💕', name: '桃花运势', color: '#FF69B4' },
+            prayer: { icon: '🙏', name: '求签祈福', color: '#E91E63' },
+            draw: { icon: '🎋', name: '传统抽签', color: '#FFB300' },
+            calendar: { icon: '📅', name: '黄历查询', color: '#FF5722' },
+            coin: { icon: '🪙', name: '抛硬币', color: '#FFD700' }
         };
 
         const config = typeConfig[type] || { icon: '🔮', name: '测算结果', color: '#8B5CF6' };
@@ -547,7 +545,9 @@
                         gap: 10px;
                         margin-top: 15px;
                     ">
-                        ${summary.tags.map(tag => `
+                        ${summary.tags
+                            .map(
+                                tag => `
                             <div style="
                                 background: rgba(255,255,255,0.1);
                                 border: 1px solid rgba(255,255,255,0.2);
@@ -556,7 +556,9 @@
                                 font-size: 16px;
                                 color: rgba(255,255,255,0.9);
                             ">${tag}</div>
-                        `).join('')}
+                        `
+                            )
+                            .join('')}
                     </div>
                 </div>
 
@@ -590,27 +592,27 @@
      */
     function generateMomentsSummary(type, result) {
         const summaries = {
-            'bazi': {
+            bazi: {
                 title: result.mingge || '命格分析',
                 content: `五行${result.wuxing || '均衡'}，生肖${result.zodiac || '未知'}`,
                 tags: [result.zodiac, result.wuxing, result.dayGan].filter(Boolean)
             },
-            'tarot': {
+            tarot: {
                 title: result.card || '塔罗牌',
                 content: result.meaning || '揭示命运的指引',
                 tags: [result.orientation, result.position].filter(Boolean)
             },
-            'meihua': {
+            meihua: {
                 title: result.guaName || '卦象',
                 content: result.meaning || '易数玄机',
                 tags: [result.guaType, result.biangua].filter(Boolean)
             },
-            'stardice': {
+            stardice: {
                 title: result.combination || '星骰组合',
                 content: result.meaning || '宇宙的启示',
                 tags: [result.planet, result.sign, result.house].filter(Boolean)
             },
-            'ziwei': {
+            ziwei: {
                 title: result.majorStar || '命宫主星',
                 content: result.summary || '紫微命盘解析',
                 tags: result.stars ? result.stars.slice(0, 3) : ['紫微', '斗数']
@@ -620,43 +622,45 @@
                 content: `上升${result.risingSign || '未知'}`,
                 tags: [result.sunSign, result.moonSign, result.risingSign].filter(Boolean)
             },
-            'fortune': {
+            fortune: {
                 title: `${result.score || '85'}分`,
                 content: result.advice || '今日运势良好',
                 tags: [result.zodiac, result.chineseZodiac].filter(Boolean)
             },
-            'peach': {
+            peach: {
                 title: result.level || '桃花运',
                 content: result.advice || '姻缘运势分析',
                 tags: [result.score ? `${result.score}分` : '姻缘', result.status].filter(Boolean)
             },
-            'prayer': {
+            prayer: {
                 title: result.level || '灵签',
                 content: result.poem || '祈福灵签',
                 tags: [result.type, result.level].filter(Boolean)
             },
-            'draw': {
+            draw: {
                 title: `第${result.number || '1'}签`,
                 content: result.level || '观音灵签',
                 tags: [result.level, `第${result.number}签`].filter(Boolean)
             },
-            'calendar': {
+            calendar: {
                 title: result.date || '今日',
-                content: result.yi ? `宜：${result.yi.slice(0,3).join('、')}` : '黄道吉日',
+                content: result.yi ? `宜：${result.yi.slice(0, 3).join('、')}` : '黄道吉日',
                 tags: result.yi ? result.yi.slice(0, 3) : ['宜', '祭祀', '祈福']
             },
-            'coin': {
+            coin: {
                 title: result.result || '正面',
                 content: '命运的抉择',
                 tags: [result.result, `共抛${result.count || 1}次`].filter(Boolean)
             }
         };
 
-        return summaries[type] || {
-            title: '测算结果',
-            content: '命运的指引',
-            tags: ['星语', '命理']
-        };
+        return (
+            summaries[type] || {
+                title: '测算结果',
+                content: '命运的指引',
+                tags: ['星语', '命理']
+            }
+        );
     }
 
     // ========== 图片保存 ==========
@@ -717,10 +721,9 @@
             ]
         });
 
-        wx.ready(() => {
-        });
+        wx.ready(() => {});
 
-        wx.error((res) => {
+        wx.error(res => {
             console.error('微信JSSDK初始化失败:', res);
         });
     }
@@ -815,7 +818,9 @@
                         <div class="share-panel__icon">🖼️</div>
                         <div class="share-panel__label">生成海报</div>
                     </button>
-                    ${isWeChat() ? `
+                    ${
+                        isWeChat()
+                            ? `
                     <button class="share-panel__option share-panel__option--wechat">
                         <div class="share-panel__icon">💬</div>
                         <div class="share-panel__label">微信好友</div>
@@ -824,7 +829,9 @@
                         <div class="share-panel__icon">⭕</div>
                         <div class="share-panel__label">朋友圈</div>
                     </button>
-                    ` : ''}
+                    `
+                            : ''
+                    }
                     <button class="share-panel__option share-panel__option--link">
                         <div class="share-panel__icon">🔗</div>
                         <div class="share-panel__label">复制链接</div>
@@ -1196,6 +1203,4 @@
 
     // 导出到全局
     window.ShareModule = ShareModule;
-
-
 })(window);

@@ -26,8 +26,8 @@
 
 ### 环境要求
 
-- Python 3.7+（用于本地服务器）
-- 任意现代浏览器
+- Python 3.9+（用于本地服务器）
+- 任意现代浏览器（建议 Node.js 20+ 用于构建与测试）
 
 ### 快速启动
 
@@ -59,6 +59,18 @@ http://localhost:8888
 
 ## 🌐 生产部署
 
+### 方案0：Docker Compose（自托管）
+
+```bash
+# 前置：backend/.env 存在且已设置 SECRET_KEY（cp backend/.env.example backend/.env 后修改）
+npm install && npm run build          # 生成 dist/（前端构建产物）
+docker compose up -d                  # backend(127.0.0.1:8000) + nginx(80，挂载 dist/)
+```
+
+- 后端容器启动时会自动执行 `alembic upgrade head` 完成建表/迁移
+- 数据库持久化在命名卷 `backend-data`（/app/data/xingyu.db）
+- 首次部署前记得轮换 SECRET_KEY 等密钥（见 backend/.env.example）
+
 ### 方案1：Vercel（推荐）
 
 **优势**：
@@ -76,51 +88,20 @@ cd ~/AI中心/05-项目空间/xingyu-h5
 git status
 ```
 
-#### 步骤2：创建vercel.json配置
+#### 步骤2：确认vercel.json配置
 
-在项目根目录创建 `vercel.json`：
+仓库根目录已包含 `vercel.json`（无需手动创建）：
 
 ```json
 {
-  "version": 2,
-  "public": true,
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
   "cleanUrls": true,
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/h5/index.html"
-    }
-  ],
-  "headers": [
-    {
-      "source": "/(.*)",
-      "headers": [
-        {
-          "key": "X-Content-Type-Options",
-          "value": "nosniff"
-        },
-        {
-          "key": "X-Frame-Options",
-          "value": "DENY"
-        },
-        {
-          "key": "X-XSS-Protection",
-          "value": "1; mode=block"
-        }
-      ]
-    },
-    {
-      "source": "/h5/(.*)\\.(js|css|png|jpg|jpeg|gif|ico|svg)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
-      ]
-    }
-  ]
+  "headers": [ ... ]
 }
 ```
+
+说明：部署时自动执行 `npm run build`（terser 静态压缩）并**只发布 `dist/` 目录**，`backend/` 源码不会对外暴露；`sw.js` 为不缓存策略，`assets/vendor/*` 长缓存。
 
 #### 步骤3：部署到Vercel
 
@@ -158,10 +139,12 @@ vercel domains add xingyu.app
 
 #### 步骤1：创建netlify.toml配置
 
+在项目根目录创建 `netlify.toml`：
+
 ```toml
 [build]
-  publish = "h5"
-  command = "echo 'No build needed'"
+  publish = "dist"
+  command = "npm run build"
 
 [[redirects]]
   from = "/*"
@@ -173,15 +156,9 @@ vercel domains add xingyu.app
   [headers.values]
     X-Frame-Options = "DENY"
     X-Content-Type-Options = "nosniff"
-    X-XSS-Protection = "1; mode=block"
 
 [[headers]]
-  for = "/h5/*.js"
-  [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
-
-[[headers]]
-  for = "/h5/*.css"
+  for = "/assets/vendor/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 ```
@@ -258,39 +235,38 @@ sudo apt install python3 python3-pip
 
 #### 步骤2：配置Nginx
 
-```bash
-# 创建配置文件
-sudo nano /etc/nginx/sites-available/xingyu
-```
+仓库内 `nginx.conf` 即生产配置（含 `/api/` 反代到 `backend:8000`、安全响应头、静态缓存），Docker 部署时由 docker-compose 直接挂载，无需改写。裸机部署时可参考其内容，主要差异是把 root 指向上传的构建产物目录：
 
 ```nginx
 server {
     listen 80;
     server_name xingyu.app www.xingyu.app;
 
-    root /var/www/xingyu-h5/h5;
+    root /var/www/xingyu-h5/dist;
     index index.html;
 
-    # Gzip压缩
-    gzip on;
-    gzip_types text/plain text/css application/json application/javascript text/xml application/xml application/xml+rss text/javascript;
-    gzip_min_length 1000;
+    add_header X-Frame-Options "DENY" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
 
-    # 缓存静态资源
-    location ~* \.(js|css|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf|eot)$ {
-        expires 1y;
-        add_header Cache-Control "public, immutable";
+    location ^~ /api/ {
+        proxy_pass http://backend:8000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
     }
 
-    # SPA路由
+    location ~* \.(js|css|png|jpg|jpeg|gif|ico|svg|woff|woff2)$ {
+        expires 7d;
+        add_header Cache-Control "public, immutable";
+        add_header X-Frame-Options "DENY" always;
+        add_header X-Content-Type-Options "nosniff" always;
+    }
+
     location / {
         try_files $uri $uri/ /index.html;
     }
-
-    # 安全头
-    add_header X-Frame-Options "DENY";
-    add_header X-Content-Type-Options "nosniff";
-    add_header X-XSS-Protection "1; mode=block";
 }
 ```
 
@@ -301,11 +277,12 @@ sudo nginx -t
 sudo systemctl reload nginx
 ```
 
-#### 步骤3：上传代码
+#### 步骤3：上传构建产物
 
 ```bash
-# 在本地
-rsync -avz ~/AI中心/05-项目空间/xingyu-h5/h5/ user@your-server.com:/var/www/xingyu-h5/h5/
+# 在本地先构建（terser 静态压缩 → dist/）
+npm run build
+rsync -avz dist/ user@your-server.com:/var/www/xingyu-h5/dist/
 ```
 
 #### 步骤4：配置SSL（Let's Encrypt）
@@ -355,7 +332,7 @@ sudo certbot renew --dry-run
 
 前端为纯静态页面，无构建期环境变量注入：
 
-- API 地址：同源相对路径 `/api/...`（开发时由 vite dev / 反向代理转发；生产由 nginx 反代 `backend:8000`）
+- API 地址：前端写死同源相对路径 `/api/v1/...`（生产由 nginx 反代 `backend:8000`；本地联调可用 `npx vite` 开发服务器，其 proxy 会自动把 `/api` 转发到 `localhost:8000`）
 - 统计 ID：直接写在页面 script 中（参见根目录 `.env.example` 的 GA_ID / BAIDU_ANALYTICS_ID 说明）
 
 ### 后端环境变量

@@ -70,9 +70,10 @@ Xingyu.Prayer = (function () {
     // 开始祈福
     function startPrayer() {
         const questionInputEl = document.getElementById('prayer-question');
-        const question = (window.Xingyu && window.Xingyu.Security && window.Xingyu.Security.sanitizeUserInput)
-            ? window.Xingyu.Security.sanitizeUserInput(questionInputEl.value)
-            : questionInputEl.value.replace(/[<>`]/g, '').trim();
+        const question =
+            window.Xingyu && window.Xingyu.Security && window.Xingyu.Security.sanitizeUserInput
+                ? window.Xingyu.Security.sanitizeUserInput(questionInputEl.value)
+                : questionInputEl.value.replace(/[<>`]/g, '').trim();
         questionInputEl.value = question;
 
         // 切换到动画区域
@@ -172,16 +173,20 @@ Xingyu.Prayer = (function () {
         try {
             if (window.Xingyu && window.Xingyu.History) {
                 const typeInfo = PRAYER_TYPES[currentPrayerType];
-                window.Xingyu.History.saveHistory('PRAYER', {
-                    type: currentPrayerType,
-                    lotNumber: lotResult.number,
-                    question: question,
-                    result: lotResult.result
-                }, `${typeInfo.name} | 第${chineseNumber(lotResult.number)}签`);
+                window.Xingyu.History.saveHistory(
+                    'PRAYER',
+                    {
+                        type: currentPrayerType,
+                        lotNumber: lotResult.number,
+                        question: question,
+                        result: lotResult.result
+                    },
+                    `${typeInfo.name} | 第${chineseNumber(lotResult.number)}签`
+                );
             }
         } catch (e) {
-        // 忽略非关键异常，不影响主流程
-}
+            // 忽略非关键异常，不影响主流程
+        }
     }
 
     // 保存祈福记录
@@ -213,12 +218,14 @@ Xingyu.Prayer = (function () {
         const shareText = `🙏 ${typeInfo.name}\n第${lotNumber}签\n\n${lotPoem}\n\n${lotInterpretation}\n\n来自星语 - 专业命理测算平台`;
 
         if (navigator.share) {
-            navigator.share({
-                title: typeInfo.name,
-                text: shareText
-            }).catch(() => {
-                shareToClipboard(shareText);
-            });
+            navigator
+                .share({
+                    title: typeInfo.name,
+                    text: shareText
+                })
+                .catch(() => {
+                    shareToClipboard(shareText);
+                });
         } else {
             shareToClipboard(shareText);
         }
@@ -291,4 +298,3 @@ window.shareResult = Xingyu.Prayer.shareResult;
 window.resetPrayer = Xingyu.Prayer.resetPrayer;
 window.backToTypeSelection = Xingyu.Prayer.backToTypeSelection;
 window.chineseNumber = Xingyu.Prayer.chineseNumber;
-

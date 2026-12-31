@@ -15,29 +15,32 @@
 
     // 五行属性
     const BAGUA_WUXING = {
-        '乾': '金', '兑': '金',
-        '离': '火',
-        '震': '木', '巽': '木',
-        '坎': '水',
-        '艮': '土', '坤': '土'
+        乾: '金',
+        兑: '金',
+        离: '火',
+        震: '木',
+        巽: '木',
+        坎: '水',
+        艮: '土',
+        坤: '土'
     };
 
     // 五行相生
     const WUXING_SHENG = {
-        '木': '火',
-        '火': '土',
-        '土': '金',
-        '金': '水',
-        '水': '木'
+        木: '火',
+        火: '土',
+        土: '金',
+        金: '水',
+        水: '木'
     };
 
     // 五行相克
     const WUXING_KE = {
-        '木': '土',
-        '土': '水',
-        '水': '火',
-        '火': '金',
-        '金': '木'
+        木: '土',
+        土: '水',
+        水: '火',
+        火: '金',
+        金: '木'
     };
 
     // 动爻位置名称
@@ -120,13 +123,12 @@
             luck: '平（一般）',
             verdict: '⚖️ 保持观望 - 多做准备'
         };
-
     }
 
     /**
- * 时间起卦
- * @returns {object} 测算结果
- */
+     * 时间起卦
+     * @returns {object} 测算结果
+     */
     function timeDivination() {
         const now = new Date();
         const seed = now.getTime();
@@ -155,12 +157,12 @@
     }
 
     /**
- * 数字起卦
- * @param {number} upperNum - 上卦数
- * @param {number} lowerNum - 下卦数
- * @param {number} movingNum - 动异数
- * @returns {object} 测算结果
- */
+     * 数字起卦
+     * @param {number} upperNum - 上卦数
+     * @param {number} lowerNum - 下卦数
+     * @param {number} movingNum - 动异数
+     * @returns {object} 测算结果
+     */
     function numberDivination(upperNum, lowerNum, movingNum) {
         const seed = upperNum + lowerNum * 1000 + movingNum * 1000000;
         const random = seededRandom(seed);
@@ -179,21 +181,21 @@
     }
 
     /**
- * 解释测算结果（使用增强版模块）
- * @param {object} result - 测算结果
- * @returns {object} 解释结果
- */
+     * 解释测算结果（使用增强版模块）
+     * @param {object} result - 测算结果
+     * @returns {object} 解释结果
+     */
     function interpretResult(result) {
-    // 使用增强版的Xingyu.Meihua模块
+        // 使用增强版的Xingyu.Meihua模块
         return Xingyu.Meihua.interpretResult(result);
     }
 
     /**
- * 生成通俗易懂的卦意解读
- * @param {object} relation - 五行关系
- * @param {object} guaInfo - 卦象信息
- * @returns {string} 通俗解读
- */
+     * 生成通俗易懂的卦意解读
+     * @param {object} relation - 五行关系
+     * @param {object} guaInfo - 卦象信息
+     * @returns {string} 通俗解读
+     */
     function generateSimpleAdvice(relation, guaInfo) {
         const { verdict } = relation;
 
@@ -210,21 +212,24 @@
             return `当前运势不佳。${guaInfo.nature} 这不是行动的好时机，建议暂时按兵不动，多观察、多反思，等待更好的机会。`;
         }
         return `${guaInfo.nature} 保持平常心，顺势而为，好自为之。`;
-
     }
 
     /**
- * 渲染测算结果（白话版，明确指向）
- * @param {object} interpretation - 解释结果
- */
+     * 渲染测算结果（白话版，明确指向）
+     * @param {object} interpretation - 解释结果
+     */
     function renderResult(interpretation) {
-    // 更新吉凶横幅
+        // 更新吉凶横幅
         const luckBanner = document.getElementById('luck-banner');
         const luckIcon = document.getElementById('luck-icon');
         const luckResult = document.getElementById('luck-result');
 
         // 使用综合批语（白话版）
-        const comprehensive = interpretation.comprehensiveVerdict || { icon: '⚖️', text: interpretation.verdict, color: '#607D8B' };
+        const comprehensive = interpretation.comprehensiveVerdict || {
+            icon: '⚖️',
+            text: interpretation.verdict,
+            color: '#607D8B'
+        };
 
         luckIcon.textContent = comprehensive.icon;
         // 使用安全方法设置HTML来正确显示换行
@@ -305,8 +310,8 @@
     }
 
     /**
- * 开始测算（全局函数）
- */
+     * 开始测算（全局函数）
+     */
     window.startDivination = function () {
         try {
             let result;
@@ -323,9 +328,14 @@
                     return;
                 }
 
-                if (upperNum < 1 || upperNum > 999 ||
-                lowerNum < 1 || lowerNum > 999 ||
-                movingNum < 1 || movingNum > 999) {
+                if (
+                    upperNum < 1 ||
+                    upperNum > 999 ||
+                    lowerNum < 1 ||
+                    lowerNum > 999 ||
+                    movingNum < 1 ||
+                    movingNum > 999
+                ) {
                     showToast('数字范围应为1-999', 'message--warning');
                     return;
                 }
@@ -339,18 +349,22 @@
             // 保存到统一历史记录
             try {
                 if (window.Xingyu && window.Xingyu.History) {
-                    window.Xingyu.History.saveHistory('MEIHUA', {
-                        method: window.currentMethod,
-                        upperGua: window.currentResult.upperGua,
-                        lowerGua: window.currentResult.lowerGua,
-                        movingLine: window.currentResult.movingLineName,
-                        name: window.currentResult.name,
-                        luck: window.currentResult.luck
-                    }, `${window.currentResult.name} | ${window.currentResult.luck}`);
+                    window.Xingyu.History.saveHistory(
+                        'MEIHUA',
+                        {
+                            method: window.currentMethod,
+                            upperGua: window.currentResult.upperGua,
+                            lowerGua: window.currentResult.lowerGua,
+                            movingLine: window.currentResult.movingLineName,
+                            name: window.currentResult.name,
+                            luck: window.currentResult.luck
+                        },
+                        `${window.currentResult.name} | ${window.currentResult.luck}`
+                    );
                 }
             } catch (e) {
-            // 忽略非关键异常，不影响主流程
-}
+                // 忽略非关键异常，不影响主流程
+            }
         } catch (error) {
             console.error('梅花易数参考出错:', error);
             showToast('占卜过程出错：' + error.message, 'message--error');
@@ -358,8 +372,8 @@
     };
 
     /**
- * 分享结果（全局函数）
- */
+     * 分享结果（全局函数）
+     */
     window.shareResult = function () {
         if (!window.currentResult) return;
 
@@ -370,7 +384,7 @@
                 showToast('结果已复制到剪贴板', 'message--success');
             });
         } else {
-        // 降级处理
+            // 降级处理
             const textarea = document.createElement('textarea');
             textarea.value = text;
             document.body.appendChild(textarea);
@@ -382,8 +396,8 @@
     };
 
     /**
- * 重置工具（全局函数）
- */
+     * 重置工具（全局函数）
+     */
     window.resetTool = function () {
         document.getElementById('result-container').style.display = 'none';
         document.getElementById('upper-num').value = '';
@@ -395,7 +409,6 @@
 
     // 初始化
     document.addEventListener('DOMContentLoaded', () => {
-
         // 设置起卦方式按钮
         document.querySelectorAll('.method-btn').forEach(btn => {
             btn.onclick = () => {
@@ -416,7 +429,5 @@
                 }
             };
         });
-
     });
-
 })();

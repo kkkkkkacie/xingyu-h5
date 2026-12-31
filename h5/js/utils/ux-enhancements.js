@@ -240,10 +240,18 @@ function hideToast(toastId) {
 }
 
 // 便捷方法
-function toastSuccess(message, duration) { return showToast(message, 'message--success', duration); }
-function toastWarning(message, duration) { return showToast(message, 'message--warning', duration); }
-function toastError(message, duration) { return showToast(message, 'message--error', duration); }
-function toastInfo(message, duration) { return showToast(message, 'message--info', duration); }
+function toastSuccess(message, duration) {
+    return showToast(message, 'message--success', duration);
+}
+function toastWarning(message, duration) {
+    return showToast(message, 'message--warning', duration);
+}
+function toastError(message, duration) {
+    return showToast(message, 'message--error', duration);
+}
+function toastInfo(message, duration) {
+    return showToast(message, 'message--info', duration);
+}
 
 // ========== 骨架屏 ==========
 
@@ -295,7 +303,7 @@ function generateSkeletonHTML(template, count) {
                 <div class="skeleton-tool-btn"></div>
             </div>
         `,
-        custom: (count) => `
+        custom: count => `
             <div class="skeleton-custom" style="width: 100%; height: 200px; background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite;"></div>
         `
     };
@@ -369,7 +377,7 @@ function smoothScrollTo(target, options = {}) {
  * @returns {Promise<boolean>} 用户选择
  */
 function confirmDialog(message, title = '确认') {
-    return new Promise((resolve) => {
+    return new Promise(resolve => {
         const dialogId = 'dialog-' + Date.now();
         const dialogHTML = `
             <div id="${dialogId}" class="dialog-overlay">

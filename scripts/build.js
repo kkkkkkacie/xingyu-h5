@@ -43,7 +43,7 @@ function collectFiles(dir, ext) {
   return results;
 }
 
-function buildWithTerser() {
+async function buildWithTerser() {
   log.info('使用 terser + clean-css 进行纯静态构建...');
 
   // 检查依赖
@@ -65,7 +65,7 @@ function buildWithTerser() {
   // 复制 h5 目录结构
   log.info('复制源文件...');
   copyDirSync(H5_DIR, DIST_DIR, {
-    skip: ['tests', 'docs', 'scripts', 'build-standalone.sh'],
+    skip: ['tests', 'docs', 'scripts'],
   });
 
   let totalOriginal = 0;
@@ -80,14 +80,15 @@ function buildWithTerser() {
     try {
       const code = fs.readFileSync(file, 'utf8');
       const originalSize = Buffer.byteLength(code);
-      const result = Terser.minify(code, {
+      // Terser 5 的 minify 返回 Promise，必须 await（失败会 reject）
+      const result = await Terser.minify(code, {
         compress: { drop_console: true },
         mangle: true,
         ecma: 2015,
       });
 
-      if (result.error) {
-        log.warn(`跳过: ${path.relative(DIST_DIR, file)} (${result.error.message})`);
+      if (!result.code) {
+        log.warn(`跳过: ${path.relative(DIST_DIR, file)} (无压缩输出)`);
         continue;
       }
 
@@ -165,4 +166,7 @@ log.info('星语H5 - 开始构建...');
 
 // 本项目为非模块（普通 <script>）架构，Vite 只能处理 type="module" 脚本，
 // 走 Vite 会产出缺少 js/ 的坏产物。固定使用 terser + clean-css 静态构建。
-buildWithTerser();
+buildWithTerser().catch((e) => {
+  log.error(`构建失败: ${e.message}`);
+  process.exit(1);
+});

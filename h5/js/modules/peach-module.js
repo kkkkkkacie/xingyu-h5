@@ -88,7 +88,8 @@ Xingyu.Peach = (function () {
         document.getElementById('result-score').textContent = peachFortune.score + '分';
         document.getElementById('poem-text').textContent = peachFortune.poem;
         document.getElementById('detail-direction').textContent = peachFortune.direction.name;
-        document.getElementById('detail-color').textContent = `${peachFortune.color.name}（${peachFortune.color.meaning}）`;
+        document.getElementById('detail-color').textContent =
+            `${peachFortune.color.name}（${peachFortune.color.meaning}）`;
         document.getElementById('detail-zodiac').textContent = peachFortune.zodiac;
         document.getElementById('detail-chinese-zodiac').textContent = peachFortune.chineseZodiac;
 
@@ -102,16 +103,20 @@ Xingyu.Peach = (function () {
         // 保存到统一历史记录
         try {
             if (window.Xingyu && window.Xingyu.History) {
-                window.Xingyu.History.saveHistory('PEACH', {
-                    gender: currentGender,
-                    birthDate: birthDate,
-                    score: peachFortune.score,
-                    level: peachFortune.level.name
-                }, `${peachFortune.level.name} | ${peachFortune.score}分`);
+                window.Xingyu.History.saveHistory(
+                    'PEACH',
+                    {
+                        gender: currentGender,
+                        birthDate: birthDate,
+                        score: peachFortune.score,
+                        level: peachFortune.level.name
+                    },
+                    `${peachFortune.level.name} | ${peachFortune.score}分`
+                );
             }
         } catch (e) {
-        // 忽略非关键异常，不影响主流程
-}
+            // 忽略非关键异常，不影响主流程
+        }
     }
 
     // 格式化建议内容
@@ -121,16 +126,20 @@ Xingyu.Peach = (function () {
         // 将建议按段落分割并格式化
         let formatted = advice
             // 先处理方位提示（🧭）
-            .replace(/🧭 桃花方位提示：([^🧭\n]+)/gu, '<div class="advice-direction"><strong>🧭 桃花方位提示</strong><br>$1</div>')
+            .replace(
+                /🧭 桃花方位提示：([^🧭\n]+)/gu,
+                '<div class="advice-direction"><strong>🧭 桃花方位提示</strong><br>$1</div>'
+            )
             // 处理五行提示（💚/❤️/💛/🤍/💙）
-            .replace(/(💚|❤️|💛|🤍|💙) 桃花五行属([^，。]+)，([^。]+)/gu, '<div class="advice-wuxing"><strong>$1 桃花五行$2</strong><br>$3</div>')
+            .replace(
+                /(💚|❤️|💛|🤍|💙) 桃花五行属([^，。]+)，([^。]+)/gu,
+                '<div class="advice-wuxing"><strong>$1 桃花五行$2</strong><br>$3</div>'
+            )
             // 将双换行转换为段落分隔
             .replace(/\n\n/g, '</p><p>')
             // 将单换行转换为br
-            .replace(/\n/g, '<br>')
-            // 包裹在段落标签中
-            ;
-
+            .replace(/\n/g, '<br>');
+        // 包裹在段落标签中
         // 如果没有段落标签，包裹整个内容
         if (!formatted.startsWith('<')) {
             formatted = '<p>' + formatted + '</p>';
@@ -161,7 +170,8 @@ Xingyu.Peach = (function () {
 
     // 分享结果
     function shareResult() {
-        const shareText = '🌸 桃花运势测算\n\n' +
+        const shareText =
+            '🌸 桃花运势测算\n\n' +
             `评分：${peachFortune.score}分\n` +
             `${peachFortune.level.icon} ${peachFortune.level.name}\n\n` +
             `🧭 桃花方位：${peachFortune.direction.name}\n` +
@@ -171,12 +181,14 @@ Xingyu.Peach = (function () {
             '来自星语 - 专业命理测算平台';
 
         if (navigator.share) {
-            navigator.share({
-                title: '桃花运势',
-                text: shareText
-            }).catch(() => {
-                shareToClipboard(shareText);
-            });
+            navigator
+                .share({
+                    title: '桃花运势',
+                    text: shareText
+                })
+                .catch(() => {
+                    shareToClipboard(shareText);
+                });
         } else {
             shareToClipboard(shareText);
         }
@@ -217,4 +229,3 @@ Xingyu.Peach = (function () {
 window.checkFortune = Xingyu.Peach.checkFortune;
 window.shareResult = Xingyu.Peach.shareResult;
 window.resetFortune = Xingyu.Peach.resetFortune;
-

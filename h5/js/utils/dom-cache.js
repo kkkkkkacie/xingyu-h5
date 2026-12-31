@@ -60,7 +60,6 @@
             // 缓存过期，清除
             cache.delete(selector);
             cacheTimestamps.delete(selector);
-
         }
 
         // 查询元素
@@ -294,5 +293,4 @@
             purge();
         }, 60000);
     }
-
 })();

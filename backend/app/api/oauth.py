@@ -60,7 +60,7 @@ async def get_wechat_authorize_url(
     """获取微信授权URL"""
     # 生成或使用传入的 state，并登记到缓存供登录回调校验（防登录 CSRF，5 分钟一次性）
     actual_state = state or secrets.token_urlsafe(16)
-    cache.set(f"oauth:state:{actual_state}", "1", ttl=300)
+    cache.set(f"oauth:state:{actual_state}", "1", ttl=600)
 
     url = wechat_oauth.get_authorize_url(
         redirect_uri=redirect_uri,
@@ -81,7 +81,7 @@ async def get_wechat_qrconnect_url(
 ):
     """获取微信扫码登录URL"""
     actual_state = state or secrets.token_urlsafe(16)
-    cache.set(f"oauth:state:{actual_state}", "1", ttl=300)
+    cache.set(f"oauth:state:{actual_state}", "1", ttl=600)
 
     url = wechat_oauth.get_qrconnect_url(
         redirect_uri=redirect_uri,

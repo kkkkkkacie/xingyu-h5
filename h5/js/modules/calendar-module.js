@@ -68,12 +68,28 @@ Xingyu.Calendar = (function () {
             // 宜忌
             const yiList = document.getElementById('yi-list');
             if (result.yiji?.yi) {
-                setSafeHTML(yiList, result.yiji.yi.map(item => `<span class="yiji-item">${window.Xingyu && window.Xingyu.Security ? window.Xingyu.Security.sanitizeHTML(item) : item}</span>`).join(''));
+                setSafeHTML(
+                    yiList,
+                    result.yiji.yi
+                        .map(
+                            item =>
+                                `<span class="yiji-item">${window.Xingyu && window.Xingyu.Security ? window.Xingyu.Security.sanitizeHTML(item) : item}</span>`
+                        )
+                        .join('')
+                );
             }
 
             const jiList = document.getElementById('ji-list');
             if (result.yiji?.ji) {
-                setSafeHTML(jiList, result.yiji.ji.map(item => `<span class="yiji-item">${window.Xingyu && window.Xingyu.Security ? window.Xingyu.Security.sanitizeHTML(item) : item}</span>`).join(''));
+                setSafeHTML(
+                    jiList,
+                    result.yiji.ji
+                        .map(
+                            item =>
+                                `<span class="yiji-item">${window.Xingyu && window.Xingyu.Security ? window.Xingyu.Security.sanitizeHTML(item) : item}</span>`
+                        )
+                        .join('')
+                );
             }
 
             // 冲煞
@@ -81,19 +97,22 @@ Xingyu.Calendar = (function () {
                 `${result.chongsha?.chong || ''} ${result.chongsha?.sha || ''}`;
 
             // 五行
-            document.getElementById('wuxing').textContent = result.ganzhi?.day ?
-                `${GAN_WUXING[result.ganzhi.day[0]] || ''}${ZHI_WUXING[result.ganzhi.day[1]] || ''}` : '';
+            document.getElementById('wuxing').textContent = result.ganzhi?.day
+                ? `${GAN_WUXING[result.ganzhi.day[0]] || ''}${ZHI_WUXING[result.ganzhi.day[1]] || ''}`
+                : '';
 
             // 二十八星宿
             const starFortune = result.star?.fortune === '吉' ? '吉' : result.star?.fortune === '凶' ? '凶' : '平';
-            document.getElementById('star-message--info').textContent =
-                `${result.star?.name || ''}${starFortune}`;
+            document.getElementById('star-message--info').textContent = `${result.star?.name || ''}${starFortune}`;
 
             // 财神方位
-            setSafeHTML(document.getElementById('wealth-direction'), `
+            setSafeHTML(
+                document.getElementById('wealth-direction'),
+                `
                 <div class="direction-icon">🧭</div>
                 <div class="direction-text">${result.wealth?.direction || '未知'}</div>
-            `);
+            `
+            );
 
             // 增强版内容
             if (result.detailedAdvice) {
@@ -110,11 +129,11 @@ Xingyu.Calendar = (function () {
                     fortuneScore.textContent = `综合评分: ${advice.fortuneScore}分`;
 
                     const fortuneConfig = {
-                        '大吉': { icon: '🌟', bg: 'rgba(76, 175, 80, 0.15)', border: '#4CAF50', color: '#4CAF50' },
-                        '吉': { icon: '✨', bg: 'rgba(139, 195, 74, 0.15)', border: '#8BC34A', color: '#8BC34A' },
-                        '中平': { icon: '⚪', bg: 'rgba(255, 193, 7, 0.15)', border: '#FFC107', color: '#FFC107' },
-                        '凶': { icon: '⚠️', bg: 'rgba(255, 152, 0, 0.15)', border: '#FF9800', color: '#FF9800' },
-                        '大凶': { icon: '❌', bg: 'rgba(244, 67, 54, 0.15)', border: '#F44336', color: '#F44336' }
+                        大吉: { icon: '🌟', bg: 'rgba(76, 175, 80, 0.15)', border: '#4CAF50', color: '#4CAF50' },
+                        吉: { icon: '✨', bg: 'rgba(139, 195, 74, 0.15)', border: '#8BC34A', color: '#8BC34A' },
+                        中平: { icon: '⚪', bg: 'rgba(255, 193, 7, 0.15)', border: '#FFC107', color: '#FFC107' },
+                        凶: { icon: '⚠️', bg: 'rgba(255, 152, 0, 0.15)', border: '#FF9800', color: '#FF9800' },
+                        大凶: { icon: '❌', bg: 'rgba(244, 67, 54, 0.15)', border: '#F44336', color: '#F44336' }
                     };
 
                     const config = fortuneConfig[advice.fortuneLevel] || fortuneConfig['中平'];
@@ -129,7 +148,9 @@ Xingyu.Calendar = (function () {
                 const interpretationContent = document.getElementById('interpretation-content');
                 if (interpretationSection && interpretationContent && advice.interpretation) {
                     interpretationSection.style.display = 'block';
-                    setSafeHTML(interpretationContent, `
+                    setSafeHTML(
+                        interpretationContent,
+                        `
                         <div class="interpretation-item overall">
                             <div class="interpretation-label">综合运势</div>
                             <div class="interpretation-text">${advice.interpretation.overall}</div>
@@ -152,7 +173,8 @@ Xingyu.Calendar = (function () {
                                 <div class="interpretation-text">${advice.interpretation.health}</div>
                             </div>
                         </div>
-                    `);
+                    `
+                    );
                 }
 
                 // 行动建议
@@ -160,9 +182,7 @@ Xingyu.Calendar = (function () {
                 const actionsList = document.getElementById('calendar-actions-list');
                 if (actionsSection && actionsList && advice.actions && advice.actions.length > 0) {
                     actionsSection.style.display = 'block';
-                    setSafeHTML(actionsList, advice.actions.map(action =>
-                        `<li>${action}</li>`
-                    ).join(''));
+                    setSafeHTML(actionsList, advice.actions.map(action => `<li>${action}</li>`).join(''));
                 }
 
                 // 幸运指南
@@ -180,9 +200,7 @@ Xingyu.Calendar = (function () {
                 const cautionsList = document.getElementById('cautions-list');
                 if (cautionsSection && cautionsList && advice.cautions && advice.cautions.length > 0) {
                     cautionsSection.style.display = 'block';
-                    setSafeHTML(cautionsList, advice.cautions.map(caution =>
-                        `<li>${caution}</li>`
-                    ).join(''));
+                    setSafeHTML(cautionsList, advice.cautions.map(caution => `<li>${caution}</li>`).join(''));
                 }
             }
 
@@ -242,12 +260,14 @@ Xingyu.Calendar = (function () {
         text += '\n🙏 来自星语 - 专业命理测算平台';
 
         if (navigator.share) {
-            navigator.share({
-                title: `黄历查询 - ${currentResult.date.dateString}`,
-                text: text
-            }).catch(() => {
-                shareToClipboard(text);
-            });
+            navigator
+                .share({
+                    title: `黄历查询 - ${currentResult.date.dateString}`,
+                    text: text
+                })
+                .catch(() => {
+                    shareToClipboard(text);
+                });
         } else {
             shareToClipboard(text);
         }
@@ -292,4 +312,3 @@ window.doQueryCalendar = Xingyu.Calendar.doQueryCalendar;
 window.setToday = Xingyu.Calendar.setToday;
 window.shareResult = Xingyu.Calendar.shareResult;
 window.resetTool = Xingyu.Calendar.resetTool;
-

@@ -29,23 +29,23 @@
     // ==================== 数据注册表 ====================
 
     const dataRegistry = {
-        'tarot': {
+        tarot: {
             key: 'tarot-data',
             size: 200000, // 200KB
             chunked: true,
             chunks: 4
         },
-        'meihua': {
+        meihua: {
             key: 'meihua-data',
             size: 180000,
             chunked: false
         },
-        'stardice': {
+        stardice: {
             key: 'stardice-data',
             size: 160000,
             chunked: false
         },
-        'ziwei': {
+        ziwei: {
             key: 'ziwei-data',
             size: 130000,
             chunked: false
@@ -100,18 +100,17 @@
         // 使用动态加载器加载
         if (window.Xingyu && window.Xingyu.DynamicLoader) {
             const moduleName = dataKey.replace('-data', '-data');
-            return window.Xingyu.DynamicLoader.load(moduleName)
-                .then(() => {
-                    if (window[dataKey]) {
-                        const data = window[dataKey];
-                        if (useCache) {
-                            saveToStorage(dataKey, data);
-                            memoryCache.set(dataKey, data);
-                        }
-                        return data;
+            return window.Xingyu.DynamicLoader.load(moduleName).then(() => {
+                if (window[dataKey]) {
+                    const data = window[dataKey];
+                    if (useCache) {
+                        saveToStorage(dataKey, data);
+                        memoryCache.set(dataKey, data);
                     }
-                    throw new Error(`数据未找到: ${dataKey}`);
-                });
+                    return data;
+                }
+                throw new Error(`数据未找到: ${dataKey}`);
+            });
         }
 
         return Promise.reject(new Error(`无法加载数据: ${dataKey}`));
@@ -217,8 +216,7 @@
      * @returns {boolean} 是否已缓存
      */
     function isCached(dataKey) {
-        return memoryCache.has(dataKey) ||
-               localStorage.getItem(CONFIG.storagePrefix + dataKey) !== null;
+        return memoryCache.has(dataKey) || localStorage.getItem(CONFIG.storagePrefix + dataKey) !== null;
     }
 
     // ==================== 内部方法 ====================
@@ -354,11 +352,11 @@
      */
     function smartPreload(page) {
         const preloadMap = {
-            'tarot': ['tarot'],
-            'meihua': ['meihua'],
-            'ziwei': ['ziwei'],
-            'stardice': ['stardice'],
-            'index': [] // 首页不预加载大数据
+            tarot: ['tarot'],
+            meihua: ['meihua'],
+            ziwei: ['ziwei'],
+            stardice: ['stardice'],
+            index: [] // 首页不预加载大数据
         };
 
         const dataKeys = preloadMap[page] || [];
@@ -404,5 +402,4 @@
     if (typeof module !== 'undefined' && module.exports) {
         module.exports = DataOptimizer;
     }
-
 })();

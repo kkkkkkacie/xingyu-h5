@@ -53,7 +53,8 @@ class ProfileUpdate(BaseModel):
     nickname: Optional[str] = Field(None, min_length=1, max_length=50)
     avatar_url: Optional[str] = Field(None, max_length=500)
     bio: Optional[str] = Field(None, max_length=500)
-    gender: Optional[str] = Field(None, pattern="^(male|female|unknown)$")
+    # 兼容中文与英文取值（User 模型约定为 男/女/保密）
+    gender: Optional[str] = Field(None, pattern="^(男|女|保密|male|female|unknown)$")
     birthday: Optional[str] = Field(None, pattern=r"^\d{4}-\d{2}-\d{2}$")
 
 

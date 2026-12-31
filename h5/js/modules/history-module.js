@@ -159,13 +159,16 @@ Xingyu.History = (function () {
         const history = getHistory(type);
 
         if (history.length === 0) {
-            setSafeHTML(container, `
+            setSafeHTML(
+                container,
+                `
                 <div class="history-empty">
                     <div style="font-size: 3rem; margin-bottom: 1rem;">📭</div>
                     <p>暂无历史记录</p>
                     <p style="font-size: 0.85rem; margin-top: 0.5rem;">完成测算后，记录会自动保存在这里</p>
                 </div>
-            `);
+            `
+            );
             return;
         }
 
@@ -404,4 +407,3 @@ Xingyu.History = (function () {
         clearHistoryUI
     });
 })();
-

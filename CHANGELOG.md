@@ -37,7 +37,7 @@
 
 #### 前端
 - **XSS 修复**：塔罗/抛硬币/祈福模块的用户提问在输入边界清理（`sanitizeUserInput`）+ 历史重放处 `escapeHTML` 转义（原可注入并通过 localStorage 持久化重放）
-- **sw.js**：非 GET 请求直接跳过；`/api/` 响应不再落盘缓存；运行时缓存加 120 条 FIFO 上限；版本号升至 v2.3.1
+- **sw.js**：非 GET 请求直接跳过；`/api/` 响应不再落盘缓存；运行时缓存加 120 条 FIFO 上限；版本号升至 v2.3.1（二轮后为 v2.3.2）
 - **登录/清空记录清理隐私数据**：profile 页登出时清除生辰历史（fortuneHistory/astroHistory/stardiceHistory/coinHistory/errorLog）并删除 SW 运行时缓存
 - **支付跳转**：vip.html 仅允许 https 协议
 - **移除 ziwei.html 违反 CSP 的 unpkg 备用 CDN**（未锁版本死代码）
@@ -85,6 +85,29 @@
 - 移除并存的构建脚本：`scripts/build.sh`、`h5/build-standalone.sh`、`.babelrc.js`（统一为 `npm run build` terser 静态构建）
 - README / ARCHITECTURE / DEPLOYMENT 同步：目录结构、覆盖率口径、构建方式、CORS 建议、CI/CD 说明、版本号
 - 文档：`backend/env` → `backend/.env`（compose env_file 一致）
+
+### 第三轮：二轮复核修复（fresh-eyes review）
+
+- 🐛 **build.js Terser 5 Promise 误用**：`Terser.minify` 返回 Promise 被同步读取，导致 JS 压缩全部静默跳过（此前"总压缩 30%"全部来自 CSS）。改为 `async/await` 后 JS 真正压缩，失败即非零退出
+- 🐛 **CI build job 校验文件名过期**：`dist/assets/vendor/lunar.js` → `lunar.min.js`
+- 🐛 **隐私清理键名不匹配**：coin/prayer/peach 经 ui-helpers 存取产生双前缀键（`xingyu:xingyu:coinHistory` 等），补充进 profile.js 的 PRIVACY_STORAGE_KEYS（原清理对这三个模块无效）
+- **nginx**：静态资源 location 内 `add_header` 会屏蔽 server 级安全头 → 在 location 内重复声明
+- **docker-compose 生产建表**：Dockerfile CMD 先 `alembic upgrade head` 再启动 uvicorn（原生产环境空库直接启动）
+- **CI Node 升至 20**（vite 8 要求 ≥20.19），package.json engines 同步；版本号统一 2.3.1
+- **提问输入框补 `maxlength="200"`**（与 sanitizeUserInput 上限一致）
+- **sw.js**：预缓存补 `lunar.min.js`；注释更正（DOMPurify 14 页）
+- **ui-helpers.escapeHtml**：null/undefined 返回空串（恢复旧行为）
+- **文档**：DEPLOYMENT 的 vercel.json / netlify / nginx 示例与现状对齐，补 Docker Compose 部署章节；PROJECT_STATUS 工具数与版本更新
+- 清理遗留 `h5/scripts/build-production.sh`（硬编码本机绝对路径）；全量 prettier 格式化使 CI format job 转绿
+
+### 第四轮：后端复核修复（fresh-eyes review）
+
+- 🐛 **AI 配额白扣回归修复**：配额预留移到命盘 404/当天已生成检查**之后**（反复传不存在 ID 不再消耗免费次数）；`/ai/stats` 的 remaining 与配额接口同口径（取 DB 计数与 Redis 原子计数较大者）
+- 🐛 **支付并发幂等**：回调与主动查单统一改为条件 UPDATE 原子抢占（`UPDATE ... WHERE status='PENDING'`），并发回调/轮询只有一方能发货；修复 `activate_vip` 内部 commit 导致的"订单 PAID 但 COMPLETED 未闭环"状态机缺口（现发货在同一事务提交）
+- **已取消订单收到成功回调**：不再只打日志——订单 remark 追加"[对账] 待人工核对退款"标记（资损/客诉闭环缺口）
+- **限流规则判定**改为规则对象身份比较（不再依赖与全局配置值的巧合相等）；校验中间件 400 响应补 `detail` 字段兼容前端读取；OAuth state TTL 300s→600s（覆盖扫码耗时）
+- **回退头像上传的 Content-Length 前置判断**：multipart 整包含 boundary 会误伤贴上限文件，且框架已缓冲请求体、前置判断无实际收益
+- 已知遗留（记录在案，建议后续单独处理）：alembic 枚举标签漂移（模型存枚举名 vs v2_3_0 手写小写标签，PostgreSQL 下需对齐迁移）；OAuth state 未绑定浏览器会话（完整防登录 CSRF 需前端配合改造）；`share._load_avatar` 当前无调用方（死代码，SSRF 加固已就位）
 
 ---
 

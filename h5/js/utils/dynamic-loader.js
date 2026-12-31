@@ -142,7 +142,7 @@
             size: 60,
             priority: 'low'
         },
-        'analytics': {
+        analytics: {
             url: 'utils/analytics.js',
             size: 55,
             priority: 'low'
@@ -184,9 +184,7 @@
 
         // 支持批量加载
         if (Array.isArray(moduleName)) {
-            return Promise.all(
-                moduleName.map(name => load(name, opts))
-            );
+            return Promise.all(moduleName.map(name => load(name, opts)));
         }
 
         // 检查是否已加载
@@ -310,8 +308,7 @@
      * @returns {Object} 统计信息
      */
     function getStats() {
-        const totalSize = Object.values(moduleRegistry)
-            .reduce((sum, info) => sum + info.size, 0);
+        const totalSize = Object.values(moduleRegistry).reduce((sum, info) => sum + info.size, 0);
 
         const loadedSize = Array.from(loadedModules.keys())
             .map(name => moduleRegistry[name]?.size || 0)
@@ -325,7 +322,7 @@
             totalSize, // KB
             loadedSize, // KB
             savings: totalSize - loadedSize, // KB
-            savingsPercent: ((totalSize - loadedSize) / totalSize * 100).toFixed(1)
+            savingsPercent: (((totalSize - loadedSize) / totalSize) * 100).toFixed(1)
         };
     }
 
@@ -390,16 +387,16 @@
     function smartPreload(toolName) {
         // 根据工具预加载相关模块
         const preloadMap = {
-            'tarot': ['tarot-minor-arcana'],
-            'meihua': ['meihua-data'],
-            'ziwei': ['ziwei-data'],
-            'stardice': ['stardice-data'],
-            'bazi': [],
-            'astro': ['astro-chart-data', 'astro-chart-calc'],
-            'fortune': ['peach-data', 'prayer-data'],
-            'coin': ['coin-data'],
-            'draw': ['draw-data'],
-            'calendar': ['calendar-data']
+            tarot: ['tarot-minor-arcana'],
+            meihua: ['meihua-data'],
+            ziwei: ['ziwei-data'],
+            stardice: ['stardice-data'],
+            bazi: [],
+            astro: ['astro-chart-data', 'astro-chart-calc'],
+            fortune: ['peach-data', 'prayer-data'],
+            coin: ['coin-data'],
+            draw: ['draw-data'],
+            calendar: ['calendar-data']
         };
 
         const modules = preloadMap[toolName] || [];
@@ -439,12 +436,16 @@
         document.addEventListener('DOMContentLoaded', () => {
             const toolLinks = document.querySelectorAll('[data-tool]');
             toolLinks.forEach(link => {
-                link.addEventListener('mouseenter', () => {
-                    const toolName = link.getAttribute('data-tool');
-                    if (toolName) {
-                        smartPreload(toolName);
-                    }
-                }, { once: true });
+                link.addEventListener(
+                    'mouseenter',
+                    () => {
+                        const toolName = link.getAttribute('data-tool');
+                        if (toolName) {
+                            smartPreload(toolName);
+                        }
+                    },
+                    { once: true }
+                );
             });
         });
     }
@@ -453,5 +454,4 @@
     if (typeof module !== 'undefined' && module.exports) {
         module.exports = DynamicLoader;
     }
-
 })();

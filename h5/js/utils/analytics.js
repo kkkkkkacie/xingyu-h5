@@ -15,26 +15,46 @@
 const ANALYTICS_CONFIG = {
     // Google Analytics 4 配置
     ga4: {
-        enabled: !!(window.Xingyu && window.Xingyu.Config && window.Xingyu.Config.analytics && window.Xingyu.Config.analytics.gaId),
-        measurementId: (window.Xingyu && window.Xingyu.Config && window.Xingyu.Config.analytics && window.Xingyu.Config.analytics.gaId) || null,
+        enabled: !!(
+            window.Xingyu &&
+            window.Xingyu.Config &&
+            window.Xingyu.Config.analytics &&
+            window.Xingyu.Config.analytics.gaId
+        ),
+        measurementId:
+            (window.Xingyu &&
+                window.Xingyu.Config &&
+                window.Xingyu.Config.analytics &&
+                window.Xingyu.Config.analytics.gaId) ||
+            null,
         debug: false
     },
 
     // 百度统计配置
     baidu: {
-        enabled: !!(window.Xingyu && window.Xingyu.Config && window.Xingyu.Config.analytics && window.Xingyu.Config.analytics.baiduId),
-        siteId: (window.Xingyu && window.Xingyu.Config && window.Xingyu.Config.analytics && window.Xingyu.Config.analytics.baiduId) || null,
+        enabled: !!(
+            window.Xingyu &&
+            window.Xingyu.Config &&
+            window.Xingyu.Config.analytics &&
+            window.Xingyu.Config.analytics.baiduId
+        ),
+        siteId:
+            (window.Xingyu &&
+                window.Xingyu.Config &&
+                window.Xingyu.Config.analytics &&
+                window.Xingyu.Config.analytics.baiduId) ||
+            null,
         debug: false
     },
 
     // 通用配置
     options: {
-        trackPageView: true,      // 自动追踪页面浏览
-        trackClick: true,         // 追踪点击事件
-        trackError: true,         // 追踪错误
-        trackPerformance: true,   // 追踪性能指标
-        sendInterval: 1000,       // 批量发送间隔（毫秒）
-        respectDNT: true          // 尊重 Do Not Track 设置
+        trackPageView: true, // 自动追踪页面浏览
+        trackClick: true, // 追踪点击事件
+        trackError: true, // 追踪错误
+        trackPerformance: true, // 追踪性能指标
+        sendInterval: 1000, // 批量发送间隔（毫秒）
+        respectDNT: true // 尊重 Do Not Track 设置
     }
 };
 
@@ -127,7 +147,7 @@ function loadGA4() {
     gtag('js', new Date());
     gtag('config', measurementId, {
         debug_mode: ANALYTICS_CONFIG.ga4.debug,
-        send_page_view: false  // 手动发送页面浏览
+        send_page_view: false // 手动发送页面浏览
     });
 
     // 动态加载 GA4 脚本
@@ -203,13 +223,7 @@ function sendBaiduEvent(data) {
     if (data.type === 'page_view') {
         window._hmt.push(['_trackPageview', data.path]);
     } else if (data.type === 'event') {
-        window._hmt.push([
-            '_trackEvent',
-            data.category,
-            data.action,
-            data.label,
-            data.value || 1
-        ]);
+        window._hmt.push(['_trackEvent', data.category, data.action, data.label, data.value || 1]);
     }
 
     debugLog('Baidu', 'Event sent:', data.type, data);
@@ -262,7 +276,7 @@ function trackEvent(category, action, label, value) {
 function trackError(message, context) {
     if (!shouldTrack() || !ANALYTICS_CONFIG.options.trackError) return;
 
-    const errorMsg = (message instanceof Error) ? message.message : String(message);
+    const errorMsg = message instanceof Error ? message.message : String(message);
 
     trackEvent('Error', errorMsg, context || 'Unknown', 0);
 
@@ -313,9 +327,14 @@ function trackPerformance() {
     // 使用 PerformanceObserver 追踪 Core Web Vitals
     if ('PerformanceObserver' in window) {
         try {
-            const observer = new PerformanceObserver((list) => {
+            const observer = new PerformanceObserver(list => {
                 for (const entry of list.getEntries()) {
-                    trackEvent('Performance', entry.entryType, window.location.pathname, Math.round(entry.value || entry.duration || 0));
+                    trackEvent(
+                        'Performance',
+                        entry.entryType,
+                        window.location.pathname,
+                        Math.round(entry.value || entry.duration || 0)
+                    );
                 }
             });
 
@@ -391,7 +410,7 @@ function initAnalytics(config = {}) {
 
     // 追踪点击事件
     if (ANALYTICS_CONFIG.options.trackClick) {
-        document.addEventListener('click', (e) => {
+        document.addEventListener('click', e => {
             const target = e.target;
             const toolName = target.closest('[data-tool]')?.dataset.tool;
             if (toolName) {
@@ -407,11 +426,11 @@ function initAnalytics(config = {}) {
 
     // 全局错误捕获
     if (ANALYTICS_CONFIG.options.trackError) {
-        window.addEventListener('error', (e) => {
+        window.addEventListener('error', e => {
             trackError(e.error || e.message, 'GlobalError');
         });
 
-        window.addEventListener('unhandledrejection', (e) => {
+        window.addEventListener('unhandledrejection', e => {
             trackError(e.reason, 'UnhandledPromise');
         });
     }

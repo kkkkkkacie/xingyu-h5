@@ -1,155 +1,165 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.xingyu.app; font-src 'self'; frame-src 'none'; object-src 'none';">
-    <title>我的 - 星语</title>
-    <link rel="stylesheet" href="css/variables.css">
-    <link rel="stylesheet" href="css/common.css">
-    <link rel="stylesheet" href="css/buttons.css">
-    <link rel="stylesheet" href="css/mobile.css">
-    <link rel="stylesheet" href="css/profile.css">
-</head>
-<body class="profile-page">
-    <!-- 顶部导航 -->
-    <header class="profile-header">
-        <a href="index.html" class="profile-header__back">←</a>
-        <h1 class="profile-header__title">我的</h1>
-        <button class="profile-header__settings" onclick="Xingyu.Theme.toggleSelector()" title="切换主题">🎨</button>
-    </header>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            http-equiv="Content-Security-Policy"
+            content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.xingyu.app; font-src 'self'; frame-src 'none'; object-src 'none';"
+        />
+        <title>我的 - 星语</title>
+        <link rel="stylesheet" href="css/variables.css" />
+        <link rel="stylesheet" href="css/common.css" />
+        <link rel="stylesheet" href="css/buttons.css" />
+        <link rel="stylesheet" href="css/mobile.css" />
+        <link rel="stylesheet" href="css/profile.css" />
+    </head>
+    <body class="profile-page">
+        <!-- 顶部导航 -->
+        <header class="profile-header">
+            <a href="index.html" class="profile-header__back">←</a>
+            <h1 class="profile-header__title">我的</h1>
+            <button class="profile-header__settings" onclick="Xingyu.Theme.toggleSelector()" title="切换主题">🎨</button>
+        </header>
 
-    <!-- 用户卡片 -->
-    <div class="user-card" id="userCard">
-        <div class="user-avatar" id="userAvatar">👤</div>
-        <div class="user-info">
-            <div class="user-name" id="userName">星语用户</div>
-            <div class="user-vip free" id="userVip">
-                <span>🌟</span>
-                <span>普通用户</span>
-            </div>
-            <div class="user-stats">
-                <div class="user-stat">
-                    <span class="user-stat__value" id="userPoints">0</span>
-                    <span class="user-stat__label">积分</span>
+        <!-- 用户卡片 -->
+        <div class="user-card" id="userCard">
+            <div class="user-avatar" id="userAvatar">👤</div>
+            <div class="user-info">
+                <div class="user-name" id="userName">星语用户</div>
+                <div class="user-vip free" id="userVip">
+                    <span>🌟</span>
+                    <span>普通用户</span>
                 </div>
-                <div class="user-stat">
-                    <span class="user-stat__value" id="historyCount">0</span>
-                    <span class="user-stat__label">记录</span>
-                </div>
-                <div class="user-stat">
-                    <span class="user-stat__value" id="checkinDays">0</span>
-                    <span class="user-stat__label">签到</span>
+                <div class="user-stats">
+                    <div class="user-stat">
+                        <span class="user-stat__value" id="userPoints">0</span>
+                        <span class="user-stat__label">积分</span>
+                    </div>
+                    <div class="user-stat">
+                        <span class="user-stat__value" id="historyCount">0</span>
+                        <span class="user-stat__label">记录</span>
+                    </div>
+                    <div class="user-stat">
+                        <span class="user-stat__value" id="checkinDays">0</span>
+                        <span class="user-stat__label">签到</span>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
 
-    <!-- VIP横幅 -->
-    <div class="vip-banner" onclick="location.href='vip.html'" id="vipBanner" style="display: none;">
-        <div class="vip-banner__icon">👑</div>
-        <div class="vip-banner__content">
-            <div class="vip-banner__title">开通VIP会员</div>
-            <div class="vip-banner__desc">解锁全部功能，享受专属权益</div>
+        <!-- VIP横幅 -->
+        <div class="vip-banner" onclick="location.href = 'vip.html'" id="vipBanner" style="display: none">
+            <div class="vip-banner__icon">👑</div>
+            <div class="vip-banner__content">
+                <div class="vip-banner__title">开通VIP会员</div>
+                <div class="vip-banner__desc">解锁全部功能，享受专属权益</div>
+            </div>
+            <div class="vip-banner__arrow">→</div>
         </div>
-        <div class="vip-banner__arrow">→</div>
-    </div>
 
-    <!-- 命理信息 -->
-    <div class="destiny-card">
-        <div class="destiny-card__header">
-            <span class="destiny-card__icon">📊</span>
-            <span class="destiny-card__title">我的命理信息</span>
+        <!-- 命理信息 -->
+        <div class="destiny-card">
+            <div class="destiny-card__header">
+                <span class="destiny-card__icon">📊</span>
+                <span class="destiny-card__title">我的命理信息</span>
+            </div>
+            <div class="destiny-grid">
+                <div class="destiny-item destiny-item--empty" id="destinyLunar">
+                    <div class="destiny-item__icon">📅</div>
+                    <div class="destiny-item__label">农历生日</div>
+                    <div class="destiny-item__value">未设置</div>
+                </div>
+                <div class="destiny-item destiny-item--empty" id="destinyBazi">
+                    <div class="destiny-item__icon">🔮</div>
+                    <div class="destiny-item__label">八字命格</div>
+                    <div class="destiny-item__value">未测算</div>
+                </div>
+                <div class="destiny-item destiny-item--empty" id="destinyZodiac">
+                    <div class="destiny-item__icon">⭐</div>
+                    <div class="destiny-item__label">星座</div>
+                    <div class="destiny-item__value">未设置</div>
+                </div>
+                <div class="destiny-item destiny-item--empty" id="destinyChinese">
+                    <div class="destiny-item__icon">🐉</div>
+                    <div class="destiny-item__label">生肖</div>
+                    <div class="destiny-item__value">未设置</div>
+                </div>
+            </div>
         </div>
-        <div class="destiny-grid">
-            <div class="destiny-item destiny-item--empty" id="destinyLunar">
-                <div class="destiny-item__icon">📅</div>
-                <div class="destiny-item__label">农历生日</div>
-                <div class="destiny-item__value">未设置</div>
-            </div>
-            <div class="destiny-item destiny-item--empty" id="destinyBazi">
-                <div class="destiny-item__icon">🔮</div>
-                <div class="destiny-item__label">八字命格</div>
-                <div class="destiny-item__value">未测算</div>
-            </div>
-            <div class="destiny-item destiny-item--empty" id="destinyZodiac">
-                <div class="destiny-item__icon">⭐</div>
-                <div class="destiny-item__label">星座</div>
-                <div class="destiny-item__value">未设置</div>
-            </div>
-            <div class="destiny-item destiny-item--empty" id="destinyChinese">
-                <div class="destiny-item__icon">🐉</div>
-                <div class="destiny-item__label">生肖</div>
-                <div class="destiny-item__value">未设置</div>
-            </div>
-        </div>
-    </div>
 
-    <!-- 历史记录 -->
-    <div class="history-section">
-        <div class="section-header">
-            <div class="section-title">
-                <span class="section-title__icon">📜</span>
-                <span>测算记录</span>
+        <!-- 历史记录 -->
+        <div class="history-section">
+            <div class="section-header">
+                <div class="section-title">
+                    <span class="section-title__icon">📜</span>
+                    <span>测算记录</span>
+                </div>
+                <a href="#" class="section-more" id="clearHistory">
+                    清空
+                    <span>›</span>
+                </a>
             </div>
-            <a href="#" class="section-more" id="clearHistory">
-                清空
-                <span>›</span>
-            </a>
-        </div>
-        <div class="history-list" id="historyList">
-            <div class="history-empty">
-                <div class="history-empty__icon">📭</div>
-                <div class="history-empty__text">暂无测算记录</div>
+            <div class="history-list" id="historyList">
+                <div class="history-empty">
+                    <div class="history-empty__icon">📭</div>
+                    <div class="history-empty__text">暂无测算记录</div>
+                </div>
             </div>
         </div>
-    </div>
 
-    <!-- 设置菜单 -->
-    <div class="settings-section">
-        <div class="settings-menu">
-            <a href="#" class="settings-item" onclick="Xingyu.Theme.toggleSelector(); return false;">
-                <div class="settings-item__icon">🎨</div>
-                <div class="settings-item__content">
-                    <div class="settings-item__title">主题设置</div>
-                    <div class="settings-item__desc" id="currentThemeName">墨绿单色</div>
-                </div>
-                <div class="settings-item__arrow">›</div>
-            </a>
-            <a href="#" class="settings-item">
-                <div class="settings-item__icon">🔔</div>
-                <div class="settings-item__content">
-                    <div class="settings-item__title">消息通知</div>
-                    <div class="settings-item__desc">管理推送通知</div>
-                </div>
-                <div class="settings-item__arrow">›</div>
-            </a>
-            <a href="about.html" class="settings-item">
-                <div class="settings-item__icon">📖</div>
-                <div class="settings-item__content">
-                    <div class="settings-item__title">关于星语</div>
-                    <div class="settings-item__desc">版本 2.3.0</div>
-                </div>
-                <div class="settings-item__arrow">›</div>
-            </a>
-            <a href="#" class="settings-item settings-item--logout" id="logoutBtn">
-                <div class="settings-item__icon">🚪</div>
-                <div class="settings-item__content">
-                    <div class="settings-item__title">退出登录</div>
-                </div>
-                <div class="settings-item__arrow">›</div>
-            </a>
+        <!-- 设置菜单 -->
+        <div class="settings-section">
+            <div class="settings-menu">
+                <a
+                    href="#"
+                    class="settings-item"
+                    onclick="
+                        Xingyu.Theme.toggleSelector();
+                        return false;
+                    "
+                >
+                    <div class="settings-item__icon">🎨</div>
+                    <div class="settings-item__content">
+                        <div class="settings-item__title">主题设置</div>
+                        <div class="settings-item__desc" id="currentThemeName">墨绿单色</div>
+                    </div>
+                    <div class="settings-item__arrow">›</div>
+                </a>
+                <a href="#" class="settings-item">
+                    <div class="settings-item__icon">🔔</div>
+                    <div class="settings-item__content">
+                        <div class="settings-item__title">消息通知</div>
+                        <div class="settings-item__desc">管理推送通知</div>
+                    </div>
+                    <div class="settings-item__arrow">›</div>
+                </a>
+                <a href="about.html" class="settings-item">
+                    <div class="settings-item__icon">📖</div>
+                    <div class="settings-item__content">
+                        <div class="settings-item__title">关于星语</div>
+                        <div class="settings-item__desc">版本 2.3.0</div>
+                    </div>
+                    <div class="settings-item__arrow">›</div>
+                </a>
+                <a href="#" class="settings-item settings-item--logout" id="logoutBtn">
+                    <div class="settings-item__icon">🚪</div>
+                    <div class="settings-item__content">
+                        <div class="settings-item__title">退出登录</div>
+                    </div>
+                    <div class="settings-item__arrow">›</div>
+                </a>
+            </div>
         </div>
-    </div>
 
-    <!-- 引入脚本 -->
-    <script src="assets/vendor/dompurify.min.js"></script>
-    <script src="js/utils/security.js"></script>
-    <script src="js/utils/common.js"></script>
-    <script src="assets/vendor/lunar.min.js"></script>
-    <script src="js/data/lunar-converter.js"></script>
-    <script src="js/modules/theme-module.js"></script>
-    <script src="js/modules/history-module.js"></script>
-    <script src="js/pages/profile.js"></script>
-</body>
+        <!-- 引入脚本 -->
+        <script src="assets/vendor/dompurify.min.js"></script>
+        <script src="js/utils/security.js"></script>
+        <script src="js/utils/common.js"></script>
+        <script src="assets/vendor/lunar.min.js"></script>
+        <script src="js/data/lunar-converter.js"></script>
+        <script src="js/modules/theme-module.js"></script>
+        <script src="js/modules/history-module.js"></script>
+        <script src="js/pages/profile.js"></script>
+    </body>
 </html>

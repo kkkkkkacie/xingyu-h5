@@ -197,33 +197,70 @@ class PaymentService:
         # 金额一致性校验（防错账；渠道未返回金额字段时跳过，以验签为准）
         self._verify_callback_amount(payment_method, order, parsed_data)
 
+        payment_success = self._is_payment_success(payment_method, trade_state)
+
         # 幂等保护：仅 PENDING 订单允许进入发货流程。
         # 支付渠道会对未应答的回调重复通知，重复回调不能重复发货/续期；
         # 已取消订单也不允许被回调"复活"。
         if order.status != OrderStatus.PENDING:
-            if self._is_payment_success(payment_method, trade_state):
-                logger.warning(
-                    "重复支付回调（订单状态 %s），忽略发货: order_no=%s",
-                    order.status.value, order_no,
-                )
+            if payment_success:
+                if order.status == OrderStatus.CANCELLED:
+                    # 已取消却收到成功回调：钱可能已收、服务未开，标记人工核对退款
+                    remark_tag = f"[对账] 已取消订单收到成功回调 txn={transaction_id}，请人工核对退款"
+                    order.remark = f"{order.remark} | {remark_tag}" if order.remark else remark_tag
+                    logger.warning("已取消订单收到成功回调，已标记待人工核对: order_no=%s", order_no)
+                else:
+                    logger.warning(
+                        "重复支付回调（订单状态 %s），忽略发货: order_no=%s",
+                        order.status.value, order_no,
+                    )
             self.db.commit()
             self.db.refresh(order)
             return order
 
-        # 更新订单状态
-        order.transaction_id = transaction_id
+        if not payment_success:
+            # 未支付成功，仅记录交易号（如有）
+            if transaction_id:
+                order.transaction_id = transaction_id
+            self.db.commit()
+            self.db.refresh(order)
+            return order
 
-        if self._is_payment_success(payment_method, trade_state):
-            order.status = OrderStatus.PAID
-            order.paid_at = datetime.now(timezone.utc)
+        # 原子抢占：条件 UPDATE 仅当仍为 PENDING 时置 PAID，
+        # 并发回调/轮询同时到达时只有一方能成功，杜绝重复发货
+        if not self._claim_pending_order(order_no, transaction_id):
+            logger.warning("并发抢占失败（订单已被其它请求处理）: order_no=%s", order_no)
+            self.db.commit()
+            self.db.refresh(order)
+            return order
 
-            # 完成订单（开通服务）
-            self._complete_order(order)
+        self.db.refresh(order)
+
+        # 完成订单（开通服务；_complete_order 不再内部 commit，与本事务一并提交）
+        self._complete_order(order)
 
         self.db.commit()
         self.db.refresh(order)
 
         return order
+
+    def _claim_pending_order(self, order_no: str, transaction_id: Optional[str]) -> bool:
+        """
+        原子地把 PENDING 订单置为 PAID（条件 UPDATE）。
+
+        Returns:
+            是否抢占成功（False 表示订单已被其它请求处理）
+        """
+        claimed = (
+            self.db.query(Order)
+            .filter(Order.order_no == order_no, Order.status == OrderStatus.PENDING)
+            .update({
+                "status": OrderStatus.PAID,
+                "paid_at": datetime.now(timezone.utc),
+                "transaction_id": transaction_id,
+            })
+        )
+        return bool(claimed)
 
     def _verify_callback_amount(
         self,
@@ -280,20 +317,19 @@ class PaymentService:
             if order.payment_method == PaymentMethod.WECHAT:
                 result = wechat_pay.query_order(order_no)
                 if result.get("trade_state") == "SUCCESS":
-                    order.status = OrderStatus.PAID
-                    order.paid_at = datetime.now(timezone.utc)
-                    order.transaction_id = result.get("transaction_id")
-                    self._complete_order(order)
-                    self.db.commit()
+                    # 与回调共用同一原子抢占，回调与轮询并发时不会重复发货
+                    if self._claim_pending_order(order_no, result.get("transaction_id")):
+                        self.db.refresh(order)
+                        self._complete_order(order)
+                        self.db.commit()
 
             elif order.payment_method == PaymentMethod.ALIPAY:
                 result = alipay.query_order(order_no)
                 if result.get("trade_status") in ("TRADE_SUCCESS", "TRADE_FINISHED"):
-                    order.status = OrderStatus.PAID
-                    order.paid_at = datetime.now(timezone.utc)
-                    order.transaction_id = result.get("trade_no")
-                    self._complete_order(order)
-                    self.db.commit()
+                    if self._claim_pending_order(order_no, result.get("trade_no")):
+                        self.db.refresh(order)
+                        self._complete_order(order)
+                        self.db.commit()
 
         return {
             "order_no": order.order_no,

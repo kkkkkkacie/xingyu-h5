@@ -123,7 +123,8 @@ const TAILS_INTERPRETATIONS = {
     main: [
         {
             title: '时机未到',
-            content: '反面朝上，这并不意味着"不行"，而是提醒你：现在的时机可能不是最佳的。不妨再等等，或者换个角度思考。',
+            content:
+                '反面朝上，这并不意味着"不行"，而是提醒你：现在的时机可能不是最佳的。不妨再等等，或者换个角度思考。',
             confidence: 75
         },
         {
@@ -427,4 +428,3 @@ function flipWeightedCoin(headsProb = 0.5) {
         probability: headsProb
     };
 }
-

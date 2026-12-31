@@ -331,7 +331,18 @@ Xingyu.Tarot = (function () {
         },
         celtic: {
             name: '凯尔特十字',
-            positions: ['现状', '挑战', '目标', '过去', '近期未来', '近期过去', '建议', '外在影响', '希望与恐惧', '结果'],
+            positions: [
+                '现状',
+                '挑战',
+                '目标',
+                '过去',
+                '近期未来',
+                '近期过去',
+                '建议',
+                '外在影响',
+                '希望与恐惧',
+                '结果'
+            ],
             description: '经典的复杂牌阵，深入分析各方面因素',
             cardCount: 10
         },
@@ -485,7 +496,7 @@ Xingyu.Tarot = (function () {
 
     function generateEnhancedInterpretation(cardsDrawn, question, questionType) {
         const totalScore = cardsDrawn.reduce((sum, draw) => {
-            const cardScore = draw.orientation === 'upright' ? draw.card.score : (draw.card.score - 20);
+            const cardScore = draw.orientation === 'upright' ? draw.card.score : draw.card.score - 20;
             return sum + cardScore;
         }, 0);
 
@@ -535,7 +546,6 @@ Xingyu.Tarot = (function () {
             color: '#F44336',
             short: '不支持'
         };
-
     }
 
     function getEnhancedSummary(cardsDrawn, questionType, score) {
@@ -612,7 +622,8 @@ Xingyu.Tarot = (function () {
                 if (presentCard) {
                     text += `【当前状态】${presentCard.name}${presentCard.isReversed ? '（逆位）' : ''}\n`;
                     if (presentCard.isReversed) {
-                        text += '感情中可能存在一些阻碍或需要调整的地方。比如：沟通不畅、信任问题、或各自的目标不一致。\n';
+                        text +=
+                            '感情中可能存在一些阻碍或需要调整的地方。比如：沟通不畅、信任问题、或各自的目标不一致。\n';
                     } else {
                         text += `感情能量正面流动中。${presentCard.advice}\n`;
                     }
@@ -643,9 +654,9 @@ Xingyu.Tarot = (function () {
                 const presentCard = cardInfo.find(c => c.position === '现在');
                 if (presentCard) {
                     text += `${presentCard.name}${presentCard.isReversed ? '（逆位）' : ''}出现在现在位置，`;
-                    text += presentCard.isReversed ?
-                        '提示工作中可能有一些挑战需要面对。\n' :
-                        '说明事业方面有积极的能量在流动。\n';
+                    text += presentCard.isReversed
+                        ? '提示工作中可能有一些挑战需要面对。\n'
+                        : '说明事业方面有积极的能量在流动。\n';
                 }
 
                 text += '\n【具体建议】\n';
@@ -676,9 +687,9 @@ Xingyu.Tarot = (function () {
                 const presentCard = cardInfo.find(c => c.position === '现在');
                 if (presentCard) {
                     text += `${presentCard.name}${presentCard.isReversed ? '（逆位）' : ''}\n`;
-                    text += presentCard.isReversed ?
-                        '财务上可能需要更谨慎，避免冲动消费或高风险投资。\n' :
-                        '财运较为稳定，有获得收益的机会。\n';
+                    text += presentCard.isReversed
+                        ? '财务上可能需要更谨慎，避免冲动消费或高风险投资。\n'
+                        : '财运较为稳定，有获得收益的机会。\n';
                 }
 
                 text += '\n【具体建议】\n';
@@ -863,10 +874,10 @@ Xingyu.Tarot = (function () {
         if (Object.keys(elementCounts).length > 0) {
             guidance += '\n🔮 元素能量分布：\n';
             const elementMeanings = {
-                '火': '代表热情、行动力、创造力',
-                '水': '代表情感、直觉、潜意识',
-                '风': '代表思维、沟通、变化',
-                '土': '代表稳定、物质、实际'
+                火: '代表热情、行动力、创造力',
+                水: '代表情感、直觉、潜意识',
+                风: '代表思维、沟通、变化',
+                土: '代表稳定、物质、实际'
             };
             for (const [element, count] of Object.entries(elementCounts)) {
                 guidance += `• ${element}（${count}张）：${elementMeanings[element] || '能量'}\n`;
@@ -1040,4 +1051,3 @@ Xingyu.Tarot = (function () {
         ACTION_TEMPLATES: Object.freeze(ACTION_TEMPLATES)
     };
 })();
-

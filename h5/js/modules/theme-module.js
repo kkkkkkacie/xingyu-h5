@@ -22,7 +22,7 @@
     // ============================================
     const THEMES = {
         // 极简紫夜 - 深色主题（单色紫）
-        'cosmic': {
+        cosmic: {
             name: '极简紫夜',
             icon: '🌌',
             description: '神秘宇宙风格，极简紫调',
@@ -60,7 +60,7 @@
         },
 
         // 暖阳米韵 - 浅色主题（所有文字统一深棕黑）
-        'light': {
+        light: {
             name: '暖阳米韵',
             icon: '☀️',
             description: '温暖米色调，深棕黑文字',
@@ -72,9 +72,9 @@
                 '--bg-card': 'rgba(26, 22, 18, 0.06)',
                 '--bg-card-hover': 'rgba(26, 22, 18, 0.10)',
                 // 文字系统 - 统一深棕黑色调
-                '--text-primary': '#1A1612',         // 深棕黑（主文字）
-                '--text-secondary': '#1A1612',       // 深棕黑（次要文字）
-                '--text-muted': '#3D3830',           // 略浅棕黑（辅助文字）
+                '--text-primary': '#1A1612', // 深棕黑（主文字）
+                '--text-secondary': '#1A1612', // 深棕黑（次要文字）
+                '--text-muted': '#3D3830', // 略浅棕黑（辅助文字）
                 '--text-on-light': '#1A1612',
                 '--text-on-dark': '#FAF8F5',
                 // 玻璃效果
@@ -106,7 +106,7 @@
         },
 
         // 墨金雅韵 - 古典主题（单色金）
-        'elegant': {
+        elegant: {
             name: '墨金雅韵',
             icon: '🏮',
             description: '中式古典风格，哑光金调',
@@ -138,7 +138,7 @@
         },
 
         // 深蓝单色 - 海洋主题
-        'ocean': {
+        ocean: {
             name: '深蓝单色',
             icon: '🌊',
             description: '海洋清新风格，纯净蓝调',
@@ -170,7 +170,7 @@
         },
 
         // 浅粉单色 - 樱花主题
-        'sakura': {
+        sakura: {
             name: '浅粉单色',
             icon: '🌸',
             description: '浪漫樱花风格，柔美粉调',
@@ -202,7 +202,7 @@
         },
 
         // 墨绿单色 - 森林主题（默认主题）
-        'forest': {
+        forest: {
             name: '墨绿单色',
             icon: '🌲',
             description: '自然森林风格，沉稳绿调',
@@ -286,10 +286,11 @@
         currentTheme = themeId;
 
         // 触发自定义事件
-        window.dispatchEvent(new CustomEvent('themeChanged', {
-            detail: { themeId, theme: THEMES[themeId] }
-        }));
-
+        window.dispatchEvent(
+            new CustomEvent('themeChanged', {
+                detail: { themeId, theme: THEMES[themeId] }
+            })
+        );
     }
 
     /**
@@ -341,7 +342,9 @@
                         <button class="theme-close-btn" onclick="Xingyu.Theme.closeSelector()">✕</button>
                     </div>
                     <div class="theme-selector-grid">
-                        ${themes.map(theme => `
+                        ${themes
+                            .map(
+                                theme => `
                             <div class="theme-card ${theme.id === current ? 'active' : ''}"
                                  onclick="Xingyu.Theme.selectTheme('${theme.id}')"
                                  data-theme="${theme.id}">
@@ -350,7 +353,9 @@
                                 <div class="theme-desc">${theme.description}</div>
                                 ${theme.id === current ? '<div class="theme-badge">当前</div>' : ''}
                             </div>
-                        `).join('')}
+                        `
+                            )
+                            .join('')}
                     </div>
                 </div>
             </div>
@@ -423,5 +428,4 @@
             applyTheme(e.newValue);
         }
     });
-
 })();

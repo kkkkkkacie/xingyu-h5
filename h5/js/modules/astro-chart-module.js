@@ -110,16 +110,20 @@ function generateNatalChartUI() {
                         const sunSign = ASTRO_SIGNS[chart.planets.sun.sign];
                         const moonSign = ASTRO_SIGNS[chart.planets.moon.sign];
                         const ascSign = ASTRO_SIGNS[chart.ascendant.sign];
-                        window.Xingyu.History.saveHistory('ASTRO', {
-                            birthData: chart.birthData,
-                            sun: chart.planets.sun,
-                            moon: chart.planets.moon,
-                            ascendant: chart.ascendant
-                        }, `星盘 | ${sunSign.name}太阳 ${moonSign.name}月亮 ${ascSign.name}上升`);
+                        window.Xingyu.History.saveHistory(
+                            'ASTRO',
+                            {
+                                birthData: chart.birthData,
+                                sun: chart.planets.sun,
+                                moon: chart.planets.moon,
+                                ascendant: chart.ascendant
+                            },
+                            `星盘 | ${sunSign.name}太阳 ${moonSign.name}月亮 ${ascSign.name}上升`
+                        );
                     }
                 } catch (e) {
-                // 忽略非关键异常，不影响主流程
-}
+                    // 忽略非关键异常，不影响主流程
+                }
 
                 hideLoading();
             } catch (innerError) {
@@ -185,7 +189,6 @@ function generateTransitUI() {
  * 显示本命盘结果
  */
 function displayNatalChart(chart) {
-
     const resultDiv = document.getElementById('chart-result');
     if (!resultDiv) {
         console.error('找不到 chart-result 元素');
@@ -244,13 +247,14 @@ function displayNatalChart(chart) {
     `;
 
     // 构建行星位置HTML
-    const planetsHTML = Object.entries(chart.planets).map(([key, planet]) => {
-        const pData = ASTRO_PLANETS[key] || ASTRO_PLANETS[key.replace('sun', 'sun').replace('moon', 'moon')];
-        const sData = ASTRO_SIGNS[planet.sign];
-        const hData = ASTRO_HOUSES[planet.house];
-        const houseIcon = hData?.icon || '🏠';
-        const houseName = hData?.aka || `${planet.house}宫`;
-        return `
+    const planetsHTML = Object.entries(chart.planets)
+        .map(([key, planet]) => {
+            const pData = ASTRO_PLANETS[key] || ASTRO_PLANETS[key.replace('sun', 'sun').replace('moon', 'moon')];
+            const sData = ASTRO_SIGNS[planet.sign];
+            const hData = ASTRO_HOUSES[planet.house];
+            const houseIcon = hData?.icon || '🏠';
+            const houseName = hData?.aka || `${planet.house}宫`;
+            return `
             <div class="planet-item">
                 <span class="planet-symbol">${pData ? pData.symbol : '?'}</span>
                 <span class="planet-name">${pData ? pData.name : key}</span>
@@ -258,14 +262,17 @@ function displayNatalChart(chart) {
                 <span class="planet-house">${houseIcon} ${houseName}</span>
             </div>
         `;
-    }).join('');
+        })
+        .join('');
 
     // 构建相位HTML（取前5个主要相位）
-    const aspectsHTML = chart.aspects.slice(0, 5).map(aspect => {
-        const p1 = ASTRO_PLANETS[aspect.planet1] || ASTRO_PLANETS['sun'];
-        const p2 = ASTRO_PLANETS[aspect.planet2] || ASTRO_PLANETS['moon'];
-        const aspectMeaning = aspect.meaning || ASTRO_ASPECTS[aspect.type]?.meaning || '';
-        return `
+    const aspectsHTML = chart.aspects
+        .slice(0, 5)
+        .map(aspect => {
+            const p1 = ASTRO_PLANETS[aspect.planet1] || ASTRO_PLANETS['sun'];
+            const p2 = ASTRO_PLANETS[aspect.planet2] || ASTRO_PLANETS['moon'];
+            const aspectMeaning = aspect.meaning || ASTRO_ASPECTS[aspect.type]?.meaning || '';
+            return `
             <div class="aspect-item">
                 <span class="aspect-planet">${p1.symbol} ${p1.name}</span>
                 <span class="aspect-type">${aspect.name}</span>
@@ -273,9 +280,12 @@ function displayNatalChart(chart) {
                 ${aspectMeaning ? `<span class="aspect-meaning">${aspectMeaning}</span>` : ''}
             </div>
         `;
-    }).join('');
+        })
+        .join('');
 
-    setSafeHTML(resultDiv, `
+    setSafeHTML(
+        resultDiv,
+        `
         <h2 class="result-title">✨ 你的星盘解读</h2>
         <p class="result-subtitle">
             📅 ${chart.birthData.year}年${chart.birthData.month}月${chart.birthData.day}日
@@ -311,7 +321,8 @@ function displayNatalChart(chart) {
             <button onclick="switchChartType('transit'); generateTransitUI()" class="btn button--primary">🔄 查看行运盘</button>
             <button onclick="shareChartResult()" class="btn button--secondary">📤 分享结果</button>
         </div>
-    `);
+    `
+    );
 
     resultDiv.style.display = 'block';
     resultDiv.scrollIntoView({ behavior: 'smooth' });
@@ -321,7 +332,6 @@ function displayNatalChart(chart) {
  * 显示行运盘结果
  */
 function displayTransitChart(chart) {
-
     const resultDiv = document.getElementById('chart-result');
     if (!resultDiv) {
         console.error('找不到 chart-result 元素');
@@ -339,11 +349,13 @@ function displayTransitChart(chart) {
     }
 
     // 构建行运相位HTML
-    const transitAspectsHTML = chart.transitAspects.slice(0, 8).map(aspect => {
-        const tp = ASTRO_PLANETS[aspect.transitPlanet];
-        const np = ASTRO_PLANETS[aspect.natalPlanet];
-        const aspectMeaning = aspect.meaning || ASTRO_ASPECTS[aspect.type]?.meaning || '能量互动';
-        return `
+    const transitAspectsHTML = chart.transitAspects
+        .slice(0, 8)
+        .map(aspect => {
+            const tp = ASTRO_PLANETS[aspect.transitPlanet];
+            const np = ASTRO_PLANETS[aspect.natalPlanet];
+            const aspectMeaning = aspect.meaning || ASTRO_ASPECTS[aspect.type]?.meaning || '能量互动';
+            return `
             <div class="transit-aspect-item">
                 <span class="transit-planet">🌐 ${tp.symbol} ${tp.name}</span>
                 <span class="transit-aspect">${aspect.name}</span>
@@ -351,9 +363,12 @@ function displayTransitChart(chart) {
                 <span class="aspect-meaning">💫 ${aspectMeaning}</span>
             </div>
         `;
-    }).join('');
+        })
+        .join('');
 
-    setSafeHTML(resultDiv, `
+    setSafeHTML(
+        resultDiv,
+        `
         <h2 class="result-title">🌠 当前行运解读</h2>
         <p class="result-subtitle">
             📅 ${chart.date.year}年${chart.date.month}月${chart.date.day}日
@@ -371,7 +386,8 @@ function displayTransitChart(chart) {
             <button onclick="switchChartType('natal'); if(currentNatalChart) displayNatalChart(currentNatalChart)" class="btn button--secondary">← 返回本命盘</button>
             <button onclick="shareChartResult()" class="btn button--secondary">📤 分享结果</button>
         </div>
-    `);
+    `
+    );
 
     resultDiv.style.display = 'block';
     resultDiv.scrollIntoView({ behavior: 'smooth' });
@@ -408,7 +424,7 @@ function generateChartSummary(chart, sunSign, moonSign, ascSign) {
     summary += '</p>';
 
     // 3. 能量模式分析
-    const elementCount = { '火': 0, '土': 0, '风': 0, '水': 0 };
+    const elementCount = { 火: 0, 土: 0, 风: 0, 水: 0 };
     Object.values(chart.planets).forEach(p => {
         if (p && p.sign && window.ASTRO_SIGNS && window.ASTRO_SIGNS[p.sign]) {
             const el = window.ASTRO_SIGNS[p.sign].element;
@@ -424,10 +440,10 @@ function generateChartSummary(chart, sunSign, moonSign, ascSign) {
     summary += '<p style="margin-bottom: 1rem;"><strong>⚖️ 能量模式：</strong>';
     if (dominantElements.length > 0) {
         const elementTraits = {
-            '火': '热情、行动力强、直觉敏锐',
-            '土': '务实、稳重、有耐心',
-            '风': '理性、善于沟通、思维活跃',
-            '水': '感性、直觉强、情感丰富'
+            火: '热情、行动力强、直觉敏锐',
+            土: '务实、稳重、有耐心',
+            风: '理性、善于沟通、思维活跃',
+            水: '感性、直觉强、情感丰富'
         };
         summary += `你的星盘以${dominantElements.map(e => e[0]).join('、')}元素为主，`;
         summary += `表现为${dominantElements.map(e => elementTraits[e[0]]).join('与')}。`;
@@ -473,11 +489,14 @@ function shareChartResult() {
 `.trim();
 
     if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(shareText).then(() => {
-            showToast('已复制到剪贴板', 'message--success');
-        }).catch(() => {
-            fallbackCopyTextToClipboard(shareText);
-        });
+        navigator.clipboard
+            .writeText(shareText)
+            .then(() => {
+                showToast('已复制到剪贴板', 'message--success');
+            })
+            .catch(() => {
+                fallbackCopyTextToClipboard(shareText);
+            });
     } else {
         fallbackCopyTextToClipboard(shareText);
     }
@@ -541,8 +560,8 @@ document.addEventListener('DOMContentLoaded', function () {
             birthDateInput.value = userInfo.birthDate;
         }
     } catch (e) {
-    // 忽略非关键异常，不影响主流程
-}
+        // 忽略非关键异常，不影响主流程
+    }
 });
 
 // 导出函数到 window 对象

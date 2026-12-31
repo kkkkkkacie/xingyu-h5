@@ -10,7 +10,6 @@ let currentAstrolabe = null;
 // 初始化
 // ============================================
 document.addEventListener('DOMContentLoaded', function () {
-
     // 设置默认日期为今天
     try {
         const today = new Date().toISOString().split('T')[0];
@@ -28,7 +27,6 @@ document.addEventListener('DOMContentLoaded', function () {
     const birthDate = urlParams.get('birthDate');
     const gender = urlParams.get('gender');
     const birthHour = urlParams.get('birthHour');
-
 
     if (autoStart === 'true' && birthDate) {
         // 从URL参数获取信息并自动排盘
@@ -48,7 +46,6 @@ document.addEventListener('DOMContentLoaded', function () {
                 hour: hourMap[hourIndex],
                 hourIndex: hourIndex
             };
-
 
             if (validateInput(formData)) {
                 showLoadingAstrolabe();
@@ -79,7 +76,6 @@ document.addEventListener('DOMContentLoaded', function () {
     } else {
         console.error('找不到ziwei-form表单！');
     }
-
 });
 
 // 检查iztro库是否正确加载
@@ -116,8 +112,8 @@ function handleFormSubmit(e) {
     const formData = {
         gender: document.getElementById('gender').value,
         date: document.getElementById('birth-date').value,
-        hour: hourMap[hourIndex],  // 转换为实际小时
-        hourIndex: hourIndex       // 保留原始索引用于显示
+        hour: hourMap[hourIndex], // 转换为实际小时
+        hourIndex: hourIndex // 保留原始索引用于显示
     };
 
     // 验证数据
@@ -161,7 +157,6 @@ function validateInput(data) {
 // 排盘逻辑
 // ============================================
 function generateAstrolabe(data) {
-
     // 检查iztro库是否加载
     if (typeof iztro === 'undefined') {
         console.error('iztro库未加载，使用备用方案');
@@ -191,7 +186,6 @@ function generateAstrolabe(data) {
         // 时辰索引直接使用（0-11），iztro期望时辰索引而非小时数
         const hourIndex = data.hourIndex;
 
-
         // 方式1: iztro.astro.bySolar (正确API)
         if (iztro.astro && typeof iztro.astro.bySolar === 'function') {
             try {
@@ -207,7 +201,6 @@ function generateAstrolabe(data) {
             astrolabe = generateMockAstrolabe(data);
             showToast('使用备用排盘引擎', 'message--info');
         }
-
 
         if (!astrolabe) {
             hideLoadingOverlay();
@@ -230,24 +223,27 @@ function generateAstrolabe(data) {
         // 保存到统一历史记录
         try {
             if (window.Xingyu && window.Xingyu.History) {
-                const mingPalace = astrolabe.palaces.find(p =>
-                    p.name === '命' || p.name === '命宫' || p.type === '命宫'
+                const mingPalace = astrolabe.palaces.find(
+                    p => p.name === '命' || p.name === '命宫' || p.type === '命宫'
                 );
-                const majorStars = mingPalace && mingPalace.majorStars && mingPalace.majorStars.length > 0
-                    ? mingPalace.majorStars.map(s => s.name || s).join('、')
-                    : '无主星';
-                window.Xingyu.History.saveHistory('ZIWEI', {
-                    gender: data.gender,
-                    date: data.date,
-                    hour: data.hourIndex,
-                    majorStars: majorStars
-                }, `紫微斗数 | ${majorStars}`);
+                const majorStars =
+                    mingPalace && mingPalace.majorStars && mingPalace.majorStars.length > 0
+                        ? mingPalace.majorStars.map(s => s.name || s).join('、')
+                        : '无主星';
+                window.Xingyu.History.saveHistory(
+                    'ZIWEI',
+                    {
+                        gender: data.gender,
+                        date: data.date,
+                        hour: data.hourIndex,
+                        majorStars: majorStars
+                    },
+                    `紫微斗数 | ${majorStars}`
+                );
             }
         } catch (e) {
-        // 忽略非关键异常，不影响主流程
-}
-
-
+            // 忽略非关键异常，不影响主流程
+        }
     } catch (error) {
         console.error('排盘出错:', error);
         console.error('错误堆栈:', error.stack);
@@ -270,13 +266,24 @@ function generateAstrolabe(data) {
 
 // 备用排盘方案 - 基于日期生成模拟命盘
 function generateMockAstrolabe(data) {
-
     const birthDate = new Date(data.date);
     const seed = birthDate.getFullYear() + birthDate.getMonth() + birthDate.getDate() + data.hour;
 
     // 12宫位
-    const palaceTypes = ['命宫', '兄弟宫', '夫妻宫', '子女宫', '财帛宫', '疾厄宫',
-        '迁移宫', '交友宫', '官禄宫', '田宅宫', '福德宫', '父母宫'];
+    const palaceTypes = [
+        '命宫',
+        '兄弟宫',
+        '夫妻宫',
+        '子女宫',
+        '财帛宫',
+        '疾厄宫',
+        '迁移宫',
+        '交友宫',
+        '官禄宫',
+        '田宅宫',
+        '福德宫',
+        '父母宫'
+    ];
 
     // 主星列表
     const majorStarPool = [
@@ -298,8 +305,18 @@ function generateMockAstrolabe(data) {
 
     // 小星列表
     const minorStarPool = [
-        '左辅', '右弼', '天魁', '天钺', '文昌', '文曲',
-        '擎羊', '陀罗', '火星', '铃星', '地空', '地劫'
+        '左辅',
+        '右弼',
+        '天魁',
+        '天钺',
+        '文昌',
+        '文曲',
+        '擎羊',
+        '陀罗',
+        '火星',
+        '铃星',
+        '地空',
+        '地劫'
     ];
 
     // 简单的伪随机函数
@@ -348,9 +365,38 @@ function generateMockAstrolabe(data) {
 
     // 计算农历（简化版）
     const lunarMonths = ['正', '二', '三', '四', '五', '六', '七', '八', '九', '十', '冬', '腊'];
-    const lunarDays = ['初一', '初二', '初三', '初四', '初五', '初六', '初七', '初八', '初九', '初十',
-        '十一', '十二', '十三', '十四', '十五', '十六', '十七', '十八', '十九', '二十',
-        '廿一', '廿二', '廿三', '廿四', '廿五', '廿六', '廿七', '廿八', '廿九', '三十'];
+    const lunarDays = [
+        '初一',
+        '初二',
+        '初三',
+        '初四',
+        '初五',
+        '初六',
+        '初七',
+        '初八',
+        '初九',
+        '初十',
+        '十一',
+        '十二',
+        '十三',
+        '十四',
+        '十五',
+        '十六',
+        '十七',
+        '十八',
+        '十九',
+        '二十',
+        '廿一',
+        '廿二',
+        '廿三',
+        '廿四',
+        '廿五',
+        '廿六',
+        '廿七',
+        '廿八',
+        '廿九',
+        '三十'
+    ];
 
     const lunarMonthIndex = (birthDate.getMonth() + 10) % 12;
     const lunarDayIndex = (birthDate.getDate() + 15) % 30;
@@ -403,9 +449,7 @@ function renderBasicInfo(astrolabe, formData) {
 
     // 命宫主星 - 适配两种格式
     // iztro返回 name: '命' 或 '命宫'，备用方案返回 type: '命宫'
-    const mingPalace = astrolabe.palaces.find(p =>
-        p.name === '命' || p.name === '命宫' || p.type === '命宫'
-    );
+    const mingPalace = astrolabe.palaces.find(p => p.name === '命' || p.name === '命宫' || p.type === '命宫');
     let majorStarsText = '无主星';
     if (mingPalace && mingPalace.majorStars && mingPalace.majorStars.length > 0) {
         majorStarsText = mingPalace.majorStars.map(s => s.name || s).join('、');
@@ -424,9 +468,10 @@ function renderOverallInterpretation(astrolabe, formData, mingPalace, majorStars
     if (!container) return;
 
     // 获取命宫主星
-    const mainStar = mingPalace && mingPalace.majorStars && mingPalace.majorStars.length > 0
-        ? (mingPalace.majorStars[0].name || mingPalace.majorStars[0])
-        : null;
+    const mainStar =
+        mingPalace && mingPalace.majorStars && mingPalace.majorStars.length > 0
+            ? mingPalace.majorStars[0].name || mingPalace.majorStars[0]
+            : null;
 
     // 生成批语
     const interpretation = generateOverallReading(astrolabe, formData, mainStar, majorStarsText);
@@ -439,20 +484,20 @@ function renderOverallInterpretation(astrolabe, formData, mingPalace, majorStars
 function generateOverallReading(astrolabe, formData, mainStar, majorStarsText) {
     // 命宫主星性格特质
     const starTraits = {
-        '紫微': { trait: '帝王之星，天生具有领袖气质', advice: '适合从事管理、决策类工作，注意不要过于强势' },
-        '天机': { trait: '智慧之星，思维敏捷善于策划', advice: '适合脑力工作、策划咨询，注意不要想太多' },
-        '太阳': { trait: '光明之星，热情积极正能量', advice: '适合公众行业、创业，注意控制冲动' },
-        '武曲': { trait: '财星，刚毅果断执行力强', advice: '适合金融、实业，财运亨通但注意固执' },
-        '天同': { trait: '福星，温和稳重人缘好', advice: '适合服务业、人事，善于协调但注意懒惰' },
-        '廉贞': { trait: '桃花星，魅力四射敢爱敢恨', advice: '适合艺术、公关，感情丰富但注意冲动' },
-        '天府': { trait: '财库星，稳重保守善理财', advice: '适合金融、管理，财运稳定但注意保守' },
-        '太阴': { trait: '月亮星，细腻敏感有艺术天赋', advice: '适合文艺、设计，感情丰富但注意情绪' },
-        '贪狼': { trait: '欲望星，交际广泛多才多艺', advice: '适合销售、演艺，机会多但注意欲望' },
-        '巨门': { trait: '口才星，能言善辩洞察力强', advice: '适合律师、咨询，口才好但注意是非' },
-        '天相': { trait: '印星，善于协调辅佐他人', advice: '适合助理、人事，人缘好但注意依赖' },
-        '天梁': { trait: '荫星，稳重老成有长辈缘', advice: '适合教育、医疗，有贵人但注意固执' },
-        '七杀': { trait: '将星，魄力十足敢闯敢拼', advice: '适合创业、军警，有冲劲但注意冲动' },
-        '破军': { trait: '变革星，破坏开创不守成规', advice: '适合创新行业，有魄力但注意稳定' }
+        紫微: { trait: '帝王之星，天生具有领袖气质', advice: '适合从事管理、决策类工作，注意不要过于强势' },
+        天机: { trait: '智慧之星，思维敏捷善于策划', advice: '适合脑力工作、策划咨询，注意不要想太多' },
+        太阳: { trait: '光明之星，热情积极正能量', advice: '适合公众行业、创业，注意控制冲动' },
+        武曲: { trait: '财星，刚毅果断执行力强', advice: '适合金融、实业，财运亨通但注意固执' },
+        天同: { trait: '福星，温和稳重人缘好', advice: '适合服务业、人事，善于协调但注意懒惰' },
+        廉贞: { trait: '桃花星，魅力四射敢爱敢恨', advice: '适合艺术、公关，感情丰富但注意冲动' },
+        天府: { trait: '财库星，稳重保守善理财', advice: '适合金融、管理，财运稳定但注意保守' },
+        太阴: { trait: '月亮星，细腻敏感有艺术天赋', advice: '适合文艺、设计，感情丰富但注意情绪' },
+        贪狼: { trait: '欲望星，交际广泛多才多艺', advice: '适合销售、演艺，机会多但注意欲望' },
+        巨门: { trait: '口才星，能言善辩洞察力强', advice: '适合律师、咨询，口才好但注意是非' },
+        天相: { trait: '印星，善于协调辅佐他人', advice: '适合助理、人事，人缘好但注意依赖' },
+        天梁: { trait: '荫星，稳重老成有长辈缘', advice: '适合教育、医疗，有贵人但注意固执' },
+        七杀: { trait: '将星，魄力十足敢闯敢拼', advice: '适合创业、军警，有冲劲但注意冲动' },
+        破军: { trait: '变革星，破坏开创不守成规', advice: '适合创新行业，有魄力但注意稳定' }
     };
 
     // 获取主星特质
@@ -501,29 +546,44 @@ function generateOverallReading(astrolabe, formData, mainStar, majorStarsText) {
 function analyzePalaces(astrolabe) {
     // 宫位名称映射
     const palaceNameMap = {
-        '命': '命宫', '兄弟': '兄弟宫', '夫妻': '夫妻宫', '子女': '子女宫',
-        '财帛': '财帛宫', '疾厄': '疾厄宫', '迁移': '迁移宫', '交友': '交友宫',
-        '官禄': '官禄宫', '田宅': '田宅宫', '福德': '福德宫', '父母': '父母宫'
+        命: '命宫',
+        兄弟: '兄弟宫',
+        夫妻: '夫妻宫',
+        子女: '子女宫',
+        财帛: '财帛宫',
+        疾厄: '疾厄宫',
+        迁移: '迁移宫',
+        交友: '交友宫',
+        官禄: '官禄宫',
+        田宅: '田宅宫',
+        福德: '福德宫',
+        父母: '父母宫'
     };
 
     let analysis = '<ul class="palace-summary-list">';
 
     // 事业（官禄宫）
     const guanluPalace = astrolabe.palaces.find(p => p.name === '官禄' || p.type === '官禄宫');
-    const guanluStars = guanluPalace && guanluPalace.majorStars && guanluPalace.majorStars.length > 0
-        ? guanluPalace.majorStars.map(s => s.name || s).join('、') : '无主星';
+    const guanluStars =
+        guanluPalace && guanluPalace.majorStars && guanluPalace.majorStars.length > 0
+            ? guanluPalace.majorStars.map(s => s.name || s).join('、')
+            : '无主星';
     analysis += `<li><strong>事业</strong>：官禄宫${guanluStars}坐守，${getPalaceBriefReading('官禄宫', guanluStars)}</li>`;
 
     // 财运（财帛宫）
     const caiboPalace = astrolabe.palaces.find(p => p.name === '财帛' || p.type === '财帛宫');
-    const caiboStars = caiboPalace && caiboPalace.majorStars && caiboPalace.majorStars.length > 0
-        ? caiboPalace.majorStars.map(s => s.name || s).join('、') : '无主星';
+    const caiboStars =
+        caiboPalace && caiboPalace.majorStars && caiboPalace.majorStars.length > 0
+            ? caiboPalace.majorStars.map(s => s.name || s).join('、')
+            : '无主星';
     analysis += `<li><strong>财运</strong>：财帛宫${caiboStars}坐守，${getPalaceBriefReading('财帛宫', caiboStars)}</li>`;
 
     // 感情（夫妻宫）
     const fuqiPalace = astrolabe.palaces.find(p => p.name === '夫妻' || p.type === '夫妻宫');
-    const fuqiStars = fuqiPalace && fuqiPalace.majorStars && fuqiPalace.majorStars.length > 0
-        ? fuqiPalace.majorStars.map(s => s.name || s).join('、') : '无主星';
+    const fuqiStars =
+        fuqiPalace && fuqiPalace.majorStars && fuqiPalace.majorStars.length > 0
+            ? fuqiPalace.majorStars.map(s => s.name || s).join('、')
+            : '无主星';
     analysis += `<li><strong>感情</strong>：夫妻宫${fuqiStars}坐守，${getPalaceBriefReading('夫妻宫', fuqiStars)}</li>`;
 
     analysis += '</ul>';
@@ -533,56 +593,56 @@ function analyzePalaces(astrolabe) {
 // 获取宫位简短解读
 function getPalaceBriefReading(palaceName, stars) {
     const readings = {
-        '官禄宫': {
-            '紫微': '事业心强，适合管理岗位',
-            '天机': '策划能力强，适合幕僚工作',
-            '太阳': '事业运势佳，适合创业',
-            '武曲': '执行力强，事业有成',
-            '天同': '工作稳定，人缘好',
-            '廉贞': '事业有波折，但能突破',
-            '天府': '事业稳健，财运相伴',
-            '太阴': '适合文艺或夜间工作',
-            '贪狼': '事业机会多，需专注',
-            '巨门': '适合口才相关工作',
-            '天相': '辅佐他人，事业顺遂',
-            '天梁': '有贵人相助，事业稳定',
-            '七杀': '创业心强，事业有成就',
-            '破军': '事业多变，适合创新',
-            'default': '事业运势平稳'
+        官禄宫: {
+            紫微: '事业心强，适合管理岗位',
+            天机: '策划能力强，适合幕僚工作',
+            太阳: '事业运势佳，适合创业',
+            武曲: '执行力强，事业有成',
+            天同: '工作稳定，人缘好',
+            廉贞: '事业有波折，但能突破',
+            天府: '事业稳健，财运相伴',
+            太阴: '适合文艺或夜间工作',
+            贪狼: '事业机会多，需专注',
+            巨门: '适合口才相关工作',
+            天相: '辅佐他人，事业顺遂',
+            天梁: '有贵人相助，事业稳定',
+            七杀: '创业心强，事业有成就',
+            破军: '事业多变，适合创新',
+            default: '事业运势平稳'
         },
-        '财帛宫': {
-            '紫微': '财运稳健，善于理财',
-            '天机': '靠智慧赚钱，适合投资',
-            '太阳': '名声带来财富',
-            '武曲': '财运亨通，偏财运佳',
-            '天同': '财运平稳，不愁吃穿',
-            '廉贞': '财运有起伏，需谨慎',
-            '天府': '财运稳定，善于积蓄',
-            '太阴': '财运细水长流',
-            '贪狼': '财运机会多，但易破财',
-            '巨门': '靠口才赚钱',
-            '天相': '财运平稳，有贵人',
-            '天梁': '财运稳健，有积蓄',
-            '七杀': '财运起伏大，需把握',
-            '破军': '财运波动大',
-            'default': '财运平稳'
+        财帛宫: {
+            紫微: '财运稳健，善于理财',
+            天机: '靠智慧赚钱，适合投资',
+            太阳: '名声带来财富',
+            武曲: '财运亨通，偏财运佳',
+            天同: '财运平稳，不愁吃穿',
+            廉贞: '财运有起伏，需谨慎',
+            天府: '财运稳定，善于积蓄',
+            太阴: '财运细水长流',
+            贪狼: '财运机会多，但易破财',
+            巨门: '靠口才赚钱',
+            天相: '财运平稳，有贵人',
+            天梁: '财运稳健，有积蓄',
+            七杀: '财运起伏大，需把握',
+            破军: '财运波动大',
+            default: '财运平稳'
         },
-        '夫妻宫': {
-            '紫微': '配偶能力强，需互相尊重',
-            '天机': '配偶聪明，需精神交流',
-            '太阳': '配偶热情，感情热烈',
-            '武曲': '配偶刚毅，感情专一',
-            '天同': '婚姻和谐，配偶温和',
-            '廉贞': '感情丰富，需专一',
-            '天府': '婚姻稳定，配偶顾家',
-            '太阴': '配偶温柔，感情细腻',
-            '贪狼': '感情丰富，需专注',
-            '巨门': '需多沟通，避免争吵',
-            '天相': '婚姻和谐，配偶贤惠',
-            '天梁': '配偶稳重，有责任感',
-            '七杀': '感情浓烈，需互相包容',
-            '破军': '感情有波折，需经营',
-            'default': '感情运势平稳'
+        夫妻宫: {
+            紫微: '配偶能力强，需互相尊重',
+            天机: '配偶聪明，需精神交流',
+            太阳: '配偶热情，感情热烈',
+            武曲: '配偶刚毅，感情专一',
+            天同: '婚姻和谐，配偶温和',
+            廉贞: '感情丰富，需专一',
+            天府: '婚姻稳定，配偶顾家',
+            太阴: '配偶温柔，感情细腻',
+            贪狼: '感情丰富，需专注',
+            巨门: '需多沟通，避免争吵',
+            天相: '婚姻和谐，配偶贤惠',
+            天梁: '配偶稳重，有责任感',
+            七杀: '感情浓烈，需互相包容',
+            破军: '感情有波折，需经营',
+            default: '感情运势平稳'
         }
     };
 
@@ -683,10 +743,10 @@ function renderFortuneAnalysis(astrolabe) {
 
     // 宫位名称映射：iztro返回短名（如"官禄"），需要匹配
     const palaceNameMap = {
-        '官禄宫': '官禄',
-        '财帛宫': '财帛',
-        '夫妻宫': '夫妻',
-        '疾厄宫': '疾厄'
+        官禄宫: '官禄',
+        财帛宫: '财帛',
+        夫妻宫: '夫妻',
+        疾厄宫: '疾厄'
     };
 
     const fortunes = [
@@ -695,37 +755,35 @@ function renderFortuneAnalysis(astrolabe) {
             label: '事业运势',
             palace: '官禄宫',
             shortName: '官禄',
-            getStars: (p) => p.majorStars.map(s => s.name || s).join('、')
+            getStars: p => p.majorStars.map(s => s.name || s).join('、')
         },
         {
             icon: '💰',
             label: '财富运势',
             palace: '财帛宫',
             shortName: '财帛',
-            getStars: (p) => p.majorStars.map(s => s.name || s).join('、')
+            getStars: p => p.majorStars.map(s => s.name || s).join('、')
         },
         {
             icon: '💖',
             label: '爱情运势',
             palace: '夫妻宫',
             shortName: '夫妻',
-            getStars: (p) => p.majorStars.map(s => s.name || s).join('、')
+            getStars: p => p.majorStars.map(s => s.name || s).join('、')
         },
         {
             icon: '🏥',
             label: '健康运势',
             palace: '疾厄宫',
             shortName: '疾厄',
-            getStars: (p) => p.majorStars.map(s => s.name || s).join('、')
+            getStars: p => p.majorStars.map(s => s.name || s).join('、')
         }
     ];
 
     fortunes.forEach(fortune => {
         // 适配iztro返回格式（name: '官禄'）和备用方案格式（type: '官禄宫'）
-        const palace = astrolabe.palaces.find(p =>
-            p.name === fortune.shortName ||
-            p.name === fortune.palace ||
-            p.type === fortune.palace
+        const palace = astrolabe.palaces.find(
+            p => p.name === fortune.shortName || p.name === fortune.palace || p.type === fortune.palace
         );
         if (palace) {
             const item = createFortuneItem(fortune, palace);
@@ -804,13 +862,9 @@ function getPalaceInterpretation(palace) {
     let minorStarsInfluence = '';
     if (minorStars.length > 0) {
         // 吉星
-        const luckyStars = minorStars.filter(s =>
-            ['左辅', '右弼', '天魁', '天钺', '文昌', '文曲'].includes(s)
-        );
+        const luckyStars = minorStars.filter(s => ['左辅', '右弼', '天魁', '天钺', '文昌', '文曲'].includes(s));
         // 煞星
-        const badStars = minorStars.filter(s =>
-            ['擎羊', '陀罗', '火星', '铃星', '地空', '地劫'].includes(s)
-        );
+        const badStars = minorStars.filter(s => ['擎羊', '陀罗', '火星', '铃星', '地空', '地劫'].includes(s));
 
         if (luckyStars.length > 0 && badStars.length === 0) {
             minorStarsInfluence = `得${luckyStars.join('、')}助力，运势增强。`;
@@ -848,20 +902,20 @@ function getStarInterpretation(starName, palaceType) {
 
     // 降级到旧的简化解读
     const interpretations = {
-        '紫微': '主星坐守，有领导才能，适合主导发展',
-        '天机': '智慧机敏，善于策划，宜用心智发展',
-        '太阳': '积极进取，能量充沛，适合展现实力',
-        '武曲': '刚毅果断，执行力强，财运亨通',
-        '天同': '温和福气，人缘极佳，顺遂安稳',
-        '廉贞': '积极主动，敢冲敢闯，需注意冲动',
-        '天府': '稳重保守，善于理财，财运稳定',
-        '太阴': '细腻敏感，情感丰富，适合文艺发展',
-        '贪狼': '欲望强烈，交际广泛，机遇颇多',
-        '巨门': '口才出众，善于分析，宜从事咨询',
-        '天相': '辅佐之星，善于协调，适合管理',
-        '天梁': '稳重老成，有长辈缘，适合教育',
-        '七杀': '魄力十足，敢冒险，创业之星',
-        '破军': '破坏开创，不守成规，适合创新'
+        紫微: '主星坐守，有领导才能，适合主导发展',
+        天机: '智慧机敏，善于策划，宜用心智发展',
+        太阳: '积极进取，能量充沛，适合展现实力',
+        武曲: '刚毅果断，执行力强，财运亨通',
+        天同: '温和福气，人缘极佳，顺遂安稳',
+        廉贞: '积极主动，敢冲敢闯，需注意冲动',
+        天府: '稳重保守，善于理财，财运稳定',
+        太阴: '细腻敏感，情感丰富，适合文艺发展',
+        贪狼: '欲望强烈，交际广泛，机遇颇多',
+        巨门: '口才出众，善于分析，宜从事咨询',
+        天相: '辅佐之星，善于协调，适合管理',
+        天梁: '稳重老成，有长辈缘，适合教育',
+        七杀: '魄力十足，敢冒险，创业之星',
+        破军: '破坏开创，不守成规，适合创新'
     };
 
     return interpretations[starName] || '';

@@ -8,7 +8,7 @@
 // ========== 行星数据 (12个) ==========
 
 const STARDICE_PLANETS = {
-    'sun': {
+    sun: {
         name: '太阳',
         symbol: '☉',
         element: '火',
@@ -18,7 +18,7 @@ const STARDICE_PLANETS = {
         positive: '自信、积极、有领导力',
         negative: '自负、固执、需要关注'
     },
-    'moon': {
+    moon: {
         name: '月亮',
         symbol: '☽',
         element: '水',
@@ -28,7 +28,7 @@ const STARDICE_PLANETS = {
         positive: '敏感、有同理心、直觉强',
         negative: '情绪化、缺乏安全感'
     },
-    'mercury': {
+    mercury: {
         name: '水星',
         symbol: '☿',
         element: '风',
@@ -38,7 +38,7 @@ const STARDICE_PLANETS = {
         positive: '机智、善于表达、学习快',
         negative: '焦虑、善变、浅薄'
     },
-    'venus': {
+    venus: {
         name: '金星',
         symbol: '♀',
         element: '土',
@@ -48,7 +48,7 @@ const STARDICE_PLANETS = {
         positive: '有魅力、善于社交、有审美',
         negative: '虚荣、依赖、优柔寡断'
     },
-    'mars': {
+    mars: {
         name: '火星',
         symbol: '♂',
         element: '火',
@@ -58,7 +58,7 @@ const STARDICE_PLANETS = {
         positive: '勇敢、果断、有冲劲',
         negative: '冲动、易怒、好斗'
     },
-    'jupiter': {
+    jupiter: {
         name: '木星',
         symbol: '♃',
         element: '火',
@@ -68,7 +68,7 @@ const STARDICE_PLANETS = {
         positive: '乐观、慷慨、有远见',
         negative: '过度、浪费、盲目乐观'
     },
-    'saturn': {
+    saturn: {
         name: '土星',
         symbol: '♄',
         element: '土',
@@ -78,7 +78,7 @@ const STARDICE_PLANETS = {
         positive: '自律、可靠、有耐心',
         negative: '压抑、恐惧、僵化'
     },
-    'uranus': {
+    uranus: {
         name: '天王星',
         symbol: '♅',
         element: '风',
@@ -88,7 +88,7 @@ const STARDICE_PLANETS = {
         positive: '独立、创新、有远见',
         negative: '叛逆、不稳定、古怪'
     },
-    'neptune': {
+    neptune: {
         name: '海王星',
         symbol: '♆',
         element: '水',
@@ -98,7 +98,7 @@ const STARDICE_PLANETS = {
         positive: '有想象力、有同情心、艺术天赋',
         negative: '逃避、欺骗、困惑'
     },
-    'pluto': {
+    pluto: {
         name: '冥王星',
         symbol: '♇',
         element: '水',
@@ -133,7 +133,7 @@ const STARDICE_PLANETS = {
 // ========== 星座数据 (12个) ==========
 
 const STARDICE_SIGNS = {
-    'aries': {
+    aries: {
         name: '白羊座',
         symbol: '♈',
         element: '火',
@@ -142,7 +142,7 @@ const STARDICE_SIGNS = {
         keywords: ['开始', '行动', '直接', '冲动', '勇敢'],
         style: '以主动直接的方式'
     },
-    'taurus': {
+    taurus: {
         name: '金牛座',
         symbol: '♉',
         element: '土',
@@ -151,7 +151,7 @@ const STARDICE_SIGNS = {
         keywords: ['稳定', '务实', '坚持', '享受', '固执'],
         style: '以稳定务实的方式'
     },
-    'gemini': {
+    gemini: {
         name: '双子座',
         symbol: '♊',
         element: '风',
@@ -160,7 +160,7 @@ const STARDICE_SIGNS = {
         keywords: ['灵活', '好奇', '沟通', '多变', '学习'],
         style: '以灵活多变的方式'
     },
-    'cancer': {
+    cancer: {
         name: '巨蟹座',
         symbol: '♋',
         element: '水',
@@ -169,7 +169,7 @@ const STARDICE_SIGNS = {
         keywords: ['敏感', '保护', '情感', '家庭', '直觉'],
         style: '以情感化的方式'
     },
-    'leo': {
+    leo: {
         name: '狮子座',
         symbol: '♌',
         element: '火',
@@ -178,7 +178,7 @@ const STARDICE_SIGNS = {
         keywords: ['自信', '创造', '表现', '慷慨', '骄傲'],
         style: '以自信表现的方式'
     },
-    'virgo': {
+    virgo: {
         name: '处女座',
         symbol: '♍',
         element: '土',
@@ -187,7 +187,7 @@ const STARDICE_SIGNS = {
         keywords: ['分析', '服务', '完美', '细节', '挑剔'],
         style: '以细致分析的方式'
     },
-    'libra': {
+    libra: {
         name: '天秤座',
         symbol: '♎',
         element: '风',
@@ -196,7 +196,7 @@ const STARDICE_SIGNS = {
         keywords: ['平衡', '和谐', '关系', '美感', '犹豫'],
         style: '以寻求平衡的方式'
     },
-    'scorpio': {
+    scorpio: {
         name: '天蝎座',
         symbol: '♏',
         element: '水',
@@ -205,7 +205,7 @@ const STARDICE_SIGNS = {
         keywords: ['深入', '转化', '激情', '秘密', '控制'],
         style: '以深入探求的方式'
     },
-    'sagittarius': {
+    sagittarius: {
         name: '射手座',
         symbol: '♐',
         element: '火',
@@ -214,7 +214,7 @@ const STARDICE_SIGNS = {
         keywords: ['探索', '自由', '乐观', '哲学', '冒险'],
         style: '以探索发现的方式'
     },
-    'capricorn': {
+    capricorn: {
         name: '摩羯座',
         symbol: '♑',
         element: '土',
@@ -223,7 +223,7 @@ const STARDICE_SIGNS = {
         keywords: ['野心', '纪律', '成就', '责任', '保守'],
         style: '以有纪律的方式'
     },
-    'aquarius': {
+    aquarius: {
         name: '水瓶座',
         symbol: '♒',
         element: '风',
@@ -232,7 +232,7 @@ const STARDICE_SIGNS = {
         keywords: ['独立', '创新', '人道', '友情', '叛逆'],
         style: '以创新独立的方式'
     },
-    'pisces': {
+    pisces: {
         name: '双鱼座',
         symbol: '♓',
         element: '水',
@@ -368,11 +368,7 @@ function generateStardiceInterpretation(planetKey, signKey, house) {
     const advice = generateAdvice(planet, sign, houseInfo);
 
     // 生成关键词
-    const keywords = [
-        ...planet.keywords.slice(0, 2),
-        ...sign.keywords.slice(0, 2),
-        ...houseInfo.areas.slice(0, 2)
-    ];
+    const keywords = [...planet.keywords.slice(0, 2), ...sign.keywords.slice(0, 2), ...houseInfo.areas.slice(0, 2)];
 
     return {
         planet: planet,
@@ -426,17 +422,19 @@ function generateDetailedReading(planet, sign, houseInfo) {
 function getPlanetInSignReading(planet, sign) {
     // 检查行星是否在庙旺星座
     const dignities = {
-        'sun': ['leo', 'aries'],
-        'moon': ['cancer', 'taurus'],
-        'mercury': ['gemini', 'virgo'],
-        'venus': ['taurus', 'libra', 'pisces'],
-        'mars': ['aries', 'scorpio', 'capricorn'],
-        'jupiter': ['sagittarius', 'pisces', 'cancer'],
-        'saturn': ['capricorn', 'aquarius', 'libra']
+        sun: ['leo', 'aries'],
+        moon: ['cancer', 'taurus'],
+        mercury: ['gemini', 'virgo'],
+        venus: ['taurus', 'libra', 'pisces'],
+        mars: ['aries', 'scorpio', 'capricorn'],
+        jupiter: ['sagittarius', 'pisces', 'cancer'],
+        saturn: ['capricorn', 'aquarius', 'libra']
     };
 
     const planetKey = Object.keys(STARDICE_PLANETS).find(k => STARDICE_PLANETS[k].name === planet.name);
-    const isDignified = dignities[planetKey]?.includes(Object.keys(STARDICE_SIGNS).find(k => STARDICE_SIGNS[k].name === sign.name));
+    const isDignified = dignities[planetKey]?.includes(
+        Object.keys(STARDICE_SIGNS).find(k => STARDICE_SIGNS[k].name === sign.name)
+    );
 
     if (isDignified) {
         return `${planet.name}在${sign.name}处于有利位置，能量表达顺畅，${planet.keywords[0]}的特质能够${sign.style}得到充分发挥。`;
@@ -455,23 +453,26 @@ function getPlanetInSignReading(planet, sign) {
  */
 function getPlanetInHouseReading(planet, houseInfo) {
     const readings = {
-        'sun': `在${houseInfo.aka}事务中，你需要展现自我、发挥领导力，${houseInfo.areas[0]}是你发光的领域。`,
-        'moon': `${houseInfo.aka}与你的情感安全感密切相关，在这里你需要倾听内心的声音，关注${houseInfo.areas[0]}。`,
-        'mercury': `在${houseInfo.aka}方面，沟通、学习和信息收集很重要，${houseInfo.areas[0]}需要你的理性分析。`,
-        'venus': `${houseInfo.aka}涉及你的价值和关系，在${houseInfo.areas[0]}方面寻求和谐与美好是关键。`,
-        'mars': `在${houseInfo.aka}领域，你需要采取行动、投入能量，${houseInfo.areas[0]}是你展现勇气的地方。`,
-        'jupiter': `${houseInfo.aka}带来成长和扩张的机会，在${houseInfo.areas[0]}方面保持乐观会有收获。`,
-        'saturn': `${houseInfo.aka}需要你承担责任、建立纪律，${houseInfo.areas[0]}的挑战会带来成熟。`,
-        'uranus': `${houseInfo.aka}领域会有意想不到的变化，在${houseInfo.areas[0]}方面保持开放心态。`,
-        'neptune': `${houseInfo.aka}与你的梦想和灵性相关，在${houseInfo.areas[0]}方面信任你的直觉。`,
-        'pluto': `${houseInfo.aka}涉及深层的转化，在${houseInfo.areas[0]}方面需要面对并释放旧的能量。`,
+        sun: `在${houseInfo.aka}事务中，你需要展现自我、发挥领导力，${houseInfo.areas[0]}是你发光的领域。`,
+        moon: `${houseInfo.aka}与你的情感安全感密切相关，在这里你需要倾听内心的声音，关注${houseInfo.areas[0]}。`,
+        mercury: `在${houseInfo.aka}方面，沟通、学习和信息收集很重要，${houseInfo.areas[0]}需要你的理性分析。`,
+        venus: `${houseInfo.aka}涉及你的价值和关系，在${houseInfo.areas[0]}方面寻求和谐与美好是关键。`,
+        mars: `在${houseInfo.aka}领域，你需要采取行动、投入能量，${houseInfo.areas[0]}是你展现勇气的地方。`,
+        jupiter: `${houseInfo.aka}带来成长和扩张的机会，在${houseInfo.areas[0]}方面保持乐观会有收获。`,
+        saturn: `${houseInfo.aka}需要你承担责任、建立纪律，${houseInfo.areas[0]}的挑战会带来成熟。`,
+        uranus: `${houseInfo.aka}领域会有意想不到的变化，在${houseInfo.areas[0]}方面保持开放心态。`,
+        neptune: `${houseInfo.aka}与你的梦想和灵性相关，在${houseInfo.areas[0]}方面信任你的直觉。`,
+        pluto: `${houseInfo.aka}涉及深层的转化，在${houseInfo.areas[0]}方面需要面对并释放旧的能量。`,
         'north-node': `${houseInfo.aka}是你成长的direction，在${houseInfo.areas[0]}方面需要勇敢迈出舒适区。`,
         'south-node': `${houseInfo.aka}连接你的过去经验，在${houseInfo.areas[0]}方面需要注意不要重复旧模式。`
     };
 
-    const planetKey = planet.name === '北交点' ? 'north-node' :
-        planet.name === '南交点' ? 'south-node' :
-            Object.keys(STARDICE_PLANETS).find(k => STARDICE_PLANETS[k].name === planet.name);
+    const planetKey =
+        planet.name === '北交点'
+            ? 'north-node'
+            : planet.name === '南交点'
+              ? 'south-node'
+              : Object.keys(STARDICE_PLANETS).find(k => STARDICE_PLANETS[k].name === planet.name);
 
     return readings[planetKey] || `${planet.name}在${houseInfo.aka}，关注${houseInfo.areas[0]}。`;
 }
@@ -497,43 +498,43 @@ function getCombinationReading(planet, sign, houseInfo) {
  */
 function generateAdvice(planet, sign, houseInfo) {
     const advices = {
-        'sun': [
+        sun: [
             `在${houseInfo.aka}相关的事务中，以${sign.style}展现自我，发挥你的${planet.keywords[0]}特质。`,
             `关注你在${houseInfo.areas[0]}方面的核心需求，${sign.keywords[0]}是关键。保持自信但避免${planet.negative}。`
         ],
-        'moon': [
+        moon: [
             `倾听你关于${houseInfo.areas[0]}的内心感受，${sign.style}处理会让你更安心。`,
             `在${houseInfo.aka}方面，重视你的直觉和情感需求。你的${planet.keywords[0]}正在指引你。`
         ],
-        'mercury': [
+        mercury: [
             `通过${sign.keywords[0]}的方式沟通，特别是关于${houseInfo.areas[0]}的话题。`,
             `收集${houseInfo.areas[0]}相关的信息，以${sign.style}分析会很有帮助。保持理性思考。`
         ],
-        'venus': [
+        venus: [
             `在${houseInfo.aka}方面，以${sign.style}追求和谐与美好。你的${planet.keywords[0]}会带来吸引力。`,
             `关注你在${houseInfo.areas[0]}方面的真正价值，用${sign.keywords[0]}的方式表达你的感受。`
         ],
-        'mars': [
+        mars: [
             `在${houseInfo.aka}相关事务上，以${sign.style}采取行动。将你的${planet.keywords[0]}能量用于${houseInfo.areas[0]}。`,
             `勇敢但不要冲动，${sign.name}提醒你要${sign.keywords[0]}。`
         ],
-        'jupiter': [
+        jupiter: [
             `在${houseInfo.aka}领域，以${sign.style}寻求成长和扩张。保持${planet.keywords[0]}的心态。`,
             `${houseInfo.areas[0]}方面有幸运的机会，但也要避免${planet.negative}。`
         ],
-        'saturn': [
+        saturn: [
             `在${houseInfo.aka}方面需要建立纪律，以${sign.style}承担责任。${planet.keywords[0]}是你的功课。`,
             `面对${houseInfo.areas[0]}的挑战，${sign.keywords[0]}的态度会帮助你成熟。耐心是关键。`
         ],
-        'uranus': [
+        uranus: [
             `在${houseInfo.aka}方面寻求改变，以${sign.style}突破现状。拥抱${planet.keywords[0]}。`,
             `在${houseInfo.areas[0]}领域尝试创新，保持开放心态面对意想不到的变化。`
         ],
-        'neptune': [
+        neptune: [
             `在${houseInfo.aka}方面保持理想，但要以${sign.style}面对现实。相信你的${planet.keywords[0]}。`,
             `关于${houseInfo.areas[0]}，信任你的直觉和灵感，但也要避免${planet.negative}。`
         ],
-        'pluto': [
+        pluto: [
             `在${houseInfo.aka}领域寻求深层转化，以${sign.style}面对重生。${planet.keywords[0]}是力量所在。`,
             `在${houseInfo.areas[0]}方面，放手旧的，迎接新的开始。转化虽然深刻但会有新生。`
         ],
@@ -547,14 +548,18 @@ function generateAdvice(planet, sign, houseInfo) {
         ]
     };
 
-    const planetKey = planet.name === '北交点' ? 'north-node' :
-        planet.name === '南交点' ? 'south-node' :
-            Object.keys(STARDICE_PLANETS).find(k => STARDICE_PLANETS[k].name === planet.name);
+    const planetKey =
+        planet.name === '北交点'
+            ? 'north-node'
+            : planet.name === '南交点'
+              ? 'south-node'
+              : Object.keys(STARDICE_PLANETS).find(k => STARDICE_PLANETS[k].name === planet.name);
 
     const planetAdvices = advices[planetKey];
 
-    return planetAdvices ? planetAdvices[Math.floor(Math.random() * planetAdvices.length)] :
-        `在${houseInfo.aka}相关事务上，${planet.keywords[0]}以${sign.style}处理。`;
+    return planetAdvices
+        ? planetAdvices[Math.floor(Math.random() * planetAdvices.length)]
+        : `在${houseInfo.aka}相关事务上，${planet.keywords[0]}以${sign.style}处理。`;
 }
 
 // ========== 导出 ==========

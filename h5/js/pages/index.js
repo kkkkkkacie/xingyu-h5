@@ -163,9 +163,16 @@ function showDailyFortune(userInfo) {
         const fortuneDate = formatDate(today, 'YYYY年MM月DD日');
 
         const lunarDisplay = userInfo.lunarInfo ? formatLunarDisplay(userInfo.lunarInfo) : '';
-        const hourDisplay = userInfo.birthHour !== '' ? ['子时','丑时','寅时','卯时','辰时','巳时','午时','未时','申时','酉时','戌时','亥时'][parseInt(userInfo.birthHour)] : '';
+        const hourDisplay =
+            userInfo.birthHour !== ''
+                ? ['子时', '丑时', '寅时', '卯时', '辰时', '巳时', '午时', '未时', '申时', '酉时', '戌时', '亥时'][
+                      parseInt(userInfo.birthHour)
+                  ]
+                : '';
 
-        setSafeHTML(resultDiv, `
+        setSafeHTML(
+            resultDiv,
+            `
             <div class="fortune-result" style="text-align:center;">
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.8rem;">
                     <h3 style="margin:0;color:var(--text-primary);font-size:1rem;">📅 ${fortuneDate}</h3>
@@ -174,13 +181,17 @@ function showDailyFortune(userInfo) {
                 <div style="font-size:2.5rem;font-weight:700;color:var(--accent-color);margin:0.3rem 0;">${dailyFortune.overallScore}分</div>
                 <div style="font-size:1.1rem;color:var(--primary-light);margin-bottom:1rem;">${dailyFortune.stars}</div>
                 <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0.5rem;margin-bottom:1rem;">
-                    ${Object.values(dailyFortune.categories).map(cat => `
+                    ${Object.values(dailyFortune.categories)
+                        .map(
+                            cat => `
                         <div style="background:var(--glass-bg);padding:0.6rem;border-radius:var(--radius-md);">
                             <div style="font-size:1.2rem;">${cat.icon}</div>
                             <div style="font-size:0.75rem;color:var(--text-secondary);">${cat.name}</div>
                             <div style="font-size:1rem;font-weight:600;color:var(--text-primary);">${cat.score}</div>
                         </div>
-                    `).join('')}
+                    `
+                        )
+                        .join('')}
                 </div>
                 <div style="background:var(--glass-bg);padding:0.8rem;border-radius:var(--radius-md);margin-bottom:1rem;">
                     <div style="display:flex;justify-content:space-around;">
@@ -198,7 +209,8 @@ function showDailyFortune(userInfo) {
                     ${hourDisplay ? ` · <span>${hourDisplay}生</span>` : ''}
                 </div>
             </div>
-        `);
+        `
+        );
 
         resultDiv.scrollIntoView({ behavior: 'smooth' });
     } catch (error) {
@@ -226,8 +238,9 @@ function getOverallAdvice(score) {
 // Service Worker 注册 (PWA离线支持)
 if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js')
-            .then((registration) => {
+        navigator.serviceWorker
+            .register('/sw.js')
+            .then(registration => {
                 registration.addEventListener('updatefound', () => {
                     const newWorker = registration.installing;
                     newWorker.addEventListener('statechange', () => {
@@ -237,7 +250,7 @@ if ('serviceWorker' in navigator) {
                     });
                 });
             })
-            .catch((error) => {
+            .catch(error => {
                 // SW注册失败，不影响正常使用
             });
     });

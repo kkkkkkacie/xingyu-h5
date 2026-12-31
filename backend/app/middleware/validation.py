@@ -62,9 +62,14 @@ class InputValidationMiddleware(BaseHTTPMiddleware):
 
     def _reject(self) -> JSONResponse:
         """返回 400 拒绝响应（中间件内直接返回响应，不能用 HTTPException）"""
+        # detail 字段兼容前端按 data.detail 读取错误的惯例
         return JSONResponse(
             status_code=400,
-            content={"success": False, "message": "请求参数包含非法内容"},
+            content={
+                "success": False,
+                "message": "请求参数包含非法内容",
+                "detail": "请求参数包含非法内容",
+            },
         )
 
     def _contains_xss_payload(self, data: Any) -> bool:

@@ -3,11 +3,7 @@
     'use strict';
 
     // 登录态相关存储键（登出时清除）
-    const LOGIN_STORAGE_KEYS = [
-        'xingyu:user',
-        'xingyu:token',
-        'xingyu:userInfo'
-    ];
+    const LOGIN_STORAGE_KEYS = ['xingyu:user', 'xingyu:token', 'xingyu:userInfo'];
 
     // 隐私相关存储键（含生辰/提问原文，登出与清空记录时清除）
     const PRIVACY_STORAGE_KEYS = [
@@ -15,49 +11,54 @@
         'xingyu:astroHistory',
         'xingyu:stardiceHistory',
         'xingyu:coinHistory',
+        // 以下三个模块经 ui-helpers 的 getData/saveData 存取，其内部会再加一次
+        // 'xingyu:' 前缀，实际落盘为双前缀键（历史遗留命名，清理时两个变体都覆盖）
+        'xingyu:xingyu:coinHistory',
+        'xingyu:xingyu:prayerRecords',
+        'xingyu:xingyu:peachFortuneRecords',
         'xingyu:errorLog'
     ];
 
     // 工具图标映射
     const TOOL_ICONS = {
-        'bazi': '🔮',
-        'tarot': '🃏',
-        'meihua': '🌸',
-        'stardice': '🎲',
-        'astrolabe': '🌟',
-        'ziwei': '⭐',
-        'peach': '💕',
-        'prayer': '🙏',
-        'draw': '🎴',
-        'calendar': '📅',
-        'coin': '🪙',
-        'daily': '☀️',
-        'weekly': '📆',
-        'marriage': '💑',
-        'chinese_zodiac': '🐉',
-        'zodiac': '♈',
-        'blood_type': '🩸'
+        bazi: '🔮',
+        tarot: '🃏',
+        meihua: '🌸',
+        stardice: '🎲',
+        astrolabe: '🌟',
+        ziwei: '⭐',
+        peach: '💕',
+        prayer: '🙏',
+        draw: '🎴',
+        calendar: '📅',
+        coin: '🪙',
+        daily: '☀️',
+        weekly: '📆',
+        marriage: '💑',
+        chinese_zodiac: '🐉',
+        zodiac: '♈',
+        blood_type: '🩸'
     };
 
     // 工具名称映射
     const TOOL_NAMES = {
-        'bazi': '八字命理',
-        'tarot': '塔罗测算',
-        'meihua': '梅花易数',
-        'stardice': '星骰测算',
-        'astrolabe': '星盘分析',
-        'ziwei': '紫微斗数',
-        'peach': '桃花运势',
-        'prayer': '祈福许愿',
-        'draw': '每日抽签',
-        'calendar': '黄历查询',
-        'coin': '金钱卦',
-        'daily': '今日运势',
-        'weekly': '每周一测',
-        'marriage': '八字合婚',
-        'chinese_zodiac': '生肖运势',
-        'zodiac': '星座运势',
-        'blood_type': '血型分析'
+        bazi: '八字命理',
+        tarot: '塔罗测算',
+        meihua: '梅花易数',
+        stardice: '星骰测算',
+        astrolabe: '星盘分析',
+        ziwei: '紫微斗数',
+        peach: '桃花运势',
+        prayer: '祈福许愿',
+        draw: '每日抽签',
+        calendar: '黄历查询',
+        coin: '金钱卦',
+        daily: '今日运势',
+        weekly: '每周一测',
+        marriage: '八字合婚',
+        chinese_zodiac: '生肖运势',
+        zodiac: '星座运势',
+        blood_type: '血型分析'
     };
 
     // 时辰名称
@@ -70,9 +71,38 @@
         const tianGan = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'];
         const diZhi = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
         const lunarMonths = ['正', '二', '三', '四', '五', '六', '七', '八', '九', '十', '冬', '腊'];
-        const lunarDays = ['初一', '初二', '初三', '初四', '初五', '初六', '初七', '初八', '初九', '初十',
-            '十一', '十二', '十三', '十四', '十五', '十六', '十七', '十八', '十九', '二十',
-            '廿一', '廿二', '廿三', '廿四', '廿五', '廿六', '廿七', '廿八', '廿九', '三十'];
+        const lunarDays = [
+            '初一',
+            '初二',
+            '初三',
+            '初四',
+            '初五',
+            '初六',
+            '初七',
+            '初八',
+            '初九',
+            '初十',
+            '十一',
+            '十二',
+            '十三',
+            '十四',
+            '十五',
+            '十六',
+            '十七',
+            '十八',
+            '十九',
+            '二十',
+            '廿一',
+            '廿二',
+            '廿三',
+            '廿四',
+            '廿五',
+            '廿六',
+            '廿七',
+            '廿八',
+            '廿九',
+            '三十'
+        ];
 
         const yearGan = tianGan[(year - 4) % 10];
         const yearZhi = diZhi[(year - 4) % 12];
@@ -84,8 +114,20 @@
 
     // 计算星座
     function getZodiac(month, day) {
-        const zodiacs = ['摩羯座', '水瓶座', '双鱼座', '白羊座', '金牛座', '双子座',
-            '巨蟹座', '狮子座', '处女座', '天秤座', '天蝎座', '射手座'];
+        const zodiacs = [
+            '摩羯座',
+            '水瓶座',
+            '双鱼座',
+            '白羊座',
+            '金牛座',
+            '双子座',
+            '巨蟹座',
+            '狮子座',
+            '处女座',
+            '天秤座',
+            '天蝎座',
+            '射手座'
+        ];
         const dates = [20, 19, 21, 20, 21, 22, 23, 23, 23, 24, 23, 22];
         const index = month - (day < dates[month - 1] ? 1 : 0);
         return zodiacs[index < 0 ? 11 : index];
@@ -112,14 +154,17 @@
 
         if (userData.avatar) {
             const avatarEl = document.getElementById('userAvatar');
-            const sanitizedUrl = (window.Xingyu && window.Xingyu.Security && window.Xingyu.Security.sanitizeURL)
-                ? window.Xingyu.Security.sanitizeURL(userData.avatar)
-                : userData.avatar;
+            const sanitizedUrl =
+                window.Xingyu && window.Xingyu.Security && window.Xingyu.Security.sanitizeURL
+                    ? window.Xingyu.Security.sanitizeURL(userData.avatar)
+                    : userData.avatar;
             // 安全创建 img 元素，避免 innerHTML XSS
             const imgEl = document.createElement('img');
             imgEl.src = sanitizedUrl;
             imgEl.alt = '头像';
-            imgEl.onerror = function () { this.remove(); };
+            imgEl.onerror = function () {
+                this.remove();
+            };
             avatarEl.textContent = '';
             avatarEl.appendChild(imgEl);
         }
@@ -271,19 +316,26 @@
         countEl.textContent = history.length;
 
         if (history.length === 0) {
-            setSafeHTML(listEl, `
+            setSafeHTML(
+                listEl,
+                `
                 <div class="history-empty">
                     <div class="history-empty__icon">📭</div>
                     <div class="history-empty__text">暂无测算记录</div>
                 </div>
-            `);
+            `
+            );
             return;
         }
 
         // 只显示最近10条
         const recentHistory = history.slice(0, 10);
 
-        setSafeHTML(listEl, recentHistory.map(item => `
+        setSafeHTML(
+            listEl,
+            recentHistory
+                .map(
+                    item => `
             <div class="history-item" onclick="viewHistory('${item.id}')">
                 <div class="history-item__icon">${item.typeIcon || TOOL_ICONS[item.type] || '🔮'}</div>
                 <div class="history-item__content">
@@ -294,7 +346,10 @@
                     <div class="history-item__summary">${item.summary || '查看详细结果'}</div>
                 </div>
             </div>
-        `).join(''));
+        `
+                )
+                .join('')
+        );
     }
 
     // 格式化日期
@@ -321,11 +376,19 @@
         }
         // 根据类型跳转到对应的工具页面
         const toolPages = {
-            'bazi': 'tools/bazi.html', 'tarot': 'tools/tarot.html', 'meihua': 'tools/meihua.html',
-            'ziwei': 'tools/ziwei.html', 'peach': 'tools/peach.html', 'prayer': 'tools/prayer.html',
-            'draw': 'tools/draw.html', 'coin': 'tools/coin.html', 'calendar': 'tools/calendar.html',
-            'stardice': 'tools/stardice.html', 'astrolabe': 'tools/astro-chart.html',
-            'daily': 'index.html', 'weekly': 'index.html'
+            bazi: 'tools/bazi.html',
+            tarot: 'tools/tarot.html',
+            meihua: 'tools/meihua.html',
+            ziwei: 'tools/ziwei.html',
+            peach: 'tools/peach.html',
+            prayer: 'tools/prayer.html',
+            draw: 'tools/draw.html',
+            coin: 'tools/coin.html',
+            calendar: 'tools/calendar.html',
+            stardice: 'tools/stardice.html',
+            astrolabe: 'tools/astro-chart.html',
+            daily: 'index.html',
+            weekly: 'index.html'
         };
         const page = toolPages[item.type];
         if (page) {
@@ -359,7 +422,9 @@
             animation: fadeIn 0.3s ease;
         `;
 
-        setSafeHTML(modal, `
+        setSafeHTML(
+            modal,
+            `
             <div style="
                 background: var(--bg-card);
                 border: 1px solid var(--glass-border);
@@ -448,7 +513,8 @@
                     ">保存</button>
                 </div>
             </div>
-        `);
+        `
+        );
 
         document.body.appendChild(modal);
         modal.addEventListener('click', function (e) {
@@ -578,9 +644,14 @@
             PRIVACY_STORAGE_KEYS.forEach(k => localStorage.removeItem(k));
             // 清除 Service Worker 运行时缓存（可能残留含登录态的 API 响应）
             if (window.caches && typeof caches.keys === 'function') {
-                caches.keys().then(keys => Promise.all(
-                    keys.filter(k => k.indexOf('xingyu-runtime') === 0).map(k => caches.delete(k))
-                )).catch(function () { /* 清理失败不阻塞登出 */ });
+                caches
+                    .keys()
+                    .then(keys =>
+                        Promise.all(keys.filter(k => k.indexOf('xingyu-runtime') === 0).map(k => caches.delete(k)))
+                    )
+                    .catch(function () {
+                        /* 清理失败不阻塞登出 */
+                    });
             }
             location.href = 'index.html';
         }

@@ -59,9 +59,8 @@
         }
 
         // 获取容器元素
-        const container = typeof config.container === 'string'
-            ? document.querySelector(config.container)
-            : config.container;
+        const container =
+            typeof config.container === 'string' ? document.querySelector(config.container) : config.container;
 
         if (!container) {
             throw new Error(`VirtualList: container not found: ${config.container}`);
@@ -219,7 +218,7 @@
             return height;
         };
 
-        const getItemHeight = (index) => {
+        const getItemHeight = index => {
             return measuredHeights.get(index) || config.itemHeight;
         };
 
@@ -276,22 +275,22 @@
             containerHeight: 400,
             renderItem: (item, index) => {
                 const typeIcons = {
-                    'BAZI': '📜',
-                    'TAROT': '🃏',
-                    'MEIHUA': '🌸',
-                    'ZIWEI': '🌟',
-                    'STARDICE': '🎲',
-                    'ASTRO': '🌌'
+                    BAZI: '📜',
+                    TAROT: '🃏',
+                    MEIHUA: '🌸',
+                    ZIWEI: '🌟',
+                    STARDICE: '🎲',
+                    ASTRO: '🌌'
                 };
 
                 const icon = typeIcons[item.type] || '🔮';
                 const typeNames = {
-                    'BAZI': '生辰八字',
-                    'TAROT': '塔罗测算',
-                    'MEIHUA': '梅花易数',
-                    'ZIWEI': '紫微斗数',
-                    'STARDICE': '星骰测算',
-                    'ASTRO': '西洋星盘'
+                    BAZI: '生辰八字',
+                    TAROT: '塔罗测算',
+                    MEIHUA: '梅花易数',
+                    ZIWEI: '紫微斗数',
+                    STARDICE: '星骰测算',
+                    ASTRO: '西洋星盘'
                 };
 
                 return `
@@ -331,5 +330,4 @@
     if (typeof module !== 'undefined' && module.exports) {
         module.exports = VirtualList;
     }
-
 })();

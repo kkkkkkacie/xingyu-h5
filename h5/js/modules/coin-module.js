@@ -66,9 +66,10 @@ Xingyu.Coin = (function () {
     // 开始抛硬币
     function startFlip() {
         const questionInputEl = document.getElementById('coin-question');
-        const question = (window.Xingyu && window.Xingyu.Security && window.Xingyu.Security.sanitizeUserInput)
-            ? window.Xingyu.Security.sanitizeUserInput(questionInputEl.value)
-            : questionInputEl.value.replace(/[<>`]/g, '').trim();
+        const question =
+            window.Xingyu && window.Xingyu.Security && window.Xingyu.Security.sanitizeUserInput
+                ? window.Xingyu.Security.sanitizeUserInput(questionInputEl.value)
+                : questionInputEl.value.replace(/[<>`]/g, '').trim();
         questionInputEl.value = question;
 
         // 隐藏输入区域，显示动画区域
@@ -153,7 +154,9 @@ Xingyu.Coin = (function () {
 
             // 构建增强的结果HTML
             const suggestionEl = document.getElementById('result-suggestion');
-            setSafeHTML(suggestionEl, `
+            setSafeHTML(
+                suggestionEl,
+                `
                 <div class="interpretation-card">
                     <div class="interpretation-header">
                         <span class="interpretation-icon">${currentInterpretation.symbol}</span>
@@ -168,21 +171,29 @@ Xingyu.Coin = (function () {
                 <div class="aspects-section">
                     <h4>📋 多维度解读</h4>
                     <div class="aspects-grid">
-                        ${Object.entries(currentInterpretation.aspects).map(([key, value]) => `
+                        ${Object.entries(currentInterpretation.aspects)
+                            .map(
+                                ([key, value]) => `
                             <div class="aspect-item">
                                 <span class="aspect-label">${getAspectsLabel(key)}</span>
                                 <span class="aspect-content">${value}</span>
                             </div>
-                        `).join('')}
+                        `
+                            )
+                            .join('')}
                     </div>
                 </div>
 
                 <div class="actions-section">
                     <h4>🎯 行动建议</h4>
                     <ul class="actions-list">
-                        ${currentInterpretation.actions.map(action => `
+                        ${currentInterpretation.actions
+                            .map(
+                                action => `
                             <li>${action}</li>
-                        `).join('')}
+                        `
+                            )
+                            .join('')}
                     </ul>
                 </div>
 
@@ -194,8 +205,8 @@ Xingyu.Coin = (function () {
                 <div class="tip-section">
                     <p class="tip-text">${currentInterpretation.tip}</p>
                 </div>
-            `);
-
+            `
+            );
         } else {
             // 多次结果 - 增强版
             document.getElementById('single-result').style.display = 'none';
@@ -211,13 +222,20 @@ Xingyu.Coin = (function () {
 
             // 更新结果列表
             const resultsList = document.getElementById('results-list');
-            setSafeHTML(resultsList, flipResults.results.map((r, i) => `
+            setSafeHTML(
+                resultsList,
+                flipResults.results
+                    .map(
+                        (r, i) => `
                 <div class="result-item ${r.result}">
                     <span class="result-index">${i + 1}</span>
                     <span class="result-label">${r.label}</span>
                     ${r.symbol ? `<span class="result-symbol">${r.symbol}</span>` : ''}
                 </div>
-            `).join(''));
+            `
+                    )
+                    .join('')
+            );
 
             // 获取综合解读
             const multipleInterpretation = getMultipleFlipInterpretation(flipResults.summary, question);
@@ -234,9 +252,13 @@ Xingyu.Coin = (function () {
                     <div class="verdict-advice">
                         <strong>建议：</strong>${multipleInterpretation.advice}
                     </div>
-                    ${multipleInterpretation.streakAnalysis ? `
+                    ${
+                        multipleInterpretation.streakAnalysis
+                            ? `
                         <div class="streak-analysis">${multipleInterpretation.streakAnalysis}</div>
-                    ` : ''}
+                    `
+                            : ''
+                    }
                     <div class="confidence-bar">
                         <div class="confidence-fill" style="width: ${multipleInterpretation.confidence}%"></div>
                         <span class="confidence-label">置信度 ${multipleInterpretation.confidence}%</span>
@@ -301,16 +323,20 @@ Xingyu.Coin = (function () {
                 } else {
                     summary = `${coinType.heads}${flipResults.summary.heads} ${coinType.tails}${flipResults.summary.tails}`;
                 }
-                window.Xingyu.History.saveHistory('COIN', {
-                    type: currentCoinType,
-                    count: coinCount,
-                    results: flipResults,
-                    question: question
-                }, `${coinType.name} | ${summary}`);
+                window.Xingyu.History.saveHistory(
+                    'COIN',
+                    {
+                        type: currentCoinType,
+                        count: coinCount,
+                        results: flipResults,
+                        question: question
+                    },
+                    `${coinType.name} | ${summary}`
+                );
             }
         } catch (e) {
-        // 忽略非关键异常，不影响主流程
-}
+            // 忽略非关键异常，不影响主流程
+        }
     }
 
     // 加载历史记录
@@ -323,19 +349,22 @@ Xingyu.Coin = (function () {
             return;
         }
 
-        setSafeHTML(historyList, history.map((record, index) => {
-            const date = new Date(record.timestamp);
-            const timeAgo = getTimeAgo(date);
-            const coinType = COIN_TYPES[record.type];
+        setSafeHTML(
+            historyList,
+            history
+                .map((record, index) => {
+                    const date = new Date(record.timestamp);
+                    const timeAgo = getTimeAgo(date);
+                    const coinType = COIN_TYPES[record.type];
 
-            let resultSummary = '';
-            if (record.count === 1) {
-                resultSummary = record.results.results[0].label;
-            } else {
-                resultSummary = `${coinType.heads}${record.results.summary.heads} ${coinType.tails}${record.results.summary.tails}`;
-            }
+                    let resultSummary = '';
+                    if (record.count === 1) {
+                        resultSummary = record.results.results[0].label;
+                    } else {
+                        resultSummary = `${coinType.heads}${record.results.summary.heads} ${coinType.tails}${record.results.summary.tails}`;
+                    }
 
-            return `
+                    return `
                 <div class="history-item">
                     <div class="history-time">${timeAgo}</div>
                     <div class="history-detail">
@@ -345,7 +374,9 @@ Xingyu.Coin = (function () {
                     </div>
                 </div>
             `;
-        }).join(''));
+                })
+                .join('')
+        );
     }
 
     // 清空历史记录
@@ -361,9 +392,10 @@ Xingyu.Coin = (function () {
     function shareResult() {
         const coinType = COIN_TYPES[currentCoinType];
         const questionInputEl = document.getElementById('coin-question');
-        const question = (window.Xingyu && window.Xingyu.Security && window.Xingyu.Security.sanitizeUserInput)
-            ? window.Xingyu.Security.sanitizeUserInput(questionInputEl.value)
-            : questionInputEl.value.replace(/[<>`]/g, '').trim();
+        const question =
+            window.Xingyu && window.Xingyu.Security && window.Xingyu.Security.sanitizeUserInput
+                ? window.Xingyu.Security.sanitizeUserInput(questionInputEl.value)
+                : questionInputEl.value.replace(/[<>`]/g, '').trim();
         questionInputEl.value = question;
 
         let shareText = `🪙 ${coinType.name}抛硬币\n`;
@@ -390,12 +422,14 @@ Xingyu.Coin = (function () {
         shareText += '\n\n📱 来自星语 - 专业命理测算平台';
 
         if (navigator.share) {
-            navigator.share({
-                title: coinType.name + '抛硬币',
-                text: shareText
-            }).catch(() => {
-                shareToClipboard(shareText);
-            });
+            navigator
+                .share({
+                    title: coinType.name + '抛硬币',
+                    text: shareText
+                })
+                .catch(() => {
+                    shareToClipboard(shareText);
+                });
         } else {
             shareToClipboard(shareText);
         }
@@ -453,4 +487,3 @@ window.shareResult = Xingyu.Coin.shareResult;
 window.resetFlip = Xingyu.Coin.resetFlip;
 window.clearHistory = Xingyu.Coin.clearHistory;
 window.getTimeAgo = Xingyu.Coin.getTimeAgo;
-

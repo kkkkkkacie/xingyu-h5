@@ -176,7 +176,8 @@ class VIPService:
         # 更新等级（取最高）
         user.vip_level = max(user.vip_level, level)
 
-        self.db.commit()
+        # 不在此处 commit：由调用方（订单发货事务）统一提交，
+        # 避免"订单状态"与"VIP 开通"分两次落库造成状态机不闭环
 
         return {
             "success": True,

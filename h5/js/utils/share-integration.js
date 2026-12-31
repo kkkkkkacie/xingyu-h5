@@ -44,8 +44,8 @@
         const resultSelector = options.resultSelector || '#result-container, .result-container, [class*="result"]';
 
         // 使用MutationObserver监听DOM变化
-        const observer = new MutationObserver((mutations) => {
-            mutations.forEach((mutation) => {
+        const observer = new MutationObserver(mutations => {
+            mutations.forEach(mutation => {
                 if (mutation.type === 'childList' || mutation.type === 'characterData') {
                     checkAndAddShareButton();
                 }
@@ -97,7 +97,6 @@
         // 添加分享按钮
         const shareButton = createShareButton();
         actionsContainer.appendChild(shareButton);
-
     }
 
     /**
@@ -160,7 +159,6 @@
                 // 降级方案
                 fallbackShare(shareData);
             }
-
         } catch (error) {
             console.error('分享失败:', error);
             if (window.toastError) {
@@ -174,11 +172,11 @@
      */
     function prepareShareData(pageType, result, options) {
         const typeNames = {
-            'bazi': '八字命盘',
-            'tarot': '塔罗测算',
-            'meihua': '梅花易数',
-            'stardice': '星骰测算',
-            'ziwei': '紫微斗数',
+            bazi: '八字命盘',
+            tarot: '塔罗测算',
+            meihua: '梅花易数',
+            stardice: '星骰测算',
+            ziwei: '紫微斗数',
             'astro-chart': '星盘分析'
         };
 
@@ -212,16 +210,24 @@
         switch (pageType) {
             case 'bazi':
                 resultTitle = result.mingge?.name || '八字命盘';
-                description = `生肖：${result.wuxingResult?.zodiacAnimal || '-'} | 五行：${result.wuxingResult?.wuxingObj?.map((w, i) => {
-                    const elements = ['木', '木', '火', '火', '土', '土', '金', '金', '水', '水'];
-                    return w.count > 0 ? elements[i] : '';
-                }).filter(Boolean).join('') || '-'}`;
+                description = `生肖：${result.wuxingResult?.zodiacAnimal || '-'} | 五行：${
+                    result.wuxingResult?.wuxingObj
+                        ?.map((w, i) => {
+                            const elements = ['木', '木', '火', '火', '土', '土', '金', '金', '水', '水'];
+                            return w.count > 0 ? elements[i] : '';
+                        })
+                        .filter(Boolean)
+                        .join('') || '-'
+                }`;
                 resultData = {
                     zodiac: result.wuxingResult?.zodiacAnimal,
-                    wuxing: result.wuxingResult?.wuxingObj?.map((w, i) => {
-                        const elements = ['木', '木', '火', '火', '土', '土', '金', '金', '水', '水'];
-                        return w.count > 0 ? elements[i] : '';
-                    }).filter(Boolean).join(''),
+                    wuxing: result.wuxingResult?.wuxingObj
+                        ?.map((w, i) => {
+                            const elements = ['木', '木', '火', '火', '土', '土', '金', '金', '水', '水'];
+                            return w.count > 0 ? elements[i] : '';
+                        })
+                        .filter(Boolean)
+                        .join(''),
                     score: result.wuxingResult?.isBalanced ? 85 : 65,
                     advice: result.wuxingResult?.isBalanced ? '五行均衡' : '五行需调和'
                 };
@@ -297,16 +303,19 @@
 
         // 复制到剪贴板
         if (navigator.clipboard) {
-            navigator.clipboard.writeText(text).then(() => {
-                if (window.toastInfo) {
-                    window.toastInfo('结果已复制到剪贴板');
-                } else {
-                    alert('结果已复制到剪贴板');
-                }
-            }).catch(() => {
-                // 降级到手动复制
-                prompt('请复制以下内容：', text);
-            });
+            navigator.clipboard
+                .writeText(text)
+                .then(() => {
+                    if (window.toastInfo) {
+                        window.toastInfo('结果已复制到剪贴板');
+                    } else {
+                        alert('结果已复制到剪贴板');
+                    }
+                })
+                .catch(() => {
+                    // 降级到手动复制
+                    prompt('请复制以下内容：', text);
+                });
         } else {
             prompt('请复制以下内容：', text);
         }
@@ -324,6 +333,4 @@
      * });
      */
     window.setupShareButton = setupShareButton;
-
-
 })(window);

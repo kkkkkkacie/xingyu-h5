@@ -29,7 +29,6 @@
         addAriaLiveRegion();
         setupFocusIndicator();
         loadAccessibilityPreferences();
-
     }
 
     // ============================================
@@ -92,7 +91,7 @@
             }
 
             // Enter和Space键触发点击
-            card.addEventListener('keydown', (e) => {
+            card.addEventListener('keydown', e => {
                 if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
                     const link = card.querySelector('a');
@@ -109,7 +108,7 @@
         });
 
         // 添加全局键盘快捷键
-        document.addEventListener('keydown', (e) => {
+        document.addEventListener('keydown', e => {
             // Alt+1: 跳转到主要内容
             if (e.altKey && e.key === '1') {
                 e.preventDefault();
@@ -209,9 +208,9 @@
     // ============================================
     function enhanceModalAccessibility() {
         // 监听DOM变化，为新弹窗添加无障碍支持
-        const observer = new MutationObserver((mutations) => {
-            mutations.forEach((mutation) => {
-                mutation.addedNodes.forEach((node) => {
+        const observer = new MutationObserver(mutations => {
+            mutations.forEach(mutation => {
+                mutation.addedNodes.forEach(node => {
                     if (node.nodeType === 1) {
                         // 检查是否是弹窗
                         if (isModal(node)) {
@@ -229,10 +228,12 @@
     }
 
     function isModal(el) {
-        return el.hasAttribute('role') && el.getAttribute('role') === 'dialog' ||
-               el.classList.contains('modal') ||
-               el.classList.contains('popup') ||
-               el.classList.contains('overlay');
+        return (
+            (el.hasAttribute('role') && el.getAttribute('role') === 'dialog') ||
+            el.classList.contains('modal') ||
+            el.classList.contains('popup') ||
+            el.classList.contains('overlay')
+        );
     }
 
     function setupModalAccessibility(modal) {
@@ -255,7 +256,9 @@
 
         // 聚焦到弹窗内第一个可聚焦元素
         setTimeout(() => {
-            const focusable = modal.querySelector('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+            const focusable = modal.querySelector(
+                'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+            );
             if (focusable) focusable.focus();
         }, 100);
     }
@@ -422,5 +425,4 @@
     } else {
         init();
     }
-
 })();

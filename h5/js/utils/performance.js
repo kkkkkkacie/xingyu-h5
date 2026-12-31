@@ -13,9 +13,12 @@ Xingyu.Performance = (function () {
 
     // 安全 HTML 写入：优先复用全局安全函数，缺失时回退到 textContent
     // 避免在非浏览器环境（如 Jest）中因未加载 security.js 而报错
-    const setSafeHTML = (typeof window !== 'undefined' && typeof window.setSafeHTML === 'function')
-        ? window.setSafeHTML
-        : function (element, html) { element.textContent = html; };
+    const setSafeHTML =
+        typeof window !== 'undefined' && typeof window.setSafeHTML === 'function'
+            ? window.setSafeHTML
+            : function (element, html) {
+                  element.textContent = html;
+              };
 
     // ============================================
     // 1. 图片懒加载 (Lazy Loading)
@@ -46,7 +49,7 @@ Xingyu.Performance = (function () {
             // 检查浏览器支持
             if ('IntersectionObserver' in window) {
                 this.observer = new IntersectionObserver(
-                    (entries) => {
+                    entries => {
                         entries.forEach(entry => {
                             if (entry.isIntersecting) {
                                 this.loadImage(entry.target);
@@ -189,11 +192,14 @@ Xingyu.Performance = (function () {
                 lastTime = now;
                 func.apply(context, args);
             } else if (!timeoutId) {
-                timeoutId = setTimeout(() => {
-                    lastTime = Date.now();
-                    timeoutId = null;
-                    func.apply(context, args);
-                }, delay - (now - lastTime));
+                timeoutId = setTimeout(
+                    () => {
+                        lastTime = Date.now();
+                        timeoutId = null;
+                        func.apply(context, args);
+                    },
+                    delay - (now - lastTime)
+                );
             }
         };
     }
@@ -216,9 +222,7 @@ Xingyu.Performance = (function () {
                 immediate: options.immediate || false
             };
 
-            const inputEl = typeof input === 'string'
-                ? document.querySelector(input)
-                : input;
+            const inputEl = typeof input === 'string' ? document.querySelector(input) : input;
 
             if (!inputEl) {
                 console.warn('输入框不存在:', input);
@@ -269,17 +273,9 @@ Xingyu.Performance = (function () {
          * @param {number} config.buffer - 缓冲区数量，默认 5
          */
         create(config) {
-            const {
-                container,
-                items = [],
-                itemHeight = 50,
-                renderItem,
-                buffer = 5
-            } = config;
+            const { container, items = [], itemHeight = 50, renderItem, buffer = 5 } = config;
 
-            const containerEl = typeof container === 'string'
-                ? document.querySelector(container)
-                : container;
+            const containerEl = typeof container === 'string' ? document.querySelector(container) : container;
 
             if (!containerEl) {
                 console.error('虚拟列表容器不存在:', container);
@@ -315,10 +311,7 @@ Xingyu.Performance = (function () {
                 const viewportHeight = viewport.clientHeight;
 
                 visibleStart = Math.max(0, Math.floor(scrollTop / itemHeight) - buffer);
-                visibleEnd = Math.min(
-                    items.length,
-                    Math.ceil((scrollTop + viewportHeight) / itemHeight) + buffer
-                );
+                visibleEnd = Math.min(items.length, Math.ceil((scrollTop + viewportHeight) / itemHeight) + buffer);
 
                 render();
             };
@@ -483,4 +476,3 @@ Xingyu.Performance = (function () {
 document.addEventListener('DOMContentLoaded', () => {
     Xingyu.Performance.LazyLoader.init();
 });
-

@@ -68,10 +68,13 @@ Xingyu.Draw = (function () {
 
         // 主要解读
         const interpretationEl = document.getElementById('lot-interpretation');
-        setSafeHTML(interpretationEl, `
+        setSafeHTML(
+            interpretationEl,
+            `
             <div class="main-interpretation">${result.mainInterpretation}</div>
             <div class="specific-meaning">${result.specificMeaning}</div>
-        `);
+        `
+        );
 
         // 多维度解读
         const aspectsSection = document.getElementById('aspects-section');
@@ -86,9 +89,16 @@ Xingyu.Draw = (function () {
         if (actionsSection && result.actions && result.actions.length > 0) {
             actionsSection.style.display = 'block';
             const actionsList = document.getElementById('actions-list');
-            setSafeHTML(actionsList, result.actions.map((action, index) => `
+            setSafeHTML(
+                actionsList,
+                result.actions
+                    .map(
+                        (action, index) => `
                 <li>${action}</li>
-            `).join(''));
+            `
+                    )
+                    .join('')
+            );
         }
 
         // 幸运指南
@@ -126,24 +136,28 @@ Xingyu.Draw = (function () {
         // 保存到统一历史记录
         try {
             if (window.Xingyu && window.Xingyu.History) {
-                window.Xingyu.History.saveHistory('DRAW', {
-                    questionType: questionType,
-                    lotNumber: result.number,
-                    fortune: result.fortune,
-                    poem: result.poem
-                }, `观音灵签 | 第${result.number}签 ${result.fortune}`);
+                window.Xingyu.History.saveHistory(
+                    'DRAW',
+                    {
+                        questionType: questionType,
+                        lotNumber: result.number,
+                        fortune: result.fortune,
+                        poem: result.poem
+                    },
+                    `观音灵签 | 第${result.number}签 ${result.fortune}`
+                );
             }
         } catch (e) {
-        // 忽略非关键异常，不影响主流程
-}
+            // 忽略非关键异常，不影响主流程
+        }
     }
 
     // 颜色转换辅助函数
     function hexToRgb(hex) {
         const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
-        return result ?
-            `${parseInt(result[1], 16)}, ${parseInt(result[2], 16)}, ${parseInt(result[3], 16)}` :
-            '0, 0, 0';
+        return result
+            ? `${parseInt(result[1], 16)}, ${parseInt(result[2], 16)}, ${parseInt(result[3], 16)}`
+            : '0, 0, 0';
     }
 
     // 分享结果 - 增强版
@@ -178,12 +192,14 @@ Xingyu.Draw = (function () {
         shareText += '🙏 来自星语 - 专业命理测算平台';
 
         if (navigator.share) {
-            navigator.share({
-                title: `观音灵签·第${currentResult.number}签`,
-                text: shareText
-            }).catch(() => {
-                shareToClipboard(shareText);
-            });
+            navigator
+                .share({
+                    title: `观音灵签·第${currentResult.number}签`,
+                    text: shareText
+                })
+                .catch(() => {
+                    shareToClipboard(shareText);
+                });
         } else {
             shareToClipboard(shareText);
         }
@@ -217,4 +233,3 @@ Xingyu.Draw = (function () {
 window.drawLottery = Xingyu.Draw.drawLottery;
 window.shareResult = Xingyu.Draw.shareResult;
 window.resetTool = Xingyu.Draw.resetTool;
-

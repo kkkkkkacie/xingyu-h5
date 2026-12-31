@@ -144,9 +144,7 @@
         element.removeEventListener(event, handler);
 
         // 从存储中移除
-        const index = listeners.findIndex(
-            l => l.element === element && l.event === event && l.handler === handler
-        );
+        const index = listeners.findIndex(l => l.element === element && l.event === event && l.handler === handler);
         if (index > -1) {
             listeners.splice(index, 1);
         }
@@ -215,7 +213,7 @@
      * 获取监听器统计信息
      * @returns {Object} 统计信息
      *
-    * @example
+     * @example
      * const stats = Xingyu.EventManager.getStats();
      * console.log(`活跃监听器: ${stats.total}`);
      */
@@ -353,5 +351,4 @@
     if (typeof module !== 'undefined' && module.exports) {
         module.exports = EventManager;
     }
-
 })();

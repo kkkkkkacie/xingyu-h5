@@ -9,7 +9,7 @@ from datetime import timedelta, timezone, datetime as dt
 from jose import jwt
 
 from app.core.config import settings
-from app.middleware.rate_limit import get_rate_limit_rule, rate_limiter
+from app.middleware.rate_limit import get_rate_limit_rule, rate_limiter, RATE_LIMIT_RULES
 
 logger = logging.getLogger(__name__)
 
@@ -87,12 +87,10 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
 
         current_time = time.time()
 
-        # 敏感路径应用专用限流规则（登录/注册/发码等，支持 Redis 分布式）
+        # 敏感路径应用专用限流规则（登录/注册/发码等，支持 Redis 分布式）。
+        # 按规则对象身份判断是否默认规则，避免与中间件配置值的巧合相等
         rule = get_rate_limit_rule(request.url.path)
-        is_default_rule = (
-            rule["max_requests"] == self.max_requests
-            and rule["window_seconds"] == self.window_seconds
-        )
+        is_default_rule = rule is RATE_LIMIT_RULES["default"]
         if not is_default_rule:
             allowed, _info = rate_limiter.is_allowed(
                 key=f"{client_id}:{request.url.path}",

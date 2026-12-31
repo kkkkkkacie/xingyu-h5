@@ -5,25 +5,34 @@
 
 // 八字桃花星配置（根据年支查桃花）
 const BAZI_PEACH = {
-    '寅': { zhi: '卯', direction: '正东', wuxing: '木', season: '春季' },  // 虎年桃花在卯
-    '午': { zhi: '卯', direction: '正东', wuxing: '木', season: '春季' },  // 马年桃花在卯
-    '戌': { zhi: '卯', direction: '正东', wuxing: '木', season: '春季' },  // 狗年桃花在卯
-    '申': { zhi: '酉', direction: '正西', wuxing: '金', season: '秋季' },  // 猴年桃花在酉
-    '子': { zhi: '酉', direction: '正西', wuxing: '金', season: '秋季' },  // 鼠年桃花在酉
-    '辰': { zhi: '酉', direction: '正西', wuxing: '金', season: '秋季' },  // 龙年桃花在酉
-    '巳': { zhi: '午', direction: '正南', wuxing: '火', season: '夏季' },  // 蛇年桃花在午
-    '酉': { zhi: '午', direction: '正南', wuxing: '火', season: '夏季' },  // 鸡年桃花在午
-    '丑': { zhi: '午', direction: '正南', wuxing: '火', season: '夏季' },  // 牛年桃花在午
-    '亥': { zhi: '子', direction: '正北', wuxing: '水', season: '冬季' },  // 猪年桃花在子
-    '卯': { zhi: '子', direction: '正北', wuxing: '水', season: '冬季' },  // 兔年桃花在子
-    '未': { zhi: '子', direction: '正北', wuxing: '水', season: '冬季' }   // 羊年桃花在子
+    寅: { zhi: '卯', direction: '正东', wuxing: '木', season: '春季' }, // 虎年桃花在卯
+    午: { zhi: '卯', direction: '正东', wuxing: '木', season: '春季' }, // 马年桃花在卯
+    戌: { zhi: '卯', direction: '正东', wuxing: '木', season: '春季' }, // 狗年桃花在卯
+    申: { zhi: '酉', direction: '正西', wuxing: '金', season: '秋季' }, // 猴年桃花在酉
+    子: { zhi: '酉', direction: '正西', wuxing: '金', season: '秋季' }, // 鼠年桃花在酉
+    辰: { zhi: '酉', direction: '正西', wuxing: '金', season: '秋季' }, // 龙年桃花在酉
+    巳: { zhi: '午', direction: '正南', wuxing: '火', season: '夏季' }, // 蛇年桃花在午
+    酉: { zhi: '午', direction: '正南', wuxing: '火', season: '夏季' }, // 鸡年桃花在午
+    丑: { zhi: '午', direction: '正南', wuxing: '火', season: '夏季' }, // 牛年桃花在午
+    亥: { zhi: '子', direction: '正北', wuxing: '水', season: '冬季' }, // 猪年桃花在子
+    卯: { zhi: '子', direction: '正北', wuxing: '水', season: '冬季' }, // 兔年桃花在子
+    未: { zhi: '子', direction: '正北', wuxing: '水', season: '冬季' } // 羊年桃花在子
 };
 
 // 地支对应生肖
 const ZHI_TO_ANIMAL = {
-    '子': '鼠', '丑': '牛', '寅': '虎', '卯': '兔',
-    '辰': '龙', '巳': '蛇', '午': '马', '未': '羊',
-    '申': '猴', '酉': '鸡', '戌': '狗', '亥': '猪'
+    子: '鼠',
+    丑: '牛',
+    寅: '虎',
+    卯: '兔',
+    辰: '龙',
+    巳: '蛇',
+    午: '马',
+    未: '羊',
+    申: '猴',
+    酉: '鸡',
+    戌: '狗',
+    亥: '猪'
 };
 
 // 桃花类型
@@ -144,10 +153,10 @@ function calcPeachFortune(birthDate, gender, targetDate = new Date()) {
 
     // 根据当前日期是否为桃花季节调整
     const peachSeasons = {
-        '春季': [3, 4, 5],
-        '夏季': [6, 7, 8],
-        '秋季': [9, 10, 11],
-        '冬季': [12, 1, 2]
+        春季: [3, 4, 5],
+        夏季: [6, 7, 8],
+        秋季: [9, 10, 11],
+        冬季: [12, 1, 2]
     };
 
     const currentMonth = targetDate.getMonth() + 1;
@@ -170,11 +179,11 @@ function calcPeachFortune(birthDate, gender, targetDate = new Date()) {
 
     // 桃花颜色：根据桃花五行
     const wuxingColors = {
-        '木': { name: '粉色', color: '#FFC0CB', meaning: '温柔浪漫' },
-        '火': { name: '红色', color: '#FF0000', meaning: '热情似火' },
-        '土': { name: '黄色', color: '#FFD700', meaning: '温暖明媚' },
-        '金': { name: '白色', color: '#FFFFFF', meaning: '纯洁高贵' },
-        '水': { name: '蓝色', color: '#2196F3', meaning: '温柔如水' }
+        木: { name: '粉色', color: '#FFC0CB', meaning: '温柔浪漫' },
+        火: { name: '红色', color: '#FF0000', meaning: '热情似火' },
+        土: { name: '黄色', color: '#FFD700', meaning: '温暖明媚' },
+        金: { name: '白色', color: '#FFFFFF', meaning: '纯洁高贵' },
+        水: { name: '蓝色', color: '#2196F3', meaning: '温柔如水' }
     };
     const color = wuxingColors[peachInfo.wuxing];
 
@@ -196,7 +205,7 @@ function calcPeachFortune(birthDate, gender, targetDate = new Date()) {
         poem: poem,
         zodiac: getZodiacSign(birthDate.getMonth() + 1, birthDate.getDate()),
         chineseZodiac: chineseZodiac,
-        peachBlossom: peachInfo,  // 八字桃花信息
+        peachBlossom: peachInfo, // 八字桃花信息
         date: targetDate
     };
 }
@@ -206,10 +215,10 @@ function calcPeachFortune(birthDate, gender, targetDate = new Date()) {
  */
 function getPeachDirectionColor(direction) {
     const colors = {
-        '正东': '#4CAF50',
-        '正西': '#FF9800',
-        '正南': '#F44336',
-        '正北': '#2196F3'
+        正东: '#4CAF50',
+        正西: '#FF9800',
+        正南: '#F44336',
+        正北: '#2196F3'
     };
     return colors[direction] || '#9C27B0';
 }
@@ -238,18 +247,18 @@ function seededRandom(seed) {
  */
 function getZodiacPeachBonus(zodiac) {
     const bonusMap = {
-        '白羊座': 5,   // 热情主动
-        '金牛座': 0,   // 稳重保守
-        '双子座': 8,   // 社交活跃
-        '巨蟹座': 3,   // 内向害羞
-        '狮子座': 10,  // 魅力四射
-        '处女座': -2,  // 挑剔完美
-        '天秤座': 12,  // 浪漫优雅
-        '天蝎座': 6,   // 神秘吸引
-        '射手座': 7,   // 自由奔放
-        '摩羯座': -3,  // 谨慎务实
-        '水瓶座': 4,   // 特立独行
-        '双鱼座': 15   // 浪漫多情
+        白羊座: 5, // 热情主动
+        金牛座: 0, // 稳重保守
+        双子座: 8, // 社交活跃
+        巨蟹座: 3, // 内向害羞
+        狮子座: 10, // 魅力四射
+        处女座: -2, // 挑剔完美
+        天秤座: 12, // 浪漫优雅
+        天蝎座: 6, // 神秘吸引
+        射手座: 7, // 自由奔放
+        摩羯座: -3, // 谨慎务实
+        水瓶座: 4, // 特立独行
+        双鱼座: 15 // 浪漫多情
     };
     return bonusMap[zodiac] || 0;
 }
@@ -288,7 +297,7 @@ function getPeachColor(seed) {
  */
 function generatePeachAdvice(score, gender, peachInfo) {
     const genderMap = {
-        '女': {
+        女: {
             high: [
                 '🌸 今天桃花运爆棚！你浑身上下散发着迷人的魅力，走在街上都可能收获回头率翻倍。建议精心打扮，多参加社交活动，真爱可能就在转角处等你！已有对象的你，今天适合制造浪漫惊喜，感情会快速升温。',
                 '💕 桃花盛开的好日子！单身者今天非常适合主动出击，向心仪的人表达心意，成功概率极高。有伴者今天适合安排浪漫约会，你们的感情会更加甜蜜。',
@@ -305,7 +314,7 @@ function generatePeachAdvice(score, gender, peachInfo) {
                 '💐 桃花运暂时低迷，但这不代表没有希望。把注意力放在事业和兴趣上，好的感情往往在你不经意间降临。单身不是问题，问题是没有好好享受单身。'
             ]
         },
-        '男': {
+        男: {
             high: [
                 '🔥 今天桃花运大爆发！你的魅力让人无法抗拒，无论走到哪里都是焦点。单身者勇敢追求心仪对象，成功率极高！有伴者今天适合给TA一个惊喜，感情会急速升温。',
                 '💫 魅力四射的一天！今天你散发的自信和阳光气质特别吸引异性。建议精心打理形象，主动出击把握机会。已有对象的，今天安排一次浪漫约会会让TA对你更心动。',
@@ -343,11 +352,11 @@ function generatePeachAdvice(score, gender, peachInfo) {
 
     // 根据桃花五行添加建议
     const wuxingAdvice = {
-        '木': '💚 桃花五行属木，建议多穿绿色系服装，或在东方摆放绿植，有助于感情运。',
-        '火': '❤️ 桃花五行属火，红色、橙色系的配饰能增强你的魅力值，南方是旺运方位。',
-        '土': '💛 桃花五行属土，黄色、棕色系的穿搭能提升你的稳重感，更容易获得异性的信任。',
-        '金': '🤍 桃花五行属金，白色、银色的饰品能提升你的气质，西方是桃花方位。',
-        '水': '💙 桃花五行属水，蓝色、黑色系的搭配能增添神秘感，北方是桃花旺地。'
+        木: '💚 桃花五行属木，建议多穿绿色系服装，或在东方摆放绿植，有助于感情运。',
+        火: '❤️ 桃花五行属火，红色、橙色系的配饰能增强你的魅力值，南方是旺运方位。',
+        土: '💛 桃花五行属土，黄色、棕色系的穿搭能提升你的稳重感，更容易获得异性的信任。',
+        金: '🤍 桃花五行属金，白色、银色的饰品能提升你的气质，西方是桃花方位。',
+        水: '💙 桃花五行属水，蓝色、黑色系的搭配能增添神秘感，北方是桃花旺地。'
     };
     advice += '\n' + (wuxingAdvice[peachInfo.wuxing] || '');
 

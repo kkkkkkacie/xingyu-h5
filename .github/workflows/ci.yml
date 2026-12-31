@@ -22,7 +22,7 @@ jobs:
       - name: 设置Node.js
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
-          node-version: '18'
+          node-version: '20'
           cache: 'npm'
 
       # 3. 安装依赖
@@ -58,7 +58,7 @@ jobs:
       - name: 设置Node.js
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
-          node-version: '18'
+          node-version: '20'
           cache: 'npm'
 
       # 3. 安装依赖
@@ -82,7 +82,7 @@ jobs:
       - name: 设置Node.js
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
-          node-version: '18'
+          node-version: '20'
           cache: 'npm'
 
       # 3. 安装依赖
@@ -106,7 +106,7 @@ jobs:
       - name: 设置Node.js
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
-          node-version: '18'
+          node-version: '20'
           cache: 'npm'
 
       # 3. 安装依赖
@@ -122,7 +122,7 @@ jobs:
         run: |
           test -f dist/index.html || { echo "dist/index.html 缺失"; exit 1; }
           test -f dist/js/modules/theme-module.js || { echo "dist/js 缺失"; exit 1; }
-          test -f dist/assets/vendor/lunar.js || { echo "dist/assets/vendor 缺失"; exit 1; }
+          test -f dist/assets/vendor/lunar.min.js || { echo "dist/assets/vendor 缺失"; exit 1; }
           test -f dist/sw.js || { echo "dist/sw.js 缺失"; exit 1; }
           echo "构建产物校验通过"
 

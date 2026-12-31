@@ -67,9 +67,10 @@ function startReading() {
     if (isDrawing) return;
 
     isDrawing = true;
-    const question = (window.Xingyu && window.Xingyu.Security && window.Xingyu.Security.sanitizeUserInput)
-        ? window.Xingyu.Security.sanitizeUserInput(document.getElementById('question').value)
-        : document.getElementById('question').value.replace(/[<>`]/g, '').trim();
+    const question =
+        window.Xingyu && window.Xingyu.Security && window.Xingyu.Security.sanitizeUserInput
+            ? window.Xingyu.Security.sanitizeUserInput(document.getElementById('question').value)
+            : document.getElementById('question').value.replace(/[<>`]/g, '').trim();
     const startBtn = document.getElementById('start-btn');
 
     // 显示加载状态
@@ -79,7 +80,8 @@ function startReading() {
     // 显示加载动画
     const resultContainer = document.getElementById('result-container');
     resultContainer.style.display = 'block';
-    const loadingHTML = '<div class="loading-cards"><div class="loading-spinner"></div><p style="margin-top: 1rem;">正在洗牌...</p></div>';
+    const loadingHTML =
+        '<div class="loading-cards"><div class="loading-spinner"></div><p style="margin-top: 1rem;">正在洗牌...</p></div>';
     // 使用安全方法设置HTML
     setSafeHTML(resultContainer, loadingHTML);
 
@@ -138,15 +140,19 @@ function performReading(question) {
     try {
         if (window.Xingyu && window.Xingyu.History) {
             const cardNames = cardsDrawn.map(d => d.card.name).join('、');
-            window.Xingyu.History.saveHistory('TAROT', {
-                spreadType: selectedSpread,
-                question: question,
-                cards: cardsDrawn.map(d => ({
-                    name: d.card.name,
-                    orientation: d.orientation
-                })),
-                score: interpretation.score
-            }, `${interpretation.verdict.text} | ${cardNames}`);
+            window.Xingyu.History.saveHistory(
+                'TAROT',
+                {
+                    spreadType: selectedSpread,
+                    question: question,
+                    cards: cardsDrawn.map(d => ({
+                        name: d.card.name,
+                        orientation: d.orientation
+                    })),
+                    score: interpretation.score
+                },
+                `${interpretation.verdict.text} | ${cardNames}`
+            );
         }
     } catch (e) {
         console.error('保存历史记录失败:', e);
@@ -180,7 +186,7 @@ function detectQuestionType(question) {
 function generateEnhancedInterpretation(cardsDrawn, question, questionType) {
     // 计算整体分数
     const totalScore = cardsDrawn.reduce((sum, draw) => {
-        const cardScore = draw.orientation === 'upright' ? draw.card.score : (draw.card.score - 20);
+        const cardScore = draw.orientation === 'upright' ? draw.card.score : draw.card.score - 20;
         return sum + cardScore;
     }, 0);
 
@@ -289,9 +295,7 @@ function getEnhancedGuidance(cardsDrawn, questionType, score) {
     // 爱情牌阵强制使用爱情解读
     const isLoveSpread = selectedSpread === 'love';
 
-    let guidance = isLoveSpread
-        ? '💕 塔罗牌对你感情的指引：\n\n'
-        : '💡 塔罗牌给你的具体指引：\n\n';
+    let guidance = isLoveSpread ? '💕 塔罗牌对你感情的指引：\n\n' : '💡 塔罗牌给你的具体指引：\n\n';
 
     // 爱情牌阵专属解读
     if (isLoveSpread && cardsDrawn.length === 3) {
@@ -354,93 +358,291 @@ function getEnhancedGuidance(cardsDrawn, questionType, score) {
 // 爱情牌专属解读 - 获取牌在感情中的含义
 function getLoveCardMeaning(card, orientation, position) {
     const loveMeanings = {
-        0: { // 愚者
-            upright: { self: '你对感情持开放态度，愿意尝试新的可能性。', partner: '对方可能比较随性，不喜欢被束缚。', future: '关系可能会向意外但有趣的方向发展。' },
-            reversed: { self: '你可能在感情中有些逃避承诺的倾向。', partner: '对方可能对这段关系不够认真。', future: '需要注意不要因为冲动而做出伤害关系的决定。' }
+        0: {
+            // 愚者
+            upright: {
+                self: '你对感情持开放态度，愿意尝试新的可能性。',
+                partner: '对方可能比较随性，不喜欢被束缚。',
+                future: '关系可能会向意外但有趣的方向发展。'
+            },
+            reversed: {
+                self: '你可能在感情中有些逃避承诺的倾向。',
+                partner: '对方可能对这段关系不够认真。',
+                future: '需要注意不要因为冲动而做出伤害关系的决定。'
+            }
         },
-        1: { // 魔术师
-            upright: { self: '你有能力创造自己想要的感情生活。', partner: '对方是个很有魅力和能力的人。', future: '你们有潜力共同创造美好的未来。' },
-            reversed: { self: '你可能在感情中过于操控或不够真诚。', partner: '对方可能有些善变或不够诚实。', future: '关系发展需要更多的真诚和信任。' }
+        1: {
+            // 魔术师
+            upright: {
+                self: '你有能力创造自己想要的感情生活。',
+                partner: '对方是个很有魅力和能力的人。',
+                future: '你们有潜力共同创造美好的未来。'
+            },
+            reversed: {
+                self: '你可能在感情中过于操控或不够真诚。',
+                partner: '对方可能有些善变或不够诚实。',
+                future: '关系发展需要更多的真诚和信任。'
+            }
         },
-        2: { // 女祭司
-            upright: { self: '你对感情有敏锐的直觉，相信自己的感觉。', partner: '对方内心世界丰富，需要被理解。', future: '用心感受，答案就在你的心里。' },
-            reversed: { self: '你可能忽视了自己在感情中的直觉。', partner: '对方可能在隐藏真实的想法。', future: '需要打破内心的障碍，勇敢表达感受。' }
+        2: {
+            // 女祭司
+            upright: {
+                self: '你对感情有敏锐的直觉，相信自己的感觉。',
+                partner: '对方内心世界丰富，需要被理解。',
+                future: '用心感受，答案就在你的心里。'
+            },
+            reversed: {
+                self: '你可能忽视了自己在感情中的直觉。',
+                partner: '对方可能在隐藏真实的想法。',
+                future: '需要打破内心的障碍，勇敢表达感受。'
+            }
         },
-        3: { // 女皇
-            upright: { self: '你在感情中充满温柔和爱意。', partner: '对方对你有深厚的感情和关怀。', future: '关系充满爱的滋养，有望开花结果。' },
-            reversed: { self: '你可能过于依赖对方的关爱。', partner: '对方可能感到付出得不到回应。', future: '需要学会独立，同时也要给予对方爱。' }
+        3: {
+            // 女皇
+            upright: {
+                self: '你在感情中充满温柔和爱意。',
+                partner: '对方对你有深厚的感情和关怀。',
+                future: '关系充满爱的滋养，有望开花结果。'
+            },
+            reversed: {
+                self: '你可能过于依赖对方的关爱。',
+                partner: '对方可能感到付出得不到回应。',
+                future: '需要学会独立，同时也要给予对方爱。'
+            }
         },
-        4: { // 皇帝
-            upright: { self: '你在感情中追求稳定和安全感。', partner: '对方希望在这段关系中扮演保护者的角色。', future: '关系有望走向稳定和承诺。' },
-            reversed: { self: '你可能过于控制或在感情中缺乏弹性。', partner: '对方可能过于强势或不够体贴。', future: '需要放下控制欲，学会平等相处。' }
+        4: {
+            // 皇帝
+            upright: {
+                self: '你在感情中追求稳定和安全感。',
+                partner: '对方希望在这段关系中扮演保护者的角色。',
+                future: '关系有望走向稳定和承诺。'
+            },
+            reversed: {
+                self: '你可能过于控制或在感情中缺乏弹性。',
+                partner: '对方可能过于强势或不够体贴。',
+                future: '需要放下控制欲，学会平等相处。'
+            }
         },
-        5: { // 教皇
-            upright: { self: '你重视感情中的承诺和传统价值观。', partner: '对方认真对待这段关系，有长远打算。', future: '关系可能会得到家人或社会的认可。' },
-            reversed: { self: '你可能过于在意他人的看法而忽略自己的感受。', partner: '对方可能有些固执己见。', future: '关系发展需要打破一些常规思维。' }
+        5: {
+            // 教皇
+            upright: {
+                self: '你重视感情中的承诺和传统价值观。',
+                partner: '对方认真对待这段关系，有长远打算。',
+                future: '关系可能会得到家人或社会的认可。'
+            },
+            reversed: {
+                self: '你可能过于在意他人的看法而忽略自己的感受。',
+                partner: '对方可能有些固执己见。',
+                future: '关系发展需要打破一些常规思维。'
+            }
         },
-        6: { // 恋人
-            upright: { self: '你对这段感情充满热情和期待。', partner: '对方同样对你有强烈的爱意。', future: '这是真爱之牌，关系前景非常美好！' },
-            reversed: { self: '你可能面临感情中的重要选择，内心有挣扎。', partner: '对方的感情可能不够坚定。', future: '关系中可能存在不和谐的因素需要解决。' }
+        6: {
+            // 恋人
+            upright: {
+                self: '你对这段感情充满热情和期待。',
+                partner: '对方同样对你有强烈的爱意。',
+                future: '这是真爱之牌，关系前景非常美好！'
+            },
+            reversed: {
+                self: '你可能面临感情中的重要选择，内心有挣扎。',
+                partner: '对方的感情可能不够坚定。',
+                future: '关系中可能存在不和谐的因素需要解决。'
+            }
         },
-        7: { // 战车
-            upright: { self: '你愿意为这段感情努力奋斗。', partner: '对方也有决心维系这段关系。', future: '只要坚持努力，感情会克服困难向前发展。' },
-            reversed: { self: '你可能过于强势推进感情，忽略了对方感受。', partner: '对方可能在这段关系中感到压力。', future: '需要放慢脚步，平衡进取和温柔。' }
+        7: {
+            // 战车
+            upright: {
+                self: '你愿意为这段感情努力奋斗。',
+                partner: '对方也有决心维系这段关系。',
+                future: '只要坚持努力，感情会克服困难向前发展。'
+            },
+            reversed: {
+                self: '你可能过于强势推进感情，忽略了对方感受。',
+                partner: '对方可能在这段关系中感到压力。',
+                future: '需要放慢脚步，平衡进取和温柔。'
+            }
         },
-        8: { // 力量
-            upright: { self: '你以温柔和耐心面对感情。', partner: '对方欣赏你的包容和理解。', future: '以柔克刚，感情会因为温柔而更加牢固。' },
-            reversed: { self: '你可能缺乏自信，不确定自己是否值得被爱。', partner: '对方可能需要更多的鼓励和支持。', future: '学会爱自己，才能更好地爱别人。' }
+        8: {
+            // 力量
+            upright: {
+                self: '你以温柔和耐心面对感情。',
+                partner: '对方欣赏你的包容和理解。',
+                future: '以柔克刚，感情会因为温柔而更加牢固。'
+            },
+            reversed: {
+                self: '你可能缺乏自信，不确定自己是否值得被爱。',
+                partner: '对方可能需要更多的鼓励和支持。',
+                future: '学会爱自己，才能更好地爱别人。'
+            }
         },
-        9: { // 隐士
-            upright: { self: '你在感情中需要独处和反思的空间。', partner: '对方可能比较内向，需要个人空间。', future: '暂时的距离会让彼此更珍惜对方。' },
-            reversed: { self: '你可能过于封闭自己，拒绝亲密关系。', partner: '对方可能在感情中比较孤独。', future: '需要主动敞开心扉，不要让距离越来越远。' }
+        9: {
+            // 隐士
+            upright: {
+                self: '你在感情中需要独处和反思的空间。',
+                partner: '对方可能比较内向，需要个人空间。',
+                future: '暂时的距离会让彼此更珍惜对方。'
+            },
+            reversed: {
+                self: '你可能过于封闭自己，拒绝亲密关系。',
+                partner: '对方可能在感情中比较孤独。',
+                future: '需要主动敞开心扉，不要让距离越来越远。'
+            }
         },
-        10: { // 命运之轮
-            upright: { self: '你相信这段感情是命中注定的。', partner: '命运让你们相遇是有原因的。', future: '关系正在向好的方向转变，顺应变化。' },
-            reversed: { self: '你可能觉得感情中有太多无法掌控的因素。', partner: '对方可能正经历人生的低谷期。', future: '困境是暂时的，耐心等待转机。' }
+        10: {
+            // 命运之轮
+            upright: {
+                self: '你相信这段感情是命中注定的。',
+                partner: '命运让你们相遇是有原因的。',
+                future: '关系正在向好的方向转变，顺应变化。'
+            },
+            reversed: {
+                self: '你可能觉得感情中有太多无法掌控的因素。',
+                partner: '对方可能正经历人生的低谷期。',
+                future: '困境是暂时的，耐心等待转机。'
+            }
         },
-        11: { // 正义
-            upright: { self: '你在感情中追求公平和诚实。', partner: '对方也是个讲道理、重视公平的人。', future: '付出和回报将达成平衡。' },
-            reversed: { self: '你可能觉得感情中存在不公平。', partner: '对方可能没有诚实对待你。', future: '需要坦诚面对关系中的问题。' }
+        11: {
+            // 正义
+            upright: {
+                self: '你在感情中追求公平和诚实。',
+                partner: '对方也是个讲道理、重视公平的人。',
+                future: '付出和回报将达成平衡。'
+            },
+            reversed: {
+                self: '你可能觉得感情中存在不公平。',
+                partner: '对方可能没有诚实对待你。',
+                future: '需要坦诚面对关系中的问题。'
+            }
         },
-        12: { // 倒吊人
-            upright: { self: '你愿意为这段感情做出牺牲和等待。', partner: '对方可能需要时间来想清楚自己的感情。', future: '换一个角度看问题，会有新的领悟。' },
-            reversed: { self: '你可能在感情中付出太多而得不到回应。', partner: '对方可能一直处于犹豫不决的状态。', future: '不要无谓地牺牲自己，学会为自己考虑。' }
+        12: {
+            // 倒吊人
+            upright: {
+                self: '你愿意为这段感情做出牺牲和等待。',
+                partner: '对方可能需要时间来想清楚自己的感情。',
+                future: '换一个角度看问题，会有新的领悟。'
+            },
+            reversed: {
+                self: '你可能在感情中付出太多而得不到回应。',
+                partner: '对方可能一直处于犹豫不决的状态。',
+                future: '不要无谓地牺牲自己，学会为自己考虑。'
+            }
         },
-        13: { // 死神
-            upright: { self: '你准备好结束旧的模式，开始新的感情阶段。', partner: '对方也在经历内心的转变。', future: '关系即将迎来重要的转变，放下过去才能拥抱未来。' },
-            reversed: { self: '你可能不愿放手已经失去活力的感情。', partner: '对方抗拒改变，固守旧有模式。', future: '需要勇敢面对必要的结束。' }
+        13: {
+            // 死神
+            upright: {
+                self: '你准备好结束旧的模式，开始新的感情阶段。',
+                partner: '对方也在经历内心的转变。',
+                future: '关系即将迎来重要的转变，放下过去才能拥抱未来。'
+            },
+            reversed: {
+                self: '你可能不愿放手已经失去活力的感情。',
+                partner: '对方抗拒改变，固守旧有模式。',
+                future: '需要勇敢面对必要的结束。'
+            }
         },
-        14: { // 节制
-            upright: { self: '你在感情中保持平衡和耐心。', partner: '对方也在努力平衡这段关系。', future: '和谐与理解将主导关系的发展。' },
-            reversed: { self: '你在感情中可能过于极端或缺乏耐心。', partner: '对方可能在感情与事业之间难以平衡。', future: '需要找到感情与生活的平衡点。' }
+        14: {
+            // 节制
+            upright: {
+                self: '你在感情中保持平衡和耐心。',
+                partner: '对方也在努力平衡这段关系。',
+                future: '和谐与理解将主导关系的发展。'
+            },
+            reversed: {
+                self: '你在感情中可能过于极端或缺乏耐心。',
+                partner: '对方可能在感情与事业之间难以平衡。',
+                future: '需要找到感情与生活的平衡点。'
+            }
         },
-        15: { // 恶魔
-            upright: { self: '你可能对这段感情有强烈的依赖或执念。', partner: '对方可能让你感到被束缚但难以离开。', future: '需要审视这段关系是否真正健康。' },
-            reversed: { self: '你正在摆脱不健康的感情模式。', partner: '对方也在努力克服自己的问题。', future: '解脱束缚，重新找回自由的自己。' }
+        15: {
+            // 恶魔
+            upright: {
+                self: '你可能对这段感情有强烈的依赖或执念。',
+                partner: '对方可能让你感到被束缚但难以离开。',
+                future: '需要审视这段关系是否真正健康。'
+            },
+            reversed: {
+                self: '你正在摆脱不健康的感情模式。',
+                partner: '对方也在努力克服自己的问题。',
+                future: '解脱束缚，重新找回自由的自己。'
+            }
         },
-        16: { // 高塔
-            upright: { self: '你的感情观念可能正经历剧烈的变化。', partner: '关系可能面临突发的事件或真相。', future: '改变虽然突然，但会带来真实的觉醒。' },
-            reversed: { self: '你在抗拒感情中必要的改变。', partner: '对方也在逃避面对真相。', future: '面对现实才能重建更稳固的感情基础。' }
+        16: {
+            // 高塔
+            upright: {
+                self: '你的感情观念可能正经历剧烈的变化。',
+                partner: '关系可能面临突发的事件或真相。',
+                future: '改变虽然突然，但会带来真实的觉醒。'
+            },
+            reversed: {
+                self: '你在抗拒感情中必要的改变。',
+                partner: '对方也在逃避面对真相。',
+                future: '面对现实才能重建更稳固的感情基础。'
+            }
         },
-        17: { // 星星
-            upright: { self: '你对感情抱有希望和美好的期待。', partner: '对方给你带来治愈和温暖。', future: '感情充满希望，未来可期。' },
-            reversed: { self: '你可能对感情失去了信心。', partner: '对方可能正处于低谷期。', future: '重新点燃希望，爱就在不远处。' }
+        17: {
+            // 星星
+            upright: {
+                self: '你对感情抱有希望和美好的期待。',
+                partner: '对方给你带来治愈和温暖。',
+                future: '感情充满希望，未来可期。'
+            },
+            reversed: {
+                self: '你可能对感情失去了信心。',
+                partner: '对方可能正处于低谷期。',
+                future: '重新点燃希望，爱就在不远处。'
+            }
         },
-        18: { // 月亮
-            upright: { self: '你对感情有些迷茫和不安。', partner: '对方可能有些事情没有完全向你敞开。', future: '不要被表象迷惑，用心感受真相。' },
-            reversed: { self: '你正在看清感情中的真相。', partner: '对方的真实想法正在浮现。', future: '迷雾即将散去，关系会更清晰。' }
+        18: {
+            // 月亮
+            upright: {
+                self: '你对感情有些迷茫和不安。',
+                partner: '对方可能有些事情没有完全向你敞开。',
+                future: '不要被表象迷惑，用心感受真相。'
+            },
+            reversed: {
+                self: '你正在看清感情中的真相。',
+                partner: '对方的真实想法正在浮现。',
+                future: '迷雾即将散去，关系会更清晰。'
+            }
         },
-        19: { // 太阳
-            upright: { self: '你在这段感情中感到快乐和满足。', partner: '对方也同样快乐，珍惜你们的感情。', future: '感情前景光明，幸福触手可及！' },
-            reversed: { self: '你可能在感情中有些过度乐观。', partner: '对方的热情可能有所减退。', future: '保持积极但也要面对现实。' }
+        19: {
+            // 太阳
+            upright: {
+                self: '你在这段感情中感到快乐和满足。',
+                partner: '对方也同样快乐，珍惜你们的感情。',
+                future: '感情前景光明，幸福触手可及！'
+            },
+            reversed: {
+                self: '你可能在感情中有些过度乐观。',
+                partner: '对方的热情可能有所减退。',
+                future: '保持积极但也要面对现实。'
+            }
         },
-        20: { // 审判
-            upright: { self: '你正在重新审视这段感情的意义。', partner: '对方也在思考你们的未来。', future: '关系将迎来重要的决定时刻。' },
-            reversed: { self: '你可能不愿面对感情中的问题。', partner: '对方在逃避做出选择。', future: '需要勇敢面对内心的声音。' }
+        20: {
+            // 审判
+            upright: {
+                self: '你正在重新审视这段感情的意义。',
+                partner: '对方也在思考你们的未来。',
+                future: '关系将迎来重要的决定时刻。'
+            },
+            reversed: {
+                self: '你可能不愿面对感情中的问题。',
+                partner: '对方在逃避做出选择。',
+                future: '需要勇敢面对内心的声音。'
+            }
         },
-        21: { // 世界
-            upright: { self: '你对这段感情感到完整和满足。', partner: '对方也是你的灵魂伴侣。', future: '感情将达到圆满的境界！' },
-            reversed: { self: '你感觉感情中还缺少什么。', partner: '对方可能觉得这段关系还不够完整。', future: '还有一些课题需要完成才能达到圆满。' }
+        21: {
+            // 世界
+            upright: {
+                self: '你对这段感情感到完整和满足。',
+                partner: '对方也是你的灵魂伴侣。',
+                future: '感情将达到圆满的境界！'
+            },
+            reversed: {
+                self: '你感觉感情中还缺少什么。',
+                partner: '对方可能觉得这段关系还不够完整。',
+                future: '还有一些课题需要完成才能达到圆满。'
+            }
         }
     };
 
@@ -484,11 +686,7 @@ function getLoveAdvice(card, orientation, position) {
             ]
         },
         future: {
-            upright: [
-                '珍惜当下，用心经营这段感情。',
-                '相信美好的事情正在发生。',
-                '勇敢迈出下一步，不要让机会溜走。'
-            ],
+            upright: ['珍惜当下，用心经营这段感情。', '相信美好的事情正在发生。', '勇敢迈出下一步，不要让机会溜走。'],
             reversed: [
                 '未来需要双方共同努力才能改变。',
                 '有些问题需要现在就面对和解决。',
@@ -589,7 +787,6 @@ function getLoveActionSuggestions(score, cardsDrawn) {
         return mediumActions.slice(0, 3);
     }
     return lowActions.slice(0, 3);
-
 }
 
 // 获取明确判断（支持/不支持）
@@ -624,7 +821,6 @@ function getVerdict(score, uprightCount, totalCards) {
             color: '#DC143C',
             short: '不支持'
         };
-
     }
     // 通用判断语
     if (score >= 80 && uprightRatio >= 0.7) {
@@ -651,8 +847,6 @@ function getVerdict(score, uprightCount, totalCards) {
         color: '#F44336',
         short: '不支持'
     };
-
-
 }
 
 // 获取肯定语

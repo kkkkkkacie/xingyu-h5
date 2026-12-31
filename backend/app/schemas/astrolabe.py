@@ -7,8 +7,8 @@ class AstrolabeBase(BaseModel):
     name: str = Field(..., min_length=1, max_length=50)
     birthday: str = Field(..., pattern=r"^\d{4}-\d{2}-\d{2}$")
     hour: int = Field(..., ge=0, le=23)
-    # gender 会拼入 AI prompt，必须白名单枚举，防指令注入
-    gender: str = Field(..., pattern="^(male|female)$")
+    # gender 会拼入 AI prompt，必须白名单枚举，防指令注入（兼容中文与英文取值）
+    gender: str = Field(..., pattern="^(男|女|male|female)$")
 
 
 class AstrolabeCreate(AstrolabeBase):
@@ -28,4 +28,4 @@ class AstrolabeResponse(AstrolabeBase):
 class AstrolabeCalculate(BaseModel):
     birthday: str = Field(..., pattern=r"^\d{4}-\d{2}-\d{2}$")
     hour: int = Field(..., ge=0, le=23)
-    gender: str = Field(..., pattern="^(male|female)$")
+    gender: str = Field(..., pattern="^(男|女|male|female)$")

@@ -133,6 +133,28 @@ class TestPaymentCallback:
         db_session.refresh(user)
         assert order.status == OrderStatus.CANCELLED
         assert user.points == 0
+        # 已取消订单收到成功回调：需留有人工核对退款的标记
+        assert "人工核对退款" in (order.remark or "")
+
+    def test_quota_not_consumed_on_404_astrolabe(self, client, user_factory, auth_headers):
+        """反复传不存在的命盘 ID 不得消耗 AI 配额（修复白扣回归）"""
+        from app.core.cache import cache
+        from datetime import datetime, timezone
+
+        user = user_factory()
+        headers = auth_headers(user)
+        today = datetime.now(timezone.utc).date().isoformat()
+        quota_key = f"xingyu:ai_quota:{user.id}:{today}"
+
+        for _ in range(5):
+            resp = client.post(
+                "/api/v1/ai/generate",
+                json={"astrolabe_id": 999999},
+                headers=headers,
+            )
+            assert resp.status_code == 404
+
+        assert cache.get(quota_key) in (None, 0), "404 请求不应预留配额"
 
 
 # ============================================

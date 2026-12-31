@@ -32,10 +32,13 @@ function calculateJulianDay(year, month, day, hour = 0, minute = 0) {
     const A = Math.floor(year / 100);
     const B = 2 - A + Math.floor(A / 4);
 
-    const JD = Math.floor(365.25 * (year + 4716)) +
-               Math.floor(30.6001 * (month + 1)) +
-               day + B - 1524.5 +
-               (hour + minute / 60) / 24;
+    const JD =
+        Math.floor(365.25 * (year + 4716)) +
+        Math.floor(30.6001 * (month + 1)) +
+        day +
+        B -
+        1524.5 +
+        (hour + minute / 60) / 24;
 
     return JD;
 }
@@ -66,14 +69,13 @@ function calculateSunPosition(JD) {
     g = g % 360;
 
     // 中心差（地球轨道椭圆修正）
-    const lambda = L + 1.915 * Math.sin(g * Math.PI / 180) +
-                     0.020 * Math.sin(2 * g * Math.PI / 180);
+    const lambda = L + 1.915 * Math.sin((g * Math.PI) / 180) + 0.02 * Math.sin((2 * g * Math.PI) / 180);
 
     // 黄道进动修正
     const epsilon = 23.439 - 0.0000004 * T;
 
     // 黄赤交角修正（简化）
-    let e = lambda - 0.00569 - 0.00478 * Math.sin((125.04 - 1934.136 * T) * Math.PI / 180);
+    let e = lambda - 0.00569 - 0.00478 * Math.sin(((125.04 - 1934.136 * T) * Math.PI) / 180);
 
     e = ((e % 360) + 360) % 360;
 
@@ -100,9 +102,11 @@ function calculateMoonPosition(JD) {
     const Ls = 280.46646 + 36000.76983 * T + 0.0003032 * T * T;
 
     // 主要周期项（大幅简化）
-    const lambda = L + 6.289 * Math.sin(M * Math.PI / 180) +
-                      1.274 * Math.sin((2 * L - Ls) * Math.PI / 180) +
-                      0.658 * Math.sin(2 * (Ls - L) * Math.PI / 180);
+    const lambda =
+        L +
+        6.289 * Math.sin((M * Math.PI) / 180) +
+        1.274 * Math.sin(((2 * L - Ls) * Math.PI) / 180) +
+        0.658 * Math.sin((2 * (Ls - L) * Math.PI) / 180);
 
     return ((lambda % 360) + 360) % 360;
 }
@@ -124,42 +128,42 @@ function calculatePlanetPosition(planet, JD) {
     }
 
     // 计算从参考历元（J2000.0）开始的天数
-    const daysSinceEpoch = (JD - 2451545.0);
+    const daysSinceEpoch = JD - 2451545.0;
 
     // 平均黄经（简化）
-    const meanLongitude = (daysSinceEpoch / orbitalPeriod * 360) % 360;
+    const meanLongitude = ((daysSinceEpoch / orbitalPeriod) * 360) % 360;
 
     // 各行星的简单修正项
     let correction = 0;
 
     switch (planet) {
         case 'mercury':
-            correction = 23 * Math.sin((daysSinceEpoch / 115.88) * 360 * Math.PI / 180);
+            correction = 23 * Math.sin(((daysSinceEpoch / 115.88) * 360 * Math.PI) / 180);
             break;
         case 'venus':
-            correction = 1 * Math.sin((daysSinceEpoch / 583.92) * 360 * Math.PI / 180);
+            correction = 1 * Math.sin(((daysSinceEpoch / 583.92) * 360 * Math.PI) / 180);
             break;
         case 'mars':
-            correction = 19 * Math.sin((daysSinceEpoch / 779.94) * 360 * Math.PI / 180);
+            correction = 19 * Math.sin(((daysSinceEpoch / 779.94) * 360 * Math.PI) / 180);
             break;
         case 'jupiter':
-            correction = 5 * Math.sin((daysSinceEpoch / 398.88) * 360 * Math.PI / 180);
+            correction = 5 * Math.sin(((daysSinceEpoch / 398.88) * 360 * Math.PI) / 180);
             break;
         case 'saturn':
-            correction = 6 * Math.sin((daysSinceEpoch / 378.09) * 360 * Math.PI / 180);
+            correction = 6 * Math.sin(((daysSinceEpoch / 378.09) * 360 * Math.PI) / 180);
             break;
         case 'uranus':
-            correction = 2 * Math.sin((daysSinceEpoch / 369.66) * 360 * Math.PI / 180);
+            correction = 2 * Math.sin(((daysSinceEpoch / 369.66) * 360 * Math.PI) / 180);
             break;
         case 'neptune':
-            correction = 1 * Math.sin((daysSinceEpoch / 367.49) * 360 * Math.PI / 180);
+            correction = 1 * Math.sin(((daysSinceEpoch / 367.49) * 360 * Math.PI) / 180);
             break;
         case 'pluto':
-            correction = 1 * Math.sin((daysSinceEpoch / 366.74) * 360 * Math.PI / 180);
+            correction = 1 * Math.sin(((daysSinceEpoch / 366.74) * 360 * Math.PI) / 180);
             break;
     }
 
-    return ((meanLongitude + correction) % 360 + 360) % 360;
+    return (((meanLongitude + correction) % 360) + 360) % 360;
 }
 
 /**
@@ -179,13 +183,16 @@ function calculateAscendant(JD, latitude) {
     const epsilon = 23.43929111 - 0.00000036 * T;
 
     // 上升点计算（简化）
-    const asc = Math.atan2(
-        Math.cos(GMST * Math.PI / 180),
-        -Math.sin(GMST * Math.PI / 180) * Math.cos(epsilon * Math.PI / 180) -
-        Math.tan(latitude * Math.PI / 180) * Math.sin(epsilon * Math.PI / 180)
-    ) * 180 / Math.PI;
+    const asc =
+        (Math.atan2(
+            Math.cos((GMST * Math.PI) / 180),
+            -Math.sin((GMST * Math.PI) / 180) * Math.cos((epsilon * Math.PI) / 180) -
+                Math.tan((latitude * Math.PI) / 180) * Math.sin((epsilon * Math.PI) / 180)
+        ) *
+            180) /
+        Math.PI;
 
-    return ((asc + 180) % 360 + 360) % 360;
+    return (((asc + 180) % 360) + 360) % 360;
 }
 
 /**
@@ -202,12 +209,9 @@ function calculateMidheaven(JD, latitude) {
     const GMST = GMST0 % 360;
 
     // 中天计算
-    const mc = Math.atan2(
-        Math.tan(GMST * Math.PI / 180),
-        Math.cos(23.43929111 * Math.PI / 180)
-    ) * 180 / Math.PI;
+    const mc = (Math.atan2(Math.tan((GMST * Math.PI) / 180), Math.cos((23.43929111 * Math.PI) / 180)) * 180) / Math.PI;
 
-    return ((mc + 180) % 360 + 360) % 360;
+    return (((mc + 180) % 360) + 360) % 360;
 }
 
 // ========== 星盘生成 ==========
@@ -353,10 +357,7 @@ function generateTransitChart(natalChart, transitYear, transitMonth, transitDay)
 
     Object.keys(transitPlanets).forEach(transitKey => {
         Object.keys(natalChart.planets).forEach(natalKey => {
-            const aspect = calculateAspect(
-                transitPlanets[transitKey].position,
-                natalChart.planets[natalKey].position
-            );
+            const aspect = calculateAspect(transitPlanets[transitKey].position, natalChart.planets[natalKey].position);
             if (aspect) {
                 transitAspects.push({
                     transitPlanet: transitKey,

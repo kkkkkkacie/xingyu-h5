@@ -77,7 +77,7 @@
          * @returns {number} 动画帧ID
          */
         requestAnimationFrame(callback) {
-            const animationId = window.requestAnimationFrame((timestamp) => {
+            const animationId = window.requestAnimationFrame(timestamp => {
                 callback(timestamp);
                 this.animations.delete(animationId);
             });
@@ -147,8 +147,9 @@
          */
         _getListenerKey(target, event) {
             // 使用目标对象和事件名生成唯一键
-            const targetId = target._resourceManagerId ||
-                             (target._resourceManagerId = 'target_' + Math.random().toString(36).substr(2, 9));
+            const targetId =
+                target._resourceManagerId ||
+                (target._resourceManagerId = 'target_' + Math.random().toString(36).substr(2, 9));
             return `${targetId}_${event}`;
         }
 
@@ -244,7 +245,7 @@
             this.animations.clear();
 
             // 清理事件监听器
-            this.eventListeners.forEach((listeners) => {
+            this.eventListeners.forEach(listeners => {
                 listeners.forEach(({ target, event: evt, handler }) => {
                     if (target && typeof target.removeEventListener === 'function') {
                         target.removeEventListener(evt, handler);
@@ -260,7 +261,6 @@
                 }
             });
             this.observers.clear();
-
         }
 
         // ========== 资源状态查询 ==========
@@ -277,11 +277,12 @@
                 animations: this.animations.size,
                 eventListeners: this.eventListeners.size,
                 observers: this.observers.size,
-                total: this.timers.size +
-                       this.intervals.size +
-                       this.animations.size +
-                       this.eventListeners.size +
-                       this.observers.size
+                total:
+                    this.timers.size +
+                    this.intervals.size +
+                    this.animations.size +
+                    this.eventListeners.size +
+                    this.observers.size
             };
         }
 
@@ -360,6 +361,4 @@
             return this.rm.addEventListener(target, event, handler, options);
         }
     };
-
-
 })(window);

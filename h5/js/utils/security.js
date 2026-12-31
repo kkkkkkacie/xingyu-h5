@@ -14,21 +14,57 @@
 
     const CONFIG = {
         ALLOWED_TAGS: [
-            'p', 'span', 'strong', 'em', 'b', 'i',
-            'u', 'br', 'hr', 'div', 'h1', 'h2', 'h3',
-            'h4', 'h5', 'h6', 'ul', 'ol', 'li',
-            'a', 'img', 'table', 'thead', 'tbody',
-            'tr', 'td', 'th', 'blockquote', 'code', 'pre'
+            'p',
+            'span',
+            'strong',
+            'em',
+            'b',
+            'i',
+            'u',
+            'br',
+            'hr',
+            'div',
+            'h1',
+            'h2',
+            'h3',
+            'h4',
+            'h5',
+            'h6',
+            'ul',
+            'ol',
+            'li',
+            'a',
+            'img',
+            'table',
+            'thead',
+            'tbody',
+            'tr',
+            'td',
+            'th',
+            'blockquote',
+            'code',
+            'pre'
         ],
         ALLOWED_ATTR: [
-            'href', 'src', 'alt', 'title', 'class',
-            'id', 'style', 'target', 'rel', 'width',
-            'height', 'data-*'
+            'href',
+            'src',
+            'alt',
+            'title',
+            'class',
+            'id',
+            'style',
+            'target',
+            'rel',
+            'width',
+            'height',
+            'data-*'
         ],
         ALLOWED_URI_REGEXP: /^(?:(?:(?:f|ht)tps?|mailto|tel|callto|cid|xmpp):|[^a-z]|[a-z+.-]+(?:[^a-z+.\-:]|$))/i,
         // 安全警告: 前端密钥无法真正保护数据安全，此密钥仅用于基本混淆
         // 生产环境应使用 Web Crypto API + 后端加密
-        OBFUSCATE_KEY: (function () { return ['xing','yu-','2','0','2','6'].join(''); })()
+        OBFUSCATE_KEY: (function () {
+            return ['xing', 'yu-', '2', '0', '2', '6'].join('');
+        })()
     };
 
     // ==================== DOMPurify 集成 ====================
@@ -224,7 +260,7 @@
         }
 
         var daysInMonth = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
-        var isLeapYear = (year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0);
+        var isLeapYear = (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
         var maxDays = month === 2 && isLeapYear ? 29 : daysInMonth[month - 1];
 
         if (day < 1 || day > maxDays) {
@@ -324,7 +360,12 @@
         if (r.pattern && !r.pattern.test(input)) {
             errors.push(r.patternError || '输入格式不正确');
         }
-        if (r.forbidden && r.forbidden.some(function (str) { return input.includes(str); })) {
+        if (
+            r.forbidden &&
+            r.forbidden.some(function (str) {
+                return input.includes(str);
+            })
+        ) {
             errors.push('输入包含禁止的内容');
         }
 
@@ -337,11 +378,18 @@
     function containsSuspiciousContent(str) {
         if (typeof str !== 'string') return false;
         var patterns = [
-            /<script/i, /javascript:/i, /on\w+\s*=/i,
-            /<iframe/i, /<object/i, /<embed/i,
-            /eval\s*\(/i, /expression\s*\(/i
+            /<script/i,
+            /javascript:/i,
+            /on\w+\s*=/i,
+            /<iframe/i,
+            /<object/i,
+            /<embed/i,
+            /eval\s*\(/i,
+            /expression\s*\(/i
         ];
-        return patterns.some(function (p) { return p.test(str); });
+        return patterns.some(function (p) {
+            return p.test(str);
+        });
     }
 
     // ==================== 数据加密（简单混淆） ====================
@@ -417,9 +465,7 @@
     }
 
     function enforceHTTPS() {
-        if (location.protocol !== 'https:' &&
-            location.hostname !== 'localhost' &&
-            location.hostname !== '127.0.0.1') {
+        if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
             // 开发环境不强制跳转
         }
     }
@@ -434,8 +480,13 @@
 
     function checkSecuritySupport() {
         var ls = false;
-        try { localStorage.setItem('test', 'test'); localStorage.removeItem('test'); ls = true; } catch (e) {// 忽略非关键异常，不影响主流程
-}
+        try {
+            localStorage.setItem('test', 'test');
+            localStorage.removeItem('test');
+            ls = true;
+        } catch (e) {
+            // 忽略非关键异常，不影响主流程
+        }
         return {
             localStorage: ls,
             https: location.protocol === 'https:',
@@ -543,5 +594,4 @@
     if (typeof module !== 'undefined' && module.exports) {
         module.exports = Security;
     }
-
 })();

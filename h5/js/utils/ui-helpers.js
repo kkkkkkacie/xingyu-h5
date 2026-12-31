@@ -45,6 +45,7 @@ function showToast(message, type = 'message--info', duration = 3000) {
  * 转义HTML，防止XSS（统一委托 security.js 的完整转义版，含引号）
  */
 function escapeHtml(text) {
+    if (text === null || text === undefined) return '';
     if (window.Xingyu && window.Xingyu.Security && window.Xingyu.Security.escapeHTML) {
         return window.Xingyu.Security.escapeHTML(String(text));
     }
@@ -192,7 +193,6 @@ async function shareToClipboard(text, successMsg = '已复制到剪贴板') {
             return true;
         }
         throw new Error('execCommand failed');
-
     } catch (error) {
         handleError(error, '复制', false);
         showToast('复制失败，请手动复制', 'message--warning');
@@ -242,9 +242,7 @@ async function nativeShare(data) {
  * @param {object} options - 滚动选项
  */
 function scrollToElement(target, options = {}) {
-    const element = typeof target === 'string'
-        ? document.querySelector(target)
-        : target;
+    const element = typeof target === 'string' ? document.querySelector(target) : target;
 
     if (element) {
         element.scrollIntoView({

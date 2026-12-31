@@ -255,7 +255,7 @@ function calculateHouses(ascendant, location) {
     };
 
     // 纬度修正
-    const latFactor = Math.sin(latitude * Math.PI / 180) * 10;
+    const latFactor = Math.sin((latitude * Math.PI) / 180) * 10;
 
     for (let i = 1; i <= 12; i++) {
         if (i <= 6) {
@@ -299,7 +299,7 @@ function getHouseByDegree(degree, houses) {
 
     for (let i = 1; i <= 12; i++) {
         const currentHouse = houses[i] % 360;
-        const nextHouse = houses[i % 12 + 1] % 360;
+        const nextHouse = houses[(i % 12) + 1] % 360;
 
         if (nextHouse > currentHouse) {
             if (normalizedDegree >= currentHouse && normalizedDegree < nextHouse) {

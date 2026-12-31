@@ -56,25 +56,6 @@ def generate_interpretation(
     # 检查今日解读次数（免费用户限制）
     today_start = datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
 
-    # 免费用户每天限制3次（VIP 判断走 VIPService，User 模型无 is_vip 字段）
-    from app.services.vip_service import VIPService
-    is_vip = VIPService(db)._is_vip_valid(current_user)
-
-    # 原子计数预留每日配额（防并发竞态：先计数后生成，失败回退）
-    quota_key = f"{settings.CACHE_KEY_PREFIX}:ai_quota:{current_user.id}:{today_start.date().isoformat()}"
-    quota_reserved = False
-    if not is_vip:
-        used = cache.incr(quota_key)
-        if used == 1:
-            cache.expire(quota_key, 86400)
-        quota_reserved = True
-        if used > settings.AI_DAILY_FREE_LIMIT:
-            cache.incr(quota_key, -1)  # 归还配额
-            raise HTTPException(
-                status_code=429,
-                detail="今日免费解读次数已用完，请明天再来或升级VIP会员"
-            )
-
     # 获取命盘数据（仅允许访问自己的命盘）
     astrolabe = db.query(Astrolabe).filter(
         Astrolabe.id == request.astrolabe_id,
@@ -95,7 +76,7 @@ def generate_interpretation(
     ).first()
 
     if existing:
-        # 返回已有的解读
+        # 返回已有的解读（不消耗配额）
         return InterpretationResponse(
             id=existing.id,
             astrolabe_id=existing.astrolabe_id,
@@ -105,6 +86,25 @@ def generate_interpretation(
             status=existing.status,
             created_at=existing.created_at.isoformat()
         )
+
+    # 免费用户每天限制3次（VIP 判断走 VIPService，User 模型无 is_vip 字段）
+    from app.services.vip_service import VIPService
+    is_vip = VIPService(db)._is_vip_valid(current_user)
+
+    # 原子计数预留每日配额（防并发竞态；放在参数校验之后，避免 404/命中缓存时白扣）
+    quota_key = f"{settings.CACHE_KEY_PREFIX}:ai_quota:{current_user.id}:{today_start.date().isoformat()}"
+    quota_reserved = False
+    if not is_vip:
+        used = cache.incr(quota_key)
+        if used == 1:
+            cache.expire(quota_key, 86400)
+        quota_reserved = True
+        if used > settings.AI_DAILY_FREE_LIMIT:
+            cache.incr(quota_key, -1)  # 归还配额
+            raise HTTPException(
+                status_code=429,
+                detail="今日免费解读次数已用完，请明天再来或升级VIP会员"
+            )
 
     try:
         # 生成AI解读（返回文本和token信息）
@@ -267,7 +267,14 @@ def get_interpretation_stats(
     from app.services.vip_service import VIPService
     is_vip = VIPService(db)._is_vip_valid(current_user)
     daily_limit = settings.AI_VIP_DAILY_LIMIT if is_vip else settings.AI_DAILY_FREE_LIMIT
-    remaining = max(0, daily_limit - today_count)
+    # 与配额接口同口径：取 DB 计数与 Redis 原子计数中的较大者（并发预留可能尚未落库）
+    quota_key = f"{settings.CACHE_KEY_PREFIX}:ai_quota:{current_user.id}:{today_start.date().isoformat()}"
+    quota_used = cache.get(quota_key) or 0
+    try:
+        effective_used = max(today_count, int(quota_used))
+    except (TypeError, ValueError):
+        effective_used = today_count
+    remaining = max(0, daily_limit - effective_used) if not is_vip else daily_limit
 
     # 平均评分（使用数据库聚合）
     avg_result = db.query(

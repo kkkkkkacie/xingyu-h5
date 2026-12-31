@@ -9,10 +9,12 @@
     // 检测是否为生产环境
     const isProduction = function () {
         // 检查hostname
-        if (window.location.hostname !== 'localhost' &&
+        if (
+            window.location.hostname !== 'localhost' &&
             window.location.hostname !== '127.0.0.1' &&
             !window.location.hostname.includes('.local') &&
-            !window.location.search.includes('debug=true')) {
+            !window.location.search.includes('debug=true')
+        ) {
             return true;
         }
         return false;
@@ -47,5 +49,4 @@
             console.warn.apply(console, arguments);
         }
     };
-
 })();

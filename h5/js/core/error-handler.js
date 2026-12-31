@@ -10,23 +10,23 @@
     // ========== 错误级别定义 ==========
 
     const ErrorLevel = {
-        FATAL: 'FATAL',       // 致命错误，导致应用崩溃
-        ERROR: 'ERROR',       // 严重错误，影响核心功能
-        WARN: 'WARN',         // 警告，不影响主要功能
-        INFO: 'INFO',         // 信息，一般性提示
-        DEBUG: 'DEBUG'        // 调试，开发调试信息
+        FATAL: 'FATAL', // 致命错误，导致应用崩溃
+        ERROR: 'ERROR', // 严重错误，影响核心功能
+        WARN: 'WARN', // 警告，不影响主要功能
+        INFO: 'INFO', // 信息，一般性提示
+        DEBUG: 'DEBUG' // 调试，开发调试信息
     };
 
     // ========== 错误类型定义 ==========
 
     const ErrorType = {
-        JAVASCRIPT: 'JAVASCRIPT',       // JavaScript运行时错误
-        NETWORK: 'NETWORK',             // 网络请求错误
-        VALIDATION: 'VALIDATION',       // 数据验证错误
-        CALCULATION: 'CALCULATION',     // 计算逻辑错误
-        PERMISSION: 'PERMISSION',       // 权限错误
-        RESOURCE: 'RESOURCE',           // 资源加载错误
-        UNKNOWN: 'UNKNOWN'              // 未知错误
+        JAVASCRIPT: 'JAVASCRIPT', // JavaScript运行时错误
+        NETWORK: 'NETWORK', // 网络请求错误
+        VALIDATION: 'VALIDATION', // 数据验证错误
+        CALCULATION: 'CALCULATION', // 计算逻辑错误
+        PERMISSION: 'PERMISSION', // 权限错误
+        RESOURCE: 'RESOURCE', // 资源加载错误
+        UNKNOWN: 'UNKNOWN' // 未知错误
     };
 
     // ========== 错误存储 ==========
@@ -38,9 +38,11 @@
     // ========== 判断是否为开发环境 ==========
 
     function isDevelopment() {
-        return window.location.hostname === 'localhost' ||
-               window.location.hostname === '127.0.0.1' ||
-               window.location.protocol === 'file:';
+        return (
+            window.location.hostname === 'localhost' ||
+            window.location.hostname === '127.0.0.1' ||
+            window.location.protocol === 'file:'
+        );
     }
 
     // ========== 错误数据结构 ==========
@@ -105,9 +107,7 @@
 
             // 清理过期错误
             const now = Date.now();
-            const validErrors = errors.filter(e =>
-                now - e.timestamp < MAX_ERROR_REPORT_AGE
-            );
+            const validErrors = errors.filter(e => now - e.timestamp < MAX_ERROR_REPORT_AGE);
 
             // 限制存储数量
             if (validErrors.length > MAX_ERROR_QUEUE) {
@@ -170,12 +170,7 @@
     // ========== 全局错误处理器 ==========
 
     function handleGlobalError(message, source, lineno, colno, error) {
-        const errorInfo = new ErrorInfo(
-            message || 'Unknown error',
-            ErrorLevel.FATAL,
-            ErrorType.JAVASCRIPT,
-            error
-        );
+        const errorInfo = new ErrorInfo(message || 'Unknown error', ErrorLevel.FATAL, ErrorType.JAVASCRIPT, error);
 
         reportError(errorInfo);
         showErrorToUser(errorInfo);
@@ -220,24 +215,21 @@
 
     function init() {
         // JavaScript运行时错误
-        window.addEventListener('error', (event) => {
-            // 排除资源加载错误（单独处理）
-            if (event.target !== window) {
-                handleResourceError(event);
-                return;
-            }
-            handleGlobalError(
-                event.message,
-                event.filename,
-                event.lineno,
-                event.colno,
-                event.error
-            );
-        }, true);
+        window.addEventListener(
+            'error',
+            event => {
+                // 排除资源加载错误（单独处理）
+                if (event.target !== window) {
+                    handleResourceError(event);
+                    return;
+                }
+                handleGlobalError(event.message, event.filename, event.lineno, event.colno, event.error);
+            },
+            true
+        );
 
         // Promise未捕获错误
         window.addEventListener('unhandledrejection', handleUnhandledRejection);
-
     }
 
     // ========== 公共API ==========
@@ -269,10 +261,7 @@
                 try {
                     return fn.apply(this, args);
                 } catch (error) {
-                    ErrorHandler.error(
-                        `${context}: ${error.message}`,
-                        error
-                    );
+                    ErrorHandler.error(`${context}: ${error.message}`, error);
                     // 可以选择返回默认值或重新抛出
                     return null;
                 }
@@ -285,10 +274,7 @@
                 try {
                     return await fn.apply(this, args);
                 } catch (error) {
-                    ErrorHandler.error(
-                        `${context}: ${error.message}`,
-                        error
-                    );
+                    ErrorHandler.error(`${context}: ${error.message}`, error);
                     return null;
                 }
             };
@@ -382,5 +368,4 @@
 
     // 导出工具函数
     ErrorHandler.patchModuleExports = patchModuleExports;
-
 })(window);

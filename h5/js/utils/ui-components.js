@@ -243,7 +243,7 @@ Xingyu.UI = (function () {
      * @returns {Promise<boolean>}
      */
     function confirm(options = {}) {
-        return new Promise((resolve) => {
+        return new Promise(resolve => {
             const {
                 title = '确认',
                 message = '确定要执行此操作吗？',
@@ -285,7 +285,7 @@ Xingyu.UI = (function () {
             document.body.insertAdjacentHTML('beforeend', modalHTML);
 
             // 添加到全局以便回调
-            window.Xingyu.UI[`_confirmResolve_${modalId}`] = (result) => {
+            window.Xingyu.UI[`_confirmResolve_${modalId}`] = result => {
                 const modal = document.getElementById(modalId);
                 if (modal) {
                     modal.classList.add('xingyu-modal--hide');
@@ -317,13 +317,16 @@ Xingyu.UI = (function () {
 
         const { icon = '📭', title = '暂无数据', description = '' } = options;
 
-        setSafeHTML(el, `
+        setSafeHTML(
+            el,
+            `
             <div class="xingyu-empty">
                 <div class="xingyu-empty__icon">${icon}</div>
                 <h4 class="xingyu-empty__title">${escapeHTML(title)}</h4>
                 ${description ? `<p class="xingyu-empty__desc">${escapeHTML(description)}</p>` : ''}
             </div>
-        `);
+        `
+        );
     }
 
     // ============================================
@@ -722,4 +725,3 @@ window.toastSuccess = Xingyu.UI.toastSuccess;
 window.toastWarning = Xingyu.UI.toastWarning;
 window.toastError = Xingyu.UI.toastError;
 window.toastInfo = Xingyu.UI.toastInfo;
-

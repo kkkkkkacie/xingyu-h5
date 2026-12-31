@@ -357,13 +357,16 @@ function initCommon() {
     });
 
     // 添加动画类
-    const fadeObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('fade-in');
-            }
-        });
-    }, { threshold: 0.1 });
+    const fadeObserver = new IntersectionObserver(
+        entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        },
+        { threshold: 0.1 }
+    );
 
     const animatedElements = document.querySelectorAll('.tool-card, .section');
     animatedElements.forEach(el => {
