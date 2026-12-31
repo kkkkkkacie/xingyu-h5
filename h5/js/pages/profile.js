@@ -21,23 +21,23 @@
 
     // 工具图标映射
     const TOOL_ICONS = {
-        bazi: '🔮',
-        tarot: '🃏',
-        meihua: '🌸',
-        stardice: '🎲',
-        astrolabe: '🌟',
-        ziwei: '⭐',
-        peach: '💕',
-        prayer: '🙏',
-        draw: '🎴',
-        calendar: '📅',
-        coin: '🪙',
-        daily: '☀️',
-        weekly: '📆',
-        marriage: '💑',
-        chinese_zodiac: '🐉',
-        zodiac: '♈',
-        blood_type: '🩸'
+        bazi: 'bazi',
+        tarot: 'tarot',
+        meihua: 'meihua',
+        stardice: 'stardice',
+        astrolabe: 'astro',
+        ziwei: 'ziwei',
+        peach: 'peach',
+        prayer: 'prayer',
+        draw: 'draw',
+        calendar: 'calendar',
+        coin: 'coin',
+        daily: 'fortune',
+        weekly: 'fortune',
+        marriage: 'peach',
+        chinese_zodiac: 'astro',
+        zodiac: 'astro',
+        blood_type: 'fortune'
     };
 
     // 工具名称映射
@@ -259,7 +259,7 @@
             const vipNames = ['', '月卡会员', '季卡会员', '年卡会员'];
             vipEl.textContent = '';
             const vipIcon = document.createElement('span');
-            vipIcon.textContent = '👑';
+            vipIcon.innerHTML = window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('star') : '★';
             vipEl.appendChild(vipIcon);
             const vipName = document.createElement('span');
             vipName.textContent = vipNames[level] || 'VIP会员';
@@ -320,7 +320,7 @@
                 listEl,
                 `
                 <div class="history-empty">
-                    <div class="history-empty__icon">📭</div>
+                    <div class="history-empty__icon" data-line-icon="inbox"></div>
                     <div class="history-empty__text">暂无测算记录</div>
                 </div>
             `
@@ -337,7 +337,7 @@
                 .map(
                     item => `
             <div class="history-item" onclick="viewHistory('${item.id}')">
-                <div class="history-item__icon">${item.typeIcon || TOOL_ICONS[item.type] || '🔮'}</div>
+                <div class="history-item__icon history-item__icon--seal">${window.Xingyu && window.Xingyu.Icons && TOOL_ICONS[item.type] ? window.Xingyu.Icons.seal(TOOL_ICONS[item.type], 'seal-icon--sm') : item.typeIcon || ''}</div>
                 <div class="history-item__content">
                     <div class="history-item__header">
                         <span class="history-item__title">${item.typeName || TOOL_NAMES[item.type] || '测算'}</span>

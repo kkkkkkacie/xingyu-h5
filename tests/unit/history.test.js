@@ -83,10 +83,10 @@ describe('Xingyu.History - 历史记录模块', () => {
             expect(Xingyu.History.getHistory('MEIHUA')).toHaveLength(0);
         });
 
-        test('应该包含正确的类型图标', () => {
+        test('应该包含正确的类型图标（v3.2 起为原创印章名）', () => {
             Xingyu.History.saveHistory('TAROT', {}, '测试');
             const history = Xingyu.History.getHistory();
-            expect(history[0].typeIcon).toBe('🃏');
+            expect(history[0].typeIcon).toBe('tarot');
             expect(history[0].typeName).toBe('塔罗测算');
         });
     });
@@ -151,14 +151,14 @@ describe('Xingyu.History - 历史记录模块', () => {
             });
         });
 
-        test('应该有正确的图标和名称', () => {
+        test('应该有正确的图标（印章名）和名称', () => {
             const types = Xingyu.History.CONFIG.HISTORY_TYPES;
             expect(types.TAROT.name).toBe('塔罗测算');
-            expect(types.TAROT.icon).toBe('🃏');
+            expect(types.TAROT.icon).toBe('tarot');
             expect(types.BAZI.name).toBe('生辰八字');
-            expect(types.BAZI.icon).toBe('📜');
+            expect(types.BAZI.icon).toBe('bazi');
             expect(types.ZIWEI.name).toBe('紫微斗数');
-            expect(types.ZIWEI.icon).toBe('🌟');
+            expect(types.ZIWEI.icon).toBe('ziwei');
         });
 
         test('MAX_HISTORY应该是50', () => {

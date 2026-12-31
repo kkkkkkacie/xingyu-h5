@@ -1330,3 +1330,47 @@ img.error {
     width: 36px;
     height: 36px;
 }
+
+/* ---- v3.2 极简化：印面笔触收敛（更细的框线与印文，呼吸感） ---- */
+.seal-frame {
+    stroke-width: 1.4;
+}
+
+.seal-frame-inner {
+    opacity: 0.28;
+}
+
+.seal-glyph {
+    stroke-width: 2;
+}
+
+/* 导航加载动画印章 */
+.seal-icon--loading {
+    width: 72px;
+    height: 72px;
+    animation: seal-breathe 1.6s ease-in-out infinite;
+}
+
+@keyframes seal-breathe {
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 0.92;
+    }
+    50% {
+        transform: scale(1.06);
+        opacity: 1;
+    }
+}
+
+/* ---- v3.2 星宿底纹（北斗连线 + 散星，7% 透明度） ---- */
+.daily-quick {
+    background-image: url("../assets/art/patterns/constellation-dim.svg");
+    background-size: 120px;
+}
+
+.tool-header {
+    background-image: url("../assets/art/patterns/constellation-dim.svg");
+    background-size: 140px;
+    border-radius: 18px;
+}

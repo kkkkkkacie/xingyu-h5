@@ -41,8 +41,8 @@
             overlay,
             `
             <div style="text-align: center;">
-                <div style="font-size: 4rem; margin-bottom: 1rem; animation: pulse 1.5s ease-in-out infinite;">
-                    ${toolIcon || '🔮'}
+                <div class="seal-icon seal-icon--loading">
+                    ${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.seal(toolIcon, '') || '🔮' : '🔮'}
                 </div>
                 <div style="font-size: 1.2rem; color: var(--text-primary); margin-bottom: 0.5rem;">
                     正在打开 ${toolName || '工具'}
@@ -158,17 +158,17 @@
      * 工具配置
      */
     const TOOL_CONFIG = {
-        bazi: { name: '八字推命', icon: '📜', needsUserInfo: true },
-        ziwei: { name: '紫微斗数', icon: '🔮', needsUserInfo: true },
+        bazi: { name: '八字推命', icon: 'bazi', needsUserInfo: true },
+        ziwei: { name: '紫微斗数', icon: 'ziwei', needsUserInfo: true },
         'astro-chart': { name: '星盘分析', icon: '🔭', needsUserInfo: true },
-        peach: { name: '桃花运势', icon: '💕', needsUserInfo: true },
-        tarot: { name: '塔罗测算', icon: '🃏', needsUserInfo: false },
-        meihua: { name: '梅花易数', icon: '🌸', needsUserInfo: false },
-        stardice: { name: '星骰测算', icon: '🎲', needsUserInfo: false },
-        draw: { name: '传统抽签', icon: '🎋', needsUserInfo: false },
-        prayer: { name: '求签祈福', icon: '🙏', needsUserInfo: false },
-        coin: { name: '抛硬币', icon: '🪙', needsUserInfo: false },
-        calendar: { name: '黄历查询', icon: '📅', needsUserInfo: false }
+        peach: { name: '桃花运势', icon: 'peach', needsUserInfo: true },
+        tarot: { name: '塔罗测算', icon: 'tarot', needsUserInfo: false },
+        meihua: { name: '梅花易数', icon: 'meihua', needsUserInfo: false },
+        stardice: { name: '星骰测算', icon: 'stardice', needsUserInfo: false },
+        draw: { name: '传统抽签', icon: 'draw', needsUserInfo: false },
+        prayer: { name: '求签祈福', icon: 'prayer', needsUserInfo: false },
+        coin: { name: '抛硬币', icon: 'coin', needsUserInfo: false },
+        calendar: { name: '黄历查询', icon: 'calendar', needsUserInfo: false }
     };
 
     /**
@@ -177,7 +177,7 @@
      * @param {string} url - 目标URL
      */
     function navigateToTool(toolId, url) {
-        const config = TOOL_CONFIG[toolId] || { name: '工具', icon: '🔮', needsUserInfo: false };
+        const config = TOOL_CONFIG[toolId] || { name: '工具', icon: 'bazi', needsUserInfo: false };
         const userInfo = getUserInfo();
 
         // 显示加载动画

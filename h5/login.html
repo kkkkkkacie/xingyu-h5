@@ -190,7 +190,7 @@
     <body>
         <div class="container login-page">
             <div class="login-header">
-                <div class="logo">🌟</div>
+                <div class="logo"><span class="seal-icon seal-icon--logo" data-seal-icon="ziwei" aria-hidden="true"></span></div>
                 <h1>欢迎回到星语</h1>
                 <p>登录后解锁更多精彩功能</p>
             </div>
@@ -218,11 +218,11 @@
 
             <div class="social-login">
                 <button class="social-btn wechat" onclick="wechatLogin()">
-                    <span class="icon">💬</span>
+                    <span class="icon" data-line-icon="share" aria-hidden="true"></span>
                     <span>微信登录</span>
                 </button>
                 <button class="social-btn" onclick="qqLogin()">
-                    <span class="icon">🐧</span>
+                    <span class="icon" data-line-icon="arrow-right" aria-hidden="true"></span>
                     <span>QQ登录</span>
                 </button>
             </div>
@@ -236,6 +236,7 @@
         <div class="toast" id="toast"></div>
 
         <script src="js/core/core.js"></script>
+        <script src="js/utils/icons.js"></script>
         <script src="js/modules/theme-module.js"></script>
         <script>
             // API基础路径

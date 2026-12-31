@@ -9,6 +9,25 @@
 
 ## [Unreleased]
 
+### 设计系统 v3.2「星语印谱」+ 素材库（2027-01-01）
+
+**素材库 `h5/assets/art/`（全部原创，语义见 README）**
+- 品牌印：北极星印 SVG（标准版/单色版）；favicon（SVG+PNG 回退）、apple-touch-icon、PWA 全套图标（192/512 + maskable）、快捷入口印章 96px×3、商店截图 390×844×2、OG 分享图 1200×630 全部从印谱生成
+- 星宿底纹（北斗连线 + 散星 + 鎏金十字星）：原始版 + 7% 背景版，接入首页运势卡与工具页页头
+- manifest.json 重写：废弃旧的「紫底黄圈」通用图标，全部指向印谱资产；theme_color 对齐紫夜
+- index 头部接线：favicon / apple-touch / og:image 全部原创化；about/privacy/terms 同步
+
+**图标系统扩展与极简化**
+- 线谱扩至 17 枚：新增 bell/book/logout/inbox/edit/calendar
+- 印面极简化：框线 1.4px、印文 2px、内框 28%（呼吸感）
+- 页面 chrome 层 emoji 清零：我的页（VIP 徽章/命理信息卡/设置列表/空态）、VIP 页（权益/支付/主题按钮）、登录页（logo/三方登录）、法务三页（页印/小节标题/特性图标）、离线页（运势印 + 星宿底纹）
+- 历史/导航/我的 的类型图标全面印章化（旧 emoji 记录仅作数据回退）；导航加载动画改为呼吸印章
+- 印谱预览页 `/_icon-preview.html` 供 96px 设计验收
+
+**测试**：history 测试断言随 icon 字段语义（emoji→印章名）同步更新，241/241 全绿
+
+---
+
 ### 计划中
 - [ ] 图片WebP格式转换
 - [ ] TypeScript迁移评估

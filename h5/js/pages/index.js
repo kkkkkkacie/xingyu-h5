@@ -176,7 +176,7 @@ function showDailyFortune(userInfo) {
             <div class="fortune-result" style="text-align:center;">
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.8rem;">
                     <h3 style="margin:0;color:var(--text-primary);font-size:1rem;">📅 ${fortuneDate}</h3>
-                    <button onclick="editUserInfo()" class="btn button--secondary" style="padding:0.3rem 0.6rem;font-size:0.75rem;">✏️ 修改</button>
+                    <button onclick="editUserInfo()" class="btn button--secondary" style="padding:0.3rem 0.6rem;font-size:0.75rem;"><span data-line-icon="edit" aria-hidden="true"></span> 修改</button>
                 </div>
                 <div style="font-size:2.5rem;font-weight:700;color:var(--accent-color);margin:0.3rem 0;">${dailyFortune.overallScore}分</div>
                 <div style="font-size:1.1rem;color:var(--primary-light);margin-bottom:1rem;">${dailyFortune.stars}</div>

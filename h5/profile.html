@@ -26,11 +26,11 @@
 
         <!-- 用户卡片 -->
         <div class="user-card" id="userCard">
-            <div class="user-avatar" id="userAvatar">👤</div>
+            <div class="user-avatar" id="userAvatar" data-line-icon="user"></div>
             <div class="user-info">
                 <div class="user-name" id="userName">星语用户</div>
                 <div class="user-vip free" id="userVip">
-                    <span>🌟</span>
+                    <span data-line-icon="star" aria-hidden="true"></span>
                     <span>普通用户</span>
                 </div>
                 <div class="user-stats">
@@ -52,7 +52,7 @@
 
         <!-- VIP横幅 -->
         <div class="vip-banner" onclick="location.href = 'vip.html'" id="vipBanner" style="display: none">
-            <div class="vip-banner__icon">👑</div>
+            <div class="vip-banner__icon" data-line-icon="star" aria-hidden="true"></div>
             <div class="vip-banner__content">
                 <div class="vip-banner__title">开通VIP会员</div>
                 <div class="vip-banner__desc">解锁全部功能，享受专属权益</div>
@@ -63,27 +63,27 @@
         <!-- 命理信息 -->
         <div class="destiny-card">
             <div class="destiny-card__header">
-                <span class="destiny-card__icon">📊</span>
+                <span class="destiny-card__icon" data-line-icon="star" aria-hidden="true"></span>
                 <span class="destiny-card__title">我的命理信息</span>
             </div>
             <div class="destiny-grid">
                 <div class="destiny-item destiny-item--empty" id="destinyLunar">
-                    <div class="destiny-item__icon">📅</div>
+                    <div class="destiny-item__icon" data-line-icon="calendar" aria-hidden="true"></div>
                     <div class="destiny-item__label">农历生日</div>
                     <div class="destiny-item__value">未设置</div>
                 </div>
                 <div class="destiny-item destiny-item--empty" id="destinyBazi">
-                    <div class="destiny-item__icon">🔮</div>
+                    <div class="destiny-item__icon" data-line-icon="moon" aria-hidden="true"></div>
                     <div class="destiny-item__label">八字命格</div>
                     <div class="destiny-item__value">未测算</div>
                 </div>
                 <div class="destiny-item destiny-item--empty" id="destinyZodiac">
-                    <div class="destiny-item__icon">⭐</div>
+                    <div class="destiny-item__icon" data-line-icon="star" aria-hidden="true"></div>
                     <div class="destiny-item__label">星座</div>
                     <div class="destiny-item__value">未设置</div>
                 </div>
                 <div class="destiny-item destiny-item--empty" id="destinyChinese">
-                    <div class="destiny-item__icon">🐉</div>
+                    <div class="destiny-item__icon" data-line-icon="moon" aria-hidden="true"></div>
                     <div class="destiny-item__label">生肖</div>
                     <div class="destiny-item__value">未设置</div>
                 </div>
@@ -94,7 +94,7 @@
         <div class="history-section">
             <div class="section-header">
                 <div class="section-title">
-                    <span class="section-title__icon">📜</span>
+                    <span class="section-title__icon" data-line-icon="history" aria-hidden="true"></span>
                     <span>测算记录</span>
                 </div>
                 <a href="#" class="section-more" id="clearHistory">
@@ -104,7 +104,7 @@
             </div>
             <div class="history-list" id="historyList">
                 <div class="history-empty">
-                    <div class="history-empty__icon">📭</div>
+                    <div class="history-empty__icon" data-line-icon="inbox"></div>
                     <div class="history-empty__text">暂无测算记录</div>
                 </div>
             </div>
@@ -129,7 +129,7 @@
                     <div class="settings-item__arrow">›</div>
                 </a>
                 <a href="#" class="settings-item">
-                    <div class="settings-item__icon">🔔</div>
+                    <div class="settings-item__icon" data-line-icon="bell" aria-hidden="true"></div>
                     <div class="settings-item__content">
                         <div class="settings-item__title">消息通知</div>
                         <div class="settings-item__desc">管理推送通知</div>
@@ -137,7 +137,7 @@
                     <div class="settings-item__arrow">›</div>
                 </a>
                 <a href="about.html" class="settings-item">
-                    <div class="settings-item__icon">📖</div>
+                    <div class="settings-item__icon" data-line-icon="book" aria-hidden="true"></div>
                     <div class="settings-item__content">
                         <div class="settings-item__title">关于星语</div>
                         <div class="settings-item__desc">版本 2.3.0</div>
@@ -145,7 +145,7 @@
                     <div class="settings-item__arrow">›</div>
                 </a>
                 <a href="#" class="settings-item settings-item--logout" id="logoutBtn">
-                    <div class="settings-item__icon">🚪</div>
+                    <div class="settings-item__icon" data-line-icon="logout" aria-hidden="true"></div>
                     <div class="settings-item__content">
                         <div class="settings-item__title">退出登录</div>
                     </div>

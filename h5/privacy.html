@@ -17,18 +17,19 @@
         <link rel="stylesheet" href="css/common.css" />
         <link rel="stylesheet" href="css/legal-pages.css" />
         <link rel="stylesheet" href="css/mobile.css" />
-        <link rel="icon" href="/assets/images/favicon.ico" type="image/x-icon" />
+        <link rel="icon" href="/assets/art/logo/xingyu-seal.svg" type="image/svg+xml" />
+        <link rel="icon" href="/assets/art/pwa/favicon-32.png" type="image/png" sizes="32x32" />
     </head>
     <body>
         <nav class="tool-nav">
-            <button class="theme-nav-btn" onclick="Xingyu.Theme.toggleSelector()" title="切换主题">🎨</button>
+            <button class="theme-nav-btn" onclick="Xingyu.Theme.toggleSelector()" title="切换主题"><span data-line-icon="moon"></span></button>
             <a href="/">← 返回首页</a>
             <span>隐私政策</span>
         </nav>
 
         <main class="tool-main legal-page-main">
             <div class="tool-header legal-page-header">
-                <div class="tool-card__icon-large legal-page-icon">🔒</div>
+                <div class="tool-card__icon-large seal-icon legal-page-icon" data-seal-icon="coin"></div>
                 <h1 class="tool-title legal-page-title">隐私政策</h1>
                 <p class="tool-intro">生效日期：2026年3月17日</p>
             </div>
@@ -36,7 +37,10 @@
             <!-- 政策摘要 -->
             <section class="section legal-section-lg">
                 <div class="legal-policy-summary">
-                    <h2 class="legal-h2-primary">📋 政策摘要</h2>
+                    <h2 class="legal-h2-primary">
+                        <span class="section-title-icon" data-line-icon="info"></span>
+                        政策摘要
+                    </h2>
                     <ul class="legal-list-line-height">
                         <li>
                             <strong>数据存储：</strong>
@@ -206,7 +210,7 @@
                     </ul>
 
                     <div class="legal-alert-info">
-                        <strong>💡 如何清除数据：</strong>
+                        <strong>如何清除数据：</strong>
                         <ol class="legal-ol-clean">
                             <li>打开浏览器开发者工具（F12）</li>
                             <li>进入 Application 或 存储 标签</li>
@@ -290,6 +294,7 @@
         </footer>
 
         <script src="js/utils/common.js"></script>
+        <script src="js/utils/icons.js"></script>
         <script src="js/modules/theme-module.js"></script>
     </body>
 </html>

@@ -227,13 +227,13 @@
         <nav class="tool-nav">
             <a href="index.html" class="back-btn">← 返回</a>
             <h1>VIP会员</h1>
-            <button class="theme-btn" onclick="Xingyu.Theme.toggleSelector()">🎨</button>
+            <button class="theme-btn" onclick="Xingyu.Theme.toggleSelector()" aria-label="切换主题"><span data-line-icon="moon"></span></button>
         </nav>
 
         <div class="container vip-page">
             <!-- 当前VIP状态 -->
             <div class="current-vip">
-                <div class="vip-icon">👑</div>
+                <div class="vip-icon" data-line-icon="star" aria-hidden="true"></div>
                 <div class="vip-info">
                     <h3 id="vipStatus">普通用户</h3>
                     <p id="vipExpire">开通VIP享受更多特权</p>
@@ -296,11 +296,11 @@
                 <h3>选择支付方式</h3>
                 <div class="payment-options">
                     <div class="payment-option selected" data-method="wechat" onclick="selectPayment(this)">
-                        <div class="icon">💬</div>
+                        <div class="icon" data-line-icon="share" aria-hidden="true"></div>
                         <div class="name">微信支付</div>
                     </div>
                     <div class="payment-option" data-method="alipay" onclick="selectPayment(this)">
-                        <div class="icon">💳</div>
+                        <div class="icon"><span class="seal-icon seal-icon--sm" data-seal-icon="coin"></span></div>
                         <div class="name">支付宝</div>
                     </div>
                 </div>
@@ -314,27 +314,27 @@
                 <h3>VIP专属权益</h3>
                 <div class="benefits-list">
                     <div class="benefit-item">
-                        <span class="benefit-icon">🔮</span>
+                        <span class="benefit-icon" data-line-icon="star" aria-hidden="true"></span>
                         <span class="benefit-text">无限次数高级测算，解锁全部命理工具</span>
                     </div>
                     <div class="benefit-item">
-                        <span class="benefit-icon">📊</span>
+                        <span class="benefit-icon" data-line-icon="book" aria-hidden="true"></span>
                         <span class="benefit-text">专业详细解读报告，深度分析运势走向</span>
                     </div>
                     <div class="benefit-item">
-                        <span class="benefit-icon">📚</span>
+                        <span class="benefit-icon" data-line-icon="history" aria-hidden="true"></span>
                         <span class="benefit-text">历史记录永久保存，随时回顾查阅</span>
                     </div>
                     <div class="benefit-item">
-                        <span class="benefit-icon">🎧</span>
+                        <span class="benefit-icon" data-line-icon="bell" aria-hidden="true"></span>
                         <span class="benefit-text">VIP专属客服，优先响应解答</span>
                     </div>
                     <div class="benefit-item">
-                        <span class="benefit-icon">🎁</span>
+                        <span class="benefit-icon" data-line-icon="inbox" aria-hidden="true"></span>
                         <span class="benefit-text">每月专家解读次数，一对一指导</span>
                     </div>
                     <div class="benefit-item">
-                        <span class="benefit-icon">🚀</span>
+                        <span class="benefit-icon" data-line-icon="arrow-right" aria-hidden="true"></span>
                         <span class="benefit-text">优先体验新功能，抢先使用新工具</span>
                     </div>
                 </div>
@@ -342,6 +342,7 @@
         </div>
 
         <script src="js/core/core.js"></script>
+        <script src="js/utils/icons.js"></script>
         <script src="js/modules/theme-module.js"></script>
         <script src="js/utils/analytics.js"></script>
         <script>

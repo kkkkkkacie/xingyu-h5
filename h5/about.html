@@ -20,11 +20,12 @@
         <link rel="stylesheet" href="css/common.css" />
         <link rel="stylesheet" href="css/legal-pages.css" />
         <link rel="stylesheet" href="css/mobile.css" />
-        <link rel="icon" href="/assets/images/favicon.ico" type="image/x-icon" />
+        <link rel="icon" href="/assets/art/logo/xingyu-seal.svg" type="image/svg+xml" />
+        <link rel="icon" href="/assets/art/pwa/favicon-32.png" type="image/png" sizes="32x32" />
     </head>
     <body>
         <nav class="tool-nav">
-            <button class="theme-nav-btn" onclick="Xingyu.Theme.toggleSelector()" title="切换主题">🎨</button>
+            <button class="theme-nav-btn" onclick="Xingyu.Theme.toggleSelector()" title="切换主题"><span data-line-icon="moon"></span></button>
             <a href="/">← 返回首页</a>
             <span>关于星语</span>
         </nav>
@@ -72,17 +73,17 @@
                         <p class="legal-feature-desc">所有工具永久免费，无隐藏收费</p>
                     </div>
                     <div class="legal-feature-card-2">
-                        <div class="legal-feature-icon">📱</div>
+                        <div class="legal-feature-icon" data-line-icon="home"></div>
                         <h3 class="legal-feature-title">移动优先</h3>
                         <p class="legal-feature-desc">完美适配手机、平板、电脑</p>
                     </div>
                     <div class="legal-feature-card-3">
-                        <div class="legal-feature-icon">🔒</div>
+                        <div class="legal-feature-icon" data-line-icon="info"></div>
                         <h3 class="legal-feature-title">隐私保护</h3>
                         <p class="legal-feature-desc">数据本地存储，不上传服务器</p>
                     </div>
                     <div class="legal-feature-card-4">
-                        <div class="legal-feature-icon">⚡</div>
+                        <div class="legal-feature-icon" data-line-icon="star"></div>
                         <h3 class="legal-feature-title">即时计算</h3>
                         <p class="legal-feature-desc">无需等待，结果秒出</p>
                     </div>
@@ -91,7 +92,10 @@
 
             <!-- 工具列表 -->
             <section class="section legal-section-lg">
-                <h2 class="section-title legal-section-title">🛠️ 专业工具</h2>
+                <h2 class="section-title legal-section-title">
+                    <span class="section-title-icon" data-line-icon="settings"></span>
+                    专业工具
+                </h2>
                 <div class="legal-content-card-plain">
                     <div class="legal-tool-grid">
                         <div class="legal-tool-item-primary">
@@ -124,7 +128,10 @@
 
             <!-- 技术架构 -->
             <section class="section legal-section-lg">
-                <h2 class="section-title legal-section-title">⚙️ 技术架构</h2>
+                <h2 class="section-title legal-section-title">
+                    <span class="section-title-icon" data-line-icon="settings"></span>
+                    技术架构
+                </h2>
                 <div class="legal-tech-card">
                     <p class="legal-p-sm">
                         <strong>前端框架：</strong>
@@ -173,7 +180,10 @@
 
             <!-- 联系我们 -->
             <section class="section legal-section-lg">
-                <h2 class="section-title legal-section-title">📬 联系我们</h2>
+                <h2 class="section-title legal-section-title">
+                    <span class="section-title-icon" data-line-icon="share"></span>
+                    联系我们
+                </h2>
                 <div class="legal-content-card-plain">
                     <p class="legal-p-sm">
                         <strong>产品名称：</strong>
@@ -223,6 +233,7 @@
         </footer>
 
         <script src="js/utils/common.js"></script>
+        <script src="js/utils/icons.js"></script>
         <script src="js/modules/theme-module.js"></script>
     </body>
 </html>

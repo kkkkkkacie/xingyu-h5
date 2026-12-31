@@ -19,21 +19,31 @@ Xingyu.History = (function () {
         STORAGE_KEY: 'xingyu:fortuneHistory',
         MAX_HISTORY: 50, // 最多保存50条历史记录
         HISTORY_TYPES: {
-            BAZI: { name: '生辰八字', icon: '📜' },
-            TAROT: { name: '塔罗测算', icon: '🃏' },
-            MEIHUA: { name: '梅花易数', icon: '🌸' },
-            ZIWEI: { name: '紫微斗数', icon: '🌟' },
-            ASTRO: { name: '星盘分析', icon: '🌌' },
-            STARDICE: { name: '星骰测算', icon: '🎲' },
-            PEACH: { name: '桃花运势', icon: '💕' },
-            PRAYER: { name: '求签祈福', icon: '🙏' },
-            DRAW: { name: '传统抽签', icon: '🎋' },
-            CALENDAR: { name: '黄历查询', icon: '📅' },
-            COIN: { name: '抛硬币', icon: '🪙' },
-            FORTUNE: { name: '综合运势', icon: '🌟' },
-            DAILY: { name: '每日运势', icon: '✨' }
+            BAZI: { name: '生辰八字', icon: 'bazi' },
+            TAROT: { name: '塔罗测算', icon: 'tarot' },
+            MEIHUA: { name: '梅花易数', icon: 'meihua' },
+            ZIWEI: { name: '紫微斗数', icon: 'ziwei' },
+            ASTRO: { name: '星盘分析', icon: 'astro' },
+            STARDICE: { name: '星骰测算', icon: 'stardice' },
+            PEACH: { name: '桃花运势', icon: 'peach' },
+            PRAYER: { name: '求签祈福', icon: 'prayer' },
+            DRAW: { name: '传统抽签', icon: 'draw' },
+            CALENDAR: { name: '黄历查询', icon: 'calendar' },
+            COIN: { name: '抛硬币', icon: 'coin' },
+            FORTUNE: { name: '综合运势', icon: 'fortune' },
+            DAILY: { name: '每日运势', icon: 'fortune' }
         }
     };
+
+    // 按类型取原创印章图标；旧记录的 emoji 仅作回退
+    function renderTypeIcon(record) {
+        var sealName = record.sealName || (CONFIG.HISTORY_TYPES[record.type] && CONFIG.HISTORY_TYPES[record.type].icon);
+        if (window.Xingyu && window.Xingyu.Icons && sealName) {
+            var svg = window.Xingyu.Icons.seal(sealName, 'seal-icon--sm');
+            if (svg) return svg;
+        }
+        return record.typeIcon || '';
+    }
 
     // ============================================
     // 核心功能
@@ -55,7 +65,8 @@ Xingyu.History = (function () {
                 id: generateId(),
                 type: type,
                 typeName: CONFIG.HISTORY_TYPES[type]?.name || '未知',
-                typeIcon: CONFIG.HISTORY_TYPES[type]?.icon || '🔮',
+                typeIcon: CONFIG.HISTORY_TYPES[type]?.icon || '🔮', // 旧字段仅作回退
+                sealName: CONFIG.HISTORY_TYPES[type]?.icon || 'bazi',
                 data: data,
                 summary: summary,
                 timestamp: new Date().toISOString(),
@@ -178,7 +189,7 @@ Xingyu.History = (function () {
             html += `
                 <div class="history-item" data-id="${record.id}" data-index="${index}">
                     <div class="history-item__type">
-                        <span class="history-item__icon">${record.typeIcon}</span>
+                        <span class="history-item__icon history-item__icon--seal">${renderTypeIcon(record)}</span>
                         <span class="history-item__name">${record.typeName}</span>
                     </div>
                     <div class="history-item__date">${record.date}</div>
@@ -254,7 +265,7 @@ Xingyu.History = (function () {
                 html += `
                     <div class="history-item" data-id="${record.id}">
                         <div class="history-item__type">
-                            <span class="history-item__icon">${record.typeIcon}</span>
+                            <span class="history-item__icon history-item__icon--seal">${renderTypeIcon(record)}</span>
                             <span class="history-item__name">${record.typeName}</span>
                         </div>
                         <div class="history-item__date">${record.date}</div>
