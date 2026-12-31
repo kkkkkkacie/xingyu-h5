@@ -65,7 +65,7 @@ function buildWithTerser() {
   // 复制 h5 目录结构
   log.info('复制源文件...');
   copyDirSync(H5_DIR, DIST_DIR, {
-    skip: ['tests/', 'docs/', 'scripts/', 'tests/'],
+    skip: ['tests', 'docs', 'scripts', 'build-standalone.sh'],
   });
 
   let totalOriginal = 0;
@@ -144,12 +144,13 @@ function buildWithTerser() {
 function copyDirSync(src, dest, options = {}) {
   fs.mkdirSync(dest, { recursive: true });
   const entries = fs.readdirSync(src, { withFileTypes: true });
+  const skipNames = (options.skip || []);
 
   for (const entry of entries) {
     const srcPath = path.join(src, entry.name);
     const destPath = path.join(dest, entry.name);
 
-    if (options.skip?.some(s => srcPath.includes(s))) continue;
+    if (skipNames.includes(entry.name)) continue;
 
     if (entry.isDirectory()) {
       copyDirSync(srcPath, destPath, options);
@@ -162,17 +163,6 @@ function copyDirSync(src, dest, options = {}) {
 // 主入口
 log.info('星语H5 - 开始构建...');
 
-// 优先尝试 Vite 构建
-const viteConfig = path.join(ROOT, 'vite.config.js');
-if (fs.existsSync(viteConfig)) {
-  try {
-    log.info('检测到 vite.config.js，尝试 Vite 构建...');
-    execSync('npx vite build', { cwd: ROOT, stdio: 'inherit' });
-    log.info('Vite 构建完成!');
-  } catch (e) {
-    log.warn('Vite 构建失败，回退到静态压缩模式...');
-    buildWithTerser();
-  }
-} else {
-  buildWithTerser();
-}
+// 本项目为非模块（普通 <script>）架构，Vite 只能处理 type="module" 脚本，
+// 走 Vite 会产出缺少 js/ 的坏产物。固定使用 terser + clean-css 静态构建。
+buildWithTerser();

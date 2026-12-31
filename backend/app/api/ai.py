@@ -59,8 +59,9 @@ def generate_interpretation(
         AIInterpretation.created_at >= today_start
     ).count()
 
-    # 免费用户每天限制3次
-    is_vip = getattr(current_user, 'is_vip', False)
+    # 免费用户每天限制3次（VIP 判断走 VIPService，User 模型无 is_vip 字段）
+    from app.services.vip_service import VIPService
+    is_vip = VIPService(db)._is_vip_valid(current_user)
     if not is_vip and today_count >= settings.AI_DAILY_FREE_LIMIT:
         raise HTTPException(
             status_code=429,
@@ -252,8 +253,9 @@ def get_interpretation_stats(
         AIInterpretation.user_id == current_user.id
     ).count()
 
-    # 免费用户剩余次数
-    is_vip = getattr(current_user, 'is_vip', False)
+    # 免费用户剩余次数（VIP 判断走 VIPService）
+    from app.services.vip_service import VIPService
+    is_vip = VIPService(db)._is_vip_valid(current_user)
     daily_limit = settings.AI_VIP_DAILY_LIMIT if is_vip else settings.AI_DAILY_FREE_LIMIT
     remaining = max(0, daily_limit - today_count)
 

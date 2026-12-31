@@ -17,12 +17,13 @@ describe('Xingyu.Core - 核心功能测试', () => {
 
             expect(ganzhi).toBeDefined();
             expect(ganzhi.year).toBeDefined();
+            // 2024年为甲辰年（1984甲子 + 40年）
             expect(ganzhi.year.gan).toBe('甲');
-            // 2024作为基准年，offset为0，所以地支是'子'而不是'辰'
-            expect(ganzhi.year.zhi).toBe('子');
-            expect(ganzhi.year.ganzhi).toBe('甲子');
+            expect(ganzhi.year.zhi).toBe('辰');
+            expect(ganzhi.year.ganzhi).toBe('甲辰');
+            // 日柱：2024-03-18 为辛巳日
+            expect(ganzhi.day.ganzhi).toBe('辛巳');
             expect(ganzhi.month).toBeDefined();
-            expect(ganzhi.day).toBeDefined();
         });
 
         test('应该正确计算2000年的天干地支', () => {

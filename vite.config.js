@@ -6,6 +6,28 @@
 
 import { defineConfig } from 'vite';
 import { resolve } from 'path';
+import { cpSync, existsSync, mkdirSync } from 'fs';
+
+/**
+ * 复制 h5/assets/vendor 到 dist/assets/vendor
+ * 页面以相对路径引用本地第三方库（assets/vendor/…），
+ * 该路径在 dev（http.server / vite dev）与静态回退构建下均有效；
+ * vite 构建时非模块 script 不会被处理，需手动同步以保证产物一致
+ */
+function copyVendorPlugin() {
+  return {
+    name: 'copy-vendor',
+    apply: 'build',
+    closeBundle() {
+      const src = resolve(__dirname, 'h5/assets/vendor');
+      const dest = resolve(__dirname, 'dist/assets/vendor');
+      if (existsSync(src)) {
+        mkdirSync(dest, { recursive: true });
+        cpSync(src, dest, { recursive: true });
+      }
+    }
+  };
+}
 
 export default defineConfig({
   // 根目录设置为h5
@@ -101,8 +123,8 @@ export default defineConfig({
     cssCodeSplit: true
   },
 
-  // 插件 - 仅开发用，构建使用 scripts/build.js
-  plugins: [],
+  // 插件 - 构建时同步 vendor 静态库
+  plugins: [copyVendorPlugin()],
 
   // 开发服务器
   server: {

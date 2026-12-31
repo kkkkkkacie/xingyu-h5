@@ -220,28 +220,32 @@ Xingyu.Core = (function () {
      * @example
      * const date = new Date('2024-03-18');
      * const ganzhi = getGanZhi(date);
-     * console.log(ganzhi.year.ganzhi); // "甲子"
+     * console.log(ganzhi.year.ganzhi); // "甲辰"
      */
     function getGanZhi(date) {
         const year = date.getFullYear();
         const month = date.getMonth() + 1;
         const day = date.getDate();
 
-        const baseYear = 2024;
-        const offset = year - baseYear;
-
-        const yearGanIndex = ((offset % 10) + 10) % 10;
-        const yearZhiIndex = ((offset % 12) + 12) % 12;
+        // 年柱：以 1984 年（甲子年）为基准，按公历年边界（未按立春界，简化口径）
+        const yearOffset = year - 1984;
+        const yearGanIndex = ((yearOffset % 10) + 10) % 10;
+        const yearZhiIndex = ((yearOffset % 12) + 12) % 12;
         const yearGan = TIAN_GAN[yearGanIndex];
         const yearZhi = DI_ZHI[yearZhiIndex];
 
-        const monthZhiIndex = (month + 1) % 12;
-        const monthZhi = DI_ZHI[(monthZhiIndex + 2) % 12];
-        const monthGan = TIAN_GAN[(yearGanIndex * 2 + month) % 10];
+        // 月柱：近似以公历月映射节令月（寅≈公历2月，各月误差约±5天），
+        // 月干按五虎遁：月干序 = (年干序 × 2 + 月支序) mod 10
+        const monthZhiIndex = month % 12;
+        const monthZhiOrder = ((monthZhiIndex - 2 + 12) % 12) + 1; // 寅=1 起
+        const monthGanIndex = (((yearGanIndex + 1) * 2 + monthZhiOrder) % 10 + 9) % 10;
+        const monthZhi = DI_ZHI[monthZhiIndex];
+        const monthGan = TIAN_GAN[monthGanIndex];
 
-        const days = Math.floor(date.getTime() / 86400000);
-        const dayGan = TIAN_GAN[days % 10];
-        const dayZhi = DI_ZHI[days % 12];
+        // 日柱：以 1970-01-01（辛巳日）为基准，按 UTC 日序连续计数
+        const days = Math.floor(Date.UTC(year, month - 1, day) / 86400000);
+        const dayGan = TIAN_GAN[((days % 10) + 7) % 10];
+        const dayZhi = DI_ZHI[((days % 12) + 5) % 12];
 
         return {
             year: { gan: yearGan, zhi: yearZhi, ganzhi: yearGan + yearZhi },

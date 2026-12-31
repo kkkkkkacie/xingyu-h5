@@ -41,6 +41,10 @@ async def get_current_user(
     if user is None:
         raise credentials_exception
 
+    # 已注销/被禁用的账号，其存量 token 一律视为无效
+    if not user.is_active:
+        raise credentials_exception
+
     return user
 
 

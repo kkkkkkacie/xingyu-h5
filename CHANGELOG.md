@@ -16,6 +16,53 @@
 
 ---
 
+## [2.3.1] - 2026-12-31
+
+### 修复 (Fixed)
+
+#### 核心算法（正确性）
+- 🔴 **干支计算全面修正**（`js/core/core.js`、`js/utils/shared-metadata.js`）
+  - 年柱：原以 2024 为基准且地支从"子"起算，2024 被算成"甲子"，实际为"甲辰"。现以 1984（甲子年）为锚点
+  - 日柱：原以 1970-01-01 为"甲子日"（实际为辛巳日）。现以辛巳为锚点 + UTC 日序连续计数，经 lunar-javascript 对照 8/8 全对
+  - 月柱：改按五虎遁推月干、公历月近似节令月（±5 天，严格八字仍由 lunar/iztro 库计算）
+  - 同步修正测试 `tests/unit/core.test.js` 中固化错误的断言
+
+#### 功能性 Bug
+- **vendor 库 404**：`vendor/lunar.js`、`../vendor/iztro.min.js` 引用路径修正为 `assets/vendor/…`（原路径目录不存在，dev 环境必 404，导致农历降级 ±1-2 天、紫微页显示 mock 命盘）
+- **profile/fortune 页 setSafeHTML 降级**：补加载 DOMPurify + security.js，历史列表不再被转义成纯文本
+- **错误日志双写**：`error-handler.js` 同一条错误不再写入 localStorage 两次
+- **构建产物缺 js/**：vite 对普通 script 架构无效，`scripts/build.js` 固定走 terser 静态构建；修复 skip 逻辑产生的空目录；dist 重建可用
+
+### 安全 (Security)
+
+#### 前端
+- **XSS 修复**：塔罗/抛硬币/祈福模块的用户提问在输入边界清理（`sanitizeUserInput`）+ 历史重放处 `escapeHTML` 转义（原可注入并通过 localStorage 持久化重放）
+- **sw.js**：非 GET 请求直接跳过；`/api/` 响应不再落盘缓存；运行时缓存加 120 条 FIFO 上限；版本号升至 v2.3.1
+- **登录/清空记录清理隐私数据**：profile 页登出时清除生辰历史（fortuneHistory/astroHistory/stardiceHistory/coinHistory/errorLog）并删除 SW 运行时缓存
+- **支付跳转**：vip.html 仅允许 https 协议
+- **移除 ziwei.html 违反 CSP 的 unpkg 备用 CDN**（未锁版本死代码）
+
+#### 后端
+- 🔴 **支付回调幂等**：仅 PENDING 订单可进入发货流程，重复回调不再重复发货/续期（原可刷积分/续 VIP）
+- **SSRF 加固**：分享卡片头像下载仅允许 https 公网地址（拒绝内网/保留 IP）、禁跟随重定向、3s 超时、5MB 上限
+- **越权修复**：订单查询先校验归属再查单；`get_current_user` 校验 `is_active`（注销/封禁账号的存量 token 即时失效）
+- **验证码防爆破**：失败 5 次作废验证码，验证成功即消耗
+- **限流接线**：登录 5/min、注册 3/h、发码 3/5min 等专用规则真正挂载（原为死代码）
+- **AI VIP 判断修正**：`is_vip` 原恒为 False，现走 VIPService（付费用户不再被按免费额度限制）
+- **输入校验中间件重写**：移除误杀正常内容的 SQL 关键词黑名单（ORM 已参数化），拦截返回 400（原来实际返回 500）
+
+### 变更 (Changed)
+
+- index.html 卸载 6 个从未被调用的基础设施脚本（virtual-list/data-optimizer/dynamic-loader/dom-cache/state-manager/event-manager，约 2176 行），sw.js 预缓存清单同步缩减
+- `backend/requirements.txt`：python-multipart 0.0.6→0.0.9（CVE-2024-24762）、pin bcrypt<4.1（passlib 兼容）
+- 新增 `backend/.dockerignore`（数据库/日志/密钥不再被打进镜像）
+- CI 新增 build job（含产物完整性校验）与 backend job（编译 + 应用导入冒烟）；lint/format glob 加引号修复覆盖盲区
+- package.json lint/format 脚本 glob 加引号
+
+---
+
+---
+
 ## [2.3.0] - 2026-03-20
 
 ### 新增 (Added)

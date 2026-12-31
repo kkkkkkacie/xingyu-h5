@@ -353,27 +353,9 @@
     // ========== 生产环境错误追踪 ==========
 
     function sendToErrorTracking(errorInfo) {
-        // 存储到本地（限制数量）
+        // 本地持久化由 reportError 统一负责（避免同一条错误写入两份），
+        // 此处只负责上报到错误追踪服务
         try {
-            const maxErrors = 50;
-            const errors = JSON.parse(localStorage.getItem('xingyu:errorLog') || '[]');
-
-            errors.push({
-                message: errorInfo.message,
-                level: errorInfo.level,
-                type: errorInfo.type,
-                url: window.location.href,
-                userAgent: navigator.userAgent,
-                timestamp: new Date().toISOString()
-            });
-
-            // 只保留最近50条
-            if (errors.length > maxErrors) {
-                errors.splice(0, errors.length - maxErrors);
-            }
-
-            localStorage.setItem('xingyu:errorLog', JSON.stringify(errors));
-
             // 如果配置了错误追踪API，可以发送到服务器
             // const trackingUrl = '/api/errors';
             // fetch(trackingUrl, {

@@ -166,17 +166,19 @@ async def query_order(
     db: Session = Depends(get_db),
 ):
     """查询订单状态"""
+    # 先验证订单存在与归属，再执行查单/发货逻辑
+    order = db.query(Order).filter(Order.order_no == order_no).first()
+    if not order:
+        raise HTTPException(status_code=404, detail=f"订单不存在: {order_no}")
+    if order.user_id != current_user.id:
+        raise HTTPException(status_code=403, detail="无权查看此订单")
+
     service = PaymentService(db)
 
     try:
         result = service.query_order_status(order_no)
     except ValueError as e:
         raise HTTPException(status_code=404, detail=str(e))
-
-    # 验证订单所属
-    order = db.query(Order).filter(Order.order_no == order_no).first()
-    if order and order.user_id != current_user.id:
-        raise HTTPException(status_code=403, detail="无权查看此订单")
 
     return success_response(data=result)
 

@@ -196,19 +196,7 @@
         </footer>
 
         <!-- 引入iztro库 (本地) - 紫微斗数排盘核心库 -->
-        <script src="../vendor/iztro.min.js"></script>
-        <!-- 备用CDN -->
-        <script>
-            // 检测iztro是否加载成功，失败则尝试备用CDN
-            window.iztroLoadCheck = setTimeout(function () {
-                if (typeof iztro === 'undefined') {
-                    console.warn('主CDN加载失败，尝试备用CDN...');
-                    var script = document.createElement('script');
-                    script.src = 'https://unpkg.com/iztro/dist/iztro.min.js';
-                    document.body.appendChild(script);
-                }
-            }, 3000);
-        </script>
+        <script src="../assets/vendor/iztro.min.js"></script>
 
         <!-- 脚本 -->
         <!-- Theme module - load first for consistent theming -->

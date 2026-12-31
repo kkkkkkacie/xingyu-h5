@@ -251,10 +251,10 @@
                 const data = await response.json();
                 if (response.ok && data.pay_url) {
                     track('order_created');
-                    // 验证URL合法性，仅允许http/https协议
+                    // 验证URL合法性，仅允许https协议
                     try {
                         const payUrl = new URL(data.pay_url);
-                        if (payUrl.protocol !== 'http:' && payUrl.protocol !== 'https:') {
+                        if (payUrl.protocol !== 'https:') {
                             throw new Error('非法支付链接');
                         }
                         window.location.href = data.pay_url;

@@ -4,7 +4,7 @@
  * @description 实现离线缓存策略，支持PWA
  */
 
-const CACHE_VERSION = 'v2.3.0';
+const CACHE_VERSION = 'v2.3.1';
 const CACHE_NAME = `xingyu-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `xingyu-runtime-${CACHE_VERSION}`;
 
@@ -40,12 +40,6 @@ const STATIC_ASSETS = [
   '/js/data/lunar-converter.js',
   '/js/modules/fortune-logic.js',
   '/js/utils/security.js',
-  '/js/utils/dom-cache.js',
-  '/js/utils/event-manager.js',
-  '/js/core/state-manager.js',
-  '/js/utils/dynamic-loader.js',
-  '/js/utils/data-optimizer.js',
-  '/js/components/virtual-list.js',
   '/js/utils/ux-enhancements.js',
   '/js/utils/performance.js',
   '/js/modules/history-module.js',
@@ -134,6 +128,11 @@ self.addEventListener('fetch', (event) => {
   const { request } = event;
   const url = new URL(request.url);
 
+  // 非 GET 请求不进入缓存逻辑（避免 cache.put 对 POST 抛出未处理的 rejection）
+  if (request.method !== 'GET') {
+    return;
+  }
+
   // 只缓存同源请求
   if (url.origin !== location.origin) {
     return;
@@ -180,9 +179,11 @@ async function cacheFirst(request) {
 async function networkFirst(request) {
   try {
     const response = await fetch(request);
-    if (response.ok) {
+    // API 响应可能包含用户数据/登录态，不落盘缓存
+    if (response.ok && !new URL(request.url).pathname.startsWith('/api/')) {
       const cache = await caches.open(RUNTIME_CACHE);
       cache.put(request, response.clone());
+      trimRuntimeCache(cache);
     }
     return response;
   } catch (error) {
@@ -207,8 +208,29 @@ async function fetchAndCache(request) {
   if (response.ok) {
     const cache = await caches.open(RUNTIME_CACHE);
     cache.put(request, response.clone());
+    trimRuntimeCache(cache);
   }
   return response;
+}
+
+// ============================================
+// 运行时缓存容量控制（FIFO 淘汰，防止无限增长）
+// ============================================
+const RUNTIME_CACHE_MAX_ENTRIES = 120;
+
+async function trimRuntimeCache(cache) {
+  try {
+    const keys = await cache.keys();
+    if (keys.length <= RUNTIME_CACHE_MAX_ENTRIES) {
+      return;
+    }
+    const excess = keys.slice(0, keys.length - RUNTIME_CACHE_MAX_ENTRIES);
+    for (const key of excess) {
+      await cache.delete(key);
+    }
+  } catch (error) {
+    // 清理失败不影响正常响应
+  }
 }
 
 // ============================================

@@ -2,6 +2,22 @@
 (function () {
     'use strict';
 
+    // 登录态相关存储键（登出时清除）
+    const LOGIN_STORAGE_KEYS = [
+        'xingyu:user',
+        'xingyu:token',
+        'xingyu:userInfo'
+    ];
+
+    // 隐私相关存储键（含生辰/提问原文，登出与清空记录时清除）
+    const PRIVACY_STORAGE_KEYS = [
+        'xingyu:fortuneHistory',
+        'xingyu:astroHistory',
+        'xingyu:stardiceHistory',
+        'xingyu:coinHistory',
+        'xingyu:errorLog'
+    ];
+
     // 工具图标映射
     const TOOL_ICONS = {
         'bazi': '🔮',
@@ -533,7 +549,7 @@
     document.getElementById('clearHistory').addEventListener('click', function (e) {
         e.preventDefault();
         if (confirm('确定要清空所有测算记录吗？')) {
-            localStorage.removeItem('xingyu:fortuneHistory');
+            PRIVACY_STORAGE_KEYS.forEach(k => localStorage.removeItem(k));
             loadHistory();
         }
     });
@@ -557,9 +573,15 @@
     document.getElementById('logoutBtn').addEventListener('click', function (e) {
         e.preventDefault();
         if (confirm('确定要退出登录吗？')) {
-            localStorage.removeItem('xingyu:user');
-            localStorage.removeItem('xingyu:token');
-            localStorage.removeItem('xingyu:userInfo');
+            // 清除登录态与含生辰/提问内容的隐私数据
+            LOGIN_STORAGE_KEYS.forEach(k => localStorage.removeItem(k));
+            PRIVACY_STORAGE_KEYS.forEach(k => localStorage.removeItem(k));
+            // 清除 Service Worker 运行时缓存（可能残留含登录态的 API 响应）
+            if (window.caches && typeof caches.keys === 'function') {
+                caches.keys().then(keys => Promise.all(
+                    keys.filter(k => k.indexOf('xingyu-runtime') === 0).map(k => caches.delete(k))
+                )).catch(function () { /* 清理失败不阻塞登出 */ });
+            }
             location.href = 'index.html';
         }
     });

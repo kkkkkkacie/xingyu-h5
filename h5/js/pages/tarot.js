@@ -67,7 +67,9 @@ function startReading() {
     if (isDrawing) return;
 
     isDrawing = true;
-    const question = document.getElementById('question').value;
+    const question = (window.Xingyu && window.Xingyu.Security && window.Xingyu.Security.sanitizeUserInput)
+        ? window.Xingyu.Security.sanitizeUserInput(document.getElementById('question').value)
+        : document.getElementById('question').value.replace(/[<>`]/g, '').trim();
     const startBtn = document.getElementById('start-btn');
 
     // 显示加载状态
@@ -683,7 +685,7 @@ function renderReading(reading) {
     // 渲染问题（如果有）
     let titleHtml = '';
     if (reading.question) {
-        titleHtml = `<p style="color: var(--text-secondary); margin-bottom: 1rem;"><strong>📝 你的问题：</strong>${reading.question}</p>`;
+        titleHtml = `<p style="color: var(--text-secondary); margin-bottom: 1rem;"><strong>📝 你的问题：</strong>${escapeHTML(String(reading.question))}</p>`;
     }
 
     // 渲染卡牌

@@ -9,6 +9,7 @@ from datetime import timedelta, timezone, datetime as dt
 from jose import jwt
 
 from app.core.config import settings
+from app.middleware.rate_limit import get_rate_limit_rule, rate_limiter
 
 logger = logging.getLogger(__name__)
 
@@ -85,6 +86,26 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
         client_id = request.client.host if request.client else "unknown"
 
         current_time = time.time()
+
+        # 敏感路径应用专用限流规则（登录/注册/发码等，支持 Redis 分布式）
+        rule = get_rate_limit_rule(request.url.path)
+        is_default_rule = (
+            rule["max_requests"] == self.max_requests
+            and rule["window_seconds"] == self.window_seconds
+        )
+        if not is_default_rule:
+            allowed, _info = rate_limiter.is_allowed(
+                key=f"{client_id}:{request.url.path}",
+                max_requests=rule["max_requests"],
+                window_seconds=rule["window_seconds"],
+            )
+            if not allowed:
+                logger.warning(f"速率限制触发（专用规则 {request.url.path}）: {client_id}")
+                return Response(
+                    content="请求过于频繁，请稍后再试",
+                    status_code=429,
+                    headers={"Retry-After": str(rule["window_seconds"])}
+                )
 
         # 定期清理过期记录（避免每次请求都清理）
         if current_time - self._last_cleanup > self._cleanup_interval:

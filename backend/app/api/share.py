@@ -473,11 +473,31 @@ class ShareCardGenerator:
         return ImageFont.load_default()
 
     def _load_avatar(self, avatar_url: str) -> Image:
-        """加载用户头像"""
+        """加载用户头像（仅允许 https 公网地址，防 SSRF）"""
         try:
+            import ipaddress
+            import socket
+            from urllib.parse import urlparse
+
+            parsed = urlparse(avatar_url)
+            if parsed.scheme != "https" or not parsed.hostname:
+                return None
+            # 解析域名并拒绝内网/回环/链路本地等非公网地址
+            try:
+                addr_infos = socket.getaddrinfo(parsed.hostname, 443, proto=socket.IPPROTO_TCP)
+            except socket.gaierror:
+                return None
+            for info in addr_infos:
+                ip = ipaddress.ip_address(info[4][0])
+                if not ip.is_global:
+                    return None
+
             import httpx
-            response = httpx.get(avatar_url, timeout=10)
+            # 不跟随重定向（避免校验后被重定向到内网），限制大小
+            response = httpx.get(avatar_url, timeout=3, follow_redirects=False)
             response.raise_for_status()
+            if len(response.content) > 5 * 1024 * 1024:
+                return None
             return Image.open(BytesIO(response.content))
         except Exception:
             return None

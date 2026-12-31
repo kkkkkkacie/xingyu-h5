@@ -65,7 +65,11 @@ Xingyu.Coin = (function () {
 
     // 开始抛硬币
     function startFlip() {
-        const question = document.getElementById('coin-question').value.trim();
+        const questionInputEl = document.getElementById('coin-question');
+        const question = (window.Xingyu && window.Xingyu.Security && window.Xingyu.Security.sanitizeUserInput)
+            ? window.Xingyu.Security.sanitizeUserInput(questionInputEl.value)
+            : questionInputEl.value.replace(/[<>`]/g, '').trim();
+        questionInputEl.value = question;
 
         // 隐藏输入区域，显示动画区域
         document.querySelector('.coin-input-section').style.display = 'none';
@@ -335,9 +339,9 @@ Xingyu.Coin = (function () {
                 <div class="history-item">
                     <div class="history-time">${timeAgo}</div>
                     <div class="history-detail">
-                        ${record.question ? `"${record.question}"` : '抛硬币'}
+                        ${record.question ? `"${escapeHTML(String(record.question))}"` : '抛硬币'}
                         <span class="history-result">${resultSummary}</span>
-                        ${record.interpretation ? `<span class="history-interpretation">${record.interpretation}</span>` : ''}
+                        ${record.interpretation ? `<span class="history-interpretation">${escapeHTML(String(record.interpretation))}</span>` : ''}
                     </div>
                 </div>
             `;
@@ -356,7 +360,11 @@ Xingyu.Coin = (function () {
     // 分享结果 - 增强版
     function shareResult() {
         const coinType = COIN_TYPES[currentCoinType];
-        const question = document.getElementById('coin-question').value.trim();
+        const questionInputEl = document.getElementById('coin-question');
+        const question = (window.Xingyu && window.Xingyu.Security && window.Xingyu.Security.sanitizeUserInput)
+            ? window.Xingyu.Security.sanitizeUserInput(questionInputEl.value)
+            : questionInputEl.value.replace(/[<>`]/g, '').trim();
+        questionInputEl.value = question;
 
         let shareText = `🪙 ${coinType.name}抛硬币\n`;
 

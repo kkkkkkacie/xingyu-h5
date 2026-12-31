@@ -1,0 +1,19 @@
+# 数据与日志（严禁打进镜像）
+*.db
+*.log
+logs/
+env
+.env
+.env.*
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# 测试与文档
+tests/
+*.md
+.DS_Store

@@ -69,7 +69,11 @@ Xingyu.Prayer = (function () {
 
     // 开始祈福
     function startPrayer() {
-        const question = document.getElementById('prayer-question').value.trim();
+        const questionInputEl = document.getElementById('prayer-question');
+        const question = (window.Xingyu && window.Xingyu.Security && window.Xingyu.Security.sanitizeUserInput)
+            ? window.Xingyu.Security.sanitizeUserInput(questionInputEl.value)
+            : questionInputEl.value.replace(/[<>`]/g, '').trim();
+        questionInputEl.value = question;
 
         // 切换到动画区域
         document.querySelector('.prayer-input-section').style.display = 'none';

@@ -92,6 +92,21 @@
             .replace(/\//g, '&#x2F;');
     }
 
+    /**
+     * 清理用户文本输入（提问内容等纯文本场景）
+     * 在输入边界去除 HTML 危险字符并限制长度，
+     * 使该文本在后续的 HTML 拼接、localStorage 存储、分享文本中均保持安全一致
+     * @param {string} str - 用户输入
+     * @param {number} [maxLength=200] - 最大长度
+     * @returns {string} 清理后的纯文本
+     */
+    function sanitizeUserInput(str, maxLength) {
+        if (typeof str !== 'string') return '';
+        var max = typeof maxLength === 'number' && maxLength > 0 ? maxLength : 200;
+        var cleaned = str.replace(/[<>`]/g, '').replace(/\s+/g, ' ').trim();
+        return cleaned.length > max ? cleaned.slice(0, max) : cleaned;
+    }
+
     // ==================== DOM 安全操作 ====================
 
     /**
@@ -444,6 +459,7 @@
         // XSS 防护
         sanitizeHTML: sanitizeHTML,
         escapeHTML: escapeHTML,
+        sanitizeUserInput: sanitizeUserInput,
         containsSuspiciousContent: containsSuspiciousContent,
 
         // DOM 安全操作
@@ -494,6 +510,7 @@
         window.validateText = validateText;
         window.validateUserInfo = validateUserInfo;
         window.escapeHTML = escapeHTML;
+        window.sanitizeUserInput = sanitizeUserInput;
         window.sanitizeHTML = sanitizeHTML;
         window.setSafeHTML = setSafeHTML;
         window.obfuscateData = obfuscateData;

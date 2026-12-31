@@ -29,6 +29,7 @@ class EmailService:
         self.code_expire_seconds = 300  # 5分钟过期
         self.code_length = 6
         self.code_cooldown = 60  # 发送冷却时间（秒）
+        self.max_verify_failures = 5  # 最大验证失败次数，超过后作废验证码
 
     def send_verification_code(
         self,
@@ -109,12 +110,23 @@ class EmailService:
         if not stored_code:
             return False
 
+        # 防爆破：记录失败次数，达到上限后作废验证码
+        fail_key = f"{cache_key}:fails"
         if stored_code != code:
+            try:
+                fails = int(cache.get(fail_key) or 0) + 1
+            except (TypeError, ValueError):
+                fails = 1
+            cache.set(fail_key, str(fails), self.code_expire_seconds)
+            if fails >= self.max_verify_failures:
+                cache.delete(cache_key)
+                cache.delete(fail_key)
             return False
 
-        # 验证成功，删除验证码
+        # 验证成功，删除验证码与失败计数
         if delete_after_verify:
             cache.delete(cache_key)
+        cache.delete(fail_key)
 
         return True
 

@@ -5,12 +5,15 @@
 from typing import Optional, Dict, Any
 from datetime import datetime, timedelta, timezone
 from sqlalchemy.orm import Session
+import logging
 import uuid
 from app.models.order import Order, OrderStatus, PaymentMethod, ProductType
 from app.models.user import User
 from app.payments.wechat import wechat_pay
 from app.payments.alipay import alipay
 from app.core.config import settings
+
+logger = logging.getLogger(__name__)
 
 
 class PaymentService:
@@ -190,6 +193,19 @@ class PaymentService:
         order = self.db.query(Order).filter(Order.order_no == order_no).first()
         if not order:
             raise ValueError(f"订单不存在: {order_no}")
+
+        # 幂等保护：仅 PENDING 订单允许进入发货流程。
+        # 支付渠道会对未应答的回调重复通知，重复回调不能重复发货/续期；
+        # 已取消订单也不允许被回调"复活"。
+        if order.status != OrderStatus.PENDING:
+            if self._is_payment_success(payment_method, trade_state):
+                logger.warning(
+                    "重复支付回调（订单状态 %s），忽略发货: order_no=%s",
+                    order.status.value, order_no,
+                )
+            self.db.commit()
+            self.db.refresh(order)
+            return order
 
         # 更新订单状态
         order.transaction_id = transaction_id
