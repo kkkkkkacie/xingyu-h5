@@ -62,7 +62,7 @@
 ### 第二轮加固（同日）
 
 #### 安全
-- 🔴 **SECRET_KEY 轮换**：旧密钥指纹 774af331 曾随 `backend/env` 进入公开仓库历史（初始提交 8a9b387）→ 已生成新密钥写入规范化命名的 `backend/.env`（旧 `backend/env` 移除）；历史 blob 清洗（git filter-repo）待执行
+- 🔴 **SECRET_KEY 轮换**：旧密钥指纹 774af331 曾随 `backend/env` 进入公开仓库历史（初始提交 8a9b387）→ 已生成新密钥写入规范化命名的 `backend/.env`（旧 `backend/env` 移除）；历史已用 git filter-repo 清洗并 force push（2027-01-01，经肉肉确认；GitHub 侧悬空提交缓存会在其后陆续失效，如需立即可联系 GitHub Support 执行 GC）
 - **第三方库全面本地化**：DOMPurify@3.0.6 / html2canvas@1.4.1 从 jsdelivr CDN 迁至 `assets/vendor/`（源自 npm 官方包），20 个页面引用改写，CSP 移除 jsdelivr 白名单
 - 🐛 **修复 index.html 错误 integrity 哈希**：原 sha256 与 npm 官方文件不符，浏览器 SRI 校验会拦截 DOMPurify 加载（index 页 sanitize 一直走弱正则回退）
 - **新增 `scripts/sync-vendor.js`**（`npm run sync:vendor`）：vendor 副本统一从 node_modules 同步并写入版本头；lunar.js 经 terser 压缩 426KB→300KB（lunar.min.js）
