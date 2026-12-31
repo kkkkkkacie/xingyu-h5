@@ -22,13 +22,21 @@
     </head>
     <body>
         <nav class="tool-nav">
-            <button class="theme-nav-btn" onclick="Xingyu.Theme.toggleSelector()" title="切换主题">🎨</button>
+            <button class="theme-nav-btn" onclick="Xingyu.Theme.toggleSelector()" title="切换主题">
+                <span data-line-icon="moon" aria-hidden="true"></span>
+            </button>
             <a href="/">← 返回首页</a>
             <span>桃花运势</span>
         </nav>
 
         <!-- 主内容 -->
         <main class="tool-main">
+            <div class="tool-header">
+                <div class="tool-card__icon-large seal-icon" data-seal-icon="peach"></div>
+                <h1 class="tool-title">桃花运势</h1>
+                <p class="tool-intro">姻缘走向、感情状态与桃花运期一览</p>
+            </div>
+
             <!-- 用户信息输入 -->
             <section class="user-input-section">
                 <div class="input-card">
@@ -99,7 +107,7 @@
 
                         <!-- 颜色 -->
                         <div class="detail-item color">
-                            <div class="detail-icon">🎨</div>
+                            <div class="detail-icon"><span data-line-icon="moon" aria-hidden="true"></span></div>
                             <div class="detail-content">
                                 <div class="detail-label">桃花颜色</div>
                                 <div class="detail-value" id="detail-color">粉色（温柔浪漫）</div>
@@ -156,6 +164,7 @@
 
         <!-- 脚本 -->
         <!-- Theme module - load first for consistent theming -->
+        <script src="../js/utils/icons.js"></script>
         <script src="../js/modules/theme-module.js"></script>
         <script src="../js/utils/shared-metadata.js"></script>
         <!-- Security: DOMPurify for XSS protection -->

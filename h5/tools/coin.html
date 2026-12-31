@@ -22,13 +22,21 @@
     </head>
     <body>
         <nav class="tool-nav">
-            <button class="theme-nav-btn" onclick="Xingyu.Theme.toggleSelector()" title="切换主题">🎨</button>
+            <button class="theme-nav-btn" onclick="Xingyu.Theme.toggleSelector()" title="切换主题">
+                <span data-line-icon="moon" aria-hidden="true"></span>
+            </button>
             <a href="/">← 返回首页</a>
             <span>抛硬币</span>
         </nav>
 
         <!-- 主内容 -->
         <main class="tool-main">
+            <div class="tool-header">
+                <div class="tool-card__icon-large seal-icon" data-seal-icon="coin"></div>
+                <h1 class="tool-title">金钱卦</h1>
+                <p class="tool-intro">以铜钱起卦，六爻成卦问心事</p>
+            </div>
+
             <!-- 硬币类型选择 -->
             <section class="coin-types-section">
                 <h2 class="section-title">选择硬币类型</h2>
@@ -153,6 +161,7 @@
 
         <!-- 脚本 -->
         <!-- Theme module - load first for consistent theming -->
+        <script src="../js/utils/icons.js"></script>
         <script src="../js/modules/theme-module.js"></script>
         <script src="../js/utils/shared-metadata.js"></script>
         <!-- Security: DOMPurify for XSS protection -->

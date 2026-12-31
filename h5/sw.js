@@ -35,6 +35,7 @@ const STATIC_ASSETS = [
 
     // 核心JS模块
     '/js/modules/theme-module.js',
+    '/js/utils/icons.js',
     '/js/utils/debug.js',
     '/js/core/error-handler.js',
     '/js/core/resource-manager.js',

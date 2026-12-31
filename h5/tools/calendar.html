@@ -37,14 +37,16 @@
             ⚠️ 本平台测算结果仅供娱乐参考，不构成人生、医疗、投资、婚姻等决策建议
         </div>
         <nav class="tool-nav">
-            <button class="theme-nav-btn" onclick="Xingyu.Theme.toggleSelector()" title="切换主题">🎨</button>
+            <button class="theme-nav-btn" onclick="Xingyu.Theme.toggleSelector()" title="切换主题">
+                <span data-line-icon="moon" aria-hidden="true"></span>
+            </button>
             <a href="/">← 返回首页</a>
             <span>黄历查询</span>
         </nav>
 
         <main class="tool-main">
             <div class="tool-header">
-                <div class="tool-card__icon-large">📅</div>
+                <div class="tool-card__icon-large seal-icon" data-seal-icon="calendar"></div>
                 <h1 class="tool-title">黄历查询</h1>
                 <p class="tool-intro">查宜忌、择吉日，顺时应势</p>
             </div>
@@ -57,8 +59,8 @@
                         <input type="date" id="query-date" class="input" />
                     </div>
                 </div>
-                <button onclick="doQueryCalendar()" class="btn button--primary button--large">🔮 查询黄历</button>
-                <button onclick="setToday()" class="btn button--secondary" style="margin-top: 0.5rem">📅 查看今日</button>
+                <button onclick="doQueryCalendar()" class="btn button--primary button--large">查询黄历</button>
+                <button onclick="setToday()" class="btn button--secondary" style="margin-top: 0.5rem">查看今日</button>
             </div>
 
             <div id="result-container" class="calendar-result" style="display: none">
@@ -215,6 +217,7 @@
         </footer>
 
         <!-- Theme module - load first for consistent theming -->
+        <script src="../js/utils/icons.js"></script>
         <script src="../js/modules/theme-module.js"></script>
         <script src="../js/core/error-handler.js"></script>
         <script src="../js/core/resource-manager.js"></script>

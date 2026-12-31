@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>印谱预览</title>
+        <link rel="stylesheet" href="css/variables.css" />
+        <link rel="stylesheet" href="css/common.css" />
+        <script src="js/utils/icons.js"></script>
+        <style>
+            body {
+                background: var(--bg-primary);
+                padding: 40px;
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 36px;
+                justify-items: center;
+            }
+            .item {
+                text-align: center;
+            }
+            .item .seal-icon {
+                width: 96px;
+                height: 96px;
+            }
+            .item p {
+                color: var(--text-secondary);
+                font-size: 14px;
+                margin-top: 10px;
+            }
+            .line-row {
+                grid-column: 1 / -1;
+                display: flex;
+                gap: 28px;
+                justify-content: center;
+                color: var(--text-secondary);
+                font-size: 22px;
+                align-items: center;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="item">
+            <span class="seal-icon" data-seal-icon="bazi"></span>
+            <p>生辰八字</p>
+        </div>
+        <div class="item">
+            <span class="seal-icon" data-seal-icon="tarot"></span>
+            <p>塔罗测算</p>
+        </div>
+        <div class="item">
+            <span class="seal-icon" data-seal-icon="meihua"></span>
+            <p>梅花易数</p>
+        </div>
+        <div class="item">
+            <span class="seal-icon" data-seal-icon="fortune"></span>
+            <p>综合运势</p>
+        </div>
+        <div class="item">
+            <span class="seal-icon" data-seal-icon="peach"></span>
+            <p>桃花运势</p>
+        </div>
+        <div class="item">
+            <span class="seal-icon" data-seal-icon="stardice"></span>
+            <p>星骰测算</p>
+        </div>
+        <div class="item">
+            <span class="seal-icon" data-seal-icon="astro"></span>
+            <p>星盘分析</p>
+        </div>
+        <div class="item">
+            <span class="seal-icon" data-seal-icon="ziwei"></span>
+            <p>紫微斗数</p>
+        </div>
+        <div class="item">
+            <span class="seal-icon" data-seal-icon="draw"></span>
+            <p>每日抽签</p>
+        </div>
+        <div class="item">
+            <span class="seal-icon" data-seal-icon="calendar"></span>
+            <p>黄历查询</p>
+        </div>
+        <div class="item">
+            <span class="seal-icon" data-seal-icon="coin"></span>
+            <p>金钱卦</p>
+        </div>
+        <div class="item">
+            <span class="seal-icon" data-seal-icon="prayer"></span>
+            <p>祈福许愿</p>
+        </div>
+        <div class="line-row">
+            <span data-line-icon="back"></span>
+            <span data-line-icon="home"></span>
+            <span data-line-icon="user"></span>
+            <span data-line-icon="history"></span>
+            <span data-line-icon="settings"></span>
+            <span data-line-icon="share"></span>
+            <span data-line-icon="star"></span>
+            <span data-line-icon="moon"></span>
+            <span data-line-icon="close"></span>
+            <span data-line-icon="info"></span>
+        </div>
+    </body>
+</html>

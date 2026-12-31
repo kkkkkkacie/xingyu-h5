@@ -23,12 +23,14 @@
         <nav class="tool-nav">
             <a href="/">← 返回首页</a>
             <span>综合运势</span>
-            <button class="theme-nav-btn" onclick="Xingyu.Theme.toggleSelector()" title="切换主题">🎨</button>
+            <button class="theme-nav-btn" onclick="Xingyu.Theme.toggleSelector()" title="切换主题">
+                <span data-line-icon="moon" aria-hidden="true"></span>
+            </button>
         </nav>
 
         <main class="tool-main">
             <div class="tool-header">
-                <div class="tool-card__icon-large">🌟</div>
+                <div class="tool-card__icon-large seal-icon" data-seal-icon="fortune"></div>
                 <h1 class="tool-title">综合运势</h1>
                 <p class="tool-intro">全方位运势分析，一网打尽</p>
             </div>
@@ -65,6 +67,7 @@
             </div>
         </footer>
 
+        <script src="../js/utils/icons.js"></script>
         <script src="../js/modules/theme-module.js"></script>
         <script src="../js/core/core.js"></script>
         <script src="../assets/vendor/dompurify.min.js"></script>

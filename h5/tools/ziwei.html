@@ -46,7 +46,9 @@
         </div>
         <!-- 工具导航 -->
         <nav class="tool-nav">
-            <button class="theme-nav-btn" onclick="Xingyu.Theme.toggleSelector()" title="切换主题">🎨</button>
+            <button class="theme-nav-btn" onclick="Xingyu.Theme.toggleSelector()" title="切换主题">
+                <span data-line-icon="moon" aria-hidden="true"></span>
+            </button>
             <a href="/">← 返回首页</a>
             <span>紫微斗数排盘</span>
         </nav>
@@ -55,7 +57,7 @@
         <main class="tool-main">
             <!-- 工具标题 -->
             <div class="tool-header">
-                <div class="tool-card__icon-large">🔮</div>
+                <div class="tool-card__icon-large seal-icon" data-seal-icon="ziwei"></div>
                 <h1 class="tool-title">紫微斗数排盘</h1>
                 <p class="tool-intro">输入您的生辰信息，获取专业紫微斗数命盘，12宫位详细解读</p>
             </div>
@@ -105,7 +107,10 @@
 
             <!-- 结果展示 -->
             <div id="result-container" class="tool-result" style="display: none">
-                <h2 class="chart-result__title">🔮 命盘结果</h2>
+                <h2 class="chart-result__title">
+                    <span class="section-title-icon" data-line-icon="star" aria-hidden="true"></span>
+                    命盘结果
+                </h2>
 
                 <!-- 基本信息 -->
                 <div class="result-section">
@@ -165,14 +170,14 @@
                 <h3>相关工具</h3>
                 <div class="tools-grid">
                     <div class="tool-card">
-                        <div class="tool-card__icon">📜</div>
+                        <div class="tool-card__icon seal-icon seal-icon--sm" data-seal-icon="bazi"></div>
                         <h3 class="tool-card__name">八字推命</h3>
                         <p class="tool-card__desc">生辰八字，五行分析</p>
                         <a href="/tools/bazi.html" class="btn button--secondary">立即推算</a>
                     </div>
 
                     <div class="tool-card">
-                        <div class="tool-card__icon">🃏</div>
+                        <div class="tool-card__icon seal-icon seal-icon--sm" data-seal-icon="tarot"></div>
                         <h3 class="tool-card__name">塔罗测算</h3>
                         <p class="tool-card__desc">78张塔罗牌，2种专业牌阵</p>
                         <a href="/tools/tarot.html" class="btn button--secondary">立即测算</a>
@@ -200,6 +205,7 @@
 
         <!-- 脚本 -->
         <!-- Theme module - load first for consistent theming -->
+        <script src="../js/utils/icons.js"></script>
         <script src="../js/modules/theme-module.js"></script>
         <script src="../js/utils/shared-metadata.js"></script>
         <script src="../js/utils/navigation-helper.js"></script>

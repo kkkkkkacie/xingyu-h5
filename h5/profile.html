@@ -19,7 +19,9 @@
         <header class="profile-header">
             <a href="index.html" class="profile-header__back">←</a>
             <h1 class="profile-header__title">我的</h1>
-            <button class="profile-header__settings" onclick="Xingyu.Theme.toggleSelector()" title="切换主题">🎨</button>
+            <button class="profile-header__settings" onclick="Xingyu.Theme.toggleSelector()" title="切换主题">
+                <span data-line-icon="moon" aria-hidden="true"></span>
+            </button>
         </header>
 
         <!-- 用户卡片 -->
@@ -119,7 +121,7 @@
                         return false;
                     "
                 >
-                    <div class="settings-item__icon">🎨</div>
+                    <div class="settings-item__icon"><span data-line-icon="moon" aria-hidden="true"></span></div>
                     <div class="settings-item__content">
                         <div class="settings-item__title">主题设置</div>
                         <div class="settings-item__desc" id="currentThemeName">墨绿单色</div>
@@ -153,6 +155,7 @@
         </div>
 
         <!-- 引入脚本 -->
+        <script src="js/utils/icons.js"></script>
         <script src="assets/vendor/dompurify.min.js"></script>
         <script src="js/utils/security.js"></script>
         <script src="js/utils/common.js"></script>

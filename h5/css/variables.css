@@ -137,4 +137,21 @@
     --container-max-width: 600px;
     --header-height: 56px;
     --bottom-bar-height: 60px;
+
+    /* ========== v3.1 鎏金点缀系统（印章/徽标/焦点，紫主金的惟一点缀色） ========== */
+    --accent-gold: #d4af37;
+    --accent-gold-light: #e8c96a;
+    --accent-gold-dim: #9c8230;
+    --accent-gold-soft: rgba(212, 175, 55, 0.14);
+    --accent-gold-border: rgba(212, 175, 55, 0.45);
+
+    /* ========== v3.1 印章图标（星语印谱，印面随主题自适应） ========== */
+    --seal-fill: #221a3f;
+    --seal-fill-hover: #2b2150;
+    /* 支持 color-mix 的浏览器：印面 = 主题深色面 + 主题主色微染 */
+    --seal-fill: color-mix(in srgb, var(--bg-tertiary) 86%, var(--primary-color) 14%);
+    --seal-fill-hover: color-mix(in srgb, var(--bg-tertiary) 74%, var(--primary-color) 26%);
+    --seal-border: var(--accent-gold);
+    --seal-glyph-color: #f2eee3;
+    --seal-glow: rgba(212, 175, 55, 0.28);
 }

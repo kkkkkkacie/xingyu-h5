@@ -695,3 +695,57 @@ button:disabled,
         right: 16px;
     }
 }
+
+/* ============================================
+   v3.1 按钮精修：简洁大方
+   - 卡内按钮降级为幽灵式（一屏 12 个主按钮太重）
+   - 焦点环统一鎏金
+   - 字距与动效收敛
+   ============================================ */
+
+.btn,
+.button,
+button {
+    letter-spacing: 0.03em;
+}
+
+/* 键盘焦点：鎏金描边环 */
+.btn:focus-visible,
+.button:focus-visible,
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--accent-gold-border);
+    outline-offset: 2px;
+    border-radius: inherit;
+}
+
+/* 工具卡片内的行动按钮：幽灵式 + 箭头留白 */
+.tool-card .btn {
+    width: 100%;
+    background: transparent;
+    border: 1px solid var(--glass-border);
+    color: var(--text-secondary);
+    padding: 9px 18px;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: none;
+}
+
+.tool-card .btn:hover {
+    border-color: var(--accent-gold-border);
+    color: var(--accent-gold-light);
+    background: var(--accent-gold-soft);
+    transform: none;
+    box-shadow: none;
+    filter: none;
+}
+
+/* 主按钮动效收敛（-2px → -1px，克制） */
+.button--primary:hover,
+.btn-action:hover,
+.calculate-btn:hover,
+.submit-btn:hover,
+.fortune-btn:hover,
+.start-btn:hover {
+    transform: translateY(-1px);
+}

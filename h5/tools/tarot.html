@@ -39,12 +39,14 @@
         <nav class="tool-nav">
             <a href="/">← 返回首页</a>
             <span>塔罗测算</span>
-            <button class="theme-nav-btn" onclick="Xingyu.Theme.toggleSelector()" title="切换主题">🎨</button>
+            <button class="theme-nav-btn" onclick="Xingyu.Theme.toggleSelector()" title="切换主题">
+                <span data-line-icon="moon" aria-hidden="true"></span>
+            </button>
         </nav>
 
         <main class="tool-main">
             <div class="tool-header">
-                <div class="tool-card__icon-large">🃏</div>
+                <div class="tool-card__icon-large seal-icon" data-seal-icon="tarot"></div>
                 <h1 class="tool-title">塔罗测算</h1>
                 <p class="tool-intro">78张塔罗牌（大阿尔卡纳22张 + 小阿尔卡纳56张），为你揭示命运的奥秘</p>
             </div>
@@ -54,7 +56,7 @@
                 <h2 class="input-title">选择牌阵</h2>
                 <div class="spread-selector" id="spread-selector">
                     <button class="spread-btn active" data-spread="comprehensive">
-                        <span class="spread-icon">🌟</span>
+                        <span class="spread-icon" data-line-icon="star" aria-hidden="true"></span>
                         <span class="spread-name">综合牌阵</span>
                         <span class="spread-desc">全面分析问题，看清发展脉络（3张牌）</span>
                     </button>
@@ -106,7 +108,7 @@
                 <h3>相关工具</h3>
                 <div class="tools-grid">
                     <div class="tool-card">
-                        <div class="tool-card__icon">🔮</div>
+                        <div class="tool-card__icon seal-icon seal-icon--sm" data-seal-icon="ziwei"></div>
                         <h3 class="tool-card__name">紫微斗数</h3>
                         <a href="/tools/ziwei.html" class="btn button--secondary">测算</a>
                     </div>
@@ -121,6 +123,7 @@
         </footer>
 
         <script src="../js/core/error-handler.js"></script>
+        <script src="../js/utils/icons.js"></script>
         <script src="../js/modules/theme-module.js"></script>
         <script src="../js/core/resource-manager.js"></script>
         <script src="../js/core/core.js"></script>

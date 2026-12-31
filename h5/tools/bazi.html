@@ -22,14 +22,16 @@
     </head>
     <body>
         <nav class="tool-nav">
-            <button class="theme-nav-btn" onclick="Xingyu.Theme.toggleSelector()" title="切换主题">🎨</button>
+            <button class="theme-nav-btn" onclick="Xingyu.Theme.toggleSelector()" title="切换主题">
+                <span data-line-icon="moon" aria-hidden="true"></span>
+            </button>
             <a href="/">← 返回首页</a>
             <span>生辰八字</span>
         </nav>
 
         <main class="tool-main">
             <div class="tool-header">
-                <div class="tool-card__icon-large">📜</div>
+                <div class="tool-card__icon-large seal-icon" data-seal-icon="bazi"></div>
                 <h1 class="tool-title">生辰八字</h1>
                 <p class="tool-intro">传统八字命理，全面解析您的命格运势</p>
             </div>
@@ -85,6 +87,7 @@
         </footer>
 
         <!-- Theme module - load first for consistent theming -->
+        <script src="../js/utils/icons.js"></script>
         <script src="../js/modules/theme-module.js"></script>
         <script src="../js/core/error-handler.js"></script>
         <script src="../js/core/resource-manager.js"></script>
@@ -233,7 +236,7 @@
 
                 <!-- 生辰历（四柱） -->
                 <section class="bazi-section">
-                    <h2 class="section-title">📅 生辰历</h2>
+                    <h2 class="section-title"><span class="section-title-icon" data-line-icon="calendar" aria-hidden="true"></span> 生辰历</h2>
                     <div class="sizhu-grid">
                         ${result.sizhu
                             .map(
@@ -454,7 +457,7 @@
 
                 <!-- 流年运势 -->
                 <section class="bazi-section">
-                    <h2 class="section-title">📅 流年运势</h2>
+                    <h2 class="section-title"><span class="section-title-icon" data-line-icon="calendar" aria-hidden="true"></span> 流年运势</h2>
                     <div class="liunian-scroll">
                         ${result.liunian
                             .map(

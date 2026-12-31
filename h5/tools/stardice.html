@@ -37,21 +37,26 @@
             ⚠️ 本平台测算结果仅供娱乐参考，不构成人生、医疗、投资、婚姻等决策建议
         </div>
         <nav class="tool-nav">
-            <button class="theme-nav-btn" onclick="Xingyu.Theme.toggleSelector()" title="切换主题">🎨</button>
+            <button class="theme-nav-btn" onclick="Xingyu.Theme.toggleSelector()" title="切换主题">
+                <span data-line-icon="moon" aria-hidden="true"></span>
+            </button>
             <a href="/">← 返回首页</a>
             <span>星骰测算</span>
         </nav>
 
         <main class="tool-main">
             <div class="tool-header">
-                <div class="tool-card__icon-large">🎲</div>
+                <div class="tool-card__icon-large seal-icon" data-seal-icon="stardice"></div>
                 <h1 class="tool-title">星骰测算</h1>
                 <p class="tool-intro">投掷三枚占星骰子，解读命运指引</p>
             </div>
 
             <!-- 问题输入 -->
             <div class="question-input">
-                <h2 class="input-title">🔮 你的问题</h2>
+                <h2 class="input-title">
+                    <span class="section-title-icon" data-line-icon="star" aria-hidden="true"></span>
+                    你的问题
+                </h2>
                 <textarea id="stardice-question" placeholder="在心里默念你想要测算的问题，或者在这里输入...（可选）" rows="3"></textarea>
                 <p class="input-hint">💡 提示：星骰最适合探索"如何"、"为什么"类问题，而非简单的"是/否"问题</p>
             </div>
@@ -112,17 +117,17 @@
                 <h3>相关工具</h3>
                 <div class="tools-grid">
                     <div class="tool-card">
-                        <div class="tool-card__icon">🃏</div>
+                        <div class="tool-card__icon seal-icon seal-icon--sm" data-seal-icon="tarot"></div>
                         <h3 class="tool-card__name">塔罗测算</h3>
                         <a href="/tools/tarot.html" class="btn button--secondary">立即测算</a>
                     </div>
                     <div class="tool-card">
-                        <div class="tool-card__icon">🌸</div>
+                        <div class="tool-card__icon seal-icon seal-icon--sm" data-seal-icon="meihua"></div>
                         <h3 class="tool-card__name">梅花易数</h3>
                         <a href="/tools/meihua.html" class="btn button--secondary">立即测算</a>
                     </div>
                     <div class="tool-card">
-                        <div class="tool-card__icon">📜</div>
+                        <div class="tool-card__icon seal-icon seal-icon--sm" data-seal-icon="bazi"></div>
                         <h3 class="tool-card__name">生辰八字</h3>
                         <a href="/tools/bazi.html" class="btn button--secondary">开始排盘</a>
                     </div>
@@ -137,6 +142,7 @@
         </footer>
 
         <!-- Theme module - load first for consistent theming -->
+        <script src="../js/utils/icons.js"></script>
         <script src="../js/modules/theme-module.js"></script>
         <script src="../js/core/error-handler.js"></script>
         <script src="../js/core/resource-manager.js"></script>
