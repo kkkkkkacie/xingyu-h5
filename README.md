@@ -84,15 +84,17 @@ xingyu-h5/
 ├── h5/                    # H5前端
 │   ├── index.html        # 首页
 │   ├── css/              # 样式文件
-│   ├── js/               # JS模块 (39个)
-│   │   ├── core.js              # 核心数据
-│   │   ├── common.js            # 通用工具
-│   │   ├── performance.js       # 性能优化 ⭐
-│   │   ├── history-module.js    # 历史记录 ⭐
-│   │   └── [tool]-module.js     # 工具模块
-│   ├── tools/            # 12个工具页面
-│   ├── fortune/          # 运势模块
-│   └── tests/            # 测试文件
+│   ├── js/               # JS模块（按层分目录）
+│   │   ├── core/                # 核心：core.js / error-handler.js / resource-manager.js
+│   │   ├── modules/             # 业务模块 [tool]-module.js / history-module.js
+│   │   ├── pages/               # 页面胶水（tarot/ziwei/profile/meihua）
+│   │   ├── utils/               # 通用工具（common/security/ui-*/performance…）
+│   │   ├── data/                # 数据与算法（lunar-converter、各工具数据）
+│   │   └── components/          # 组件（virtual-list）
+│   ├── assets/vendor/    # 本地第三方库（lunar.min/iztro/dompurify/html2canvas）
+│   ├── tools/            # 11个工具页面（第12个"每日运势"在 fortune/）
+│   ├── fortune/          # 运势模块（每日运势）
+│   └── tests/            # 手动调试脚本（非 Jest）
 ├── backend/              # Python后端 (可选)
 ├── tests/                # 单元测试
 ├── docs/                 # 文档
@@ -122,10 +124,10 @@ npm run test:watch
 ```
 
 **测试覆盖率**：
-- 分支：30%
-- 函数：30%
-- 行数：30%
-- 语句：30%
+- 分支：8%（jest.config.js 当前阈值）
+- 函数：8%
+- 行数：8%
+- 语句：8%
 
 ---
 
@@ -226,4 +228,4 @@ npm run format     # 代码格式化
 
 ---
 
-**版本**：v2.3.0 | **更新**：2026-03-20
+**版本**：v2.3.1 | **更新**：2026-12-31

@@ -1,7 +1,7 @@
 # 部署文档 (Deployment Guide)
 
 > 星语H5项目部署指南
-> 版本：v2.0.1
+> 版本：v2.3.1
 > 更新时间：2026-03-19
 
 ---
@@ -353,15 +353,10 @@ sudo certbot renew --dry-run
 
 ### 前端环境变量
 
-创建 `.env.local`（开发环境）：
+前端为纯静态页面，无构建期环境变量注入：
 
-```bash
-# API地址
-NEXT_PUBLIC_API_URL=http://localhost:8000
-
-# 分析
-NEXT_PUBLIC_GA_ID=your-ga-id
-```
+- API 地址：同源相对路径 `/api/...`（开发时由 vite dev / 反向代理转发；生产由 nginx 反代 `backend:8000`）
+- 统计 ID：直接写在页面 script 中（参见根目录 `.env.example` 的 GA_ID / BAIDU_ANALYTICS_ID 说明）
 
 ### 后端环境变量
 
@@ -411,19 +406,13 @@ ls -la h5/js/
 
 **原因**：跨域请求被阻止
 
-**解决**：
-```python
-# 后端添加CORS支持
-from fastapi.middleware.cors import CORSMiddleware
+**解决**：在 `backend/.env` 中把前端来源加入 `BACKEND_CORS_ORIGINS`（精确白名单，不要用 `["*"]` + `allow_credentials=True`，该组合在 CORS 规范下无效且过宽）：
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+```bash
+BACKEND_CORS_ORIGINS=["https://xingyu.app","http://localhost:8888"]
 ```
+
+CORS 中间件已在 `app/main.py` 中配置，无需改代码。
 
 #### 4. 性能问题
 
@@ -467,25 +456,9 @@ app.add_middleware(
 
 ## 🔄 CI/CD
 
-### GitHub Actions（可选）
+### GitHub Actions（已配置）
 
-创建 `.github/workflows/deploy.yml`：
-
-```yaml
-name: Deploy to Vercel
-
-on:
-  push:
-    branches: [main]
-
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v2
-      - name: Deploy to Vercel
-        run: vercel --prod --token=${{ secrets.VERCEL_TOKEN }}
-```
+仓库已包含 `.github/workflows/deploy.yml`：push 到 `main` 时通过 amondnet/vercel-action 部署（需在仓库 Secrets 配置 `VERCEL_TOKEN` / `VERCEL_ORG_ID` / `VERCEL_PROJECT_ID`）。根目录 `vercel.json` 定义了 `npm run build` + 仅发布 `dist/` 目录。手动部署可执行 `npm run deploy`。
 
 ---
 
@@ -520,5 +493,5 @@ jobs:
 
 ---
 
-**最后更新**: 2026-03-19
+**最后更新**: 2026-12-31
 **维护者**: 肉肉

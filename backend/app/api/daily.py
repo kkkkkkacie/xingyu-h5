@@ -382,7 +382,10 @@ def get_weekly_fortune(
         today = date.today()
         start = today - timedelta(days=today.weekday())
     else:
-        start = date.fromisoformat(start_date)
+        try:
+            start = date.fromisoformat(start_date)
+        except ValueError:
+            raise HTTPException(status_code=400, detail="日期格式错误，应为 YYYY-MM-DD")
 
     # 获取7天运势
     week_fortunes = []

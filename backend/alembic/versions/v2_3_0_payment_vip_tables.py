@@ -184,9 +184,10 @@ def downgrade() -> None:
     op.drop_index('ix_orders_order_no', 'orders')
     op.drop_table('orders')
 
-    # 删除枚举类型
-    op.execute("DROP TYPE IF EXISTS orderstatus")
-    op.execute("DROP TYPE IF EXISTS paymentmethod")
-    op.execute("DROP TYPE IF EXISTS producttype")
+    # 删除枚举类型（PostgreSQL 专有；SQLite 无独立枚举类型，跳过）
+    if op.get_bind().dialect.name == 'postgresql':
+        op.execute("DROP TYPE IF EXISTS orderstatus")
+        op.execute("DROP TYPE IF EXISTS paymentmethod")
+        op.execute("DROP TYPE IF EXISTS producttype")
 
     print("✅ 数据库回滚完成")

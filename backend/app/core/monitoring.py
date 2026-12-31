@@ -3,6 +3,7 @@
 支持请求追踪、性能指标收集、慢请求告警
 """
 import time
+import re
 import logging
 from collections import defaultdict
 from threading import Lock
@@ -45,7 +46,9 @@ class MetricsCollector:
     def record(self, metric: RequestMetric):
         """记录请求指标"""
         with self._lock:
-            key = f"{metric.method}:{metric.path}"
+            # 路径归一化：动态 ID 折叠为占位符，防止每个 ID 生成一个计数键被恶意撑爆内存
+            normalized_path = re.sub(r"/[0-9a-fA-F-]{8,}|\d+", ":id", metric.path)
+            key = f"{metric.method}:{normalized_path}"
 
             # 请求数统计
             self._request_counts[key] += 1

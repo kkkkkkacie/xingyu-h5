@@ -1,13 +1,14 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from datetime import datetime
 from typing import Optional, Dict, Any
 
 
 class AstrolabeBase(BaseModel):
-    name: str
-    birthday: str
-    hour: int
-    gender: str
+    name: str = Field(..., min_length=1, max_length=50)
+    birthday: str = Field(..., pattern=r"^\d{4}-\d{2}-\d{2}$")
+    hour: int = Field(..., ge=0, le=23)
+    # gender 会拼入 AI prompt，必须白名单枚举，防指令注入
+    gender: str = Field(..., pattern="^(male|female)$")
 
 
 class AstrolabeCreate(AstrolabeBase):
@@ -25,6 +26,6 @@ class AstrolabeResponse(AstrolabeBase):
 
 
 class AstrolabeCalculate(BaseModel):
-    birthday: str
-    hour: int
-    gender: str
+    birthday: str = Field(..., pattern=r"^\d{4}-\d{2}-\d{2}$")
+    hour: int = Field(..., ge=0, le=23)
+    gender: str = Field(..., pattern="^(male|female)$")

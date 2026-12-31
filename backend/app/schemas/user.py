@@ -1,4 +1,4 @@
-from pydantic import BaseModel, EmailStr, field_validator
+from pydantic import BaseModel, EmailStr, Field, field_validator
 from datetime import datetime
 from typing import Optional
 import re
@@ -50,11 +50,11 @@ class UserResponse(UserBase):
 
 class ProfileUpdate(BaseModel):
     """用户资料更新请求"""
-    nickname: Optional[str] = None
-    avatar_url: Optional[str] = None
-    bio: Optional[str] = None
-    gender: Optional[str] = None
-    birthday: Optional[str] = None
+    nickname: Optional[str] = Field(None, min_length=1, max_length=50)
+    avatar_url: Optional[str] = Field(None, max_length=500)
+    bio: Optional[str] = Field(None, max_length=500)
+    gender: Optional[str] = Field(None, pattern="^(male|female|unknown)$")
+    birthday: Optional[str] = Field(None, pattern=r"^\d{4}-\d{2}-\d{2}$")
 
 
 class ChangePasswordRequest(BaseModel):

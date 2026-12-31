@@ -42,12 +42,19 @@ function showToast(message, type = 'message--info', duration = 3000) {
 }
 
 /**
- * 转义HTML，防止XSS
+ * 转义HTML，防止XSS（统一委托 security.js 的完整转义版，含引号）
  */
 function escapeHtml(text) {
-    const div = document.createElement('div');
-    div.textContent = text;
-    return div.innerHTML;
+    if (window.Xingyu && window.Xingyu.Security && window.Xingyu.Security.escapeHTML) {
+        return window.Xingyu.Security.escapeHTML(String(text));
+    }
+    // 降级：转义引号，保证属性上下文也安全
+    return String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
 }
 
 // ============================================

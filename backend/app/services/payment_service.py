@@ -194,6 +194,9 @@ class PaymentService:
         if not order:
             raise ValueError(f"订单不存在: {order_no}")
 
+        # 金额一致性校验（防错账；渠道未返回金额字段时跳过，以验签为准）
+        self._verify_callback_amount(payment_method, order, parsed_data)
+
         # 幂等保护：仅 PENDING 订单允许进入发货流程。
         # 支付渠道会对未应答的回调重复通知，重复回调不能重复发货/续期；
         # 已取消订单也不允许被回调"复活"。
@@ -221,6 +224,42 @@ class PaymentService:
         self.db.refresh(order)
 
         return order
+
+    def _verify_callback_amount(
+        self,
+        payment_method: PaymentMethod,
+        order: Order,
+        parsed_data: Dict[str, Any],
+    ) -> None:
+        """
+        校验回调金额与订单金额一致（订单金额单位为分）
+
+        微信 total_fee 为分；支付宝 total_amount 为"元"字符串。
+        解析失败或字段缺失时跳过（验签已保证来源可信）。
+        """
+        if payment_method == PaymentMethod.WECHAT:
+            callback_amount = parsed_data.get("total_fee")
+        else:
+            callback_amount = parsed_data.get("total_amount")
+
+        if callback_amount in (None, ""):
+            return
+
+        try:
+            if payment_method == PaymentMethod.WECHAT:
+                amount_fen = int(callback_amount)
+            else:
+                amount_fen = round(float(callback_amount) * 100)
+        except (TypeError, ValueError):
+            logger.warning("回调金额字段无法解析: %r", callback_amount)
+            return
+
+        if amount_fen != int(order.actual_amount):
+            logger.error(
+                "回调金额与订单不一致: order_no=%s 回调=%s分 订单=%s分",
+                order.order_no, amount_fen, order.actual_amount,
+            )
+            raise ValueError("回调金额与订单不一致")
 
     def query_order_status(self, order_no: str) -> Dict[str, Any]:
         """

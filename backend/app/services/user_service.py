@@ -27,17 +27,9 @@ class UserService:
         Returns:
             用户对象，不存在返回None
         """
-        # 尝试从缓存获取
-        cache_key = f"user_profile:{user_id}"
-        cached = cache_manager.get(cache_key)
-        if cached:
-            return cached
-
-        user = self.db.query(User).filter(User.id == user_id).first()
-        if user:
-            # 缓存5分钟
-            cache_manager.set(cache_key, user, ttl=300)
-        return user
+        # 不缓存 ORM 实例：多请求共享同一实例会导致陈旧读/脏状态，
+        # 用户资料查询本身是主键查询，代价可忽略
+        return self.db.query(User).filter(User.id == user_id).first()
 
     def update_profile(self, user_id: int, **kwargs) -> Optional[User]:
         """

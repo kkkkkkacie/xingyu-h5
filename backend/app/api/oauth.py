@@ -16,9 +16,10 @@ from app.core.security import create_access_token, get_password_hash
 from app.models.user import User
 from app.auth.wechat import wechat_oauth, wechat_mp
 from app.core.config import settings
+from app.core.cache import cache
 from app.core.responses import success_response, error_response
 
-router = APIRouter(prefix="/oauth", tags=["第三方登录"])
+router = APIRouter(tags=["第三方登录"])
 security = HTTPBearer()
 
 
@@ -57,15 +58,19 @@ async def get_wechat_authorize_url(
     state: Optional[str] = None,
 ):
     """获取微信授权URL"""
+    # 生成或使用传入的 state，并登记到缓存供登录回调校验（防登录 CSRF，5 分钟一次性）
+    actual_state = state or secrets.token_urlsafe(16)
+    cache.set(f"oauth:state:{actual_state}", "1", ttl=300)
+
     url = wechat_oauth.get_authorize_url(
         redirect_uri=redirect_uri,
         scope=scope,
-        state=state or secrets.token_urlsafe(16),
+        state=actual_state,
     )
 
     return success_response(data={
         "authorize_url": url,
-        "state": state,
+        "state": actual_state,
     })
 
 
@@ -75,14 +80,17 @@ async def get_wechat_qrconnect_url(
     state: Optional[str] = None,
 ):
     """获取微信扫码登录URL"""
+    actual_state = state or secrets.token_urlsafe(16)
+    cache.set(f"oauth:state:{actual_state}", "1", ttl=300)
+
     url = wechat_oauth.get_qrconnect_url(
         redirect_uri=redirect_uri,
-        state=state or secrets.token_urlsafe(16),
+        state=actual_state,
     )
 
     return success_response(data={
         "qrconnect_url": url,
-        "state": state,
+        "state": actual_state,
     })
 
 
@@ -92,6 +100,11 @@ async def wechat_login(
     db: Session = Depends(get_db),
 ):
     """微信网页授权登录"""
+    # state 校验（防登录 CSRF）：必须是 authorize-url/qrconnect-url 签发的一次性 state
+    if not request.state or not cache.get(f"oauth:state:{request.state}"):
+        raise HTTPException(status_code=400, detail="state 无效或已过期，请重新发起授权")
+    cache.delete(f"oauth:state:{request.state}")  # 一次性消费
+
     try:
         # 获取access_token
         token_info = wechat_oauth.get_access_token(request.code)

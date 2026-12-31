@@ -8,6 +8,7 @@ from datetime import date, datetime, timedelta, timezone
 from app.core.database import get_db
 from app.core.deps import get_current_active_user
 from app.core.config import settings
+from app.core.cache import cache
 from app.core.ai import ai_service
 from app.core.responses import success_response
 from app.models import User, Astrolabe, AIInterpretation
@@ -54,19 +55,25 @@ def generate_interpretation(
 
     # 检查今日解读次数（免费用户限制）
     today_start = datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
-    today_count = db.query(AIInterpretation).filter(
-        AIInterpretation.user_id == current_user.id,
-        AIInterpretation.created_at >= today_start
-    ).count()
 
     # 免费用户每天限制3次（VIP 判断走 VIPService，User 模型无 is_vip 字段）
     from app.services.vip_service import VIPService
     is_vip = VIPService(db)._is_vip_valid(current_user)
-    if not is_vip and today_count >= settings.AI_DAILY_FREE_LIMIT:
-        raise HTTPException(
-            status_code=429,
-            detail="今日免费解读次数已用完，请明天再来或升级VIP会员"
-        )
+
+    # 原子计数预留每日配额（防并发竞态：先计数后生成，失败回退）
+    quota_key = f"{settings.CACHE_KEY_PREFIX}:ai_quota:{current_user.id}:{today_start.date().isoformat()}"
+    quota_reserved = False
+    if not is_vip:
+        used = cache.incr(quota_key)
+        if used == 1:
+            cache.expire(quota_key, 86400)
+        quota_reserved = True
+        if used > settings.AI_DAILY_FREE_LIMIT:
+            cache.incr(quota_key, -1)  # 归还配额
+            raise HTTPException(
+                status_code=429,
+                detail="今日免费解读次数已用完，请明天再来或升级VIP会员"
+            )
 
     # 获取命盘数据（仅允许访问自己的命盘）
     astrolabe = db.query(Astrolabe).filter(
@@ -134,6 +141,9 @@ def generate_interpretation(
 
     except Exception as e:
         db.rollback()
+        # 生成失败，归还预留的配额
+        if quota_reserved:
+            cache.incr(quota_key, -1)
         logger.error(f"生成AI解读失败: {e}")
         raise HTTPException(
             status_code=500,

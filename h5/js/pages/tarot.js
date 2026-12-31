@@ -149,7 +149,7 @@ function performReading(question) {
             }, `${interpretation.verdict.text} | ${cardNames}`);
         }
     } catch (e) {
-        console.log('保存历史记录失败:', e);
+        console.error('保存历史记录失败:', e);
     }
 
     // 重置按钮

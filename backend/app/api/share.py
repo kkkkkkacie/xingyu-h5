@@ -2,7 +2,12 @@
 运势分享卡片生成器
 使用PIL生成精美的运势分享图片
 """
-from fastapi import APIRouter, HTTPException
+import logging
+from fastapi import APIRouter, Depends, HTTPException
+logger = logging.getLogger(__name__)
+
+from app.core.deps import get_current_active_user
+from app.models.user import User
 from pydantic import BaseModel
 from typing import Optional
 from datetime import datetime, timezone
@@ -521,9 +526,12 @@ class ShareCardRequest(BaseModel):
 
 
 @router.post("/generate")
-def generate_share_card(request: ShareCardRequest):
+def generate_share_card(
+    request: ShareCardRequest,
+    current_user: User = Depends(get_current_active_user),
+):
     """
-    生成运势分享卡片
+    生成运势分享卡片（需登录，防匿名滥用/SSRF 探测）
 
     生成精美的运势分享图片，包含用户信息、运势等级、各项详情等
     """
@@ -551,22 +559,29 @@ def generate_share_card(request: ShareCardRequest):
             "size": len(buffer.getvalue())
         }
     except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        logger.error(f"生成分享卡片失败: {e}")
+        raise HTTPException(status_code=500, detail="生成失败，请稍后重试")
 
 
 @router.post("/generate/daily")
 def generate_daily_card(
-    username: str,
-    birthday: str,
-    hour: int,
-    gender: str,
-    share_url: Optional[str] = None
+    current_user: User = Depends(get_current_active_user),
+    username: Optional[str] = None,
+    birthday: Optional[str] = None,
+    hour: Optional[int] = None,
+    gender: Optional[str] = None,
+    share_url: Optional[str] = None,
 ):
     """
-    生成每日运势分享卡片
+    生成每日运势分享卡片（需登录）
 
     基于传入的生辰信息，调用真实运势算法计算结果，不再使用固定 mock 数据。
     """
+    # 原为必填 query 参数，改挂鉴权依赖后显式校验
+    missing = [p for p, v in (("username", username), ("birthday", birthday), ("hour", hour), ("gender", gender)) if v is None]
+    if missing:
+        raise HTTPException(status_code=422, detail=f"缺少必填参数: {', '.join(missing)}")
+
     try:
         from app.api.daily import calculate_daily_fortune
         from app.models.astrolabe import Astrolabe
@@ -614,13 +629,14 @@ def generate_daily_card(
             "size": len(buffer.getvalue())
         }
     except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        logger.error(f"生成分享卡片失败: {e}")
+        raise HTTPException(status_code=500, detail="生成失败，请稍后重试")
 
 
 @router.get("/preview")
-def preview_card_example():
+def preview_card_example(current_user: User = Depends(get_current_active_user)):
     """
-    预览分享卡片示例（用于测试）
+    预览分享卡片示例（用于测试，需登录）
 
     返回一个示例分享卡片的base64编码
     """
@@ -657,4 +673,5 @@ def preview_card_example():
             "preview": "这是分享卡片预览，实际使用时返回PNG文件"
         }
     except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        logger.error(f"生成分享卡片失败: {e}")
+        raise HTTPException(status_code=500, detail="生成失败，请稍后重试")

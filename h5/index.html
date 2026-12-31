@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
 
     <!-- 安全策略：CSP -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https:; frame-src 'none'; object-src 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https:; frame-src 'none'; object-src 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>星语 - 专业命理测算工具平台</title>
     <meta name="description" content="紫微斗数、塔罗测算、梅花易数等20+专业命理工具，免费在线测算">
@@ -40,6 +40,7 @@
     <!-- 性能优化：预加载关键JS -->
     <link rel="preload" href="js/utils/shared-metadata.js" as="script">
     <link rel="preload" href="js/utils/common.js" as="script">
+    <link rel="preload" href="assets/vendor/lunar.min.js" as="script">
 
     <!-- PWA支持 -->
     <link rel="manifest" href="/manifest.json">
@@ -50,9 +51,7 @@
     <link rel="apple-touch-icon" href="/assets/images/icons/icon-192.png">
 
     <!-- 安全库：DOMPurify用于XSS防护 -->
-    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.6/dist/purify.min.js"
-            integrity="sha256-u8yW26cPGUf/7IVdNeI7qTK6a5GhKUs8B/zHL9XKpME="
-            crossorigin="anonymous"></script>
+    <script src="assets/vendor/dompurify.min.js"></script>
 </head>
 <body>
     <!-- 合规声明：命理类内容必须显著标注娱乐性质 -->
@@ -273,7 +272,7 @@
     <script src="js/utils/ui-helpers.js"></script>
     <script src="js/utils/navigation-helper.js"></script>
     <script src="js/utils/common.js"></script>
-    <script src="assets/vendor/lunar.js"></script>
+    <script src="assets/vendor/lunar.min.js"></script>
     <script src="js/data/lunar-converter.js"></script>
     <script src="js/modules/fortune-logic.js"></script>
     <script src="js/utils/security.js"></script>

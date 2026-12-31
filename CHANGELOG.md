@@ -59,6 +59,33 @@
 - CI 新增 build job（含产物完整性校验）与 backend job（编译 + 应用导入冒烟）；lint/format glob 加引号修复覆盖盲区
 - package.json lint/format 脚本 glob 加引号
 
+### 第二轮加固（同日）
+
+#### 安全
+- 🔴 **SECRET_KEY 轮换**：旧密钥指纹 774af331 曾随 `backend/env` 进入公开仓库历史（初始提交 8a9b387）→ 已生成新密钥写入规范化命名的 `backend/.env`（旧 `backend/env` 移除）；历史 blob 清洗（git filter-repo）待执行
+- **第三方库全面本地化**：DOMPurify@3.0.6 / html2canvas@1.4.1 从 jsdelivr CDN 迁至 `assets/vendor/`（源自 npm 官方包），20 个页面引用改写，CSP 移除 jsdelivr 白名单
+- 🐛 **修复 index.html 错误 integrity 哈希**：原 sha256 与 npm 官方文件不符，浏览器 SRI 校验会拦截 DOMPurify 加载（index 页 sanitize 一直走弱正则回退）
+- **新增 `scripts/sync-vendor.js`**（`npm run sync:vendor`）：vendor 副本统一从 node_modules 同步并写入版本头；lunar.js 经 terser 压缩 426KB→300KB（lunar.min.js）
+- **OAuth state 防护**：authorize-url/qrconnect-url 返回实际签发的 state 并登记缓存（5 分钟一次性），wechat/login 强制校验并消费；修复 state 恒为 null 的 bug
+- 🐛 **OAuth 路由双前缀修复**：`/api/v1/oauth/oauth/wechat/*` → `/api/v1/oauth/wechat/*`
+- **分享接口（/generate、/generate/daily、/preview）要求登录**；错误详情不再透传 `str(e)`
+- **AI 每日配额改为原子计数**（cache.incr + 失败回退，修复并发竞态）
+- **支付回调增加金额一致性校验**（微信 total_fee 分 / 支付宝 total_amount 元，与订单实付比对）
+- **nginx**：补 X-Frame-Options / X-Content-Type-Options / Referrer-Policy / Permissions-Policy；`/api/` 改 `^~` 防止正则 location 抢占
+- **docker-compose**：后端端口收敛至 `127.0.0.1:8000`；前端挂载 `dist/`（不再暴露源码/测试/文档）；补 backend healthcheck；去除对 shell `SECRET_KEY` 的硬依赖
+- **新增 `vercel.json`**（buildCommand + outputDirectory: dist，安全头，sw.js 禁缓存）——deploy.yml 不再公开托管 backend 源码；workflow 全部 action 固定 commit SHA（codecov v3→v5）
+- **补齐校验**：ProfileUpdate 长度/格式约束；astrolabe gender 枚举 + hour 0-23 + 生日格式；头像上传先查 Content-Length
+- 监控指标路径归一化（动态 ID 折叠，防内存撑爆）；user_service 不再缓存 ORM 实例（陈旧读）；daily/week 日期参数错误返回 400
+- `requirements.txt`：pin `httpx>=0.25,<0.28`（Starlette 0.35 TestClient 与 httpx≥0.28 不兼容）
+
+#### 测试与工程
+- **后端真实测试套件**（19 用例，替换原 3 个 0 导入的伪测试）：内存 SQLite + TestClient，覆盖输入校验中间件/支付幂等与金额/验证码防爆破/限流规则/禁用账号 token/OAuth state/分享鉴权/日期校验/AI 配额计数
+- **alembic 初始迁移回填**：空壳 `f9f4a140103c` 现按模型元数据创建全部基础表（剔除 v2_3_0 负责的 orders/payment_logs 与 8 个 users 列）；修复 v2_3_0 downgrade 的 SQLite `DROP TYPE` 报错；`upgrade head → downgrade base` 往返验证通过
+- 新增 `backend/requirements-dev.txt`、`pytest.ini`；CI backend job 运行 pytest
+- 移除并存的构建脚本：`scripts/build.sh`、`h5/build-standalone.sh`、`.babelrc.js`（统一为 `npm run build` terser 静态构建）
+- README / ARCHITECTURE / DEPLOYMENT 同步：目录结构、覆盖率口径、构建方式、CORS 建议、CI/CD 说明、版本号
+- 文档：`backend/env` → `backend/.env`（compose env_file 一致）
+
 ---
 
 ---

@@ -4,7 +4,7 @@
  * @description 实现离线缓存策略，支持PWA
  */
 
-const CACHE_VERSION = 'v2.3.1';
+const CACHE_VERSION = 'v2.3.2';
 const CACHE_NAME = `xingyu-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `xingyu-runtime-${CACHE_VERSION}`;
 
@@ -19,6 +19,9 @@ const STATIC_ASSETS = [
 
   // PWA配置
   '/manifest.json',
+
+  // 安全库（DOMPurify，19 个页面共用）
+  '/assets/vendor/dompurify.min.js',
 
   // 核心CSS
   '/css/variables.css',

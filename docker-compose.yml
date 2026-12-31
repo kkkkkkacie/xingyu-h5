@@ -6,16 +6,22 @@ services:
       context: ./backend
       dockerfile: Dockerfile
     container_name: xingyu-backend
+    # 仅绑定回环地址，由 nginx 反代对外提供 API（避免绕过安全头/缓存层）
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     env_file:
       - ./backend/.env
     environment:
       - ENVIRONMENT=production
       - DATABASE_URL=sqlite:///./data/xingyu.db
-      - SECRET_KEY=${SECRET_KEY:?SECRET_KEY is required}
     volumes:
       - backend-data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
     restart: unless-stopped
 
   frontend:
@@ -24,7 +30,8 @@ services:
     ports:
       - "80:80"
     volumes:
-      - ./h5:/usr/share/nginx/html:ro
+      # 挂载构建产物（npm run build 生成），避免源码/测试/文档随站点公开
+      - ./dist:/usr/share/nginx/html:ro
       - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
     depends_on:
       - backend

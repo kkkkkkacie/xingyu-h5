@@ -1,7 +1,7 @@
 """
 用户设置API
 """
-from fastapi import APIRouter, HTTPException, Depends, UploadFile, File
+from fastapi import APIRouter, HTTPException, Depends, UploadFile, File, Request
 from sqlalchemy.orm import Session
 from pydantic import BaseModel, EmailStr, validator
 from typing import Optional
@@ -216,6 +216,7 @@ def get_user_stats(
 
 @router.post("/upload-avatar")
 async def upload_avatar(
+    request: Request,
     file: UploadFile = File(...),
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user)
@@ -230,6 +231,11 @@ async def upload_avatar(
     # 验证文件类型
     if not file.content_type or not file.content_type.startswith("image/"):
         raise HTTPException(status_code=400, detail="只支持上传图片文件")
+
+    # 先查 Content-Length，避免超大文件先整读入内存
+    declared_size = request.headers.get("content-length")
+    if declared_size and declared_size.isdigit() and int(declared_size) > settings.AVATAR_MAX_SIZE_BYTES:
+        raise HTTPException(status_code=400, detail="文件大小不能超过5MB")
 
     # 限制文件大小（5MB）
     contents = await file.read()
