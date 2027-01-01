@@ -9,6 +9,20 @@
 
 ## [Unreleased]
 
+### 移动适配系统审计 + 海报二维码印框（2027-01-01）
+
+**移动端适配（此前仅按 390px 验收，本轮系统性补齐）**
+- 横向溢出实测：21 个页面 × 320/360/430px 三档 iframe 实测 **0 溢出**（headless Chrome 有 500px 最小窗宽伪影，改用 iframe 壳测量/截图）
+- viewport 全站统一：补 `viewport-fit=cover`（激活 env(safe-area-inset-*)，此前安全区规则形同虚设）；登录/重置密码/VIP 三页移除 `user-scalable=no`（恢复无障碍缩放）
+- 安全区补齐：toast 容器顶部 `max(20px, safe-area-inset-top)`、分享面板底部、主题选择层上下
+- offline.html 补挂 mobile.css
+- 320px 真机等效截图验收：docs/设计稿/移动适配-320px.png
+
+**分享海报**
+- 二维码区加「印谱制式」鎏金双线印框 + 四角回纹（纯 div/border，html2canvas 兼容）
+
+---
+
 ### 设计系统 v3.4（2027-01-01）——十二生肖印 / 卦象底纹 / 动效
 
 - **十二生肖印 12 枚**（印章 12→24）：手绘几何动物纹（鼠牛虎兔龙蛇马羊猴鸡狗猪），`Xingyu.Icons.zodiacSeal()` 映射；接入运势页生肖专属指引、我的页生肖卡

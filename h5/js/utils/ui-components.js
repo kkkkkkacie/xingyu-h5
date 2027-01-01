@@ -354,7 +354,7 @@ Xingyu.UI = (function () {
             /* Toast Container */
             .xingyu-toast-container {
                 position: fixed;
-                top: 20px;
+                top: max(20px, env(safe-area-inset-top));
                 right: 20px;
                 z-index: 10000;
                 display: flex;

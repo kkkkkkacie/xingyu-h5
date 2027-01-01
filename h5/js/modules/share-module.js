@@ -191,8 +191,14 @@
                 ${content}
             </div>
             <div class="share-poster__footer">
-                <div class="share-poster__qrcode">
-                    <img src="${options.qrCode || generateQRCode()}" alt="二维码" />
+                <div class="share-poster__qr-frame">
+                    <span class="share-poster__qr-corner share-poster__qr-corner--tl"></span>
+                    <span class="share-poster__qr-corner share-poster__qr-corner--tr"></span>
+                    <span class="share-poster__qr-corner share-poster__qr-corner--bl"></span>
+                    <span class="share-poster__qr-corner share-poster__qr-corner--br"></span>
+                    <div class="share-poster__qrcode">
+                        <img src="${options.qrCode || generateQRCode()}" alt="二维码" />
+                    </div>
                 </div>
                 <div class="share-poster__tip">长按识别二维码</div>
                 <div class="share-poster__copyright">© ${SHARE_CONFIG.brand.name}</div>
@@ -286,13 +292,60 @@
                     text-align: center;
                     color: #FFFFFF;
                 }
+                /* 二维码印框：鎏金双线框 + 四角回纹（印谱制式） */
+                .share-poster__qr-frame {
+                    position: relative;
+                    width: 236px;
+                    margin: 0 auto 20px;
+                    padding: 6px;
+                    border: 2px solid rgba(212, 175, 55, 0.9);
+                    border-radius: 14px;
+                    box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.35);
+                }
+                .share-poster__qr-corner {
+                    position: absolute;
+                    width: 16px;
+                    height: 16px;
+                    border-color: #e8c96a;
+                    border-style: solid;
+                    border-width: 0;
+                }
+                .share-poster__qr-corner--tl {
+                    top: -6px;
+                    left: -6px;
+                    border-top-width: 3px;
+                    border-left-width: 3px;
+                    border-top-left-radius: 8px;
+                }
+                .share-poster__qr-corner--tr {
+                    top: -6px;
+                    right: -6px;
+                    border-top-width: 3px;
+                    border-right-width: 3px;
+                    border-top-right-radius: 8px;
+                }
+                .share-poster__qr-corner--bl {
+                    bottom: -6px;
+                    left: -6px;
+                    border-bottom-width: 3px;
+                    border-left-width: 3px;
+                    border-bottom-left-radius: 8px;
+                }
+                .share-poster__qr-corner--br {
+                    bottom: -6px;
+                    right: -6px;
+                    border-bottom-width: 3px;
+                    border-right-width: 3px;
+                    border-bottom-right-radius: 8px;
+                }
                 .share-poster__qrcode {
                     width: 200px;
                     height: 200px;
-                    margin: 0 auto 20px;
+                    margin: 0 auto;
                     background: #FFFFFF;
                     padding: 10px;
-                    border-radius: 10px;
+                    border-radius: 8px;
+                    box-sizing: content-box;
                 }
                 .share-poster__qrcode img {
                     width: 100%;
@@ -899,6 +952,7 @@
                 background: white;
                 border-radius: 20px 20px 0 0;
                 padding: 20px;
+                padding-bottom: max(20px, env(safe-area-inset-bottom));
                 animation: slideUp 0.3s ease-out;
             }
             @keyframes slideUp {

@@ -301,3 +301,11 @@ a:hover {
     transition-duration: 0.3s;
     transition-timing-function: ease;
 }
+
+/* 刘海屏安全区：主题选择覆盖层 */
+@supports (padding: max(0px)) {
+    .theme-selector-overlay {
+        padding-top: max(12px, env(safe-area-inset-top));
+        padding-bottom: max(12px, env(safe-area-inset-bottom));
+    }
+}
