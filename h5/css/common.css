@@ -1491,3 +1491,126 @@ strong .line-svg,
 .btn .line-svg {
     vertical-align: -0.16em;
 }
+
+/* 生肖印小尺寸（行内） */
+.seal-icon--xs {
+    width: 22px;
+    height: 22px;
+    vertical-align: -5px;
+    margin-right: 2px;
+}
+
+.seal-icon--xs .seal-svg {
+    filter: none;
+}
+
+/* 卦象底纹页头（易卦类工具：梅花/塔罗/紫微/抽签） */
+.tool-header--bagua {
+    background-image: url("../assets/art/patterns/bagua-dim.svg");
+    background-repeat: no-repeat;
+    background-position: center top 6px;
+    background-size: 160px;
+}
+
+/* ============================================
+   v3.4 动效：盖章入场 / 呼吸光晕 / 结果浮现
+   （全部尊重 prefers-reduced-motion）
+   ============================================ */
+
+@keyframes seal-stamp {
+    0% {
+        transform: scale(1.55) rotate(-4deg);
+        opacity: 0;
+    }
+    55% {
+        transform: scale(0.96) rotate(0.6deg);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1) rotate(0);
+        opacity: 1;
+    }
+}
+
+@keyframes seal-glow-breathe {
+    0%,
+    100% {
+        filter: drop-shadow(0 4px 12px rgba(212, 175, 55, 0.12));
+    }
+    50% {
+        filter: drop-shadow(0 4px 22px rgba(212, 175, 55, 0.32));
+    }
+}
+
+@keyframes result-rise {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes panel-rise {
+    from {
+        opacity: 0;
+        transform: translateY(26px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* 工具页头印章：盖章落印 */
+.tool-card__icon-large[data-seal-icon] {
+    animation: seal-stamp 0.55s cubic-bezier(0.2, 0.8, 0.3, 1.1) both;
+}
+
+/* 印章缓慢呼吸光晕（工具页头 + 首页 logo + 加载印章） */
+.tool-card__icon-large[data-seal-icon] .seal-svg,
+.seal-icon--logo .seal-svg {
+    animation: seal-glow-breathe 3.6s ease-in-out infinite;
+}
+
+.seal-icon--loading .seal-svg {
+    animation: seal-glow-breathe 3.6s ease-in-out infinite;
+}
+
+/* 结果区块浮现 */
+.result-section,
+.verdict-banner,
+.interpretation-card,
+.stardice-verdict-card {
+    animation: result-rise 0.4s ease-out both;
+}
+
+/* 判定图标落印 */
+.verdict-icon .line-svg,
+.verdict-icon .seal-svg {
+    animation: seal-stamp 0.5s cubic-bezier(0.2, 0.8, 0.3, 1.1) both;
+}
+
+/* 分享面板上浮 */
+.share-panel__content {
+    animation: panel-rise 0.28s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tool-card__icon-large[data-seal-icon],
+    .tool-card__icon-large[data-seal-icon] .seal-svg,
+    .seal-icon--logo .seal-svg,
+    .seal-icon--loading,
+    .seal-icon--loading .seal-svg,
+    .result-section,
+    .verdict-banner,
+    .interpretation-card,
+    .stardice-verdict-card,
+    .share-panel__content,
+    .verdict-icon .line-svg,
+    .verdict-icon .seal-svg {
+        animation: none !important;
+    }
+}

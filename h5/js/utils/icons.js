@@ -87,7 +87,88 @@
             '<path d="M13 27h22"/>' +
             '<path d="M14.5 27c0 5.5 4.2 9.5 9.5 9.5s9.5-4 9.5-9.5"/>' +
             '<path d="M20 37.5h8"/>' +
-            '<path d="M19 24.5V15M24 24.5V11M29 24.5V16"/>'
+            '<path d="M19 24.5V15M24 24.5V11M29 24.5V16"/>',
+        // ============ 十二生肖印（子鼠至亥猪） ============
+        // 鼠 · 大耳圆脸，须尾俱全
+        'zodiac-rat':
+            '<circle cx="18.5" cy="17.5" r="3.2"/>' +
+            '<circle cx="29.5" cy="17.5" r="3.2"/>' +
+            '<circle cx="24" cy="26.5" r="6.8"/>' +
+            '<path d="M13 29.5l4.2.8M35 29.5l-4.2.8"/>' +
+            '<path d="M27.5 32.5c2.5 1.5 4.5 4 2.5 6.5"/>',
+
+        // 牛 · 双角扬眉，长脸垂鼻
+        'zodiac-ox':
+            '<path d="M15 19c-1.5-5 1.5-8 6-7M33 19c1.5-5-1.5-8-6-7"/>' +
+            '<path d="M17.5 21c0 8 2.5 14 6.5 14s6.5-6 6.5-14"/>' +
+            '<path d="M20.5 30h7"/>',
+
+        // 虎 · 圆脸额书王字
+        'zodiac-tiger':
+            '<circle cx="24" cy="26" r="9.5"/>' +
+            '<path d="M16 18c-1-2-.5-4 1-5l3 3M32 18c1-2 .5-4-1-5l-3 3"/>' +
+            '<path d="M20 22.5h8M24 22.5v6.5M21 26h6"/>',
+
+        // 兔 · 双耳竖立，圆脸温顺
+        'zodiac-rabbit':
+            '<ellipse cx="20" cy="14.5" rx="2.6" ry="6.5"/>' +
+            '<ellipse cx="28" cy="14.5" rx="2.6" ry="6.5"/>' +
+            '<circle cx="24" cy="28" r="7.5"/>',
+
+        // 龙 · 行云之身，昂首一角
+        'zodiac-dragon':
+            '<circle cx="34" cy="18.5" r="3.6"/>' +
+            '<path d="M32.6 15l-1.6-3.2M36 14.8l1.6-3"/>' +
+            '<path d="M14 33c0-6 4.5-8 9.5-6.5s9.5 1.5 10.5-3.5"/>' +
+            '<path d="M38 21.5c1.4 1.8 1.8 3.6 1.2 5.6M23.5 29l-2 4M30 27.5l-1.5 4"/>',
+
+        // 蛇 · 一曲游身，信子微吐
+        'zodiac-snake':
+            '<path d="M33 32c-5 0-3.5-7-8.5-7s-4.5 7-9.5 5"/>' +
+            '<path d="M15 30.5l-2.5 1.8M15 30.5l-1.5-2.5"/>' +
+            '<circle cx="33" cy="32" r="1.8"/>',
+
+        // 马 · 昂颈长嘶，鬃鬣飞扬
+        'zodiac-horse':
+            '<path d="M19.5 16l1.5-4.5 3 3.5M28.5 16l-1.5-4.5-3 3.5"/>' +
+            '<path d="M18.5 20c0-2.8 2.4-4.8 5.5-4.8s5.5 2 5.5 4.8c0 5-1 10-2.5 13.6-1 2-1.9 3-3 3s-2-1-3-3c-1.5-3.6-2.5-8.6-2.5-13.6z"/>' +
+            '<path d="M30.5 21.5l3-1.2M30 25.5l3-.6M29.5 29.5l2.5.6"/>' +
+            '<circle cx="22" cy="27" r="0.7" fill="var(--seal-glyph-color)" stroke="none"/>' +
+            '<circle cx="26" cy="27" r="0.7" fill="var(--seal-glyph-color)" stroke="none"/>',
+
+        // 羊 · 双角盘卷，颌下有须
+        'zodiac-goat':
+            '<path d="M18 20a4 4 0 1 1-3.5-4M30 20a4 4 0 1 0 3.5-4"/>' +
+            '<path d="M18.5 22c0 7 2.5 12 5.5 12s5.5-5 5.5-12"/>' +
+            '<path d="M24 34v3"/>',
+
+        // 猴 · 灵耳圆脸，笑意盈盈
+        'zodiac-monkey':
+            '<circle cx="24" cy="25" r="8"/>' +
+            '<circle cx="14.5" cy="24" r="2.6"/>' +
+            '<circle cx="33.5" cy="24" r="2.6"/>' +
+            '<path d="M20 28.5c1 2 2.2 2.6 4 2.6s3-.6 4-2.6"/>',
+
+        // 鸡 · 冠羽高耸，喙啄晨光
+        'zodiac-rooster':
+            '<circle cx="23" cy="26" r="6.5"/>' +
+            '<path d="M18.5 20.5c0-3 2.5-3 2.5-.5.5-3 3-3 3 0"/>' +
+            '<path d="M29.5 24.5l5 2-5 2"/>' +
+            '<path d="M25 32.5v3"/>',
+
+        // 狗 · 垂耳守户，鼻端一点
+        'zodiac-dog':
+            '<circle cx="24" cy="25" r="8"/>' +
+            '<path d="M16.5 19c-2.5 3-3 7-1.5 10M31.5 19c2.5 3 3 7 1.5 10"/>' +
+            '<circle cx="24" cy="27" r="1.3" fill="var(--seal-glyph-color)" stroke="none"/>',
+
+        // 猪 · 圆面大耳，鼻盘朝天
+        'zodiac-pig':
+            '<circle cx="24" cy="25" r="9"/>' +
+            '<ellipse cx="24" cy="28.5" rx="3.4" ry="2.6"/>' +
+            '<path d="M15.5 19.5l2-4.5 3.5 3M32.5 19.5l-2-4.5-3.5 3"/>' +
+            '<circle cx="22.8" cy="28.5" r="0.7" fill="var(--seal-glyph-color)" stroke="none"/>' +
+            '<circle cx="25.2" cy="28.5" r="0.7" fill="var(--seal-glyph-color)" stroke="none"/>'
     };
 
     // ============================================
@@ -154,7 +235,19 @@
         draw: '每日抽签',
         calendar: '黄历查询',
         coin: '金钱卦',
-        prayer: '祈福许愿'
+        prayer: '祈福许愿',
+        'zodiac-rat': '生肖鼠',
+        'zodiac-ox': '生肖牛',
+        'zodiac-tiger': '生肖虎',
+        'zodiac-rabbit': '生肖兔',
+        'zodiac-dragon': '生肖龙',
+        'zodiac-snake': '生肖蛇',
+        'zodiac-horse': '生肖马',
+        'zodiac-goat': '生肖羊',
+        'zodiac-monkey': '生肖猴',
+        'zodiac-rooster': '生肖鸡',
+        'zodiac-dog': '生肖狗',
+        'zodiac-pig': '生肖猪'
     };
 
     function sealSvg(name, cls) {
@@ -189,6 +282,27 @@
         );
     }
 
+    // 生肖汉字/含 emoji 复合名 → 印章名
+    var ZODIAC_SEAL = {
+        鼠: 'zodiac-rat',
+        牛: 'zodiac-ox',
+        虎: 'zodiac-tiger',
+        兔: 'zodiac-rabbit',
+        龙: 'zodiac-dragon',
+        蛇: 'zodiac-snake',
+        马: 'zodiac-horse',
+        羊: 'zodiac-goat',
+        猴: 'zodiac-monkey',
+        鸡: 'zodiac-rooster',
+        狗: 'zodiac-dog',
+        猪: 'zodiac-pig'
+    };
+
+    function zodiacSeal(name) {
+        var m = String(name || '').match(/[\u4e00-\u9fa5]/);
+        return m ? ZODIAC_SEAL[m[0]] || '' : '';
+    }
+
     function hydrate(root) {
         var scope = root || document;
         var seals = scope.querySelectorAll('[data-seal-icon]');
@@ -210,6 +324,7 @@
     var Icons = {
         seal: sealSvg,
         line: lineSvg,
+        zodiacSeal: zodiacSeal,
         hydrate: hydrate,
         SEAL_NAMES: Object.keys(SEALS),
         LINE_NAMES: Object.keys(LINE)

@@ -268,7 +268,7 @@
                         </div>
                         <!-- 生肖专属建议 -->
                         <div class="advice-card-small" style="margin-top: 0.8rem; border-color: rgba(255,255,255,0.4);">
-                            <h4 class="advice-title-small">${fortunes.chineseZodiac.symbol} ${fortunes.chineseZodiac.name}专属指引</h4>
+                            <h4 class="advice-title-small">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.seal(window.Xingyu.Icons.zodiacSeal(fortunes.chineseZodiac.name), 'seal-icon--xs') : ''} ${fortunes.chineseZodiac.name}专属指引</h4>
                             <p class="advice-content-small">${fortunes.chineseZodiac.advice}</p>
                             <div class="advice-tips-small">
                                 <span class="tip-tag-small">综合运势：${scoreToLevel(fortunes.chineseZodiac.score)}</span>
@@ -301,7 +301,7 @@
 
                     <!-- 时辰运势 - 移动到今日宜忌下方 -->
                     <section class="fortune-section">
-                        <h2 class="section-title">⏰ 时辰运势</h2>
+                        <h2 class="section-title">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('history') : ''} 时辰运势</h2>
                         <div class="hourly-fortune-grid">
                             ${fortunes.daily.hourlyFortune
                                 .map(

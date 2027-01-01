@@ -234,10 +234,19 @@
         zodiacEl.classList.remove('destiny-item--empty');
         zodiacEl.querySelector('.destiny-item__value').textContent = getZodiac(month, day);
 
-        // 更新生肖
+        // 更新生肖（配生肖印）
         const chineseEl = document.getElementById('destinyChinese');
         chineseEl.classList.remove('destiny-item--empty');
-        chineseEl.querySelector('.destiny-item__value').textContent = getChineseZodiac(year);
+        const zodiacAnimal = getChineseZodiac(year);
+        const zodiacValueEl = chineseEl.querySelector('.destiny-item__value');
+        if (window.Xingyu && window.Xingyu.Icons) {
+            zodiacValueEl.innerHTML =
+                window.Xingyu.Icons.seal(window.Xingyu.Icons.zodiacSeal(zodiacAnimal), 'seal-icon--xs') +
+                ' ' +
+                zodiacAnimal;
+        } else {
+            zodiacValueEl.textContent = zodiacAnimal;
+        }
     }
 
     // 设置命理信息为空状态
