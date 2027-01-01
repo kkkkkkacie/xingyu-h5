@@ -24,10 +24,11 @@ const BASE = (process.env.BASE_URL || 'http://127.0.0.1:18890').replace(/\/$/, '
 const CHROME = process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const PORT = Number(process.env.CDP_PORT || 19223);
 const PROFILE = mkdtempSync(join(tmpdir(), 'xingyu-mx-'));
-const RUNS = 10;
+const RUNS = Number(process.env.FEATURE_RUNS || 10);
+const PRAYER_ROUNDS = Math.ceil(RUNS / 5);
 
 // 可复现伪随机
-let seedState = 20270101;
+let seedState = Number(process.env.FEATURE_SEED || 20270101);
 function rnd() {
     seedState = (seedState * 1103515245 + 12345) % 2147483648;
     return seedState / 2147483648;
@@ -154,7 +155,7 @@ const CHECKS = [
         page: '/index.html',
         expr: `(async () => {
             const out = [];
-            for (let i = 0; i ${'<'} 10; i++) {
+            for (let i = 0; i ${'<'} ${RUNS}; i++) {
                 const y = 1980 + i;
                 const f = calcDailyFortune(new Date(y, i % 12, 1 + i), new Date());
                 const ok = f && f.overallScore >= 0 && f.overallScore <= 100 &&
@@ -172,7 +173,7 @@ const CHECKS = [
         expr: `(async () => {
             const out = [];
             const tones = ['good', 'fair', 'flat', 'caution', 'bad'];
-            for (let i = 0; i ${'<'} 10; i++) {
+            for (let i = 0; i ${'<'} ${RUNS}; i++) {
                 let result;
                 if (i % 2 === 0) result = Xingyu.Meihua.timeDivination();
                 else result = Xingyu.Meihua.numberDivination(i + 1, i + 3, i + 5);
@@ -191,7 +192,7 @@ const CHECKS = [
         expr: `(async () => {
             const out = [];
             const combos = new Set();
-            for (let i = 0; i ${'<'} 10; i++) {
+            for (let i = 0; i ${'<'} ${RUNS}; i++) {
                 const r = rollStardice();
                 combos.add(r.planet + r.sign + r.house);
                 const ok = typeof r.planet === 'string' && r.planet.length > 0 &&
@@ -204,12 +205,12 @@ const CHECKS = [
         })()`,
     },
     {
-        name: '抛硬币（渲染 ×10 + 正反两面都出现）',
+        name: '抛硬币（渲染 ×N + 正反两面都出现）',
         page: '/tools/coin.html',
         expr: `(async () => {
             const out = [];
             const faces = new Set();
-            for (let i = 0; i ${'<'} 10; i++) {
+            for (let i = 0; i ${'<'} ${RUNS}; i++) {
                 document.getElementById('flip-coin-btn').click();
                 await new Promise(r => setTimeout(r, 2600));
                 const sec = document.querySelector('.coin-result-section');
@@ -225,13 +226,13 @@ const CHECKS = [
         })()`,
     },
     {
-        name: '抽签（签级域 + 渲染 ×10）',
+        name: '抽签（签级域 + 渲染 ×N）',
         page: '/tools/draw.html',
         expr: `(async () => {
             const out = [];
             const generals = ['大吉大利', '吉兆有望', '平平而已', '多有阻碍', '大凶不宜'];
             const seen = new Set();
-            for (let i = 0; i ${'<'} 10; i++) {
+            for (let i = 0; i ${'<'} ${RUNS}; i++) {
                 drawLottery();
                 await new Promise(r => setTimeout(r, 2600));
                 const c = document.getElementById('result-container');
@@ -245,12 +246,12 @@ const CHECKS = [
         })()`,
     },
     {
-        name: '祈福 · 5 类型 × 2 轮（全类型遍历）',
+        name: '祈福 · 5 类型 × N 轮（全类型遍历）',
         page: '/tools/prayer.html',
         expr: `(async () => {
             const out = [];
             const types = ['yuelao', 'caishen', 'health', 'xueye', 'guanyin'];
-            for (let round = 1; round <= 2; round++) {
+            for (let round = 1; round <= ${PRAYER_ROUNDS}; round++) {
                 for (const t of types) {
                     const btn = document.querySelector('.prayer-type-btn[data-type="' + t + '"]');
                     btn.click();
@@ -269,12 +270,12 @@ const CHECKS = [
         })()`,
     },
     {
-        name: '塔罗 · 10 次洗牌抽牌（牌数/评级域/无重复牌）',
+        name: '塔罗 · 洗牌抽牌 ×N（牌数/评级域/无重复牌）',
         page: '/tools/tarot.html',
         expr: `(async () => {
             const out = [];
             const verdicts = ['强烈推荐', '可以尝试', '谨慎行事', '暂不建议'];
-            for (let i = 0; i ${'<'} 10; i++) {
+            for (let i = 0; i ${'<'} ${RUNS}; i++) {
                 document.getElementById('question').value = '测试问题第' + (i + 1) + '次';
                 startReading();
                 await new Promise(r => setTimeout(r, 4200));
@@ -292,11 +293,11 @@ const CHECKS = [
         })()`,
     },
     {
-        name: '黄历 · 10 个日期（宜忌/评分/干支）',
+        name: '黄历 · 日期 ×N（宜忌/评分/干支）',
         page: '/tools/calendar.html',
         expr: `(async () => {
             const out = [];
-            const dates = ${JSON.stringify(DATES.slice(0, 10).map(d => { const [y, m, dd] = d.split('-'); return y + '-' + m.padStart(2, '0') + '-' + dd.padStart(2, '0'); }))};
+            const dates = ${JSON.stringify(DATES.slice(0, RUNS).map(d => { const [y, m, dd] = d.split('-'); return y + '-' + m.padStart(2, '0') + '-' + dd.padStart(2, '0'); }))};
             for (const d of dates) {
                 document.getElementById('query-date').value = d;
                 doQueryCalendar();
@@ -314,11 +315,11 @@ const CHECKS = [
         })()`,
     },
     {
-        name: '桃花运势 · 10 次（等级域 + 渲染）',
+        name: '桃花运势 ×N（等级域 + 渲染）',
         page: '/tools/peach.html',
         expr: `(async () => {
             const out = [];
-            for (let i = 0; i ${'<'} 10; i++) {
+            for (let i = 0; i ${'<'} ${RUNS}; i++) {
                 document.querySelector('.gender-btn[data-gender="女"]').click();
                 document.getElementById('birth-date').value = (1985 + i) + '-0' + ((i % 9) + 1) + '-1' + (i % 9);
                 document.getElementById('check-fortune-btn').click();
@@ -333,11 +334,11 @@ const CHECKS = [
         })()`,
     },
     {
-        name: '紫微斗数 · 10 次排盘（宫位解读渲染）',
+        name: '紫微斗数 · 排盘 ×N（宫位解读渲染）',
         page: '/tools/ziwei.html',
         expr: `(async () => {
             const out = [];
-            for (let i = 0; i ${'<'} 10; i++) {
+            for (let i = 0; i ${'<'} ${RUNS}; i++) {
                 document.getElementById('gender').value = i % 2 ? '男' : '女';
                 document.getElementById('birth-date').value = (1975 + i) + '-0' + ((i % 9) + 1) + '-1' + ((i + 3) % 9);
                 document.getElementById('birth-hour').value = String(i % 12);
@@ -352,11 +353,11 @@ const CHECKS = [
         })()`,
     },
     {
-        name: '八字 · 10 次（五行/命格渲染）',
+        name: '八字 ×N（五行/命格渲染）',
         page: '/tools/bazi.html',
         expr: `(async () => {
             const out = [];
-            for (let i = 0; i ${'<'} 10; i++) {
+            for (let i = 0; i ${'<'} ${RUNS}; i++) {
                 document.getElementById('gender').value = i % 2 ? '男' : '女';
                 document.getElementById('birth-date').value = (1988 + i) + '-0' + ((i % 9) + 1) + '-0' + ((i % 9) + 1);
                 document.getElementById('birth-hour').value = String((i + 2) % 12);
@@ -371,11 +372,11 @@ const CHECKS = [
         })()`,
     },
     {
-        name: '星盘 · 10 次（行星渲染）',
+        name: '星盘 ×N（行星渲染）',
         page: '/tools/astro-chart.html',
         expr: `(async () => {
             const out = [];
-            for (let i = 0; i ${'<'} 10; i++) {
+            for (let i = 0; i ${'<'} ${RUNS}; i++) {
                 const gd = document.getElementById('gender'); if (gd) gd.value = i % 2 ? '男' : '女';
                 const bd = document.getElementById('birth-date'); if (bd) bd.value = (1990 + i) + '-06-1' + (i % 9);
                 const bt = document.getElementById('birth-time'); if (bt) bt.value = '1' + (i % 10) + ':30';
@@ -391,24 +392,25 @@ const CHECKS = [
         })()`,
     },
     {
-        name: '历史记录 · 180 天 TTL 过期',
+        name: '历史记录 · 180 天 TTL 过期（随机年龄 ×N）',
         page: '/index.html',
         expr: `(async () => {
             const out = [];
             const KEY = 'xingyu:fortuneHistory';
-            const now = Date.now();
-            const mk = (daysAgo, i) => ({ id: 't' + i, type: 'bazi', typeName: '八字', typeIcon: 'bazi',
-                data: {}, summary: '记录' + i, timestamp: new Date(now - daysAgo * 86400000).toISOString(), date: '' });
-            localStorage.setItem(KEY, JSON.stringify([
-                mk(0, 1), mk(30, 2), mk(179, 3), mk(181, 4), mk(400, 5),
-            ]));
-            const kept = JSON.parse(localStorage.getItem(KEY)).length; // 触发前的数量（含过期）
-            const list = window.Xingyu && window.Xingyu.History ? Xingyu.History.getHistory() : [];
-            const after = JSON.parse(localStorage.getItem(KEY)).length;
-            // 期望：181/400 天两条被清，剩 3 条
-            const ok = list.length === 3 && after === 3 && list.every(r => ['t1', 't2', 't3'].includes(r.id));
-            out.push({ ok, detail: '清理前 ' + kept + ' 条 → 清理后 ' + after + ' 条（应剩 3）' });
-            localStorage.removeItem(KEY);
+            for (let round = 0; round < ${RUNS}; round++) {
+                const now = Date.now();
+                const ages = Array.from({ length: 5 }, (_, k) => (round * 37 + k * 89 + 5) % 420);
+                const mk = (daysAgo, i) => ({ id: 't' + i, type: 'bazi', typeName: '八字', typeIcon: 'bazi',
+                    data: {}, summary: '记录' + i, timestamp: new Date(now - daysAgo * 86400000).toISOString(), date: '' });
+                localStorage.setItem(KEY, JSON.stringify(ages.map((a, i) => mk(a, i + 1))));
+                const expectKept = ages.filter(a => a < 180);
+                const list = window.Xingyu && window.Xingyu.History ? Xingyu.History.getHistory() : [];
+                const after = JSON.parse(localStorage.getItem(KEY)).length;
+                const ok = list.length === expectKept.length && after === expectKept.length &&
+                    list.every(r => expectKept.includes(ages[Number(r.id.slice(1)) - 1]));
+                out.push({ ok, detail: 'round' + (round + 1) + ' 年龄=' + ages.join(',') + ' 应留' + expectKept.length + ' 实留' + after });
+                localStorage.removeItem(KEY);
+            }
             return out;
         })()`,
     },
@@ -429,7 +431,7 @@ async function runFeature(f) {
 
 // ---------------- 主流程 ----------------
 async function main() {
-    console.log(`功能矩阵 ×${RUNS} → ${BASE}`);
+    console.log(`功能矩阵 ×${RUNS}（seed=${seedState}） → ${BASE}`);
     await connect();
     const matrix = [];
     for (const f of CHECKS) {

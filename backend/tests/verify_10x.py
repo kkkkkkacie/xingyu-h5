@@ -19,7 +19,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
-RUNS = 10
+RUNS = int(os.environ.get("VERIFY_RUNS", "10"))
 results = []
 
 
