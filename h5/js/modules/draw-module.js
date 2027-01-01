@@ -124,7 +124,8 @@ Xingyu.Draw = (function () {
 
         const lotType = result.lotType || LOT_TYPES[result.fortune] || LOT_TYPES['中平签'];
 
-        verdictIcon.textContent = lotType.symbol;
+        verdictIcon.innerHTML =
+            window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line(lotType.symbol) || '' : '';
         verdictResult.textContent = `${lotType.general} - ${lotType.description}`;
         verdictBanner.style.background = `rgba(${hexToRgb(lotType.color)}, 0.15)`;
         verdictBanner.style.borderColor = lotType.color;

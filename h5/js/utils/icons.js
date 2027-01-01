@@ -118,6 +118,23 @@
             '<path d="M12 6.5c-1.5-1.2-3.5-1.8-6-1.8-0.8 0-1.5.1-2 .2V18c.5-.1 1.2-.2 2-.2 2.5 0 4.5.6 6 1.8 1.5-1.2 3.5-1.8 6-1.8.8 0 1.5.1 2 .2V4.9c-.5-.1-1.2-.2-2-.2-2.5 0-4.5.6-6 1.8z"/>' +
             '<path d="M12 6.5V19.6"/>',
         logout: '<path d="M14 8V5.5H5.5v13H14V16"/>' + '<path d="M10 12h9.5M16.5 8.5L20 12l-3.5 3.5"/>',
+        check: '<circle cx="12" cy="12" r="8.5"/><path d="M8 12.2l2.6 2.6L16 9"/>',
+        alert: '<path d="M12 4l9.2 16H2.8z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.2" r="0.6" fill="currentColor" stroke="none"/>',
+        scales: '<path d="M12 4.5v15M6.5 19.5h11M5 7.5h14"/><path d="M5 7.5l-2.8 6a3 3 0 0 0 5.6 0zM19 7.5l-2.8 6a3 3 0 0 0 5.6 0z"/>',
+        refresh: '<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4h-4"/>',
+        copy: '<rect x="8.5" y="8.5" width="11" height="12" rx="2"/><path d="M15.5 8.5v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+        compass: '<circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2.2 4.8-4.8 2.2 2.2-4.8z"/>',
+        trash: '<path d="M5 7h14M9.5 7V5h5v2M7 7l1 13h8l1-13M10.5 10.5v6M13.5 10.5v6"/>',
+        key: '<circle cx="8" cy="15.5" r="3.5"/><path d="M10.8 13.2L19 5M15.5 8.5l2.5 2.5M13 11l2 2"/>',
+        target: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.7" fill="currentColor" stroke="none"/>',
+        pin: '<path d="M12 21c4.5-4.5 7-7.8 7-11a7 7 0 1 0-14 0c0 3.2 2.5 6.5 7 11z"/><circle cx="12" cy="10" r="2.4"/>',
+        briefcase:
+            '<rect x="4" y="8" width="16" height="11" rx="2.5"/><path d="M9 8V6.5A1.5 1.5 0 0 1 10.5 5h3A1.5 1.5 0 0 1 15 6.5V8M4 13h16"/>',
+        coin: '<circle cx="12" cy="12" r="8.5"/><rect x="10" y="10" width="4" height="4"/>',
+        heart: '<path d="M12 19.5S5 15 5 9.8A3.9 3.9 0 0 1 12 7.6a3.9 3.9 0 0 1 7 2.2c0 5.2-7 9.7-7 9.7z"/>',
+        aid: '<circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/>',
+        hash: '<path d="M9.5 4.5l-1.8 15M16.3 4.5l-1.8 15M5 9h15M4 15h15"/>',
+        image: '<rect x="4" y="5" width="16" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4.5 17l5-4.5 4 3.5 2.5-2 3.5 3"/>',
         close: '<path d="M6 6l12 12M18 6L6 18"/>',
         info:
             '<circle cx="12" cy="12" r="8.5"/>' +

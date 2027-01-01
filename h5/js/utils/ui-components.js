@@ -21,10 +21,10 @@ Xingyu.UI = (function () {
     };
 
     const TOAST_ICONS = {
-        success: '✓',
-        warning: '⚠',
-        error: '✕',
-        info: 'ℹ'
+        success: 'check',
+        warning: 'alert',
+        error: 'close',
+        info: 'info'
     };
 
     const TOAST_COLORS = {
@@ -54,12 +54,13 @@ Xingyu.UI = (function () {
         const toastId = 'toast-' + Date.now();
         const color = TOAST_COLORS[type] || TOAST_COLORS.info;
         const icon = TOAST_ICONS[type] || TOAST_ICONS.info;
+        const iconSvg = window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line(icon) : '';
 
         const toastHTML = `
             <div id="${toastId}" class="xingyu-toast xingyu-toast--${type}" style="border-left-color: ${color}">
-                <span class="xingyu-toast__icon" style="color: ${color}">${icon}</span>
+                <span class="xingyu-toast__icon" style="color: ${color}">${iconSvg}</span>
                 <span class="xingyu-toast__message">${escapeHTML(message)}</span>
-                <button class="xingyu-toast__close" onclick="Xingyu.UI.hideToast('${toastId}')">✕</button>
+                <button class="xingyu-toast__close" onclick="Xingyu.UI.hideToast('${toastId}')">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('close') : ''}</button>
             </div>
         `;
 
@@ -254,9 +255,9 @@ Xingyu.UI = (function () {
 
             const modalId = 'confirm-' + Date.now();
             const icons = {
-                info: 'ℹ️',
-                warning: '⚠️',
-                danger: '❌'
+                info: 'info',
+                warning: 'alert',
+                danger: 'close'
             };
 
             const modalHTML = `
@@ -264,7 +265,7 @@ Xingyu.UI = (function () {
                     <div class="xingyu-modal__overlay" onclick="Xingyu.UI._confirmResolve_${modalId}(false)"></div>
                     <div class="xingyu-modal__content xingyu-modal__content--${type}">
                         <div class="xingyu-modal__header">
-                            <span class="xingyu-modal__icon">${icons[type]}</span>
+                            <span class="xingyu-modal__icon">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line(icons[type]) : ''}</span>
                             <h3 class="xingyu-modal__title">${escapeHTML(title)}</h3>
                         </div>
                         <div class="xingyu-modal__body">
@@ -315,13 +316,13 @@ Xingyu.UI = (function () {
         const el = typeof container === 'string' ? document.querySelector(container) : container;
         if (!el) return;
 
-        const { icon = '📭', title = '暂无数据', description = '' } = options;
+        const { icon = 'inbox', title = '暂无数据', description = '' } = options;
 
         setSafeHTML(
             el,
             `
             <div class="xingyu-empty">
-                <div class="xingyu-empty__icon">${icon}</div>
+                <div class="xingyu-empty__icon">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line(icon) : ''}</div>
                 <h4 class="xingyu-empty__title">${escapeHTML(title)}</h4>
                 ${description ? `<p class="xingyu-empty__desc">${escapeHTML(description)}</p>` : ''}
             </div>

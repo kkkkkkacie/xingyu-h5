@@ -510,18 +510,18 @@ function generateOverallReading(astrolabe, formData, mainStar, majorStarsText) {
     return `
         <div class="interpretation-card">
             <div class="interpretation-header">
-                <span class="interpretation-icon">⭐</span>
+                <span class="interpretation-icon">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('star') : ''}</span>
                 <span class="interpretation-title">命格特质</span>
             </div>
             <div class="interpretation-content">
                 <p>命宫主星为<strong>${majorStarsText}</strong>，${starInfo.trait}。</p>
-                <p class="interpretation-advice">💡 ${starInfo.advice}</p>
+                <p class="interpretation-advice">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('info') : ''} ${starInfo.advice}</p>
             </div>
         </div>
 
         <div class="interpretation-card">
             <div class="interpretation-header">
-                <span class="interpretation-icon">🎯</span>
+                <span class="interpretation-icon">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('target') : ''}</span>
                 <span class="interpretation-title">整体运势</span>
             </div>
             <div class="interpretation-content">
@@ -531,12 +531,12 @@ function generateOverallReading(astrolabe, formData, mainStar, majorStarsText) {
 
         <div class="interpretation-card">
             <div class="interpretation-header">
-                <span class="interpretation-icon">🔮</span>
+                <span class="interpretation-icon">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('star') : ''}</span>
                 <span class="interpretation-title">人生指引</span>
             </div>
             <div class="interpretation-content">
                 <p>紫微斗数命盘显示，您的命格有其独特之处。以上分析仅供参考，命运掌握在自己手中，关键是要发挥优势、规避劣势，走出属于自己的人生道路。</p>
-                <p class="interpretation-note">📌 点击下方宫位卡片可查看详细解读</p>
+                <p class="interpretation-note">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('pin') : ''} 点击下方宫位卡片可查看详细解读</p>
             </div>
         </div>
     `;
@@ -751,28 +751,28 @@ function renderFortuneAnalysis(astrolabe) {
 
     const fortunes = [
         {
-            icon: '💼',
+            icon: 'briefcase',
             label: '事业运势',
             palace: '官禄宫',
             shortName: '官禄',
             getStars: p => p.majorStars.map(s => s.name || s).join('、')
         },
         {
-            icon: '💰',
+            icon: 'coin',
             label: '财富运势',
             palace: '财帛宫',
             shortName: '财帛',
             getStars: p => p.majorStars.map(s => s.name || s).join('、')
         },
         {
-            icon: '💖',
+            icon: 'heart',
             label: '爱情运势',
             palace: '夫妻宫',
             shortName: '夫妻',
             getStars: p => p.majorStars.map(s => s.name || s).join('、')
         },
         {
-            icon: '🏥',
+            icon: 'aid',
             label: '健康运势',
             palace: '疾厄宫',
             shortName: '疾厄',
@@ -804,7 +804,7 @@ function createFortuneItem(fortune, palace) {
     const desc = getPalaceInterpretation(palace);
 
     const divHTML = `
-        <div class="fortune-icon">${fortune.icon}</div>
+        <div class="fortune-icon">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line(fortune.icon) : ''}</div>
         <div class="fortune-content">
             <div class="fortune-label">${fortune.label}</div>
             <div class="fortune-stars">${stars}</div>

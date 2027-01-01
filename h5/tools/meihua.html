@@ -34,7 +34,8 @@
                 line-height: 1.5;
             "
         >
-            ⚠️ 本平台测算结果仅供娱乐参考，不构成人生、医疗、投资、婚姻等决策建议
+            <span class="legal-notice__icon" data-line-icon="alert"></span>
+            本平台测算结果仅供娱乐参考，不构成人生、医疗、投资、婚姻等决策建议
         </div>
         <nav class="tool-nav">
             <button class="theme-nav-btn" onclick="Xingyu.Theme.toggleSelector()" title="切换主题">
@@ -60,7 +61,7 @@
                         <span class="method-desc">按当前时间起卦</span>
                     </button>
                     <button class="method-btn" data-method="number">
-                        <span class="method-icon">🔢</span>
+                        <span class="method-icon" data-line-icon="hash"></span>
                         <span class="method-name">数字起卦</span>
                         <span class="method-desc">输入三个数字起卦</span>
                     </button>
@@ -91,7 +92,7 @@
             <div id="result-container" class="tool-result" style="display: none">
                 <!-- 吉凶判断横幅 -->
                 <div class="luck-banner" id="luck-banner">
-                    <div class="luck-icon" id="luck-icon">✅</div>
+                    <div class="luck-icon" id="luck-icon"></div>
                     <div class="luck-text">
                         <div class="luck-label">卦象给出的答案</div>
                         <div class="luck-result" id="luck-result">大吉 - 非常有利</div>
@@ -119,7 +120,10 @@
                 </div>
 
                 <div class="gua-text">
-                    <h3>📜 卦辞</h3>
+                    <h3>
+                        <span class="section-title-icon" data-line-icon="book"></span>
+                        卦辞
+                    </h3>
                     <p id="gua-ci">元，亨，利，贞。</p>
                 </div>
 
@@ -134,17 +138,26 @@
                         margin-bottom: 1rem;
                     "
                 >
-                    <h3 style="color: var(--primary-color); margin-bottom: 0.8rem">💡 当前状态与建议</h3>
+                    <h3 style="color: var(--primary-color); margin-bottom: 0.8rem">
+                        <span class="section-title-icon" data-line-icon="info"></span>
+                        当前状态与建议
+                    </h3>
                     <p id="gua-advice" style="color: var(--text-primary); line-height: 1.8"></p>
                 </div>
 
                 <div class="gua-text">
-                    <h3>📖 象辞</h3>
+                    <h3>
+                        <span class="section-title-icon" data-line-icon="book"></span>
+                        象辞
+                    </h3>
                     <p id="gua-xiang">天行健，君子以自强不息。</p>
                 </div>
 
                 <div class="wuxing-analysis">
-                    <h3>☯️ 五行分析</h3>
+                    <h3>
+                        <span class="section-title-icon" data-line-icon="compass"></span>
+                        五行分析
+                    </h3>
                     <div class="wuxing-grid">
                         <div class="wuxing-item">
                             <span class="wuxing-label">上卦五行</span>
@@ -186,15 +199,24 @@
                         margin-bottom: 1rem;
                     "
                 >
-                    <h3 style="color: var(--primary-color); margin-bottom: 1rem">📖 卦意解读</h3>
+                    <h3 style="color: var(--primary-color); margin-bottom: 1rem">
+                        <span class="section-title-icon" data-line-icon="book"></span>
+                        卦意解读
+                    </h3>
                     <div id="gua-interpretation-content" style="line-height: 1.8; color: var(--text-primary)">
                         <!-- 动态填充卦意解读 -->
                     </div>
                 </div>
 
                 <div class="result-actions">
-                    <button onclick="shareResult()" class="btn button--primary">📤 分享结果</button>
-                    <button onclick="resetTool()" class="btn button--secondary">🔄 重新测算</button>
+                    <button onclick="shareResult()" class="btn button--primary">
+                        <span class="section-title-icon" data-line-icon="share"></span>
+                        分享结果
+                    </button>
+                    <button onclick="resetTool()" class="btn button--secondary">
+                        <span class="section-title-icon" data-line-icon="refresh"></span>
+                        重新测算
+                    </button>
                 </div>
             </div>
         </main>
@@ -202,7 +224,7 @@
         <footer class="footer">
             <div class="footer-content">
                 <p>© 2026 星语 - 专业命理测算平台</p>
-                <p class="disclaimer">⚠️ 本工具基于传统梅花易数方法，卦象解释仅供参考，请勿迷信</p>
+                <p class="disclaimer">本工具基于传统梅花易数方法，卦象解释仅供参考，请勿迷信</p>
             </div>
         </footer>
 

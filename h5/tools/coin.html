@@ -42,12 +42,12 @@
                 <h2 class="section-title">选择硬币类型</h2>
                 <div class="coin-types-grid">
                     <button class="coin-type-btn active" data-type="normal">
-                        <div class="coin-preview gold">🪙</div>
+                        <div class="coin-preview gold" data-line-icon="coin"></div>
                         <div class="coin-type-name">普通硬币</div>
                         <div class="coin-type-desc">正面-yes/反面-no</div>
                     </button>
                     <button class="coin-type-btn" data-type="lucky">
-                        <div class="coin-preview pink">🎀</div>
+                        <div class="coin-preview pink" data-line-icon="heart"></div>
                         <div class="coin-type-name">幸运硬币</div>
                         <div class="coin-type-desc">幸运/吉祥</div>
                     </button>
@@ -72,7 +72,10 @@
                         </div>
                     </div>
 
-                    <button id="flip-coin-btn" class="btn button--primary button--large">🪙 开始抛硬币</button>
+                    <button id="flip-coin-btn" class="btn button--primary button--large">
+                        <span class="section-title-icon" data-line-icon="coin"></span>
+                        开始抛硬币
+                    </button>
                 </div>
             </section>
 
@@ -114,13 +117,13 @@
                     <div id="multiple-result" class="multiple-result" style="display: none">
                         <div class="results-summary">
                             <div class="summary-item heads">
-                                <div class="summary-icon">🪙</div>
+                                <div class="summary-icon" data-line-icon="coin"></div>
                                 <div class="summary-label" id="summary-heads-label">正面</div>
                                 <div class="summary-count" id="summary-heads-count">0</div>
                                 <div class="summary-percent" id="summary-heads-percent">0%</div>
                             </div>
                             <div class="summary-item tails">
-                                <div class="summary-icon">🔄</div>
+                                <div class="summary-icon" data-line-icon="refresh"></div>
                                 <div class="summary-label" id="summary-tails-label">反面</div>
                                 <div class="summary-count" id="summary-tails-count">0</div>
                                 <div class="summary-percent" id="summary-tails-percent">0%</div>
@@ -132,8 +135,14 @@
 
                     <!-- 操作按钮 -->
                     <div class="result-actions">
-                        <button id="share-result-btn" class="btn button--secondary">📤 分享结果</button>
-                        <button id="retry-btn" class="btn button--primary">🔄 再抛一次</button>
+                        <button id="share-result-btn" class="btn button--secondary">
+                            <span class="section-title-icon" data-line-icon="share"></span>
+                            分享结果
+                        </button>
+                        <button id="retry-btn" class="btn button--primary">
+                            <span class="section-title-icon" data-line-icon="refresh"></span>
+                            再抛一次
+                        </button>
                     </div>
                 </div>
             </section>
@@ -142,7 +151,10 @@
             <section class="coin-history-section">
                 <div class="history-card">
                     <div class="history-header">
-                        <h3>📊 历史记录</h3>
+                        <h3>
+                            <span class="section-title-icon" data-line-icon="scales"></span>
+                            历史记录
+                        </h3>
                         <button id="clear-history-btn" class="btn button--small button--secondary">清空</button>
                     </div>
                     <div id="history-list" class="history-list">
@@ -155,7 +167,7 @@
         <footer class="footer">
             <div class="footer-content">
                 <p>© 2026 星语 - 专业命理测算平台</p>
-                <p class="disclaimer">⚠️ 本工具仅供娱乐参考</p>
+                <p class="disclaimer">本工具仅供娱乐参考</p>
             </div>
         </footer>
 

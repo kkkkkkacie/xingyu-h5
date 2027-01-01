@@ -24,7 +24,7 @@
         // 极简紫夜 - 深色主题（单色紫）
         cosmic: {
             name: '极简紫夜',
-            icon: '🌌',
+            icon: 'moon',
             description: '神秘宇宙风格，极简紫调',
             vars: {
                 // 背景系统 - 单色层次
@@ -62,7 +62,7 @@
         // 暖阳米韵 - 浅色主题（所有文字统一深棕黑）
         light: {
             name: '暖阳米韵',
-            icon: '☀️',
+            icon: 'star',
             description: '温暖米色调，深棕黑文字',
             vars: {
                 // 背景系统 - 暖米色层次
@@ -108,7 +108,7 @@
         // 墨金雅韵 - 古典主题（单色金）
         elegant: {
             name: '墨金雅韵',
-            icon: '🏮',
+            icon: 'book',
             description: '中式古典风格，哑光金调',
             vars: {
                 '--bg-primary': '#0A0806',
@@ -140,7 +140,7 @@
         // 深蓝单色 - 海洋主题
         ocean: {
             name: '深蓝单色',
-            icon: '🌊',
+            icon: 'compass',
             description: '海洋清新风格，纯净蓝调',
             vars: {
                 '--bg-primary': '#0A1628',
@@ -172,7 +172,7 @@
         // 浅粉单色 - 樱花主题
         sakura: {
             name: '浅粉单色',
-            icon: '🌸',
+            icon: 'heart',
             description: '浪漫樱花风格，柔美粉调',
             vars: {
                 '--bg-primary': '#100810',
@@ -204,7 +204,7 @@
         // 墨绿单色 - 森林主题（默认主题）
         forest: {
             name: '墨绿单色',
-            icon: '🌲',
+            icon: 'home',
             description: '自然森林风格，沉稳绿调',
             vars: {
                 '--bg-primary': '#080C08',
@@ -348,7 +348,7 @@
                             <div class="theme-card ${theme.id === current ? 'active' : ''}"
                                  onclick="Xingyu.Theme.selectTheme('${theme.id}')"
                                  data-theme="${theme.id}">
-                                <div class="theme-icon">${theme.icon}</div>
+                                <div class="theme-icon">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line(theme.icon) : ''}</div>
                                 <div class="theme-name">${theme.name}</div>
                                 <div class="theme-desc">${theme.description}</div>
                                 ${theme.id === current ? '<div class="theme-badge">当前</div>' : ''}

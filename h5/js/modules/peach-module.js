@@ -82,7 +82,17 @@ Xingyu.Peach = (function () {
         document.querySelector('.fortune-result-section').style.display = 'block';
 
         // 更新结果
-        document.getElementById('result-level-icon').textContent = peachFortune.level.icon;
+        (function () {
+            const el = document.getElementById('result-level-icon');
+            const raw = (peachFortune.level && peachFortune.level.icon) || '';
+            const hearts = (raw.match(/🌸/gu) || []).length;
+            if (window.Xingyu && window.Xingyu.Icons) {
+                const one = window.Xingyu.Icons.line('heart');
+                el.innerHTML = hearts > 0 ? one.repeat(hearts) : window.Xingyu.Icons.line('moon');
+            } else {
+                el.textContent = raw;
+            }
+        })();
         document.getElementById('result-level-name').textContent = peachFortune.level.name;
         document.getElementById('result-level-name').style.color = peachFortune.level.color;
         document.getElementById('result-score').textContent = peachFortune.score + '分';
@@ -128,7 +138,9 @@ Xingyu.Peach = (function () {
             // 先处理方位提示（🧭）
             .replace(
                 /🧭 桃花方位提示：([^🧭\n]+)/gu,
-                '<div class="advice-direction"><strong>🧭 桃花方位提示</strong><br>$1</div>'
+                '<div class="advice-direction"><strong>' +
+                    (window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('compass') : '') +
+                    ' 桃花方位提示</strong><br>$1</div>'
             )
             // 处理五行提示（💚/❤️/💛/🤍/💙）
             .replace(

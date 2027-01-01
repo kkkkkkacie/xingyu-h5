@@ -9,6 +9,26 @@
 
 ## [Unreleased]
 
+### 设计系统 v3.3 精修轮（2027-01-01）——文案/交互层符号清零 + 结果页
+
+**功能符号层清零（全部换原创线图标，线谱 17→32 枚）**
+- 新增线图标：check / alert / scales / refresh / copy / compass / trash / key / target / pin / briefcase / coin / heart / aid / hash / image
+- 梅花判定重构：关系对象新增 `tone` 语义字段（good/fair/flat/caution/bad），verdict 文案去 emoji，判定逻辑改 tone 判断（meihua-module + pages/meihua 双份同步）
+- 塔罗评级/星骰 9 种判定/黄历运势等级/抽签签级：emoji → 语义 icon 名 + 线性图标渲染
+- 工具页静态 chrome 批量图标化：全部标题/按钮/图标槽（分享/重试/详细解读/行动建议/宜忌/分类标签），11 个工具页 + fortune 页
+- 我的页 / 星盘 / 紫微 / 星骰骰面 / 主题选择器 / 分享面板 图标补全
+- toast/confirm/empty 组件图标改线性图标；日运势分类图标（爱情/事业/财运/健康/学业）线性化
+
+**分享海报**
+- 主海报：头部北极星印 + 右下角 16% 印水印；朋友圈海报类型图标印章化
+
+**结果页精修（极简留白）**
+- 结果区块星宿底纹（result-section/#result-container/chart-result/verdict-banner/stardice-result）
+- 区块节奏：加大内边距、标题字距、行高 relaxed、操作按钮行居中留白
+- 截图验收：docs/设计稿/结果页-黄历-精修.png
+
+**明确例外（素材库 README 已记载）**：行星/星座字形（☉☽♈…）与卦象（☰☯）为领域字体符号按排印保留；解读正文的文案 emoji 不改动
+
 ### 设计系统 v3.2「星语印谱」+ 素材库（2027-01-01）
 
 **素材库 `h5/assets/art/`（全部原创，语义见 README）**

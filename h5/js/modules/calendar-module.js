@@ -59,7 +59,10 @@ Xingyu.Calendar = (function () {
 
             const festival = document.getElementById('result-festival');
             if (result.lunar?.festival) {
-                festival.textContent = '🎉 ' + result.lunar.festival;
+                festival.innerHTML =
+                    (window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('star') : '') +
+                    ' ' +
+                    result.lunar.festival;
                 festival.style.display = 'inline';
             } else {
                 festival.style.display = 'none';
@@ -109,7 +112,7 @@ Xingyu.Calendar = (function () {
             setSafeHTML(
                 document.getElementById('wealth-direction'),
                 `
-                <div class="direction-icon">🧭</div>
+                <div class="direction-icon">window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('compass') : ''</div>
                 <div class="direction-text">${result.wealth?.direction || '未知'}</div>
             `
             );
@@ -129,15 +132,16 @@ Xingyu.Calendar = (function () {
                     fortuneScore.textContent = `综合评分: ${advice.fortuneScore}分`;
 
                     const fortuneConfig = {
-                        大吉: { icon: '🌟', bg: 'rgba(76, 175, 80, 0.15)', border: '#4CAF50', color: '#4CAF50' },
-                        吉: { icon: '✨', bg: 'rgba(139, 195, 74, 0.15)', border: '#8BC34A', color: '#8BC34A' },
-                        中平: { icon: '⚪', bg: 'rgba(255, 193, 7, 0.15)', border: '#FFC107', color: '#FFC107' },
-                        凶: { icon: '⚠️', bg: 'rgba(255, 152, 0, 0.15)', border: '#FF9800', color: '#FF9800' },
-                        大凶: { icon: '❌', bg: 'rgba(244, 67, 54, 0.15)', border: '#F44336', color: '#F44336' }
+                        大吉: { icon: 'star', bg: 'rgba(76, 175, 80, 0.15)', border: '#4CAF50', color: '#4CAF50' },
+                        吉: { icon: 'star', bg: 'rgba(139, 195, 74, 0.15)', border: '#8BC34A', color: '#8BC34A' },
+                        中平: { icon: 'moon', bg: 'rgba(255, 193, 7, 0.15)', border: '#FFC107', color: '#FFC107' },
+                        凶: { icon: 'alert', bg: 'rgba(255, 152, 0, 0.15)', border: '#FF9800', color: '#FF9800' },
+                        大凶: { icon: 'close', bg: 'rgba(244, 67, 54, 0.15)', border: '#F44336', color: '#F44336' }
                     };
 
                     const config = fortuneConfig[advice.fortuneLevel] || fortuneConfig['中平'];
-                    fortuneIcon.textContent = config.icon;
+                    fortuneIcon.innerHTML =
+                        window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line(config.icon) || '' : '';
                     fortuneBanner.style.background = config.bg;
                     fortuneBanner.style.borderColor = config.border;
                     fortuneLevel.style.color = config.color;
@@ -157,19 +161,19 @@ Xingyu.Calendar = (function () {
                         </div>
                         <div class="interpretation-grid">
                             <div class="interpretation-item">
-                                <div class="interpretation-label">💼 事业</div>
+                                <div class="interpretation-label">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('briefcase') : ''} 事业</div>
                                 <div class="interpretation-text">${advice.interpretation.career}</div>
                             </div>
                             <div class="interpretation-item">
-                                <div class="interpretation-label">💰 财运</div>
+                                <div class="interpretation-label">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('coin') : ''} 财运</div>
                                 <div class="interpretation-text">${advice.interpretation.wealth}</div>
                             </div>
                             <div class="interpretation-item">
-                                <div class="interpretation-label">💕 感情</div>
+                                <div class="interpretation-label">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('heart') : ''} 感情</div>
                                 <div class="interpretation-text">${advice.interpretation.love}</div>
                             </div>
                             <div class="interpretation-item">
-                                <div class="interpretation-label">💪 健康</div>
+                                <div class="interpretation-label">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('aid') : ''} 健康</div>
                                 <div class="interpretation-text">${advice.interpretation.health}</div>
                             </div>
                         </div>

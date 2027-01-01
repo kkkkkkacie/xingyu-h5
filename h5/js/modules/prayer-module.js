@@ -114,7 +114,16 @@ Xingyu.Prayer = (function () {
         const typeInfo = PRAYER_TYPES[currentPrayerType];
 
         // 更新结果页面
-        document.getElementById('result-icon').textContent = typeInfo.icon;
+        (function () {
+            const map = { '💑': 'heart', '💰': 'coin', '🏥': 'aid', '📚': 'book', '🙏': 'star' };
+            const name = map[typeInfo.icon] || 'star';
+            const el = document.getElementById('result-icon');
+            if (window.Xingyu && window.Xingyu.Icons) {
+                el.innerHTML = window.Xingyu.Icons.line(name);
+            } else {
+                el.textContent = typeInfo.icon || '';
+            }
+        })();
         document.getElementById('result-type').textContent = typeInfo.name;
         document.getElementById('lot-number').textContent = chineseNumber(lotResult.number);
         document.getElementById('lot-poem').textContent = lotResult.poem;

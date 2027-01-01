@@ -516,52 +516,58 @@ Xingyu.Meihua = (function () {
             return {
                 text: `${wuxing2}生${wuxing1}`,
                 luck: '大吉（得生助）',
-                verdict: '✅ 非常有利 - 时机成熟，放手去做'
+                tone: 'good',
+                verdict: '非常有利 - 时机成熟，放手去做'
             };
         } else if (Core.isSheng(wuxing1, wuxing2)) {
             return {
                 text: `${wuxing1}生${wuxing2}`,
                 luck: '吉（有生机）',
-                verdict: '👍 可以尝试 - 需要付出努力'
+                tone: 'fair',
+                verdict: '可以尝试 - 需要付出努力'
             };
         } else if (wuxing1 === wuxing2) {
             return {
                 text: `${wuxing1}与${wuxing2}比和`,
                 luck: '平（和合）',
-                verdict: '⚖️ 保持现状 - 稳中有进'
+                tone: 'flat',
+                verdict: '保持现状 - 稳中有进'
             };
         } else if (Core.isKe(wuxing1, wuxing2)) {
             return {
                 text: `${wuxing1}克${wuxing2}`,
                 luck: '平（主宰）',
-                verdict: '⚠️ 谨慎行事 - 把握分寸'
+                tone: 'caution',
+                verdict: '谨慎行事 - 把握分寸'
             };
         } else if (Core.isKe(wuxing2, wuxing1)) {
             return {
                 text: `${wuxing2}克${wuxing1}`,
                 luck: '凶（受克制）',
-                verdict: '❌ 暂不建议 - 等待时机'
+                tone: 'bad',
+                verdict: '暂不建议 - 等待时机'
             };
         }
         return {
             text: `${wuxing1}与${wuxing2}`,
             luck: '平（一般）',
-            verdict: '⚖️ 保持观望 - 多做准备'
+            tone: 'flat',
+            verdict: '保持观望 - 多做准备'
         };
     }
 
     function generateSimpleAdvice(relation, guaInfo) {
-        const { verdict } = relation;
+        const tone = relation.tone;
 
-        if (verdict.includes('✅')) {
+        if (tone === 'good') {
             return `现在的运势非常好！${guaInfo.nature} 这是个难得的好时机，想做什么就大胆去做吧，成功的机会很大！`;
-        } else if (verdict.includes('👍')) {
+        } else if (tone === 'fair') {
             return `运势不错，有发展的机会。${guaInfo.nature} 只要你肯付出努力，就能得到好的结果。建议保持积极心态，勇敢尝试！`;
-        } else if (verdict.includes('⚖️')) {
+        } else if (tone === 'flat') {
             return `目前运势平稳。${guaInfo.nature} 不要急于求成，保持当前的方向稳步前进，时间会给你答案。`;
-        } else if (verdict.includes('⚠️')) {
+        } else if (tone === 'caution') {
             return `运势一般，需要谨慎。${guaInfo.nature} 建议多做准备，三思而后行，不要冲动做决定。把握好分寸很重要。`;
-        } else if (verdict.includes('❌')) {
+        } else if (tone === 'bad') {
             return `当前运势不佳。${guaInfo.nature} 这不是行动的好时机，建议暂时按兵不动，多观察、多反思，等待更好的机会。`;
         }
         return `${guaInfo.nature} 保持平常心，顺势而为，好自为之。`;
@@ -655,6 +661,7 @@ Xingyu.Meihua = (function () {
             lowerWuxing: lowerWuxing,
             wuxingRelation: relation.text,
             luck: relation.luck,
+            tone: relation.tone,
             verdict: relation.verdict,
             comprehensiveVerdict: comprehensiveVerdict,
             nature: simpleAdvice,
@@ -671,24 +678,24 @@ Xingyu.Meihua = (function () {
     function generateComprehensiveVerdict(guaInfo, bianguaInfo, relation, movingLineDetail, result) {
         // 提取吉凶等级
         let luckLevel = '中平';
-        let luckIcon = '⚖️';
+        let luckIcon = 'scales'; // 线性图标名（渲染层转原创图标）
         let luckColor = '#607D8B';
 
-        if (relation.verdict.includes('✅')) {
+        if (relation.tone === 'good') {
             luckLevel = '大吉';
-            luckIcon = '✅';
+            luckIcon = 'check';
             luckColor = '#4CAF50';
-        } else if (relation.verdict.includes('👍')) {
+        } else if (relation.tone === 'fair') {
             luckLevel = '吉';
-            luckIcon = '👍';
+            luckIcon = 'star';
             luckColor = '#8BC34A';
-        } else if (relation.verdict.includes('⚠️')) {
+        } else if (relation.tone === 'caution') {
             luckLevel = '小凶';
-            luckIcon = '⚠️';
+            luckIcon = 'alert';
             luckColor = '#FFC107';
-        } else if (relation.verdict.includes('❌')) {
+        } else if (relation.tone === 'bad') {
             luckLevel = '凶';
-            luckIcon = '❌';
+            luckIcon = 'close';
             luckColor = '#F44336';
         }
 
@@ -716,13 +723,13 @@ Xingyu.Meihua = (function () {
 
     // 生成简洁结论（白话，直接告诉能不能做）
     function generateSimpleConclusion(relation, guaInfo) {
-        if (relation.verdict.includes('✅')) {
+        if (relation.tone === 'good') {
             return `可以做！现在时机很好，放手去干，成功率很高。${guaInfo.name}卦象显示一切顺利，大胆行动吧。`;
-        } else if (relation.verdict.includes('👍')) {
+        } else if (relation.tone === 'fair') {
             return `可以尝试。虽然不是最好时机，但只要你愿意努力，会有好结果。${guaInfo.name}卦提示要保持积极心态。`;
-        } else if (relation.verdict.includes('⚖️')) {
+        } else if (relation.tone === 'flat') {
             return `保持现状，不要急。现在不是大动作的时候，稳住就好。${guaInfo.name}卦建议你慢慢来，别急着改变。`;
-        } else if (relation.verdict.includes('⚠️')) {
+        } else if (relation.tone === 'caution') {
             return `要小心，先别急着行动。${guaInfo.name}卦提示现在风险比较大，建议多做准备，三思而后行。`;
         }
         return `暂时不要做，等等再说。${guaInfo.name}卦显示现在时机不好，建议先观望，等更好的机会。`;
@@ -732,22 +739,22 @@ Xingyu.Meihua = (function () {
     function generateActionAdvice(relation, movingLineDetail, result) {
         let advice = '';
 
-        if (relation.verdict.includes('✅')) {
+        if (relation.tone === 'good') {
             advice = `✓ 立即行动，不要犹豫
 ✓ 有什么想法就大胆去做
 ✓ 这是难得的好时机
 ✓ 主动争取，机会会来找你`;
-        } else if (relation.verdict.includes('👍')) {
+        } else if (relation.tone === 'fair') {
             advice = `✓ 可以开始行动，但要做好准备
 ✓ 需要付出努力才能成功
 ✓ 保持积极心态很重要
 ✓ 遇到困难别轻易放弃`;
-        } else if (relation.verdict.includes('⚖️')) {
+        } else if (relation.tone === 'flat') {
             advice = `✓ 维持现状，不要大改动
 ✓ 按原计划稳步进行
 ✓ 不急不躁，时间会给你答案
 ✓ 多观察，少冲动`;
-        } else if (relation.verdict.includes('⚠️')) {
+        } else if (relation.tone === 'caution') {
             advice = `✓ 先做充分准备再说
 ✓ 避免冒险和大额投入
 ✓ 三思而后行，别冲动
@@ -983,16 +990,16 @@ ${movingLineDetail.advice}
 【具体建议】
 
 ⏰ 时机判断：`;
-        if (relation.verdict.includes('✅')) {
+        if (relation.tone === 'good') {
             advice += `
    当前时机极佳，适合采取行动。不必犹豫，果断出击。`;
-        } else if (relation.verdict.includes('👍')) {
+        } else if (relation.tone === 'fair') {
             advice += `
    时机较为有利，可以尝试推进。但需做好充分准备。`;
-        } else if (relation.verdict.includes('⚖️')) {
+        } else if (relation.tone === 'flat') {
             advice += `
    时机尚可，不宜急躁。建议多观察，稳步推进。`;
-        } else if (relation.verdict.includes('⚠️')) {
+        } else if (relation.tone === 'caution') {
             advice += `
    时机不够成熟，建议谨慎行事。多做准备工作，不要冒险。`;
         } else {
@@ -1012,8 +1019,8 @@ ${movingLineDetail.advice}
    4. ${lineAdvice}
 
 📋 分阶段建议：
-   • 近期（1-3天）：${relation.verdict.includes('✅') || relation.verdict.includes('👍') ? '积极行动，把握机会' : '多做准备，静待时机'}
-   • 中期（1-2周）：${relation.verdict.includes('⚠️') || relation.verdict.includes('❌') ? '审慎评估，调整策略' : '稳步推进，巩固成果'}
+   • 近期（1-3天）：${relation.tone === 'good' || relation.tone === 'fair' ? '积极行动，把握机会' : '多做准备，静待时机'}
+   • 中期（1-2周）：${relation.tone === 'caution' || relation.tone === 'bad' ? '审慎评估，调整策略' : '稳步推进，巩固成果'}
    • 远期（1个月+）：根据变卦${bianguaInfo.name}的趋势，${bianguaInfo.nature}`;
 
         return advice;

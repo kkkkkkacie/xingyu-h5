@@ -524,25 +524,29 @@ Xingyu.Tarot = (function () {
 
         if (score >= 80 && uprightRatio >= 0.7) {
             return {
-                text: '✅ 强烈推荐',
+                icon: 'check',
+                text: '强烈推荐',
                 color: '#4CAF50',
                 short: '支持'
             };
         } else if (score >= 70 && uprightRatio >= 0.5) {
             return {
-                text: '👍 可以尝试',
+                icon: 'star',
+                text: '可以尝试',
                 color: '#8BC34A',
                 short: '支持'
             };
         } else if (score >= 60) {
             return {
-                text: '⚠️ 谨慎行事',
+                icon: 'alert',
+                text: '谨慎行事',
                 color: '#FFC107',
                 short: '中性'
             };
         }
         return {
-            text: '❌ 暂不建议',
+            icon: 'close',
+            text: '暂不建议',
             color: '#F44336',
             short: '不支持'
         };

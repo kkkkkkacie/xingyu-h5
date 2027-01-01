@@ -86,7 +86,7 @@ Xingyu.History = (function () {
 
             return record;
         } catch (error) {
-            console.error('❌ 保存历史记录失败:', error);
+            console.error('保存历史记录失败:', error);
             return null;
         }
     }
@@ -110,7 +110,7 @@ Xingyu.History = (function () {
 
             return history;
         } catch (error) {
-            console.error('❌ 读取历史记录失败:', error);
+            console.error('读取历史记录失败:', error);
             return [];
         }
     }
@@ -125,7 +125,7 @@ Xingyu.History = (function () {
             const filtered = history.filter(record => record.id !== id);
             localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(filtered));
         } catch (error) {
-            console.error('❌ 删除历史记录失败:', error);
+            console.error('删除历史记录失败:', error);
         }
     }
 
@@ -136,7 +136,7 @@ Xingyu.History = (function () {
         try {
             localStorage.removeItem(CONFIG.STORAGE_KEY);
         } catch (error) {
-            console.error('❌ 清空历史记录失败:', error);
+            console.error('清空历史记录失败:', error);
         }
     }
 
@@ -163,7 +163,7 @@ Xingyu.History = (function () {
     function renderHistoryList(containerId, type = null, onClick = null) {
         const container = document.getElementById(containerId);
         if (!container) {
-            console.error('❌ 容器不存在:', containerId);
+            console.error('容器不存在:', containerId);
             return;
         }
 
@@ -174,7 +174,7 @@ Xingyu.History = (function () {
                 container,
                 `
                 <div class="history-empty">
-                    <div style="font-size: 3rem; margin-bottom: 1rem;">📭</div>
+                    <div class="history-empty__icon">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('inbox') : ''}</div>
                     <p>暂无历史记录</p>
                     <p style="font-size: 0.85rem; margin-top: 0.5rem;">完成测算后，记录会自动保存在这里</p>
                 </div>
@@ -204,7 +204,7 @@ Xingyu.History = (function () {
         html += `
             <div class="history-actions" style="margin-top: 1rem; display: flex; gap: 0.5rem; justify-content: center;">
                 <button onclick="Xingyu.History.clearHistoryUI('${containerId}', '${type || ''}')" class="btn button--secondary" style="font-size: 0.9rem; padding: 0.5rem 1rem;">
-                    🗑️ 清空记录
+                    ${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('trash') : ''} 清空记录
                 </button>
             </div>
         `;
@@ -234,7 +234,7 @@ Xingyu.History = (function () {
     function renderHistoryPanel(containerId, type = null, onClick = null) {
         const container = document.getElementById(containerId);
         if (!container) {
-            console.error('❌ 容器不存在:', containerId);
+            console.error('容器不存在:', containerId);
             return;
         }
 
@@ -244,7 +244,7 @@ Xingyu.History = (function () {
         let html = `
             <div class="history-panel">
                 <div class="history-header">
-                    <h3 class="history-title">📋 测算历史</h3>
+                    <h3 class="history-title">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('history') : ''} 测算历史</h3>
                     <span style="color: var(--text-muted); font-size: 0.9rem;">
                         共 ${totalCount} 条记录
                     </span>
@@ -254,7 +254,7 @@ Xingyu.History = (function () {
         if (history.length === 0) {
             html += `
                 <div class="history-empty">
-                    <div style="font-size: 3rem; margin-bottom: 1rem;">📭</div>
+                    <div class="history-empty__icon">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('inbox') : ''}</div>
                     <p>暂无历史记录</p>
                 </div>
             `;

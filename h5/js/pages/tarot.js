@@ -825,19 +825,22 @@ function getVerdict(score, uprightCount, totalCards) {
     // 通用判断语
     if (score >= 80 && uprightRatio >= 0.7) {
         return {
-            text: '✅ 强烈推荐',
+            icon: 'check',
+            text: '强烈推荐',
             color: '#4CAF50',
             short: '支持'
         };
     } else if (score >= 70 && uprightRatio >= 0.5) {
         return {
-            text: '👍 可以尝试',
+            icon: 'star',
+            text: '可以尝试',
             color: '#8BC34A',
             short: '支持'
         };
     } else if (score >= 60) {
         return {
-            text: '⚠️ 谨慎行事',
+            icon: 'alert',
+            text: '谨慎行事',
             color: '#FFC107',
             short: '中性'
         };
@@ -894,7 +897,7 @@ function renderReading(reading) {
             <div class="tarot-card flipping" style="animation-delay: ${index * 0.2}s;">
                 <div class="card-position">${draw.position}</div>
                 <div class="card-content">
-                    <div class="card-symbol ${orientationClass}">${card.id === 0 ? '🃏' : '🎴'}</div>
+                    <div class="card-symbol ${orientationClass}">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('star') : ''}</div>
                     <div class="card-message--info">
                         <div class="card-name">
                             ${card.name}
@@ -904,7 +907,7 @@ function renderReading(reading) {
                             ${card.keywords.map(k => `<span class="card-keyword">${k}</span>`).join('')}
                         </div>
                         <div class="card-meaning">${meaning}</div>
-                        <div class="card-advice">💡 ${card.advice}</div>
+                        <div class="card-advice">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('info') : ''} ${card.advice}</div>
                     </div>
                 </div>
             </div>
@@ -918,16 +921,16 @@ function renderReading(reading) {
     const verdictBanner = `
         <div class="verdict-banner verdict-comprehensive" style="background: ${reading.interpretation.verdict.color}15; border: 2px solid ${reading.interpretation.verdict.color};">
             <div class="verdict-header">
-                <div class="verdict-icon" style="font-size: 3rem;">${reading.interpretation.verdict.text.substring(0, 2)}</div>
+                <div class="verdict-icon verdict-icon--line" style="color: ${reading.interpretation.verdict.color};">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line(reading.interpretation.verdict.icon || 'star') : ''}</div>
                 <div class="verdict-text">
-                    <div class="verdict-label">🔮 塔罗给出的答案</div>
+                    <div class="verdict-label">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('star') : ''} 塔罗给出的答案</div>
                     <div class="verdict-result" style="color: ${reading.interpretation.verdict.color}; font-size: 1.5rem; font-weight: bold;">${reading.interpretation.verdict.text}</div>
                 </div>
             </div>
 
             <div class="verdict-details">
                 <div class="verdict-section">
-                    <h4>🎯 行动建议</h4>
+                    <h4>${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('target') : ''} 行动建议</h4>
                     <div class="verdict-content">${formatActionsHTML(reading.interpretation.actions)}</div>
                 </div>
 
@@ -949,7 +952,7 @@ function renderReading(reading) {
         </div>
 
         <div class="affirmation-card">
-            <div class="affirmation-label">✨ 今日肯定语</div>
+            <div class="affirmation-label">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('star') : ''} 今日肯定语</div>
             <div class="affirmation-text">"${reading.interpretation.affirmation}"</div>
         </div>
     `;
@@ -962,8 +965,8 @@ function renderReading(reading) {
             ${cardsHtml}
         </div>
         <div class="result-actions">
-            <button onclick="shareResult()" class="btn button--primary">📤 分享结果</button>
-            <button onclick="resetTool()" class="btn button--secondary">🔄 重新测算</button>
+            <button onclick="shareResult()" class="btn button--primary">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('share') : ''} 分享结果</button>
+            <button onclick="resetTool()" class="btn button--secondary">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('refresh') : ''} 重新测算</button>
         </div>
     `;
 

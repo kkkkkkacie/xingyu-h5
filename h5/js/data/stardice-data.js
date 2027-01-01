@@ -249,7 +249,7 @@ const STARDICE_HOUSES = {
     1: {
         name: '第一宫',
         aka: '命宫',
-        icon: '👤',
+        icon: 'user',
         meaning: '自我形象、外貌、性格、生命态度',
         areas: ['个人', '形象', '性格', '外貌', '起点'],
         focus: '关注你自己的表现和态度'
@@ -257,7 +257,7 @@ const STARDICE_HOUSES = {
     2: {
         name: '第二宫',
         aka: '财帛宫',
-        icon: '💰',
+        icon: 'coin',
         meaning: '金钱、价值观、物质资源、收入',
         areas: ['金钱', '价值观', '收入', '物质', '资产'],
         focus: '关注你的财务和价值观'
@@ -265,7 +265,7 @@ const STARDICE_HOUSES = {
     3: {
         name: '第三宫',
         aka: '兄弟宫',
-        icon: '📚',
+        icon: 'book',
         meaning: '沟通、学习、兄弟姐妹、短途旅行',
         areas: ['沟通', '学习', '兄弟', '邻里', '信息'],
         focus: '关注你的沟通和学习方式'
@@ -273,7 +273,7 @@ const STARDICE_HOUSES = {
     4: {
         name: '第四宫',
         aka: '家庭宫',
-        icon: '🏡',
+        icon: 'home',
         meaning: '家庭、家园、根基、私人生活',
         areas: ['家庭', '家园', '根基', '父母', '隐私'],
         focus: '关注你的家庭和内在安全感'
@@ -281,7 +281,7 @@ const STARDICE_HOUSES = {
     5: {
         name: '第五宫',
         aka: '子女宫',
-        icon: '💕',
+        icon: 'heart',
         meaning: '爱情、创作、娱乐、子女、投机',
         areas: ['爱情', '创作', '娱乐', '子女', '恋爱'],
         focus: '关注你的快乐和创造表达'
@@ -289,7 +289,7 @@ const STARDICE_HOUSES = {
     6: {
         name: '第六宫',
         aka: '奴仆宫',
-        icon: '💪',
+        icon: 'aid',
         meaning: '工作、健康、服务、日常事务',
         areas: ['工作', '健康', '服务', '日常', '习惯'],
         focus: '关注你的工作和健康状态'
@@ -297,7 +297,7 @@ const STARDICE_HOUSES = {
     7: {
         name: '第七宫',
         aka: '伴侣宫',
-        icon: '💑',
+        icon: 'heart',
         meaning: '伴侣、合作、婚姻、公开对手',
         areas: ['伴侣', '合作', '婚姻', '关系', '对手'],
         focus: '关注你的人际关系和合作'
@@ -305,7 +305,7 @@ const STARDICE_HOUSES = {
     8: {
         name: '第八宫',
         aka: '疾厄宫',
-        icon: '🔄',
+        icon: 'refresh',
         meaning: '共享资源、性、转化、神秘',
         areas: ['共享', '性', '转化', '债务', '深层'],
         focus: '关注深层的转化和共享'
@@ -313,7 +313,7 @@ const STARDICE_HOUSES = {
     9: {
         name: '第九宫',
         aka: '迁移宫',
-        icon: '✈️',
+        icon: 'compass',
         meaning: '高等教育、旅行、哲学、宗教',
         areas: ['教育', '旅行', '哲学', '宗教', '远见'],
         focus: '关注你的信念和探索方向'
@@ -321,7 +321,7 @@ const STARDICE_HOUSES = {
     10: {
         name: '第十宫',
         aka: '官禄宫',
-        icon: '🏆',
+        icon: 'star',
         meaning: '事业、名誉、社会地位、成就',
         areas: ['事业', '名誉', '地位', '成就', '目标'],
         focus: '关注你的事业和人生目标'
@@ -329,7 +329,7 @@ const STARDICE_HOUSES = {
     11: {
         name: '第十一宫',
         aka: '福德宫',
-        icon: '🎉',
+        icon: 'star',
         meaning: '社交、团体、理想、朋友',
         areas: ['社交', '团体', '理想', '朋友', '希望'],
         focus: '关注你的社交和未来规划'
@@ -337,7 +337,7 @@ const STARDICE_HOUSES = {
     12: {
         name: '第十二宫',
         aka: '玄秘宫',
-        icon: '🔮',
+        icon: 'star',
         meaning: '潜意识、灵性、隐秘事物、牺牲',
         areas: ['潜意识', '灵性', '隐秘', '牺牲', '业力'],
         focus: '关注你的内在和灵性成长'

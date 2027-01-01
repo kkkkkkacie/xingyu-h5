@@ -143,17 +143,17 @@ function showToast(message, type = 'message--info', duration = 3000) {
     // 回退实现（Xingyu.UI 尚未加载时）
     const toastId = 'toast-' + Date.now();
     const iconMap = {
-        success: '✓',
-        warning: '⚠',
-        error: '✕',
-        info: 'ℹ'
+        success: 'check',
+        warning: 'alert',
+        error: 'close',
+        info: 'info'
     };
 
     const toastHTML = `
         <div id="${toastId}" class="toast toast-${type}">
-            <div class="toast-icon">${iconMap[type] || iconMap['message--info']}</div>
+            <div class="toast-icon">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line(iconMap[type] || iconMap.info) : ''}</div>
             <div class="toast-message">${escapeHTML(message)}</div>
-            <button class="toast-close" onclick="hideToast('${toastId}')">✕</button>
+            <button class="toast-close" onclick="hideToast('${toastId}')">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('close') : ''}</button>
         </div>
     `;
 

@@ -109,13 +109,13 @@ Xingyu.Fortune = (function () {
         if ([1, 11, 21].includes(dayOfMonth)) baseScore += 5;
 
         const categories = {
-            love: { score: Core.normalizeScore(baseScore), icon: '💕', name: '爱情' },
-            career: { score: Core.normalizeScore(baseScore), icon: '💼', name: '事业' },
-            wealth: { score: Core.normalizeScore(baseScore), icon: '💰', name: '财运' },
-            health: { score: Core.normalizeScore(baseScore), icon: '❤️', name: '健康' },
-            study: { score: Core.normalizeScore(baseScore), icon: '📚', name: '学业' },
-            social: { score: Core.normalizeScore(baseScore), icon: '👥', name: '人际' },
-            peach: { score: Core.normalizeScore(baseScore), icon: '🌸', name: '桃花' }
+            love: { score: Core.normalizeScore(baseScore), icon: 'heart', name: '爱情' },
+            career: { score: Core.normalizeScore(baseScore), icon: 'briefcase', name: '事业' },
+            wealth: { score: Core.normalizeScore(baseScore), icon: 'coin', name: '财运' },
+            health: { score: Core.normalizeScore(baseScore), icon: 'aid', name: '健康' },
+            study: { score: Core.normalizeScore(baseScore), icon: 'book', name: '学业' },
+            social: { score: Core.normalizeScore(baseScore), icon: 'user', name: '人际' },
+            peach: { score: Core.normalizeScore(baseScore), icon: 'heart', name: '桃花' }
         };
 
         const overallScore = Math.round(Object.values(categories).reduce((sum, cat) => sum + cat.score, 0) / 7);
@@ -493,31 +493,31 @@ Xingyu.Fortune = (function () {
         const categories = {
             love: {
                 name: '爱情',
-                icon: '💕',
+                icon: 'heart',
                 score: Core.normalizeScore(baseScore),
                 description: getZodiacAdvice('love', baseScore)
             },
             career: {
                 name: '事业',
-                icon: '💼',
+                icon: 'briefcase',
                 score: Core.normalizeScore(baseScore),
                 description: getZodiacAdvice('career', baseScore)
             },
             wealth: {
                 name: '财运',
-                icon: '💰',
+                icon: 'coin',
                 score: Core.normalizeScore(baseScore),
                 description: getZodiacAdvice('wealth', baseScore)
             },
             health: {
                 name: '健康',
-                icon: '❤️',
+                icon: 'aid',
                 score: Core.normalizeScore(baseScore),
                 description: getZodiacAdvice('health', baseScore)
             },
             study: {
                 name: '学业',
-                icon: '📚',
+                icon: 'book',
                 score: Core.normalizeScore(baseScore),
                 description: getZodiacAdvice('study', baseScore)
             }
@@ -569,31 +569,31 @@ Xingyu.Fortune = (function () {
         const categories = {
             love: {
                 name: '爱情',
-                icon: '💕',
+                icon: 'heart',
                 score: Core.normalizeScore(baseScore),
                 description: getChineseZodiacAdvice('love', baseScore)
             },
             career: {
                 name: '事业',
-                icon: '💼',
+                icon: 'briefcase',
                 score: Core.normalizeScore(baseScore),
                 description: getChineseZodiacAdvice('career', baseScore)
             },
             wealth: {
                 name: '财运',
-                icon: '💰',
+                icon: 'coin',
                 score: Core.normalizeScore(baseScore),
                 description: getChineseZodiacAdvice('wealth', baseScore)
             },
             health: {
                 name: '健康',
-                icon: '❤️',
+                icon: 'aid',
                 score: Core.normalizeScore(baseScore),
                 description: getChineseZodiacAdvice('health', baseScore)
             },
             study: {
                 name: '学业',
-                icon: '📚',
+                icon: 'book',
                 score: Core.normalizeScore(baseScore),
                 description: getChineseZodiacAdvice('study', baseScore)
             }

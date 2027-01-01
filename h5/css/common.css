@@ -1374,3 +1374,120 @@ img.error {
     background-size: 140px;
     border-radius: 18px;
 }
+
+/* ---- v3.3 结果页：星宿底纹 + 留白层级精修 ---- */
+.result-section,
+#result-container,
+.chart-result,
+.verdict-banner,
+.stardice-result {
+    background-image: url("../assets/art/patterns/constellation-dim.svg");
+    background-size: 140px;
+}
+
+/* 结果区块节奏：更宽的呼吸留白 */
+.result-section {
+    padding: var(--spacing-xl) var(--spacing-lg);
+    border-radius: 18px;
+}
+
+.result-section h2,
+.result-section h3,
+.result-section h4 {
+    letter-spacing: 0.02em;
+}
+
+.result-section h2 {
+    margin-bottom: var(--spacing-md);
+}
+
+.result-section p {
+    line-height: var(--line-height-relaxed);
+}
+
+/* 结果操作按钮行：居中留白 */
+.result-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-top: var(--spacing-lg);
+    flex-wrap: wrap;
+}
+
+/* 内联线性图标基线对齐 */
+h2 .line-svg,
+h3 .line-svg,
+h4 .line-svg,
+button .line-svg,
+strong .line-svg,
+.verdict-icon .line-svg,
+.interpretation-icon .line-svg,
+.detail-card-icon .line-svg,
+.history-empty__icon .line-svg,
+.fortune-cat-icon .line-svg {
+    vertical-align: -0.14em;
+}
+
+.verdict-icon .line-svg {
+    width: 1em;
+    height: 1em;
+}
+
+.interpretation-icon .line-svg,
+.detail-card-icon .line-svg {
+    width: 1.15em;
+    height: 1.15em;
+}
+
+.history-empty__icon .line-svg {
+    width: 48px;
+    height: 48px;
+    color: var(--text-muted);
+    opacity: 0.7;
+}
+
+.fortune-cat-icon .line-svg {
+    width: 22px;
+    height: 22px;
+    color: var(--primary-light);
+}
+
+/* ---- v3.3 新图标槽尺寸 ---- */
+.legal-notice__icon .line-svg {
+    width: 14px;
+    height: 14px;
+    vertical-align: -2px;
+    color: var(--warning-color);
+}
+
+.verdict-icon .line-svg {
+    width: 46px;
+    height: 46px;
+}
+
+.result-level-icon .line-svg {
+    width: 26px;
+    height: 26px;
+    color: var(--primary-color);
+    margin: 0 2px;
+}
+
+.coin-preview .line-svg {
+    width: 36px;
+    height: 36px;
+}
+
+.result-icon .line-svg {
+    width: 42px;
+    height: 42px;
+}
+
+.fortune-icon .line-svg {
+    width: 28px;
+    height: 28px;
+}
+
+.tool-card .btn .line-svg,
+.btn .line-svg {
+    vertical-align: -0.16em;
+}

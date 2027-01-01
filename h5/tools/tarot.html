@@ -34,7 +34,8 @@
                 line-height: 1.5;
             "
         >
-            ⚠️ 本平台测算结果仅供娱乐参考，不构成人生、医疗、投资、婚姻等决策建议
+            <span class="legal-notice__icon" data-line-icon="alert"></span>
+            本平台测算结果仅供娱乐参考，不构成人生、医疗、投资、婚姻等决策建议
         </div>
         <nav class="tool-nav">
             <a href="/">← 返回首页</a>
@@ -61,7 +62,7 @@
                         <span class="spread-desc">全面分析问题，看清发展脉络（3张牌）</span>
                     </button>
                     <button class="spread-btn" data-spread="love">
-                        <span class="spread-icon">💕</span>
+                        <span class="spread-icon" data-line-icon="heart"></span>
                         <span class="spread-name">爱情牌阵</span>
                         <span class="spread-desc">感情状态深度分析（3张牌）</span>
                     </button>
@@ -75,13 +76,16 @@
             </div>
 
             <!-- 开始测算按钮 -->
-            <button onclick="startReading()" id="start-btn" class="start-btn">✨ 开始测算</button>
+            <button onclick="startReading()" id="start-btn" class="start-btn">
+                <span class="section-title-icon" data-line-icon="star"></span>
+                开始测算
+            </button>
 
             <!-- 测算结果 -->
             <div id="result-container" class="tool-result" style="display: none">
                 <!-- 结果头部 -->
                 <div class="result-header">
-                    <div class="result-icon">🎴</div>
+                    <div class="result-icon" data-line-icon="star"></div>
                     <h2 id="chart-result__title">测算结果</h2>
                 </div>
 
@@ -97,8 +101,14 @@
 
                 <!-- 操作按钮 -->
                 <div class="result-actions">
-                    <button onclick="shareResult()" class="btn button--primary">📤 分享结果</button>
-                    <button onclick="resetTool()" class="btn button--secondary">🔄 重新测算</button>
+                    <button onclick="shareResult()" class="btn button--primary">
+                        <span class="section-title-icon" data-line-icon="share"></span>
+                        分享结果
+                    </button>
+                    <button onclick="resetTool()" class="btn button--secondary">
+                        <span class="section-title-icon" data-line-icon="refresh"></span>
+                        重新测算
+                    </button>
                 </div>
             </div>
         </main>

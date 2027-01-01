@@ -70,7 +70,10 @@
                     </div>
                 </div>
 
-                <button onclick="drawLottery()" class="btn button--primary button--large" id="draw-btn">🎲 摇签求签</button>
+                <button onclick="drawLottery()" class="btn button--primary button--large" id="draw-btn">
+                    <span class="section-title-icon" data-line-icon="star"></span>
+                    摇签求签
+                </button>
             </div>
 
             <div id="result-container" class="draw-result" style="display: none">
@@ -85,7 +88,10 @@
                 <!-- 签文 -->
                 <section class="result-section">
                     <div class="lot-poem-box">
-                        <h3>📜 签文</h3>
+                        <h3>
+                            <span class="section-title-icon" data-line-icon="book"></span>
+                            签文
+                        </h3>
                         <p class="lot-poem" id="lot-poem">宇宙洋洋到处游，鲜花满地不知愁，运气逢时皆大吉，所作所为皆如意。</p>
                     </div>
                 </section>
@@ -93,7 +99,10 @@
                 <!-- 解签 - 增强版 -->
                 <section class="result-section">
                     <div class="interpretation-box">
-                        <h3>💡 解签</h3>
+                        <h3>
+                            <span class="section-title-icon" data-line-icon="info"></span>
+                            解签
+                        </h3>
                         <div class="interpretation" id="lot-interpretation">
                             <div class="main-interpretation">谋事大吉，贵人相助。</div>
                             <div class="specific-meaning">婚姻美满，求职如意。</div>
@@ -104,7 +113,10 @@
                 <!-- 行动指南 -->
                 <section class="result-section" id="actions-section" style="display: none">
                     <div class="actions-box">
-                        <h3>🎯 行动指南</h3>
+                        <h3>
+                            <span class="section-title-icon" data-line-icon="target"></span>
+                            行动指南
+                        </h3>
                         <ul class="actions-list" id="actions-list">
                             <!-- 动态生成 -->
                         </ul>
@@ -114,7 +126,10 @@
                 <!-- 幸运指南 -->
                 <section class="result-section" id="lucky-section" style="display: none">
                     <div class="lucky-box">
-                        <h3>🍀 幸运指南</h3>
+                        <h3>
+                            <span class="section-title-icon" data-line-icon="star"></span>
+                            幸运指南
+                        </h3>
                         <div class="lucky-grid">
                             <div class="lucky-item">
                                 <span class="lucky-label">方位</span>
@@ -142,7 +157,7 @@
                 <!-- 吉凶判断 -->
                 <section class="result-section">
                     <div class="verdict-banner" id="verdict-banner">
-                        <div class="verdict-icon" id="verdict-icon">✅</div>
+                        <div class="verdict-icon" id="verdict-icon"></div>
                         <div class="verdict-text">
                             <div class="verdict-label">签文指示</div>
                             <div class="verdict-result" id="verdict-result">大吉大利 - 放心去做</div>
@@ -152,9 +167,18 @@
 
                 <!-- 操作按钮 -->
                 <div class="result-actions">
-                    <button onclick="shareResult()" class="btn button--primary">📤 分享签文</button>
-                    <button onclick="drawLottery()" class="btn button--secondary">🎲 再抽一签</button>
-                    <button onclick="resetTool()" class="btn button--secondary">🔄 返回</button>
+                    <button onclick="shareResult()" class="btn button--primary">
+                        <span class="section-title-icon" data-line-icon="share"></span>
+                        分享签文
+                    </button>
+                    <button onclick="drawLottery()" class="btn button--secondary">
+                        <span class="section-title-icon" data-line-icon="star"></span>
+                        再抽一签
+                    </button>
+                    <button onclick="resetTool()" class="btn button--secondary">
+                        <span class="section-title-icon" data-line-icon="refresh"></span>
+                        返回
+                    </button>
                 </div>
             </div>
         </main>
@@ -162,7 +186,7 @@
         <footer class="footer">
             <div class="footer-content">
                 <p>© 2026 星语 - 专业命理测算平台</p>
-                <p class="disclaimer">⚠️ 本工具仅供娱乐参考，签文不可全信</p>
+                <p class="disclaimer">本工具仅供娱乐参考，签文不可全信</p>
             </div>
         </footer>
 

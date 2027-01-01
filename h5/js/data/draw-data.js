@@ -7,7 +7,7 @@
 const LOT_TYPES = {
     上上签: {
         level: 5,
-        symbol: '🌟',
+        symbol: 'star',
         color: '#FFD700',
         class: 'supreme-good',
         general: '大吉大利',
@@ -15,7 +15,7 @@ const LOT_TYPES = {
     },
     上签: {
         level: 4,
-        symbol: '✨',
+        symbol: 'star',
         color: '#4CAF50',
         class: 'good',
         general: '吉兆有望',
@@ -23,7 +23,7 @@ const LOT_TYPES = {
     },
     中平签: {
         level: 3,
-        symbol: '⚖️',
+        symbol: 'scales',
         color: '#FFC107',
         class: 'neutral',
         general: '平平而已',
@@ -31,7 +31,7 @@ const LOT_TYPES = {
     },
     下签: {
         level: 2,
-        symbol: '⚠️',
+        symbol: 'alert',
         color: '#FF9800',
         class: 'poor',
         general: '多有阻碍',
@@ -39,7 +39,7 @@ const LOT_TYPES = {
     },
     下下签: {
         level: 1,
-        symbol: '❌',
+        symbol: 'close',
         color: '#F44336',
         class: 'poor',
         general: '大凶不宜',

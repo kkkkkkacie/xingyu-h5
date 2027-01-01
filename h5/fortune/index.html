@@ -63,7 +63,7 @@
         <footer class="footer">
             <div class="footer-content">
                 <p>© 2026 星语 - 专业命理测算平台</p>
-                <p class="disclaimer">⚠️ 本工具仅供娱乐参考，运势基于传统历法推演，请勿迷信</p>
+                <p class="disclaimer">本工具仅供娱乐参考，运势基于传统历法推演，请勿迷信</p>
             </div>
         </footer>
 
@@ -230,11 +230,11 @@
                 const html = `
                 <!-- 顶部核心信息 -->
                 <div class="top-fortune-summary">
-                    <h2 class="section-title">📅 ${fortuneDate} · ${fortunes.daily.zodiac} · ${fortunes.daily.chineseZodiac}</h2>
+                    <h2 class="section-title">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('calendar') : ''} ${fortuneDate} · ${fortunes.daily.zodiac} · ${fortunes.daily.chineseZodiac}</h2>
 
                     <!-- 今日综合运势 -->
                     <div class="fortune-advice" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
-                        <h3>🌟 今日综合运势 · ${scoreToLevel(fortunes.daily.overallScore)}</h3>
+                        <h3>${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('star') : ''} 今日综合运势 · ${scoreToLevel(fortunes.daily.overallScore)}</h3>
                         <p style="font-size:1.1rem;line-height:1.8;">
                             ${Xingyu.Core.getOverallAdvice(fortunes.daily.overallScore)}
                         </p>
@@ -242,16 +242,16 @@
 
                     <!-- 详细建议（整合星座+生肖建议） -->
                     <div class="fortune-advice" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); margin-bottom: var(--spacing-lg);">
-                        <h3 style="font-size:1.2rem;margin-bottom:var(--spacing-md);">💡 今日建议</h3>
+                        <h3 style="font-size:1.2rem;margin-bottom:var(--spacing-md);">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('info') : ''} 今日建议</h3>
                         <div class="detailed-advice-top">
                             ${fortunes.daily.detailedAdvice
                                 .map(
                                     advice => `
                                 <div class="advice-card-small">
-                                    <h4 class="advice-title-small">✨ ${advice.title}</h4>
+                                    <h4 class="advice-title-small">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('star') : ''} ${advice.title}</h4>
                                     <p class="advice-content-small">${advice.content}</p>
                                     <div class="advice-tips-small">
-                                        ${advice.tips.map(tip => `<span class="tip-tag-small">💡 ${tip}</span>`).join('')}
+                                        ${advice.tips.map(tip => `<span class="tip-tag-small">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('info') : ''} ${tip}</span>`).join('')}
                                     </div>
                                 </div>
                             `
@@ -278,16 +278,16 @@
 
                     <!-- 宜忌事项 - 移动到今日建议下方 -->
                     <section class="fortune-section" style="margin-top: var(--spacing-lg);">
-                        <h2 class="section-title">📜 今日宜忌</h2>
+                        <h2 class="section-title">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('book') : ''} 今日宜忌</h2>
                         <div class="yiji-container">
                             <div class="yiji-box yiji-yi">
-                                <h4>✅ 宜</h4>
+                                <h4>${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('check') : ''} 宜</h4>
                                 <div class="yiji-tags">
                                     ${fortunes.daily.yiji.yi.map(item => `<span class="yiji-tag yi-tag">${item}</span>`).join('')}
                                 </div>
                             </div>
                             <div class="yiji-box yiji-ji">
-                                <h4>❌ 忌</h4>
+                                <h4>${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('close') : ''} 忌</h4>
                                 <div class="yiji-tags">
                                     ${fortunes.daily.yiji.ji.map(item => `<span class="yiji-tag ji-tag">${item}</span>`).join('')}
                                 </div>
@@ -320,7 +320,7 @@
 
                     <!-- 幸运指南 -->
                     <div class="lucky-guide">
-                        <h3>🍀 幸运指南</h3>
+                        <h3>${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('star') : ''} 幸运指南</h3>
                         <div class="lucky-grid">
                             <div class="lucky-item"><span class="lucky-label">幸运色</span><span class="lucky-value">${fortunes.daily.lucky.color}</span></div>
                             <div class="lucky-item"><span class="lucky-label">幸运数字</span><span class="lucky-value">${fortunes.daily.lucky.number}</span></div>

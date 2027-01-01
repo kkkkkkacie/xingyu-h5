@@ -39,31 +39,31 @@ function calcZodiacFortune(zodiac, birthDate, targetDate) {
     const categories = {
         love: {
             name: '爱情',
-            icon: '💕',
+            icon: 'heart',
             score: normalizeScore(baseScore + randomRange(-10, 15)),
             description: getZodiacAdvice('love', baseScore)
         },
         career: {
             name: '事业',
-            icon: '💼',
+            icon: 'briefcase',
             score: normalizeScore(baseScore + randomRange(-5, 10)),
             description: getZodiacAdvice('career', baseScore)
         },
         wealth: {
             name: '财运',
-            icon: '💰',
+            icon: 'coin',
             score: normalizeScore(baseScore + randomRange(-15, 10)),
             description: getZodiacAdvice('wealth', baseScore)
         },
         health: {
             name: '健康',
-            icon: '❤️',
+            icon: 'aid',
             score: normalizeScore(baseScore + randomRange(-5, 10)),
             description: getZodiacAdvice('health', baseScore)
         },
         study: {
             name: '学业',
-            icon: '📚',
+            icon: 'book',
             score: normalizeScore(baseScore + randomRange(-10, 15)),
             description: getZodiacAdvice('study', baseScore)
         }
@@ -128,31 +128,31 @@ function calcChineseZodiacFortune(chineseZodiac, birthDate, targetDate) {
     const categories = {
         love: {
             name: '爱情',
-            icon: '💕',
+            icon: 'heart',
             score: normalizeScore(baseScore + randomRange(-10, 15)),
             description: getChineseZodiacAdvice('love', baseScore)
         },
         career: {
             name: '事业',
-            icon: '💼',
+            icon: 'briefcase',
             score: normalizeScore(baseScore + randomRange(-5, 10)),
             description: getChineseZodiacAdvice('career', baseScore)
         },
         wealth: {
             name: '财运',
-            icon: '💰',
+            icon: 'coin',
             score: normalizeScore(baseScore + randomRange(-15, 10)),
             description: getChineseZodiacAdvice('wealth', baseScore)
         },
         health: {
             name: '健康',
-            icon: '❤️',
+            icon: 'aid',
             score: normalizeScore(baseScore + randomRange(-5, 10)),
             description: getChineseZodiacAdvice('health', baseScore)
         },
         study: {
             name: '学业',
-            icon: '📚',
+            icon: 'book',
             score: normalizeScore(baseScore + randomRange(-10, 15)),
             description: getChineseZodiacAdvice('study', baseScore)
         }
@@ -210,11 +210,11 @@ function calcDailyFortune(birthDate, targetDate) {
 
     // 生成分类运势
     const categories = {
-        love: { score: normalizeScore(baseScore + randomRange(-8, 12)), icon: '💕', name: '爱情' },
-        career: { score: normalizeScore(baseScore + randomRange(-5, 10)), icon: '💼', name: '事业' },
-        wealth: { score: normalizeScore(baseScore + randomRange(-12, 8)), icon: '💰', name: '财运' },
-        health: { score: normalizeScore(baseScore + randomRange(-5, 10)), icon: '❤️', name: '健康' },
-        study: { score: normalizeScore(baseScore + randomRange(-8, 12)), icon: '📚', name: '学业' }
+        love: { score: normalizeScore(baseScore + randomRange(-8, 12)), icon: 'heart', name: '爱情' },
+        career: { score: normalizeScore(baseScore + randomRange(-5, 10)), icon: 'briefcase', name: '事业' },
+        wealth: { score: normalizeScore(baseScore + randomRange(-12, 8)), icon: 'coin', name: '财运' },
+        health: { score: normalizeScore(baseScore + randomRange(-5, 10)), icon: 'aid', name: '健康' },
+        study: { score: normalizeScore(baseScore + randomRange(-8, 12)), icon: 'book', name: '学业' }
     };
 
     const overallScore = Math.round(Object.values(categories).reduce((sum, cat) => sum + cat.score, 0) / 5);

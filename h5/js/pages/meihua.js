@@ -91,37 +91,43 @@
             return {
                 text: `${wuxing2}生${wuxing1}`,
                 luck: '大吉（得生助）',
-                verdict: '✅ 非常有利 - 时机成熟，放手去做'
+                tone: 'good',
+                verdict: '非常有利 - 时机成熟，放手去做'
             };
         } else if (isSheng(wuxing1, wuxing2)) {
             return {
                 text: `${wuxing1}生${wuxing2}`,
                 luck: '吉（有生机）',
-                verdict: '👍 可以尝试 - 需要付出努力'
+                tone: 'fair',
+                verdict: '可以尝试 - 需要付出努力'
             };
         } else if (wuxing1 === wuxing2) {
             return {
                 text: `${wuxing1}与${wuxing2}比和`,
                 luck: '平（和合）',
-                verdict: '⚖️ 保持现状 - 稳中有进'
+                tone: 'flat',
+                verdict: '保持现状 - 稳中有进'
             };
         } else if (isKe(wuxing1, wuxing2)) {
             return {
                 text: `${wuxing1}克${wuxing2}`,
                 luck: '平（主宰）',
-                verdict: '⚠️ 谨慎行事 - 把握分寸'
+                tone: 'caution',
+                verdict: '谨慎行事 - 把握分寸'
             };
         } else if (isKe(wuxing2, wuxing1)) {
             return {
                 text: `${wuxing2}克${wuxing1}`,
                 luck: '凶（受克制）',
-                verdict: '❌ 暂不建议 - 等待时机'
+                tone: 'bad',
+                verdict: '暂不建议 - 等待时机'
             };
         }
         return {
             text: `${wuxing1}与${wuxing2}`,
             luck: '平（一般）',
-            verdict: '⚖️ 保持观望 - 多做准备'
+            tone: 'flat',
+            verdict: '保持观望 - 多做准备'
         };
     }
 
@@ -197,18 +203,18 @@
      * @returns {string} 通俗解读
      */
     function generateSimpleAdvice(relation, guaInfo) {
-        const { verdict } = relation;
+        const tone = relation.tone;
 
         // 根据吉凶判断生成通俗建议
-        if (verdict.includes('✅')) {
+        if (tone === 'good') {
             return `现在的运势非常好！${guaInfo.nature} 这是个难得的好时机，想做什么就大胆去做吧，成功的机会很大！`;
-        } else if (verdict.includes('👍')) {
+        } else if (tone === 'fair') {
             return `运势不错，有发展的机会。${guaInfo.nature} 只要你肯付出努力，就能得到好的结果。建议保持积极心态，勇敢尝试！`;
-        } else if (verdict.includes('⚖️')) {
+        } else if (tone === 'flat') {
             return `目前运势平稳。${guaInfo.nature} 不要急于求成，保持当前的方向稳步前进，时间会给你答案。`;
-        } else if (verdict.includes('⚠️')) {
+        } else if (tone === 'caution') {
             return `运势一般，需要谨慎。${guaInfo.nature} 建议多做准备，三思而后行，不要冲动做决定。把握好分寸很重要。`;
-        } else if (verdict.includes('❌')) {
+        } else if (tone === 'bad') {
             return `当前运势不佳。${guaInfo.nature} 这不是行动的好时机，建议暂时按兵不动，多观察、多反思，等待更好的机会。`;
         }
         return `${guaInfo.nature} 保持平常心，顺势而为，好自为之。`;
@@ -226,29 +232,35 @@
 
         // 使用综合批语（白话版）
         const comprehensive = interpretation.comprehensiveVerdict || {
-            icon: '⚖️',
+            icon: 'scales',
             text: interpretation.verdict,
             color: '#607D8B'
         };
 
-        luckIcon.textContent = comprehensive.icon;
+        // 图标名为线性图标名（scales/check/star/alert/close），渲染为原创 SVG
+        if (window.Xingyu && window.Xingyu.Icons) {
+            luckIcon.innerHTML = window.Xingyu.Icons.line(comprehensive.icon) || '';
+            luckIcon.setAttribute('data-tone-icon', '');
+        } else {
+            luckIcon.textContent = '';
+        }
         // 使用安全方法设置HTML来正确显示换行
         setSafeHTML(luckResult, comprehensive.text.replace(/\n/g, '<br>'));
 
         // 设置横幅颜色
-        if (comprehensive.color === '#4CAF50' || interpretation.verdict.includes('✅')) {
+        if (comprehensive.color === '#4CAF50' || interpretation.tone === 'good') {
             luckBanner.style.background = 'rgba(76, 175, 80, 0.15)';
             luckBanner.style.borderColor = comprehensive.color || '#4CAF50';
             luckResult.style.color = comprehensive.color || '#4CAF50';
-        } else if (comprehensive.color === '#8BC34A' || interpretation.verdict.includes('👍')) {
+        } else if (comprehensive.color === '#8BC34A' || interpretation.tone === 'fair') {
             luckBanner.style.background = 'rgba(139, 188, 74, 0.15)';
             luckBanner.style.borderColor = comprehensive.color || '#8BC34A';
             luckResult.style.color = comprehensive.color || '#8BC34A';
-        } else if (comprehensive.color === '#FFC107' || interpretation.verdict.includes('⚠️')) {
+        } else if (comprehensive.color === '#FFC107' || interpretation.tone === 'caution') {
             luckBanner.style.background = 'rgba(255, 193, 7, 0.15)';
             luckBanner.style.borderColor = comprehensive.color || '#FFC107';
             luckResult.style.color = comprehensive.color || '#FFC107';
-        } else if (comprehensive.color === '#F44336' || interpretation.verdict.includes('❌')) {
+        } else if (comprehensive.color === '#F44336' || interpretation.tone === 'bad') {
             luckBanner.style.background = 'rgba(244, 67, 54, 0.15)';
             luckBanner.style.borderColor = comprehensive.color || '#F44336';
             luckResult.style.color = comprehensive.color || '#F44336';
@@ -292,7 +304,7 @@
             const bianguaContainer = document.getElementById('biangua-container');
             if (bianguaContainer) {
                 const bianguaHTML = `
-                <h4 style="color: var(--primary-color); margin-bottom: 0.5rem;">🔄 变卦：${interpretation.bianguaInfo.name}</h4>
+                <h4 style="color: var(--primary-color); margin-bottom: 0.5rem;">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('refresh') : ''} 变卦：${interpretation.bianguaInfo.name}</h4>
                 <p style="color: var(--text-secondary);">${interpretation.biangua.upperGua}（上）${interpretation.biangua.lowerGua}（下）</p>
             `;
                 setSafeHTML(bianguaContainer, bianguaHTML);

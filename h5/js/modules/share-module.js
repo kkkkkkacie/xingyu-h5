@@ -177,8 +177,13 @@
         // 生成海报内容
         const content = generatePosterContent(type, result, options);
 
+        // 品牌印水印（星语印谱 · 北极星印）
+        const brandSeal = window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.seal('ziwei') : '';
+
         const posterHTML = `
+            <div class="share-poster__watermark">${brandSeal}</div>
             <div class="share-poster__header">
+                <div class="share-poster__seal">${brandSeal}</div>
                 <div class="share-poster__brand">${SHARE_CONFIG.brand.name}</div>
                 <div class="share-poster__slogan">${SHARE_CONFIG.brand.slogan}</div>
             </div>
@@ -198,6 +203,28 @@
                     flex-direction: column;
                     padding: 40px;
                     box-sizing: border-box;
+                    position: relative;
+                }
+                .share-poster__seal {
+                    width: 64px;
+                    height: 64px;
+                    margin: 0 auto 12px;
+                }
+                .share-poster__seal svg,
+                .share-poster__watermark svg {
+                    width: 100%;
+                    height: 100%;
+                    display: block;
+                }
+                .share-poster__watermark {
+                    position: absolute;
+                    right: 26px;
+                    bottom: 22px;
+                    width: 120px;
+                    height: 120px;
+                    opacity: 0.16;
+                    z-index: 0;
+                    pointer-events: none;
                 }
                 .share-poster__header {
                     text-align: center;
@@ -447,21 +474,21 @@
 
         // 根据类型获取图标和颜色
         const typeConfig = {
-            bazi: { icon: '📜', name: '生辰八字', color: '#8B5CF6' },
-            tarot: { icon: '🃏', name: '塔罗测算', color: '#EC4899' },
-            meihua: { icon: '🌸', name: '梅花易数', color: '#10B981' },
-            stardice: { icon: '🎲', name: '星骰测算', color: '#9C27B0' },
-            ziwei: { icon: '🔮', name: '紫微斗数', color: '#7B1FA2' },
-            'astro-chart': { icon: '🔭', name: '星盘分析', color: '#4FC3F7' },
-            fortune: { icon: '🌟', name: '综合运势', color: '#F59E0B' },
-            peach: { icon: '💕', name: '桃花运势', color: '#FF69B4' },
-            prayer: { icon: '🙏', name: '求签祈福', color: '#E91E63' },
-            draw: { icon: '🎋', name: '传统抽签', color: '#FFB300' },
-            calendar: { icon: '📅', name: '黄历查询', color: '#FF5722' },
-            coin: { icon: '🪙', name: '抛硬币', color: '#FFD700' }
+            bazi: { icon: 'bazi', name: '生辰八字', color: '#8B5CF6' },
+            tarot: { icon: 'tarot', name: '塔罗测算', color: '#EC4899' },
+            meihua: { icon: 'meihua', name: '梅花易数', color: '#10B981' },
+            stardice: { icon: 'stardice', name: '星骰测算', color: '#9C27B0' },
+            ziwei: { icon: 'ziwei', name: '紫微斗数', color: '#7B1FA2' },
+            'astro-chart': { icon: 'astro', name: '星盘分析', color: '#4FC3F7' },
+            fortune: { icon: 'fortune', name: '综合运势', color: '#F59E0B' },
+            peach: { icon: 'peach', name: '桃花运势', color: '#FF69B4' },
+            prayer: { icon: 'prayer', name: '求签祈福', color: '#E91E63' },
+            draw: { icon: 'draw', name: '传统抽签', color: '#FFB300' },
+            calendar: { icon: 'calendar', name: '黄历查询', color: '#FF5722' },
+            coin: { icon: 'coin', name: '抛硬币', color: '#FFD700' }
         };
 
-        const config = typeConfig[type] || { icon: '🔮', name: '测算结果', color: '#8B5CF6' };
+        const config = typeConfig[type] || { icon: 'ziwei', name: '测算结果', color: '#8B5CF6' };
         const accentColor = options.color || config.color;
 
         container.style.cssText = `
@@ -499,9 +526,11 @@
                     margin-bottom: 20px;
                 ">
                     <div style="
-                        font-size: 40px;
+                        width: 52px;
+                        height: 52px;
                         margin-right: 15px;
-                    ">${config.icon}</div>
+                        flex-shrink: 0;
+                    ">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.seal(config.icon) : ''}</div>
                     <div>
                         <div style="font-size: 28px; font-weight: bold; color: #FFFFFF;">${config.name}</div>
                         <div style="font-size: 16px; color: rgba(255,255,255,0.6);">星语 · 专业命理测算</div>
@@ -815,25 +844,25 @@
                 </div>
                 <div class="share-panel__options">
                     <button class="share-panel__option share-panel__option--poster">
-                        <div class="share-panel__icon">🖼️</div>
+                        <div class="share-panel__icon">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('image') : ''}</div>
                         <div class="share-panel__label">生成海报</div>
                     </button>
                     ${
                         isWeChat()
                             ? `
                     <button class="share-panel__option share-panel__option--wechat">
-                        <div class="share-panel__icon">💬</div>
+                        <div class="share-panel__icon">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('share') : ''}</div>
                         <div class="share-panel__label">微信好友</div>
                     </button>
                     <button class="share-panel__option share-panel__option--timeline">
-                        <div class="share-panel__icon">⭕</div>
+                        <div class="share-panel__icon">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('star') : ''}</div>
                         <div class="share-panel__label">朋友圈</div>
                     </button>
                     `
                             : ''
                     }
                     <button class="share-panel__option share-panel__option--link">
-                        <div class="share-panel__icon">🔗</div>
+                        <div class="share-panel__icon">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('copy') : ''}</div>
                         <div class="share-panel__label">复制链接</div>
                     </button>
                 </div>

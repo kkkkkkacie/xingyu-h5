@@ -222,7 +222,7 @@ function displayNatalChart(chart) {
             <div class="big-three-card">
                 <div class="big-three-icon">☉</div>
                 <div class="big-three-message--info">
-                    <div class="big-three-label">☀️ 太阳星座</div>
+                    <div class="big-three-label">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('star') : ''} 太阳星座</div>
                     <div class="big-three-value">${sunSign.symbol} ${sunSign.name}</div>
                     <div class="big-three-house">${sunHouseIcon} ${ASTRO_HOUSES[chart.planets.sun.house]?.aka || chart.planets.sun.house + '宫'}</div>
                 </div>
@@ -289,7 +289,7 @@ function displayNatalChart(chart) {
         <h2 class="result-title">✨ 你的星盘解读</h2>
         <p class="result-subtitle">
             📅 ${chart.birthData.year}年${chart.birthData.month}月${chart.birthData.day}日
-            📍 ${chart.birthData.city}
+            ${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('pin') : ''} ${chart.birthData.city}
             ⏰ ${chart.birthData.hour}:${String(chart.birthData.minute).padStart(2, '0')}
         </p>
 
@@ -318,8 +318,8 @@ function displayNatalChart(chart) {
         </div>
 
         <div class="chart-actions">
-            <button onclick="switchChartType('transit'); generateTransitUI()" class="btn button--primary">🔄 查看行运盘</button>
-            <button onclick="shareChartResult()" class="btn button--secondary">📤 分享结果</button>
+            <button onclick="switchChartType('transit'); generateTransitUI()" class="btn button--primary">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('refresh') : ''} 查看行运盘</button>
+            <button onclick="shareChartResult()" class="btn button--secondary">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('share') : ''} 分享结果</button>
         </div>
     `
     );
@@ -359,7 +359,7 @@ function displayTransitChart(chart) {
             <div class="transit-aspect-item">
                 <span class="transit-planet">🌐 ${tp.symbol} ${tp.name}</span>
                 <span class="transit-aspect">${aspect.name}</span>
-                <span class="natal-planet">🎯 本命 ${np.symbol}${np.name}</span>
+                <span class="natal-planet">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('star') : ''} 本命 ${np.symbol}${np.name}</span>
                 <span class="aspect-meaning">💫 ${aspectMeaning}</span>
             </div>
         `;
@@ -384,7 +384,7 @@ function displayTransitChart(chart) {
 
         <div class="chart-actions">
             <button onclick="switchChartType('natal'); if(currentNatalChart) displayNatalChart(currentNatalChart)" class="btn button--secondary">← 返回本命盘</button>
-            <button onclick="shareChartResult()" class="btn button--secondary">📤 分享结果</button>
+            <button onclick="shareChartResult()" class="btn button--secondary">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('share') : ''} 分享结果</button>
         </div>
     `
     );
@@ -408,7 +408,10 @@ function generateChartSummary(chart, sunSign, moonSign, ascSign) {
     let summary = '';
 
     // 1. 核心性格分析
-    summary += '<p style="margin-bottom: 1rem;"><strong>🎯 核心性格：</strong>';
+    summary +=
+        '<p style="margin-bottom: 1rem;"><strong>' +
+        (window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('target') : '') +
+        ' 核心性格：</strong>';
     summary += `你的太阳${sunSign.symbol}${sunSign.name}赋予你${sunSign.trait || '独特的个性'}，`;
     summary += `月亮${moonSign.symbol}${moonSign.name}让你内在${moonSign.trait || '情感丰富'}，`;
     summary += `上升${ascSign.symbol}${ascSign.name}则塑造了你给他人的第一印象——${ascSign.trait || '独特魅力'}。</p>`;
@@ -437,7 +440,10 @@ function generateChartSummary(chart, sunSign, moonSign, ascSign) {
         .slice(0, 2)
         .filter(e => e[1] > 0);
 
-    summary += '<p style="margin-bottom: 1rem;"><strong>⚖️ 能量模式：</strong>';
+    summary +=
+        '<p style="margin-bottom: 1rem;"><strong>' +
+        (window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('scales') : '') +
+        ' 能量模式：</strong>';
     if (dominantElements.length > 0) {
         const elementTraits = {
             火: '热情、行动力强、直觉敏锐',
@@ -451,7 +457,10 @@ function generateChartSummary(chart, sunSign, moonSign, ascSign) {
     summary += '</p>';
 
     // 4. 综合建议
-    summary += '<p><strong>💡 成长建议：</strong>';
+    summary +=
+        '<p><strong>' +
+        (window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('info') : '') +
+        ' 成长建议：</strong>';
     summary += `发挥${sunSign.name}的${sunSign.strength || '优势'}，`;
     summary += `平衡${moonSign.name}的情感需求，`;
     summary += `用${ascSign.name}的方式与世界互动，你将在人生道路上越走越顺！</p>`;

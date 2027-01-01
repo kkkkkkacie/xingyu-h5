@@ -34,7 +34,8 @@
                 line-height: 1.5;
             "
         >
-            ⚠️ 本平台测算结果仅供娱乐参考，不构成人生、医疗、投资、婚姻等决策建议
+            <span class="legal-notice__icon" data-line-icon="alert"></span>
+            本平台测算结果仅供娱乐参考，不构成人生、医疗、投资、婚姻等决策建议
         </div>
         <nav class="tool-nav">
             <button class="theme-nav-btn" onclick="Xingyu.Theme.toggleSelector()" title="切换主题">
@@ -54,12 +55,12 @@
             <!-- 星盘类型选择 -->
             <div class="chart-type-selector">
                 <button class="chart-type-btn active" data-type="natal" onclick="switchChartType('natal')">
-                    <span class="type-icon">🎂</span>
+                    <span class="type-icon" data-line-icon="calendar"></span>
                     <span class="type-name">本命盘</span>
                     <span class="type-desc">性格、天赋、人生</span>
                 </button>
                 <button class="chart-type-btn" data-type="transit" onclick="switchChartType('transit')">
-                    <span class="type-icon">🔄</span>
+                    <span class="type-icon" data-line-icon="refresh"></span>
                     <span class="type-name">行运盘</span>
                     <span class="type-desc">当前运势、影响</span>
                 </button>
@@ -107,7 +108,10 @@
                     </select>
                 </div>
 
-                <button onclick="generateNatalChartUI()" class="btn button--primary button--large" style="width: 100%">🌟 生成我的星盘</button>
+                <button onclick="generateNatalChartUI()" class="btn button--primary button--large" style="width: 100%">
+                    <span class="section-title-icon" data-line-icon="star"></span>
+                    生成我的星盘
+                </button>
             </div>
 
             <!-- 星盘结果显示 -->
@@ -117,14 +121,20 @@
 
             <!-- 星盘说明 -->
             <div class="astro-message--info">
-                <h3>📖 什么是星盘？</h3>
+                <h3>
+                    <span class="section-title-icon" data-line-icon="book"></span>
+                    什么是星盘？
+                </h3>
                 <div class="message--info-content">
                     <p>
                         <strong>星盘</strong>
                         （Birth Chart）是占星学中最核心的工具，根据你出生时刻的行星位置绘制而成。
                     </p>
 
-                    <h4>🌞 三大巨头</h4>
+                    <h4>
+                        <span class="section-title-icon" data-line-icon="star"></span>
+                        三大巨头
+                    </h4>
                     <ul>
                         <li>
                             <strong>太阳星座</strong>
@@ -140,7 +150,10 @@
                         </li>
                     </ul>
 
-                    <h4>🏠 十二宫位</h4>
+                    <h4>
+                        <span class="section-title-icon" data-line-icon="home"></span>
+                        十二宫位
+                    </h4>
                     <p>星盘被划分为12个宫位，代表生活的不同领域：</p>
                     <ul>
                         <li>第1宫（命宫）- 自我、性格</li>
@@ -167,7 +180,7 @@
                             color: var(--text-secondary);
                         "
                     >
-                        💡
+                        <span class="section-title-icon" data-line-icon="info"></span>
                         <strong>温馨提示</strong>
                         ：本星盘功能为简化版，适合快速了解自己的星盘配置。专业级精准星盘需要详细的出生时间（精确到分钟）和地理位置。
                     </p>

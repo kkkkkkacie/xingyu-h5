@@ -169,7 +169,7 @@ Xingyu.Coin = (function () {
                 </div>
 
                 <div class="aspects-section">
-                    <h4>📋 多维度解读</h4>
+                    <h4>${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('book') : ''} 多维度解读</h4>
                     <div class="aspects-grid">
                         ${Object.entries(currentInterpretation.aspects)
                             .map(
@@ -185,7 +185,7 @@ Xingyu.Coin = (function () {
                 </div>
 
                 <div class="actions-section">
-                    <h4>🎯 行动建议</h4>
+                    <h4>${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('target') : ''} 行动建议</h4>
                     <ul class="actions-list">
                         ${currentInterpretation.actions
                             .map(

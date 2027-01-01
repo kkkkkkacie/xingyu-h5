@@ -105,7 +105,10 @@
     function createShareButton() {
         const button = document.createElement('button');
         button.className = 'share-button btn button--primary';
-        setSafeHTML(button, '📤 分享结果');
+        setSafeHTML(
+            button,
+            (window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('share') : '') + ' 分享结果'
+        );
         button.style.cssText = `
             padding: 12px 24px;
             font-size: 16px;

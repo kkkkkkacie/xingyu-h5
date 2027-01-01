@@ -269,7 +269,7 @@
         } else {
             vipEl.textContent = '';
             const freeIcon = document.createElement('span');
-            freeIcon.textContent = '🌟';
+            freeIcon.innerHTML = window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('star') : '';
             vipEl.appendChild(freeIcon);
             const freeName = document.createElement('span');
             freeName.textContent = '普通用户';

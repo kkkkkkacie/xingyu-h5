@@ -34,7 +34,8 @@
                 line-height: 1.5;
             "
         >
-            ⚠️ 本平台测算结果仅供娱乐参考，不构成人生、医疗、投资、婚姻等决策建议
+            <span class="legal-notice__icon" data-line-icon="alert"></span>
+            本平台测算结果仅供娱乐参考，不构成人生、医疗、投资、婚姻等决策建议
         </div>
         <nav class="tool-nav">
             <button class="theme-nav-btn" onclick="Xingyu.Theme.toggleSelector()" title="切换主题">
@@ -58,12 +59,15 @@
                     你的问题
                 </h2>
                 <textarea id="stardice-question" placeholder="在心里默念你想要测算的问题，或者在这里输入...（可选）" rows="3"></textarea>
-                <p class="input-hint">💡 提示：星骰最适合探索"如何"、"为什么"类问题，而非简单的"是/否"问题</p>
+                <p class="input-hint">
+                    <span class="section-title-icon" data-line-icon="info"></span>
+                    提示：星骰最适合探索"如何"、"为什么"类问题，而非简单的"是/否"问题
+                </p>
             </div>
 
             <!-- 投掷按钮 -->
             <button id="roll-stardice-btn" class="start-btn">
-                <span class="btn-icon">🎲</span>
+                <span class="btn-icon" data-line-icon="star"></span>
                 <span class="btn-text">投掷星骰</span>
             </button>
 
@@ -74,7 +78,10 @@
 
             <!-- 星骰说明 -->
             <div class="stardice-message--info">
-                <h3>📖 什么是星骰？</h3>
+                <h3>
+                    <span class="section-title-icon" data-line-icon="book"></span>
+                    什么是星骰？
+                </h3>
                 <div class="message--info-content">
                     <p>
                         <strong>星骰</strong>
@@ -104,7 +111,10 @@
 
             <!-- 历史记录 -->
             <div class="history-section" id="history-section" style="display: none">
-                <h3>📋 历史记录</h3>
+                <h3>
+                    <span class="section-title-icon" data-line-icon="history"></span>
+                    历史记录
+                </h3>
                 <div id="stardice-history-list" class="history-list">
                     <!-- 动态生成历史记录 -->
                 </div>

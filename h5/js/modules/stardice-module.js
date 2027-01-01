@@ -198,7 +198,7 @@ function getStardiceResultHTML(result) {
 
     return `
         <div class="stardice-result">
-            ${question ? `<div class="stardice-question"><strong>📝 你问：</strong>${escapeHTML(question)}</div>` : ''}
+            ${question ? `<div class="stardice-question"><strong>${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('edit') : ''} 你问：</strong>${escapeHTML(question)}</div>` : ''}
 
             <!-- 骰子展示 -->
             <div class="stardice-dice">
@@ -215,7 +215,7 @@ function getStardiceResultHTML(result) {
                 </div>
                 <div class="dice-plus">+</div>
                 <div class="dice-item">
-                    <div class="dice-face dice-house">${house.icon || '🏠'}</div>
+                    <div class="dice-face dice-house">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line(house.icon || 'home') : ''}</div>
                     <div class="dice-label">${house.aka}</div>
                     <div class="dice-sublabel">${house.areas[0]}</div>
                 </div>
@@ -230,7 +230,7 @@ function getStardiceResultHTML(result) {
             <div class="stardice-verdict-card" style="--verdict-color: ${verdict.color};">
                 <div class="verdict-top">
                     <div class="verdict-icon-wrapper">
-                        <span class="verdict-icon">${verdict.icon}</span>
+                        <span class="verdict-icon">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line(verdict.icon) : ''}</span>
                     </div>
                     <div class="verdict-main">
                         <div class="verdict-label">星骰给出的答案</div>
@@ -243,7 +243,7 @@ function getStardiceResultHTML(result) {
             <div class="stardice-detail-cards">
                 <div class="detail-card detail-card--question">
                     <div class="detail-card-header">
-                        <span class="detail-card-icon">🎯</span>
+                        <span class="detail-card-icon">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('target') : ''}</span>
                         <span class="detail-card-title">关于你的问题</span>
                     </div>
                     <div class="detail-card-body">
@@ -253,7 +253,7 @@ function getStardiceResultHTML(result) {
 
                 <div class="detail-card detail-card--example">
                     <div class="detail-card-header">
-                        <span class="detail-card-icon">💡</span>
+                        <span class="detail-card-icon">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('info') : ''}</span>
                         <span class="detail-card-title">具体场景举例</span>
                     </div>
                     <div class="detail-card-body">
@@ -263,7 +263,7 @@ function getStardiceResultHTML(result) {
 
                 <div class="detail-card detail-card--action">
                     <div class="detail-card-header">
-                        <span class="detail-card-icon">✨</span>
+                        <span class="detail-card-icon">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('star') : ''}</span>
                         <span class="detail-card-title">行动建议</span>
                     </div>
                     <div class="detail-card-body">
@@ -274,21 +274,21 @@ function getStardiceResultHTML(result) {
 
             <!-- 深度解读 -->
             <div class="stardice-interpretation">
-                <h3>📖 深度解读</h3>
+                <h3>${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('book') : ''} 深度解读</h3>
                 <div class="interpretation-content">${interpretation.detailed}</div>
             </div>
 
             <!-- 关键词 -->
             <div class="stardice-keywords">
-                <h3>🔑 关键词</h3>
+                <h3>${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('key') : ''} 关键词</h3>
                 <div class="keywords-list">
                     ${interpretation.keywords.map(kw => `<span class="keyword-tag">${kw}</span>`).join('')}
                 </div>
             </div>
 
             <div class="stardice-actions">
-                <button onclick="shareStardiceResult()" class="btn button--primary">📤 分享结果</button>
-                <button onclick="rollStardiceAgain()" class="btn button--secondary">🔄 再投一次</button>
+                <button onclick="shareStardiceResult()" class="btn button--primary">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('share') : ''} 分享结果</button>
+                <button onclick="rollStardiceAgain()" class="btn button--secondary">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('refresh') : ''} 再投一次</button>
             </div>
         </div>
     `;
@@ -325,7 +325,7 @@ function generateStardiceVerdict(planet, sign, house) {
     // 根据行星性质生成判断
     const verdicts = {
         'very-positive': {
-            icon: '✅',
+            icon: 'check',
             text: '大好时机 - 放手去做！',
             color: '#4CAF50',
             advice: `${planet.name}在${house.aka}，配合${sign.name}的${sign.keywords[0]}特质，现在是非常有利的时机！
@@ -338,7 +338,7 @@ ${examples}
 💡 **行动建议**：抓住这个机会，以${sign.style}行动。在${house.areas[0]}方面，现在是全力以赴的最佳时刻，不要犹豫！`
         },
         positive: {
-            icon: '👍',
+            icon: 'star',
             text: '可以推进 - 把握机会',
             color: '#8BC34A',
             advice: `${planet.name}带来的${info.trait}能量在${house.aka}领域发挥作用。
@@ -351,7 +351,7 @@ ${examples}
 💡 **行动建议**：${sign.name}提醒你要${sign.keywords[0]}。现在是行动的好时机，保持${sign.style}的节奏。关注${house.areas[0]}的发展，稳步前进会有好结果。`
         },
         active: {
-            icon: '⚡',
+            icon: 'arrow-right',
             text: '积极行动 - 敢于尝试',
             color: '#FF9800',
             advice: `${planet.name}在${house.aka}激发了强大的行动力！
@@ -364,7 +364,7 @@ ${examples}
 💡 **行动建议**：${sign.name}建议你${sign.keywords[0]}地行动。在${house.areas[0]}方面需要主动出击，但要注意避免${planet.negative}。把握冲劲，但也要有策略。`
         },
         growth: {
-            icon: '🌱',
+            icon: 'aid',
             text: '成长方向 - 迈出舒适区',
             color: '#66BB6A',
             advice: `${planet.name}指向你的成长方向，在${house.aka}领域需要勇敢尝试。
@@ -377,7 +377,7 @@ ${examples}
 💡 **行动建议**：${sign.name}提示你要${sign.keywords[0]}。这可能是挑战，但也是成长的机会。在${house.areas[0]}方面大胆前进吧，突破自己会有惊喜！`
         },
         caution: {
-            icon: '⚠️',
+            icon: 'alert',
             text: '需要谨慎 - 做好准备',
             color: '#FFC107',
             advice: `${planet.name}在${house.aka}提示你需要承担责任和面对考验。
@@ -390,7 +390,7 @@ ${examples}
 💡 **行动建议**：${sign.name}要求你${sign.keywords[0]}。在${house.areas[0]}方面，建议先做好充分准备，不要急于求成。耐心是关键，磨刀不误砍柴工。`
         },
         change: {
-            icon: '🔄',
+            icon: 'refresh',
             text: '变革来临 - 拥抱变化',
             color: '#00BCD4',
             advice: `${planet.name}在${house.aka}预示着变化即将到来！
@@ -403,7 +403,7 @@ ${examples}
 💡 **行动建议**：${sign.name}建议你以${sign.keywords[0]}的方式适应变化。在${house.areas[0]}方面，保持开放心态，拥抱新的可能性。变化虽然带来不确定性，但往往也带来新机遇。`
         },
         transform: {
-            icon: '🦋',
+            icon: 'heart',
             text: '深层转化 - 放手重生',
             color: '#9C27B0',
             advice: `${planet.name}在${house.aka}带来深层转化的能量。
@@ -416,7 +416,7 @@ ${examples}
 💡 **行动建议**：${sign.name}提示你要${sign.keywords[0]}。在${house.areas[0]}方面，可能需要放下旧的，迎接新的开始。这个过程虽然深刻，但会带来新生。相信自己有能力蜕变。`
         },
         release: {
-            icon: '🍂',
+            icon: 'moon',
             text: '放下过去 - 轻装前行',
             color: '#795548',
             advice: `${planet.name}提示你需要释放旧的能量，特别是在${house.aka}领域。
@@ -429,7 +429,7 @@ ${examples}
 💡 **行动建议**：${sign.name}建议你${sign.keywords[0]}。在${house.areas[0]}方面，是时候放下过去的包袱了。只有放下旧的，才能迎接新的。轻装前行，前路会更轻松。`
         },
         neutral: {
-            icon: '⚖️',
+            icon: 'scales',
             text: '保持平衡 - 顺其自然',
             color: '#607D8B',
             advice: `${planet.name}在${house.aka}带来了需要细细体会的能量。

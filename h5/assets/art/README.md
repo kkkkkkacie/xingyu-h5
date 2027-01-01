@@ -43,9 +43,18 @@ art/
 | 金钱卦 | 铜钱方孔 | 外圆内方，六爻自方孔起 |
 | 祈福许愿 | 香炉三炷香 | 三炷清香敬星辰，炉承心愿 |
 
-## 线谱：11 枚 UI 图标（24 网格 · 1.7px 圆头线 · currentColor）
+## 线谱：32 枚 UI 图标（24 网格 · 1.7px 圆头线 · currentColor）
 
-`back` 返回 · `arrow-right` 前往 · `home` 主页 · `user` 我的 · `history` 历史 · `settings` 设置 · `share` 分享 · `star` 星标 · `moon` 月相（主题） · `close` 关闭 · `info` 提示 · `calendar` 日历 · `inbox` 空态 · `edit` 编辑
+- 导航：`back` 返回 · `arrow-right` 前往 · `home` 主页 · `user` 我的 · `history` 历史 · `settings` 设置 · `share` 分享 · `close` 关闭 · `calendar` 日历 · `info` 提示 · `inbox` 空态 · `edit` 编辑 · `refresh` 重试
+- 语义/状态：`check` 吉·宜 · `alert` 警示 · `scales` 权衡·平 · `moon` 月相·主题 · `star` 星标·吉
+- 生活/分类：`book` 解读/关于 · `bell` 通知 · `logout` 登出 · `briefcase` 事业 · `coin` 财运 · `heart` 感情 · `aid` 健康 · `key` 关键词 · `target` 建议 · `pin` 定位 · `compass` 方位 · `copy` 复制 · `trash` 清空 · `hash` 数字 · `image` 图片
+- 主题选择器：紫夜=moon · 晴日=star · 雅韵=book · 海洋=compass · 樱花=heart · 森林=home
+
+## 领域字体符号（非图标，按字体排印保留）
+
+- 行星/星座体：☉☽☿♀♂♃♄♅♆♇ ♈-♓（占星领域标准字形，文本符号）
+- 卦象/太极：☰☱☲☳☴☵☶☷ ☯（易经标准字形）
+- 生肖与黄道符号 ❤️ 等旧 emoji 仅存于**解读正文文案**与存量的历史记录 `typeIcon` 字段（仅回退用）；界面图标层已全部为原创 SVG
 
 ## 设计纪律（使用规则）
 
@@ -60,6 +69,8 @@ art/
 
 - 2027-01-01 v1.0：印谱 12 枚 + 线谱 17 枚（增 bell/book/logout/inbox/edit/calendar）确立；PWA 全套/OG 图/星宿底纹生成；页面 chrome 层 emoji 清零（首页/工具页/我的/VIP/登录/法务页/离线页）；favicon、apple-touch、og:image 全部接线原创资产。
 
-### 待办（文案层，非图标层）
-- 工具结果文案与提示条中的装饰符号（✅❌💡⚠🔄📤 等，约 40+ 处，位于各 module 模板字符串与 data 文案）属文案专项，下一批统一处理；
-- tests/*.html 调试页不属发布面，不处理。
+### 更新记录（v1.1 · 2027-01-01）
+- 文案/交互层功能符号清零：全部工具页标题/按钮/图标槽/tooltip 的 ✅❌⚠💡🔄📤🎯📖 等改为原创线图标（含梅花/塔罗/星骰/黄历判定语义重构 tone/icon 字段；黄历宜忌、抽签签级、紫微宫位、星骰宫位、主题选择器图标化）
+- 分享海报加北极星印水印（头部印章 + 右下角 16% 淡水印）；朋友圈海报类型图标印章化
+- 结果页加星宿底纹 + 留白层级精修（result-section 节奏、行高、按钮行居中）
+- 结果页截图验收：docs/设计稿/结果页-黄历-精修.png

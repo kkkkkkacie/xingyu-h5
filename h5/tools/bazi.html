@@ -82,7 +82,7 @@
         <footer class="footer">
             <div class="footer-content">
                 <p>© 2026 星语 - 专业命理测算平台</p>
-                <p class="disclaimer">⚠️ 本工具基于传统八字命理，仅供娱乐参考，请勿迷信</p>
+                <p class="disclaimer">本工具基于传统八字命理，仅供娱乐参考，请勿迷信</p>
             </div>
         </footer>
 
@@ -198,7 +198,7 @@
                 const html = `
                 <!-- 命格概览 -->
                 <section class="bazi-section">
-                    <h2 class="section-title">🎯 命格概览</h2>
+                    <h2 class="section-title">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('target') : ''} 命格概览</h2>
                     <div class="mingge-card">
                         <div class="mingge-header">
                             <div class="mingge-title">您的命格</div>
@@ -214,7 +214,7 @@
                             result.mingge.commentary
                                 ? `
                         <div class="mingge-commentary" style="margin-top: 1.5rem; padding: 1.5rem; background: rgba(0,0,0,0.2); border-radius: 12px; border-left: 4px solid rgba(255,255,255,0.5);">
-                            <h3 style="margin-bottom: 1rem;">📜 命格批语</h3>
+                            <h3 style="margin-bottom: 1rem;">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('book') : ''} 命格批语</h3>
                             <div class="commentary-poem" style="font-style: italic; line-height: 1.8; margin-bottom: 1rem; opacity: 0.9;">
                                 ${result.mingge.commentary.poem}
                             </div>
@@ -274,7 +274,7 @@
 
                 <!-- 地支关系 -->
                 <section class="bazi-section">
-                    <h2 class="section-title">🔗 干支关系</h2>
+                    <h2 class="section-title">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('share') : ''} 干支关系</h2>
                     <div class="chonghe-container">
                         <div class="chonghe-section">
                             <h3>天干关系</h3>
@@ -296,7 +296,7 @@
 
                 <!-- 五行分析 -->
                 <section class="bazi-section">
-                    <h2 class="section-title">☯️ 五行分析</h2>
+                    <h2 class="section-title">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('compass') : ''} 五行分析</h2>
                     <div class="wuxing-container">
                         <div class="wuxing-bars">
                             ${result.wuxing
@@ -322,10 +322,10 @@
 
                 <!-- 用神忌神 -->
                 <section class="bazi-section">
-                    <h2 class="section-title">🎯 用神忌神</h2>
+                    <h2 class="section-title">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('target') : ''} 用神忌神</h2>
                     <div class="yongji-container">
                         <div class="yongji-box yongshen">
-                            <h3>✅ 用神</h3>
+                            <h3>${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('check') : ''} 用神</h3>
                             <p>日主${result.yongji.level}，宜用以下五行：</p>
                             <div class="yongji-tags">
                                 ${result.yongji.yongshen
@@ -338,7 +338,7 @@
                             </div>
                         </div>
                         <div class="yongji-box jishen">
-                            <h3>❌ 忌神</h3>
+                            <h3>${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('close') : ''} 忌神</h3>
                             <p>应避免以下五行：</p>
                             <div class="yongji-tags">
                                 ${result.yongji.jishen
@@ -358,7 +358,7 @@
 
                 <!-- 十神占比 -->
                 <section class="bazi-section">
-                    <h2 class="section-title">📊 十神占比</h2>
+                    <h2 class="section-title">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('scales') : ''} 十神占比</h2>
                     <div class="shishen-grid">
                         ${result.shishen
                             .map(
@@ -382,7 +382,7 @@
 
                 <!-- 大运 -->
                 <section class="bazi-section">
-                    <h2 class="section-title">🔄 大运</h2>
+                    <h2 class="section-title">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('refresh') : ''} 大运</h2>
                     <div class="dayun-scroll">
                         ${result.dayun
                             .map(
@@ -401,7 +401,7 @@
 
                 <!-- 神煞 -->
                 <section class="bazi-section">
-                    <h2 class="section-title">⭐ 神煞</h2>
+                    <h2 class="section-title">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('star') : ''} 神煞</h2>
                     <div class="shensha-grid">
                         ${
                             result.shensha.good.length > 0
@@ -448,7 +448,7 @@
                         }
                     </div>
                     <div class="shensha-explanation">
-                        <h3>📖 神煞详解</h3>
+                        <h3>${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('book') : ''} 神煞详解</h3>
                         <div class="shensha-explanation-content">
                             ${getShenShaExplanation(result.shensha)}
                         </div>
@@ -478,8 +478,8 @@
 
                 <!-- 操作按钮 -->
                 <div class="result-actions">
-                    <button onclick="shareResult()" class="btn button--primary">📤 分享命盘</button>
-                    <button onclick="resetTool()" class="btn button--secondary">🔄 重新排盘</button>
+                    <button onclick="shareResult()" class="btn button--primary">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('share') : ''} 分享命盘</button>
+                    <button onclick="resetTool()" class="btn button--secondary">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('refresh') : ''} 重新排盘</button>
                 </div>
             `;
 

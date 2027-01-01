@@ -185,7 +185,7 @@ function showDailyFortune(userInfo) {
                         .map(
                             cat => `
                         <div style="background:var(--glass-bg);padding:0.6rem;border-radius:var(--radius-md);">
-                            <div style="font-size:1.2rem;">${cat.icon}</div>
+                            <div class="fortune-cat-icon">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line(cat.icon) : ''}</div>
                             <div style="font-size:0.75rem;color:var(--text-secondary);">${cat.name}</div>
                             <div style="font-size:1rem;font-weight:600;color:var(--text-primary);">${cat.score}</div>
                         </div>
@@ -195,13 +195,13 @@ function showDailyFortune(userInfo) {
                 </div>
                 <div style="background:var(--glass-bg);padding:0.8rem;border-radius:var(--radius-md);margin-bottom:1rem;">
                     <div style="display:flex;justify-content:space-around;">
-                        <span>🎨 ${dailyFortune.lucky.color}</span>
-                        <span>🔢 ${dailyFortune.lucky.number}</span>
-                        <span>🧭 ${dailyFortune.lucky.direction}</span>
+                        <span>${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('star') : ''} ${dailyFortune.lucky.color}</span>
+                        <span>${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('hash') : ''} ${dailyFortune.lucky.number}</span>
+                        <span>${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('compass') : ''} ${dailyFortune.lucky.direction}</span>
                     </div>
                 </div>
                 <div class="fortune-advice" style="background:linear-gradient(135deg,rgba(var(--primary-rgb),0.1),rgba(var(--accent-rgb),0.1));padding:0.8rem;border-radius:var(--radius-md);">
-                    <p style="margin:0;color:var(--text-primary);font-size:0.9rem;">💡 ${getOverallAdvice(dailyFortune.overallScore)}</p>
+                    <p style="margin:0;color:var(--text-primary);font-size:0.9rem;">${window.Xingyu && window.Xingyu.Icons ? window.Xingyu.Icons.line('info') : ''} ${getOverallAdvice(dailyFortune.overallScore)}</p>
                 </div>
                 <div style="margin-top:0.8rem;padding-top:0.8rem;border-top:1px solid var(--glass-border);font-size:0.8rem;color:var(--text-muted);">
                     <span>${dailyFortune.zodiac}</span> · <span>${dailyFortune.chineseZodiac}</span>
