@@ -6,7 +6,7 @@ import logging
 import time
 from passlib.context import CryptContext
 from datetime import timedelta, timezone, datetime as dt
-from jose import jwt
+import jwt  # PyJWT（python-jose 已停止维护且有 CVE，2027-01 迁移）
 
 from app.core.config import settings
 from app.middleware.rate_limit import get_rate_limit_rule, rate_limiter, RATE_LIMIT_RULES

@@ -9,6 +9,20 @@
 
 ## [Unreleased]
 
+### SEO 套件 + PyJWT 安全迁移 + 隐私 TTL（2027-01-01）
+
+**SEO（商业化 P1 项落地）**
+- 新增 `robots.txt`（含 Sitemap 指向）与 `sitemap.xml`（20 个 URL，含优先级/更新频率）
+- index：JSON-LD WebApplication 结构化数据（富摘要）、Twitter Card、og:site_name/locale、og:image 改绝对 URL（爬虫可取）
+
+**依赖安全升级**
+- python-jose 3.3.0 → **PyJWT 2.9.0**（jose 已停止维护且有 CVE-2024-33663/33664；HS256 用法 API 兼容，`JWTError` 以 `InvalidTokenError` 别名保持 try/except 不变；认证链路被 20 条后端测试覆盖）
+
+**隐私**
+- 测算历史记录 **180 天自动过期**（含生辰/提问内容的 fortuneHistory 在读取时惰性清理，审计 M-3 的 TTL 缺口收口）
+
+---
+
 ### 全项目复测（2027-01-01）——真实浏览器逐页回归 + 两枚存量 bug 修复
 
 **新增回归工具**

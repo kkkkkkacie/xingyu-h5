@@ -16,6 +16,7 @@ Xingyu.History = (function () {
     // ============================================
 
     const CONFIG = {
+        RETENTION_DAYS: 180, // 测算记录保留天数（隐私过期）
         STORAGE_KEY: 'xingyu:fortuneHistory',
         MAX_HISTORY: 50, // 最多保存50条历史记录
         HISTORY_TYPES: {
@@ -102,6 +103,20 @@ Xingyu.History = (function () {
             if (!historyStr) return [];
 
             let history = JSON.parse(historyStr);
+
+            // 隐私保护：测算记录（含生辰/提问）180 天自动过期清理
+            const cutoff = Date.now() - CONFIG.RETENTION_DAYS * 86400000;
+            const expired = history.filter(
+                record => !record.timestamp || new Date(record.timestamp).getTime() < cutoff
+            );
+            if (expired.length > 0) {
+                history = history.filter(record => record.timestamp && new Date(record.timestamp).getTime() >= cutoff);
+                try {
+                    localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(history));
+                } catch (e) {
+                    /* 写失败不影响读取 */
+                }
+            }
 
             // 筛选特定类型
             if (type) {

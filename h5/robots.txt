@@ -1,0 +1,9 @@
+# 星语H5 - robots.txt
+User-agent: *
+Allow: /
+
+# 管理与私有路径（虽为静态站，防御性声明）
+Disallow: /assets/art/og/
+Disallow: /assets/art/screenshots/
+
+Sitemap: https://xingyu.app/sitemap.xml
