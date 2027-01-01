@@ -11,6 +11,12 @@ describe('Xingyu.Core - 核心功能测试', () => {
 
     describe('getGanZhi - 天干地支计算', () => {
 
+        test('应该正确计算1970年之前日期的日柱（负数日序取模回归）', () => {
+            // 历史 bug：1970 前的负日序在 JS 中取模为负，导致日干 undefined / NaN
+            expect(XingyuCore.getGanZhi(new Date(1953, 2, 2)).day.ganzhi).toBe('壬子');
+            expect(XingyuCore.getGanZhi(new Date(1960, 7, 13)).day.ganzhi).toBe('癸酉');
+        });
+
         test('应该正确计算2024年的天干地支', () => {
             const date = new Date('2024-03-18');
             const ganzhi = XingyuCore.getGanZhi(date);

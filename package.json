@@ -24,7 +24,8 @@
     "build": "node scripts/build.js",
     "sync:vendor": "node scripts/sync-vendor.js",
     "deploy": "vercel --prod",
-    "test:browser": "node scripts/browser-regression.mjs"
+    "test:browser": "node scripts/browser-regression.mjs",
+    "test:matrix": "node scripts/feature-matrix-10x.mjs"
   },
   "keywords": [
     "占星",

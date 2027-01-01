@@ -1,10 +1,10 @@
 /**
  * 星语H5 - Service Worker
- * @version v2.3.2
+ * @version v2.3.3
  * @description 实现离线缓存策略，支持PWA
  */
 
-const CACHE_VERSION = 'v2.3.2';
+const CACHE_VERSION = 'v2.3.3';
 const CACHE_NAME = `xingyu-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `xingyu-runtime-${CACHE_VERSION}`;
 

@@ -214,6 +214,34 @@ class TestRateLimitWiring:
 
 
 # ============================================
+# 4b. 刷新令牌链路（登录返回 refresh_token → /auth/refresh 换新 access_token）
+# ============================================
+
+class TestRefreshTokenFlow:
+    def test_login_returns_refresh_token_and_refresh_works(self, client, user_factory):
+        from app.middleware.rate_limit import rate_limiter
+
+        rate_limiter._local_cache.clear()  # 避免前置限流测试占满 login 5/min 桶
+        user_factory(username="refresh_u", password="password123")
+        login = client.post("/api/v1/auth/login", data={"username": "refresh_u", "password": "password123"})
+        assert login.status_code == 200
+        data = login.json()
+        assert data.get("refresh_token"), "登录响应必须包含 refresh_token"
+
+        refreshed = client.post(
+            "/api/v1/auth/refresh",
+            headers={"Authorization": f"Bearer {data['refresh_token']}"},
+        )
+        assert refreshed.status_code == 200
+        assert refreshed.json().get("access_token")
+
+    def test_refresh_rejects_access_token(self, client, user_factory, auth_headers):
+        user = user_factory()
+        resp = client.post("/api/v1/auth/refresh", headers=auth_headers(user))
+        assert resp.status_code == 401
+
+
+# ============================================
 # 5. 禁用账号的存量 token 失效
 # ============================================
 

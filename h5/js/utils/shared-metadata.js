@@ -323,8 +323,8 @@ function getGanZhi(date) {
 
     // 日干支：以 1970-01-01（辛巳日）为基准，按 UTC 日序连续计数
     const days = Math.floor(Date.UTC(year, month - 1, day) / 86400000);
-    const dayGan = TIAN_GAN[((days % 10) + 7) % 10];
-    const dayZhi = DI_ZHI[((days % 12) + 5) % 12];
+    const dayGan = TIAN_GAN[((((days % 10) + 10) % 10) + 7) % 10];
+    const dayZhi = DI_ZHI[((((days % 12) + 12) % 12) + 5) % 12];
 
     return {
         year: { gan: yearGan, zhi: yearZhi, ganzhi: yearGan + yearZhi },
