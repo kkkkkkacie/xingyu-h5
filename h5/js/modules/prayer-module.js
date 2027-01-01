@@ -30,6 +30,13 @@ Xingyu.Prayer = (function () {
         // 绑定开始祈福按钮
         document.getElementById('start-prayer-btn').addEventListener('click', startPrayer);
 
+        // 默认记下第一个祈福类型（不切换界面；视觉上标记选中态）
+        const firstTypeBtn = document.querySelector('.prayer-type-btn');
+        if (firstTypeBtn && !currentPrayerType) {
+            currentPrayerType = firstTypeBtn.dataset.type;
+            firstTypeBtn.classList.add('prayer-type-btn--active');
+        }
+
         // 绑定更换类型按钮
         document.getElementById('change-type-btn').addEventListener('click', backToTypeSelection);
 
@@ -69,6 +76,10 @@ Xingyu.Prayer = (function () {
 
     // 开始祈福
     function startPrayer() {
+        if (!currentPrayerType || !PRAYER_TYPES[currentPrayerType]) {
+            if (typeof showToast === 'function') showToast('请先选择祈福类型');
+            return;
+        }
         const questionInputEl = document.getElementById('prayer-question');
         const question =
             window.Xingyu && window.Xingyu.Security && window.Xingyu.Security.sanitizeUserInput

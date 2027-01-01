@@ -357,6 +357,7 @@ const PRAYER_LOTS = {
  * @returns {object} 抽签结果
  */
 function drawPrayer(type, number = null) {
+    type = PRAYER_TYPES[type] ? type : 'yuelao'; // 防御：未知类型回退月老
     const lots = PRAYER_LOTS[type];
     if (!lots) {
         // 生成随机签
@@ -577,6 +578,7 @@ function detectQuestionType(type, question) {
  * 解签（增强版 - 包含专业化解读和问题针对性分析）
  */
 function interpretPrayer(type, lot, question = '') {
+    type = PRAYER_TYPES[type] ? type : 'yuelao'; // 防御：未知类型回退月老
     const typeInfo = PRAYER_TYPES[type];
     const questions = {
         yuelao: ['姻缘', '感情', '爱情', '婚姻', '桃花'],

@@ -471,11 +471,17 @@
     }
 
     function preventClickjacking() {
-        if (typeof document === 'undefined') return;
-        var metaTag = document.createElement('meta');
-        metaTag.httpEquiv = 'X-Frame-Options';
-        metaTag.content = 'DENY';
-        document.head.appendChild(metaTag);
+        if (typeof window === 'undefined' || typeof document === 'undefined') return;
+        // meta 版 X-Frame-Options 不被任何浏览器支持（仅 HTTP 头生效），
+        // 改用脚本级框架检测：被嵌入时隐藏并尝试跳出
+        if (window.top !== window.self) {
+            document.documentElement.style.visibility = 'hidden';
+            try {
+                window.top.location = window.self.location;
+            } catch (e) {
+                // 跨域嵌入无法跳转时保持隐藏
+            }
+        }
     }
 
     function checkSecuritySupport() {

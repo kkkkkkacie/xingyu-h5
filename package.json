@@ -23,7 +23,8 @@
     "format:check": "prettier --check \"h5/**/*.{js,css,html}\"",
     "build": "node scripts/build.js",
     "sync:vendor": "node scripts/sync-vendor.js",
-    "deploy": "vercel --prod"
+    "deploy": "vercel --prod",
+    "test:browser": "node scripts/browser-regression.mjs"
   },
   "keywords": [
     "占星",

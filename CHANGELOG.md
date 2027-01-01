@@ -9,6 +9,28 @@
 
 ## [Unreleased]
 
+### 全项目复测（2027-01-01）——真实浏览器逐页回归 + 两枚存量 bug 修复
+
+**新增回归工具**
+- `scripts/browser-regression.mjs`（`npm run test:browser`）：Chrome DevTools Protocol 真实浏览器逐页测试——JS 未捕获异常 / 资源 404 / 控制台 error / onclick 处理函数存在性 / 7 个工具的交互冒烟（黄历·抛硬币·抽签·梅花·祈福·星骰·塔罗严格断言结果渲染；八字/星盘/紫微宽松断言）；支持 `BASE_URL` 指向 dist、`ONLY` 过滤单页
+
+**复测发现并修复的存量 bug**
+- 🔴 祈福页崩溃（存量）：未选祈福类型直接「开始祈福」→ `poems[null]` TypeError，结果永不渲染。修复：默认选中首个类型（轻量标记不跳屏）+ 入口守卫 + 数据层未知类型回退月老
+- 全站 20 页残留无效 `<meta http-equiv="X-Frame-Options">`（浏览器不支持 meta 版，控制台报错刷屏，防护为零）：security.js 改为脚本级框架检测（被嵌入即隐藏+尝试跳出）
+- 已知噪音豁免：favicon、Manifest 提示、Deprecated API
+
+**复测结果矩阵（全绿）**
+| 层 | 结果 |
+|---|---|
+| 浏览器回归（dev 源码） | 20/20 页 ✓（含 7 项交互冒烟严格断言） |
+| 浏览器回归（dist 生产构建） | 20/20 页 ✓ |
+| jest / eslint / prettier | 241 ✓ / 0 errors / 全过 |
+| 资源完整性（dev+dist） | 817 条引用 0 缺失 |
+| 后端 pytest / 编译 / 导入 | 20 ✓ / ✓ / ✓ |
+| alembic upgrade↔downgrade 往返 | ✓ |
+
+---
+
 ### 移动适配系统审计 + 海报二维码印框（2027-01-01）
 
 **移动端适配（此前仅按 390px 验收，本轮系统性补齐）**

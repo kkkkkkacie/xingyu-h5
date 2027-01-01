@@ -1614,3 +1614,9 @@ strong .line-svg,
         animation: none !important;
     }
 }
+
+/* 祈福类型按钮选中态（默认首项） */
+.prayer-type-btn--active {
+    border-color: var(--type-color, var(--primary-color)) !important;
+    box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.35);
+}
